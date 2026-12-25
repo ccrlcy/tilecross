@@ -2,32 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy — TileCross</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy — FaithPip Play</title>
+<meta name="description" content="Privacy Policy for FaithPip Play and TileCross, detailing localStorage usage, anonymous global leaderboard records, and Google AdSense cookies.">
+<link rel="canonical" href="https://play.faithpip.com/privacy.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
 <style>
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 28px 18px; line-height: 1.65; color: #1F1B16; background: #F4F1EB; }
-.card { background: #fff; padding: 26px 24px; border-radius: 16px; border: 1px solid rgba(0,0,0,0.08); }
-h1 { margin-top: 0; font-size: 24px; }
-h2 { font-size: 17px; margin-top: 22px; }
-a { color: #2563EB; text-decoration: none; }
+:root {
+  --bg: #F6F2EA;
+  --surface: #FFFDF9;
+  --surface-alt: #EFE9DD;
+  --ink: #1D2129;
+  --muted: #5F6673;
+  --border: #E5DDD0;
+  --accent: #2563EB;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171D;
+    --surface: #202631;
+    --surface-alt: #28303E;
+    --ink: #F4F6FA;
+    --muted: #9BA3B4;
+    --border: rgba(255,255,255,0.10);
+    --accent: #60A5FA;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171D;
+  --surface: #202631;
+  --surface-alt: #28303E;
+  --ink: #F4F6FA;
+  --muted: #9BA3B4;
+  --border: rgba(255,255,255,0.10);
+  --accent: #60A5FA;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--bg);
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 4px;
+}
+.brand-mark span { border-radius: 2.5px; display: block; }
+.m1 { background: #E63946; } .m2 { background: #F59E0B; }
+.m3 { background: #2563EB; } .m4 { background: #10B981; }
+.brand-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; }
+.card {
+  background: var(--surface);
+  padding: 28px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+h1, h2 { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
+h1 { margin: 0 0 8px; font-size: 26px; }
+h2 { font-size: 18px; margin: 22px 0 8px; }
+p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+code {
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.back-link { font-size: 14px; }
+.footer-links {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
-<div class="card">
-  <p><a href="index.html">&larr; Back to TileCross</a></p>
-  <h1>Privacy Policy</h1>
-  <p>Last updated: December 25, 2026</p>
-  <p>TileCross respects your privacy. This Privacy Policy explains how information is handled when you visit and play TileCross.</p>
+  <header class="top-nav">
+    <a class="brand" href="/">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="m1"></span><span class="m2"></span>
+        <span class="m3"></span><span class="m4"></span>
+      </div>
+      <span class="brand-name">FaithPip Play</span>
+    </a>
+    <a class="back-link" href="/">&larr; Back to Hub</a>
+  </header>
 
-  <h2>1. Information Stored in Your Browser</h2>
-  <p>TileCross does not require account registration and does not store personal game data on our own servers. Your high scores, clear times, Daily Challenge streak, language selection, and sound/shape settings are saved locally in your browser via <code>localStorage</code>.</p>
+  <main class="card">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: December 25, 2026</p>
+    <p>FaithPip Play (<code>play.faithpip.com</code>) respects your privacy. This Privacy Policy explains how information is handled when you visit our site and play games such as TileCross.</p>
 
-  <h2>2. Advertising &amp; Cookies (Google AdSense)</h2>
-  <p>Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</p>
-  <p>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+    <h2>1. Information Stored in Your Browser</h2>
+    <p>FaithPip Play does not require account registration, email sign-up, or passwords. Your personal best scores, clear times, Daily Challenge streak, language and theme preferences, nickname, sound/shape settings, and a randomly generated anonymous browser identifier are stored locally in your browser via <code>localStorage</code>.</p>
 
-  <h2>3. Contact</h2>
-  <p>If you have any questions about this Privacy Policy, please contact us at <strong><a href="mailto:faithpip1212@gmail.com">faithpip1212@gmail.com</a></strong>.</p>
-</div>
+    <h2>2. Anonymous Global Leaderboard Data</h2>
+    <p>When you finish a round in TileCross, your chosen display nickname (defaulting to <code>Player</code>), anonymous browser identifier, game mode, score, clear time, and hint count are sent to our leaderboard API (<code>/api/leaderboard</code>) so we can display daily and weekly global rankings. No personally identifiable information (such as name, email, or account ID) is collected. Daily leaderboard entries expire automatically after 14 days, and weekly leaderboard entries expire automatically after 35 days.</p>
+
+    <h2>3. Advertising &amp; Cookies (Google AdSense)</h2>
+    <p>Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</p>
+    <p>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+
+    <h2>4. Contact</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us at <strong><a href="mailto:faithpip1212@gmail.com">faithpip1212@gmail.com</a></strong>.</p>
+
+    <nav class="footer-links" aria-label="Legal">
+      <a href="/">Home</a>
+      <a href="/tilecross/">Play TileCross</a>
+      <a href="/about.html">About</a>
+      <a href="/terms.html">Terms of Use</a>
+    </nav>
+  </main>
 </body>
 </html>

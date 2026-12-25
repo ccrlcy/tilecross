@@ -6,28 +6,89 @@
 <title>FaithPip Play — Free Daily Browser Games &amp; Puzzles</title>
 <meta name="description" content="Play free instant browser puzzle games with daily challenges and live global rankings. No downloads or sign-ups required. Featuring TileCross.">
 <link rel="canonical" href="https://play.faithpip.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FaithPip Play — Free Daily Browser Games">
 <meta property="og:description" content="Instant browser puzzle games with daily challenges and live rankings. Play TileCross free on mobile or desktop.">
 <meta property="og:url" content="https://play.faithpip.com/">
+<meta property="og:image" content="https://play.faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://play.faithpip.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
 <style>
 :root {
   --bg: #F6F2EA;
   --surface: #FFFDF9;
   --surface-alt: #EFE9DD;
+  --surface-soon: rgba(255, 253, 249, 0.65);
+  --mosaic-bg: #ECE4D5;
+  --mosaic-border: #DFD5C3;
+  --mosaic-empty: #F5F1E8;
+  --mosaic-empty-border: rgba(29, 33, 41, 0.10);
   --ink: #1D2129;
   --muted: #5F6673;
   --border: #E5DDD0;
   --accent: #2563EB;
   --accent-hover: #1D4ED8;
   --green: #0D9488;
+  --green-soft: rgba(13, 148, 136, 0.10);
   --orange: #EA580C;
   --shadow: 0 10px 30px rgba(29, 33, 41, 0.06);
   --shadow-lg: 0 18px 42px rgba(29, 33, 41, 0.10);
 }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171D;
+    --surface: #202631;
+    --surface-alt: #28303E;
+    --surface-soon: rgba(32, 38, 49, 0.55);
+    --mosaic-bg: #1B2029;
+    --mosaic-border: rgba(255, 255, 255, 0.09);
+    --mosaic-empty: #262D39;
+    --mosaic-empty-border: rgba(255, 255, 255, 0.08);
+    --ink: #F4F6FA;
+    --muted: #9BA3B4;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #60A5FA;
+    --accent-hover: #3B82F6;
+    --green: #2DD4BF;
+    --green-soft: rgba(45, 212, 191, 0.14);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.40);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14171D;
+  --surface: #202631;
+  --surface-alt: #28303E;
+  --surface-soon: rgba(32, 38, 49, 0.55);
+  --mosaic-bg: #1B2029;
+  --mosaic-border: rgba(255, 255, 255, 0.09);
+  --mosaic-empty: #262D39;
+  --mosaic-empty-border: rgba(255, 255, 255, 0.08);
+  --ink: #F4F6FA;
+  --muted: #9BA3B4;
+  --border: rgba(255, 255, 255, 0.10);
+  --accent: #60A5FA;
+  --accent-hover: #3B82F6;
+  --green: #2DD4BF;
+  --green-soft: rgba(45, 212, 191, 0.14);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.40);
+}
+
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
@@ -39,6 +100,10 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .page {
   max-width: 980px;
@@ -72,9 +137,9 @@ a { color: inherit; text-decoration: none; }
   padding: 5px;
 }
 .brand-mark span { border-radius: 3px; display: block; }
-.m1 { background: #EF4444; }
-.m2 { background: #2563EB; }
-.m3 { background: #F59E0B; }
+.m1 { background: #E63946; }
+.m2 { background: #F59E0B; }
+.m3 { background: #2563EB; }
 .m4 { background: #10B981; }
 .brand-name {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -93,6 +158,28 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface-alt);
   border-radius: 999px;
 }
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.theme-btn:hover { background: var(--surface-alt); }
 
 .lang-switch {
   display: inline-flex;
@@ -138,7 +225,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 12px;
   font-weight: 700;
   color: var(--green);
-  background: rgba(13, 148, 136, 0.10);
+  background: var(--green-soft);
   padding: 5px 11px;
   border-radius: 999px;
   margin-bottom: 14px;
@@ -152,9 +239,10 @@ a { color: inherit; text-decoration: none; }
 .hero h1 {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: clamp(28px, 4.4vw, 42px);
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   margin: 0 0 12px;
+  white-space: pre-line;
 }
 .hero p {
   margin: 0 0 22px;
@@ -166,17 +254,17 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--accent);
+  background: #2563EB;
   color: #FFFFFF;
   font-weight: 700;
   font-size: 15px;
   padding: 12px 22px;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
   transition: transform 0.14s ease, background 0.14s ease;
 }
 .hero-cta:hover {
-  background: var(--accent-hover);
+  background: #1D4ED8;
   transform: translateY(-1px);
 }
 .hero-meta {
@@ -191,10 +279,10 @@ a { color: inherit; text-decoration: none; }
 
 /* Mosaic preview art */
 .mosaic-card {
-  background: #ECE4D5;
+  background: var(--mosaic-bg);
   border-radius: 18px;
   padding: 16px;
-  border: 1px solid #DFD5C3;
+  border: 1px solid var(--mosaic-border);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
@@ -204,10 +292,10 @@ a { color: inherit; text-decoration: none; }
 .hero:hover .mosaic-card { transform: translateY(-2px) rotate(-0.6deg); }
 .tile {
   border-radius: 8px;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.14);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.16);
 }
-.t-empty { background: #F5F1E8; box-shadow: none; border: 1px dashed rgba(29,33,41,0.10); }
-.t-red { background: #EF4444; }
+.t-empty { background: var(--mosaic-empty); box-shadow: none; border: 1px dashed var(--mosaic-empty-border); }
+.t-red { background: #E63946; }
 .t-blue { background: #2563EB; }
 .t-amber { background: #F59E0B; }
 .t-green { background: #10B981; }
@@ -254,10 +342,10 @@ a { color: inherit; text-decoration: none; }
 .game-card.live:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(37, 99, 235, 0.35);
+  border-color: rgba(37, 99, 235, 0.40);
 }
 .game-card.soon {
-  background: rgba(255, 253, 249, 0.65);
+  background: var(--surface-soon);
   border-style: dashed;
   box-shadow: none;
 }
@@ -284,7 +372,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 999px;
 }
 .status-live {
-  background: rgba(13, 148, 136, 0.12);
+  background: var(--green-soft);
   color: var(--green);
 }
 .status-soon {
@@ -366,6 +454,13 @@ a { color: inherit; text-decoration: none; }
   .hero { grid-template-columns: 1fr; padding: 24px; }
   .game-grid { grid-template-columns: 1fr; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -379,10 +474,13 @@ a { color: inherit; text-decoration: none; }
       <span class="brand-name">FaithPip</span>
       <span class="brand-sub">Play</span>
     </a>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="ko">KO</button>
-      <button type="button" class="lang-btn" data-lang="ja">JA</button>
+    <div class="header-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
     </div>
   </header>
 
@@ -455,7 +553,7 @@ a { color: inherit; text-decoration: none; }
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
-    <nav class="footer-links">
+    <nav class="footer-links" aria-label="Footer">
       <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms of Use</a>
@@ -546,17 +644,42 @@ function applyLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
-  try { localStorage.setItem('fp_lang', lang); } catch {}
+  try {
+    localStorage.setItem('fp_lang', lang);
+    localStorage.setItem('tc_lang', lang);
+  } catch {}
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
 
-const saved = (() => { try { return localStorage.getItem('fp_lang'); } catch { return null; } })();
+const saved = (() => {
+  try { return localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang'); } catch { return null; }
+})();
 if (saved && I18N[saved]) applyLang(saved);
 else if (navigator.language && navigator.language.startsWith('ko')) applyLang('ko');
 else if (navigator.language && navigator.language.startsWith('ja')) applyLang('ja');
+
+const themeBtn = document.getElementById('themeBtn');
+function isDarkActive() {
+  const t = document.documentElement.dataset.theme;
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function syncThemeIcon() {
+  const dark = isDarkActive();
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-pressed', String(dark));
+}
+themeBtn.addEventListener('click', () => {
+  const next = isDarkActive() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('fp_theme', next); } catch {}
+  syncThemeIcon();
+});
+syncThemeIcon();
 </script>
 </body>
 </html>

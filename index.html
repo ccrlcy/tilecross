@@ -217,6 +217,7 @@ a:focus-visible, button:focus-visible {
   border-radius: 24px;
   padding: 32px;
   box-shadow: var(--shadow);
+  contain: layout style;
 }
 .hero-badge {
   display: inline-flex;
@@ -260,7 +261,7 @@ a:focus-visible, button:focus-visible {
   font-size: 15px;
   padding: 12px 22px;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
   transition: transform 0.14s ease, background 0.14s ease;
 }
 .hero-cta:hover {
@@ -287,12 +288,13 @@ a:focus-visible, button:focus-visible {
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   aspect-ratio: 5 / 4;
-  transition: transform 0.22s ease;
+  transition: transform 0.2s ease;
+  contain: layout style paint;
 }
-.hero:hover .mosaic-card { transform: translateY(-2px) rotate(-0.6deg); }
+.hero:hover .mosaic-card { transform: translateY(-2px); }
 .tile {
   border-radius: 8px;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.16);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.16);
 }
 .t-empty { background: var(--mosaic-empty); box-shadow: none; border: 1px dashed var(--mosaic-empty-border); }
 .t-red { background: #E63946; }
@@ -337,12 +339,12 @@ a:focus-visible, button:focus-visible {
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  contain: layout style;
 }
 .game-card.live:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(37, 99, 235, 0.40);
+  border-color: rgba(37, 99, 235, 0.45);
 }
 .game-card.soon {
   background: var(--surface-soon);

@@ -7,4 +7,4 @@ Allow: /
 User-agent: Google-Display-Ads-Bot
 Allow: /
 
-Sitemap: https://play.faithpip.com/sitemap.xml
+Sitemap: https://faithpip.com/sitemap.xml

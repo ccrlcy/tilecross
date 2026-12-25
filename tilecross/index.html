@@ -358,6 +358,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 6px;
+  contain: strict;
 }
 
 .time-bar {
@@ -365,7 +366,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #10B981, #2563EB);
-  transition: width 0.12s linear;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 0.11s linear;
 }
 .time-bar.warn { background: linear-gradient(90deg, #F59E0B, #F97316); }
 .time-bar.crit { background: linear-gradient(90deg, #EF4444, #DC2626); }
@@ -397,11 +400,21 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: var(--tray);
   padding: 6px;
   border-radius: 14px;
-  box-shadow: 0 8px 24px var(--tray-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: 0 6px 18px var(--tray-shadow);
   touch-action: manipulation;
+  contain: layout style;
+}
+.tray::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 17px;
+  border: 2.5px solid transparent;
+  pointer-events: none;
+  opacity: 0;
 }
 
-.board { display: grid; gap: 2px; position: relative; }
+.board { display: grid; gap: 2px; position: relative; contain: layout style paint; }
 
 .cell {
   position: relative;
@@ -412,7 +425,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: var(--cell-empty);
   box-shadow: inset 0 0 0 1px var(--cell-border);
   cursor: default;
-  transition: background 0.1s ease, box-shadow 0.1s ease;
+  contain: layout style paint;
 }
 .cell.alt { background: var(--cell-empty-alt); }
 .cell.empty { cursor: pointer; }
@@ -423,28 +436,49 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
 }
 .cell.empty:active { background: var(--cell-hover); }
-.cell.hint-pulse { animation: hintPulse 0.9s ease-in-out infinite; z-index: 3; }
+.cell.hint-pulse { background: var(--cell-hover); z-index: 3; }
+.cell.hint-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  border: 2.5px solid var(--accent);
+  pointer-events: none;
+  animation: hintPulse 0.9s ease-in-out infinite;
+}
 @keyframes hintPulse {
-  0%, 100% { box-shadow: inset 0 0 0 2px var(--accent); background: var(--cell-hover); }
-  50% { box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 5px rgba(37,99,235,0); background: var(--cell-hover); }
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
 
 .tile {
   position: absolute;
   inset: 0;
   border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 2px 1px rgba(255,255,255,0.38), inset 0 -2px 2px rgba(0,0,0,0.22);
-  transition: transform 0.18s ease, opacity 0.18s ease;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.34), inset 0 -2px 0 rgba(0,0,0,0.20);
+  transition: transform 0.16s ease, opacity 0.16s ease;
   pointer-events: none;
 }
-.tile svg { width: 62%; height: 62%; display: none; }
-body.show-shapes .tile svg { display: block; }
+/* Zero-SVG-DOM shape overlays: shared GPU textures decoded once per color */
+body.show-shapes .tile::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  background: center / contain no-repeat;
+}
+body.show-shapes .tile[data-c="0"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="1"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,4 20,12 12,20 4,12' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="2"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5.5' y='5.5' width='13' height='13' rx='2.5' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="3"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,4.5 20.5,19 3.5,19' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="4"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="5"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='%23fff' stroke-opacity='.95' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="6"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5' fill='none' stroke='%23fff' stroke-opacity='.95' stroke-width='3.4'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="7"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,4 19.5,8.2 19.5,15.8 12,20 4.5,15.8 4.5,8.2' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="8"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,3.8 14.6,9.2 20.5,10 16.2,14.2 17.2,20 12,17.2 6.8,20 7.8,14.2 3.5,10 9.4,9.2' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
+body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='9' width='14' height='6' rx='3' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E"); }
 .tile.clearing { transform: scale(0.15) rotate(14deg); opacity: 0; }
 
-.fx-layer { position: absolute; inset: 6px; pointer-events: none; z-index: 5; }
+.fx-layer { position: absolute; inset: 6px; pointer-events: none; z-index: 5; contain: layout style; }
 .fx-svg { width: 100%; height: 100%; overflow: visible; }
 
 .float-pop {
@@ -456,11 +490,11 @@ body.show-shapes .tile svg { display: block; }
   border-radius: 999px;
   color: #FFFFFF;
   background: #059669;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   white-space: nowrap;
   pointer-events: none;
   z-index: 10;
-  animation: floatUp 0.65s ease-out forwards;
+  animation: floatUp 0.62s ease-out forwards;
 }
 .float-pop.pen { background: #DC2626; }
 .float-pop.big {
@@ -468,7 +502,6 @@ body.show-shapes .tile svg { display: block; }
   font-weight: 900;
   background: linear-gradient(135deg, #F59E0B, #D97706);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.45);
 }
 .float-pop.combo {
   font-size: 12.5px;
@@ -481,7 +514,6 @@ body.show-shapes .tile svg { display: block; }
   font-weight: 900;
   background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
 }
 .float-pop.clutch-pop {
   font-size: 12.5px;
@@ -492,17 +524,15 @@ body.show-shapes .tile svg { display: block; }
 }
 @keyframes floatUp {
   0% { opacity: 1; transform: translate(-50%, -30%) scale(0.85); }
-  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.08); }
+  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.06); }
   100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95); }
 }
 
-/* Result Modal Overlay (viewport-safe, never clips on compact boards) */
+/* Result Modal Overlay (viewport-safe, zero GPU backdrop blur) */
 .result-overlay {
   position: fixed;
   inset: 0;
   background: var(--overlay);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -520,7 +550,7 @@ body.show-shapes .tile svg { display: block; }
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px 18px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -557,20 +587,18 @@ body.show-shapes .tile svg { display: block; }
   min-height: 42px;
   padding: 0 15px;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease;
+  transition: background 0.12s ease;
 }
 .btn-primary { border: 0; background: #2563EB; color: #fff; }
 .btn-primary:hover { background: #1D4ED8; }
 .btn-secondary { border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
 .btn-secondary:hover { background: var(--surface-alt); }
 
-/* Nickname Modal (works cleanly in mobile in-app browsers) */
+/* Nickname Modal (works cleanly in mobile in-app browsers, zero GPU backdrop blur) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   background: var(--overlay);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -585,7 +613,7 @@ body.show-shapes .tile svg { display: block; }
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 .modal-title {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -939,7 +967,7 @@ body.show-shapes .tile svg { display: block; }
   .tool-btn { font-size: 12px; }
 }
 
-/* ===== Game Feel & Combo Feedback ===== */
+/* ===== Game Feel & Combo Feedback (Compositor-Only, Zero Repaint) ===== */
 .combo-row {
   display: flex;
   align-items: center;
@@ -972,86 +1000,72 @@ body.show-shapes .tile svg { display: block; }
   background: var(--tray);
   border-radius: 999px;
   overflow: hidden;
+  contain: strict;
 }
 .combo-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, #F59E0B, #EF4444);
   border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.11s linear;
 }
-@keyframes trayPop3 {
+@keyframes trayPop3A {
   0% { transform: scale(1); }
   45% { transform: scale(1.012); }
   100% { transform: scale(1); }
 }
-@keyframes trayPop4 {
+@keyframes trayPop3B {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+@keyframes trayPop4A {
   0% { transform: scale(1) translate(0, 0); }
-  22% { transform: scale(1.022) translate(-2px, 1px); }
-  48% { transform: scale(1.015) translate(2px, -1px); }
-  72% { transform: scale(1.006) translate(-1px, 0); }
+  25% { transform: scale(1.02) translate(-1.5px, 1px); }
+  55% { transform: scale(1.012) translate(1.5px, -1px); }
   100% { transform: scale(1) translate(0, 0); }
 }
-@keyframes urgentPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0), 0 8px 24px rgba(15,23,42,0.08); }
-  50% { box-shadow: 0 0 0 4px rgba(220,38,38,0.28), 0 8px 24px rgba(220,38,38,0.14); }
+@keyframes trayPop4B {
+  0% { transform: scale(1) translate(0, 0); }
+  25% { transform: scale(1.02) translate(-1.5px, 1px); }
+  55% { transform: scale(1.012) translate(1.5px, -1px); }
+  100% { transform: scale(1) translate(0, 0); }
 }
-.tray.pop3 { animation: trayPop3 0.18s cubic-bezier(.22,1.25,.36,1); }
-.tray.pop4 { animation: trayPop4 0.28s cubic-bezier(.22,1.35,.36,1); }
-@keyframes feverGlow {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.22), 0 8px 20px rgba(245,158,11,0.10); }
-  50% { box-shadow: 0 0 0 3px rgba(245,158,11,0.34), 0 8px 24px rgba(239,68,68,0.14); }
+.tray.pop3a { animation: trayPop3A 0.18s cubic-bezier(.22,1.25,.36,1); }
+.tray.pop3b { animation: trayPop3B 0.18s cubic-bezier(.22,1.25,.36,1); }
+.tray.pop4a { animation: trayPop4A 0.26s cubic-bezier(.22,1.35,.36,1); }
+.tray.pop4b { animation: trayPop4B 0.26s cubic-bezier(.22,1.35,.36,1); }
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.85; }
 }
-@keyframes clutchGlow {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(37,99,235,0.22), 0 8px 20px rgba(37,99,235,0.10); }
-  50% { box-shadow: 0 0 0 3px rgba(99,102,241,0.32), 0 8px 24px rgba(37,99,235,0.16); }
-}
-@keyframes comboDangerShake {
-  0%, 100% { transform: translateX(0); filter: brightness(1); }
-  50% { transform: translateX(1px); filter: brightness(1.12); }
+@keyframes comboDangerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 @keyframes timeCritPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.10); }
+  50% { transform: scale(1.08); }
 }
-@keyframes vignetteWarn {
-  0%, 100% { opacity: 0.10; }
-  50% { opacity: 0.22; }
-}
-@keyframes vignetteHeart {
-  0% { opacity: 0.14; }
-  14% { opacity: 0.34; }
-  28% { opacity: 0.16; }
-  42% { opacity: 0.26; }
-  65%, 100% { opacity: 0.12; }
-}
-.tray.fever { animation: feverGlow 0.9s ease-in-out infinite; }
-.tray.clutch { animation: clutchGlow 0.72s ease-in-out infinite; }
-.tray.urgent { animation: urgentPulse 0.9s ease-in-out infinite; }
-.tray.urgent-fast { animation: urgentPulse 0.42s ease-in-out infinite; }
+.tray.fever::after { border-color: #F59E0B; animation: ringPulse 0.9s ease-in-out infinite; }
+.tray.clutch::after { border-color: #2563EB; animation: ringPulse 0.72s ease-in-out infinite; }
+.tray.urgent::after { border-color: #DC2626; animation: ringPulse 0.9s ease-in-out infinite; }
+.tray.urgent-fast::after { border-color: #EF4444; animation: ringPulse 0.45s ease-in-out infinite; }
+
 .combo-badge.fever {
   color: #fff;
   background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626);
   border-color: transparent;
-  box-shadow: 0 0 10px rgba(245,158,11,0.45);
 }
 .combo-bar.danger {
   background: linear-gradient(90deg, #DC2626, #F87171);
-  animation: comboDangerShake 0.14s linear infinite;
+  animation: comboDangerPulse 0.28s ease-in-out infinite;
 }
-.stat-val.crit-pulse { animation: timeCritPulse 0.46s ease-in-out infinite; display: inline-block; transform-origin: center; }
+.stat-val.crit-pulse { animation: timeCritPulse 0.5s ease-in-out infinite; display: inline-block; transform-origin: center; }
 
-.tension-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0;
-  background: radial-gradient(ellipse at center, rgba(220,38,38,0) 52%, rgba(220,38,38,0.34) 100%);
-  transition: opacity 0.25s ease;
-}
-.tension-vignette.warn { animation: vignetteWarn 1.5s ease-in-out infinite; }
-.tension-vignette.crit { animation: vignetteHeart 1.0s ease-in-out infinite; }
-.tension-vignette.crit-fast { animation: vignetteHeart 0.52s ease-in-out infinite; }
 .hit-flash {
   position: absolute;
   inset: 0;
@@ -1059,31 +1073,42 @@ body.show-shapes .tile svg { display: block; }
   background: rgba(255, 255, 255, 0.14);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.14s ease-out;
   z-index: 6;
 }
-.hit-flash.show { opacity: 1; transition: none; }
+@keyframes hitFlashA { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hitFlashB { 0% { opacity: 1; } 100% { opacity: 0; } }
+.hit-flash.fa { animation: hitFlashA 0.14s ease-out; }
+.hit-flash.fb { animation: hitFlashB 0.14s ease-out; }
+
+@keyframes shardFly {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.75; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.25) rotate(var(--rot)); opacity: 0; }
+}
 .shard {
   position: absolute;
-  width: 4px;
-  height: 4px;
+  width: 3.5px;
+  height: 3.5px;
   border-radius: 1.5px;
   pointer-events: none;
-  opacity: 0.72;
-  transform: translate(-50%, -50%) scale(1) rotate(0deg);
-  transition: transform 0.28s cubic-bezier(.16,.84,.44,1), opacity 0.28s ease-out;
-  will-change: transform, opacity;
   z-index: 7;
+  animation: shardFly 0.28s cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes shockExpand {
+  0% { transform: translate(-50%, -50%) scale(0.32); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(var(--sc)); opacity: 0; }
 }
 .shock-ring {
   position: absolute;
   border-radius: 999px;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.3);
-  opacity: 0.48;
-  transition: transform 0.26s cubic-bezier(.16,.84,.44,1), opacity 0.26s ease-out;
   z-index: 5;
+  animation: shockExpand 0.26s cubic-bezier(.16,.84,.44,1) forwards;
 }
+@keyframes svgFade {
+  0%, 30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.fx-ray { animation: svgFade 0.42s ease forwards; }
 .near-miss-wrap {
   width: 100%;
   display: none;
@@ -1106,30 +1131,33 @@ body.show-shapes .tile svg { display: block; }
   background: var(--tray);
   overflow: hidden;
   border: 1px solid var(--border);
+  contain: strict;
 }
 .near-miss-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #F59E0B, #EA580C);
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .near-miss-wrap.cleared .near-miss-fill {
   background: linear-gradient(90deg, #10B981, #059669);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tray.pop3, .tray.pop4, .tray.fever, .tray.clutch, .tray.urgent, .tray.urgent-fast,
-  .combo-bar.danger, .stat-val.crit-pulse, .tension-vignette, .cell.hint-pulse {
+  .tray.pop3a, .tray.pop3b, .tray.pop4a, .tray.pop4b,
+  .tray.fever::after, .tray.clutch::after, .tray.urgent::after, .tray.urgent-fast::after,
+  .combo-bar.danger, .stat-val.crit-pulse, .cell.hint-pulse::after,
+  .shard, .shock-ring, .hit-flash {
     animation: none !important;
   }
-  .tension-vignette { display: none !important; }
-  .near-miss-fill, .tile, .shard, .shock-ring { transition-duration: 0.01ms !important; }
+  .near-miss-fill, .tile { transition-duration: 0.01ms !important; }
 }
 </style>
 </head>
 <body>
-<div class="tension-vignette" id="tensionVignette" aria-hidden="true"></div>
 <div class="page">
   <header class="site-header">
     <a class="brand" href="/">
@@ -1591,16 +1619,16 @@ body.show-shapes .tile svg { display: block; }
   };
 
   const PALETTE = [
-    { name: 'Red', bg: '#E63946', shape: '<circle cx="12" cy="12" r="5.5" fill="rgba(255,255,255,0.9)"/>' },
-    { name: 'Amber', bg: '#F59E0B', shape: '<polygon points="12,5 19,12 12,19 5,12" fill="rgba(255,255,255,0.92)"/>' },
-    { name: 'Blue', bg: '#2563EB', shape: '<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="rgba(255,255,255,0.9)"/>' },
-    { name: 'Green', bg: '#10B981', shape: '<polygon points="12,5.5 19.5,18 4.5,18" fill="rgba(255,255,255,0.92)"/>' },
-    { name: 'Purple', bg: '#8B5CF6', shape: '<path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z" fill="rgba(255,255,255,0.9)"/>' },
-    { name: 'Pink', bg: '#EC4899', shape: '<path d="M7 7l10 10M17 7L7 17" stroke="rgba(255,255,255,0.95)" stroke-width="3.2" stroke-linecap="round"/>' },
-    { name: 'Cyan', bg: '#06B6D4', shape: '<circle cx="12" cy="12" r="5.8" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="3"/>' },
-    { name: 'Lime', bg: '#84CC16', shape: '<polygon points="12,5 18.5,8.7 18.5,15.3 12,19 5.5,15.3 5.5,8.7" fill="rgba(255,255,255,0.92)"/>' },
-    { name: 'Orange', bg: '#F97316', shape: '<polygon points="12,4.8 14.3,9.5 19.5,10.2 15.7,13.9 16.6,19 12,16.5 7.4,19 8.3,13.9 4.5,10.2 9.7,9.5" fill="rgba(255,255,255,0.92)"/>' },
-    { name: 'Slate', bg: '#475569', shape: '<rect x="6" y="9.5" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.9)"/>' }
+    { name: 'Red', bg: '#E63946' },
+    { name: 'Amber', bg: '#F59E0B' },
+    { name: 'Blue', bg: '#2563EB' },
+    { name: 'Green', bg: '#10B981' },
+    { name: 'Purple', bg: '#8B5CF6' },
+    { name: 'Pink', bg: '#EC4899' },
+    { name: 'Cyan', bg: '#06B6D4' },
+    { name: 'Lime', bg: '#84CC16' },
+    { name: 'Orange', bg: '#F97316' },
+    { name: 'Slate', bg: '#475569' }
   ];
 
   const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -1691,10 +1719,11 @@ body.show-shapes .tile svg { display: block; }
   }
 
   let cols = 10, rows = 14, totalTiles = 80;
-  let grid = [], cellEls = [];
+  let grid = [], cellEls = [], tileEls = [];
   let score = 0, remainingTiles = 0, timeLeft = GAME_TIME;
   let started = false, ended = false, timerId = null, lastTick = 0;
   let cellSize = 32, gap = 2, hintEl = null, hintCount = 0;
+  let lastLayoutKey = '';
 
   const stageEl = document.getElementById('stage');
   const trayEl = document.getElementById('tray');
@@ -2037,7 +2066,6 @@ body.show-shapes .tile svg { display: block; }
     if (onComplete) onComplete(true);
   }
 
-  const tensionVignette = document.getElementById('tensionVignette');
   const hitFlash = document.getElementById('hitFlash');
   const comboRow = document.getElementById('comboRow');
   const comboBadge = document.getElementById('comboBadge');
@@ -2051,7 +2079,15 @@ body.show-shapes .tile svg { display: block; }
   let comboLeft = 0;
   let lastTickBeat = -1;
   let lastHeartBeat = -1;
-  let hitStopUntil = 0;
+  let popFlip = false;
+  let flashFlip = false;
+
+  const hudCache = {
+    score: -1, left: -1, timeInt: -1, timeDanger: false, timeCrit: false,
+    barCls: '', barScale: '', trayRing: '',
+    comboShow: false, comboText: '', comboHot: false, comboFever: false,
+    comboDanger: false, comboScale: ''
+  };
 
   function haptic(pattern) {
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
@@ -2059,7 +2095,18 @@ body.show-shapes .tile svg { display: block; }
 
   let audioCtx = null;
   let noiseBuf = null;
+  let audioIdleTimer = null;
   const PENTATONIC = [392, 440, 493.88, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66];
+  function suspendAudioNow() {
+    if (audioIdleTimer) { clearTimeout(audioIdleTimer); audioIdleTimer = null; }
+    if (audioCtx && audioCtx.state === 'running') {
+      try { audioCtx.suspend(); } catch (e) {}
+    }
+  }
+  function scheduleAudioSuspend() {
+    if (audioIdleTimer) clearTimeout(audioIdleTimer);
+    audioIdleTimer = setTimeout(suspendAudioNow, 4000);
+  }
   function ensureAudio() {
     if (!soundOn) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -2074,6 +2121,7 @@ body.show-shapes .tile svg { display: block; }
         for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
       } catch (e) {}
     }
+    scheduleAudioSuspend();
     return audioCtx;
   }
   function playHeartbeat(fast) {
@@ -2119,7 +2167,6 @@ body.show-shapes .tile svg { display: block; }
     try {
       const now = ctx.currentTime;
       if (kind === 'penalty') {
-        // Heavy low thud + dissonant crunch
         [152, 114].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -2240,7 +2287,7 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function generateBoard(cfg, isDaily) {
-    const rng = isDaily ? mulberry32(dateSeed('tilecross:' + todayStr())) : Math.random;
+    const rng = isDaily ? mulberry32(dateSeed('tilecross:' + todayStr(0))) : Math.random;
     const total = cfg.cols * cfg.rows;
     const pool = [];
     for (let color = 0; color < cfg.colors; color++) for (let k = 0; k < cfg.perColor; k++) pool.push(color);
@@ -2260,14 +2307,18 @@ body.show-shapes .tile svg { display: block; }
     return fb;
   }
 
-  function computeLayout() {
+  function computeLayout(force) {
     const isDesktop = window.innerWidth >= 768;
     const availW = Math.max(220, stageEl.clientWidth - 14);
     const maxH = isDesktop
       ? Math.min(480, Math.max(260, window.innerHeight * 0.56))
       : Math.min(540, Math.max(260, window.innerHeight * 0.62));
     const maxCell = isDesktop ? 34 : 46;
-    cellSize = Math.max(18, Math.min(Math.floor((availW - gap * (cols - 1)) / cols), Math.floor((maxH - gap * (rows - 1)) / rows), maxCell));
+    const nextSize = Math.max(18, Math.min(Math.floor((availW - gap * (cols - 1)) / cols), Math.floor((maxH - gap * (rows - 1)) / rows), maxCell));
+    const key = `${cols}x${rows}:${nextSize}`;
+    if (!force && key === lastLayoutKey) return;
+    lastLayoutKey = key;
+    cellSize = nextSize;
     boardEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
     boardEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
     boardEl.style.gap = `${gap}px`;
@@ -2279,11 +2330,13 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function renderBoard() {
-    boardEl.innerHTML = '';
+    boardEl.textContent = '';
     cellEls = [];
+    tileEls = [];
     const frag = document.createDocumentFragment();
     for (let r = 0; r < rows; r++) {
       const rowEls = [];
+      const rowTiles = [];
       for (let c = 0; c < cols; c++) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2293,68 +2346,120 @@ body.show-shapes .tile svg { display: block; }
         if (val === -1) {
           btn.classList.add('empty');
           btn.setAttribute('aria-label', `Empty cell row ${r + 1} column ${c + 1}`);
+          rowTiles.push(null);
         } else {
           btn.setAttribute('aria-label', `${PALETTE[val].name} tile row ${r + 1} column ${c + 1}`);
           const tile = document.createElement('div');
           tile.className = 'tile';
+          tile.dataset.c = val;
           tile.style.background = PALETTE[val].bg;
-          tile.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${PALETTE[val].shape}</svg>`;
           btn.appendChild(tile);
+          rowTiles.push(tile);
         }
         frag.appendChild(btn); rowEls.push(btn);
       }
       cellEls.push(rowEls);
+      tileEls.push(rowTiles);
     }
     boardEl.appendChild(frag);
-    computeLayout();
+    computeLayout(true);
   }
 
   function clearHint() { if (hintEl) { hintEl.classList.remove('hint-pulse'); hintEl = null; hintCount = 0; } }
+
   function updateHUD() {
-    scoreVal.textContent = score;
-    leftVal.textContent = remainingTiles;
+    if (hudCache.score !== score) {
+      hudCache.score = score;
+      scoreVal.textContent = score;
+    }
+    if (hudCache.left !== remainingTiles) {
+      hudCache.left = remainingTiles;
+      leftVal.textContent = remainingTiles;
+    }
     const d = Math.max(0, Math.ceil(timeLeft));
-    timeVal.textContent = d;
-    timeVal.classList.toggle('danger', d <= 20);
-    timeVal.classList.toggle('crit-pulse', started && !ended && timeLeft <= 7 && timeLeft > 0);
-    timeBar.style.width = `${Math.max(0, Math.min(100, (timeLeft / GAME_TIME) * 100))}%`;
-    timeBar.className = 'time-bar' + (d <= 15 ? ' crit' : d <= 45 ? ' warn' : '');
-    const isWarnTime = started && !ended && timeLeft <= 25 && timeLeft > 15;
+    if (hudCache.timeInt !== d) {
+      hudCache.timeInt = d;
+      timeVal.textContent = d;
+    }
+    const danger = d <= 20;
+    if (hudCache.timeDanger !== danger) {
+      hudCache.timeDanger = danger;
+      timeVal.classList.toggle('danger', danger);
+    }
+    const critPulse = started && !ended && timeLeft <= 7 && timeLeft > 0;
+    if (hudCache.timeCrit !== critPulse) {
+      hudCache.timeCrit = critPulse;
+      timeVal.classList.toggle('crit-pulse', critPulse);
+    }
+
+    const barScale = Math.max(0, Math.min(1, timeLeft / GAME_TIME)).toFixed(3);
+    if (hudCache.barScale !== barScale) {
+      hudCache.barScale = barScale;
+      timeBar.style.transform = `scaleX(${barScale})`;
+    }
+    const barCls = d <= 15 ? 'time-bar crit' : d <= 45 ? 'time-bar warn' : 'time-bar';
+    if (hudCache.barCls !== barCls) {
+      hudCache.barCls = barCls;
+      timeBar.className = barCls;
+    }
+
     const isUrgent = started && !ended && timeLeft <= 15 && timeLeft > 0;
     const isFast = isUrgent && timeLeft <= 7;
     const isFever = started && !ended && comboCount >= 5 && comboLeft > 0;
     const isClutch = started && !ended && remainingTiles > 0 && remainingTiles <= 10;
-
-    trayEl.classList.toggle('urgent', isUrgent && !isFast);
-    trayEl.classList.toggle('urgent-fast', isFast);
-    trayEl.classList.toggle('fever', isFever && !isUrgent);
-    trayEl.classList.toggle('clutch', isClutch && !isUrgent && !isFever);
-
-    if (tensionVignette) {
-      tensionVignette.className = 'tension-vignette' + (isFast ? ' crit-fast' : isUrgent ? ' crit' : isWarnTime ? ' warn' : '');
+    const nextRing = isFast ? 'urgent-fast' : isUrgent ? 'urgent' : isFever ? 'fever' : isClutch ? 'clutch' : '';
+    if (hudCache.trayRing !== nextRing) {
+      if (hudCache.trayRing) trayEl.classList.remove(hudCache.trayRing);
+      if (nextRing) trayEl.classList.add(nextRing);
+      hudCache.trayRing = nextRing;
     }
 
-    if (comboCount >= 2 && comboLeft > 0 && !ended) {
-      comboRow.classList.add('show');
-      comboBadge.textContent = isFever ? `🔥 x${comboCount} FEVER` : `x${comboCount} COMBO`;
-      comboBadge.classList.toggle('hot', comboCount >= 4 && !isFever);
-      comboBadge.classList.toggle('fever', isFever);
-      const pct = Math.max(0, Math.min(100, (comboLeft / COMBO_WINDOW) * 100));
-      comboBar.style.width = `${pct}%`;
-      comboBar.classList.toggle('danger', pct <= 32);
-    } else {
-      comboRow.classList.remove('show');
-      comboBadge.classList.remove('hot', 'fever');
-      comboBar.classList.remove('danger');
-      comboBar.style.width = '0%';
+    const showCombo = comboCount >= 2 && comboLeft > 0 && !ended;
+    if (hudCache.comboShow !== showCombo) {
+      hudCache.comboShow = showCombo;
+      comboRow.classList.toggle('show', showCombo);
+      if (!showCombo) {
+        if (hudCache.comboHot) { comboBadge.classList.remove('hot'); hudCache.comboHot = false; }
+        if (hudCache.comboFever) { comboBadge.classList.remove('fever'); hudCache.comboFever = false; }
+        if (hudCache.comboDanger) { comboBar.classList.remove('danger'); hudCache.comboDanger = false; }
+        if (hudCache.comboScale !== '0') { comboBar.style.transform = 'scaleX(0)'; hudCache.comboScale = '0'; }
+      }
+    }
+    if (showCombo) {
+      const cText = isFever ? `🔥 x${comboCount} FEVER` : `x${comboCount} COMBO`;
+      if (hudCache.comboText !== cText) {
+        hudCache.comboText = cText;
+        comboBadge.textContent = cText;
+      }
+      const cHot = comboCount >= 4 && !isFever;
+      if (hudCache.comboHot !== cHot) {
+        hudCache.comboHot = cHot;
+        comboBadge.classList.toggle('hot', cHot);
+      }
+      if (hudCache.comboFever !== isFever) {
+        hudCache.comboFever = isFever;
+        comboBadge.classList.toggle('fever', isFever);
+      }
+      const frac = Math.max(0, Math.min(1, comboLeft / COMBO_WINDOW));
+      const cScale = frac.toFixed(3);
+      if (hudCache.comboScale !== cScale) {
+        hudCache.comboScale = cScale;
+        comboBar.style.transform = `scaleX(${cScale})`;
+      }
+      const cDanger = frac <= 0.32;
+      if (hudCache.comboDanger !== cDanger) {
+        hudCache.comboDanger = cDanger;
+        comboBar.classList.toggle('danger', cDanger);
+      }
     }
   }
 
-  function stopTimer() { if (timerId !== null) { cancelAnimationFrame(timerId); timerId = null; } }
-  function tick(now) {
+  // 10Hz low-CPU timer loop (GPU smooths bar transitions between 100ms ticks)
+  function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
+  function tick() {
     if (ended || !started) return;
-    if (now < hitStopUntil) { lastTick = now; timerId = requestAnimationFrame(tick); return; }
-    const dt = (now - lastTick) / 1000;
+    const now = performance.now();
+    const dt = Math.max(0, (now - lastTick) / 1000);
     lastTick = now;
     elapsedSec += dt;
     timeLeft = Math.max(0, timeLeft - dt);
@@ -2366,18 +2471,31 @@ body.show-shapes .tile svg { display: block; }
       const fast = timeLeft <= 7;
       const beat = fast ? Math.floor(timeLeft * 2) : Math.floor(timeLeft);
       if (beat !== lastTickBeat) { lastTickBeat = beat; playTick(fast); }
-      const hb = fast ? Math.floor(timeLeft * 2) : Math.floor(timeLeft);
-      if (hb !== lastHeartBeat) {
-        lastHeartBeat = hb;
+      if (beat !== lastHeartBeat) {
+        lastHeartBeat = beat;
         playHeartbeat(fast);
         if (fast) haptic(10);
       }
     }
     updateHUD();
-    if (timeLeft <= 0) { finishGame('timeout'); return; }
-    timerId = requestAnimationFrame(tick);
+    if (timeLeft <= 0) { finishGame('timeout'); }
   }
-  function startTimer() { if (!started && !ended) { started = true; lastTick = performance.now(); timerId = requestAnimationFrame(tick); } }
+  function startTimer() {
+    if (!started && !ended) {
+      started = true;
+      lastTick = performance.now();
+      if (!document.hidden) timerId = setInterval(tick, 100);
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopTimer();
+      suspendAudioNow();
+    } else if (started && !ended && timerId === null) {
+      tick();
+      if (!ended) timerId = setInterval(tick, 100);
+    }
+  });
 
   function cellCenter(r, c) { return { x: c * (cellSize + gap) + cellSize / 2, y: r * (cellSize + gap) + cellSize / 2 }; }
   function drawRays(r, c, targets, isPenalty) {
@@ -2395,8 +2513,7 @@ body.show-shapes .tile svg { display: block; }
         lines.push(`<line x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}" stroke="${PALETTE[m.color].bg}" stroke-width="${sw}" stroke-opacity="0.82" stroke-linecap="round"/>`);
       }
       if (!prefersReducedMotion()) {
-        // Success-dependent burst sparks (softened, Kao 2020 sweet spot)
-        const sparkCount = count >= 4 ? 7 : count === 3 ? 5 : 3;
+        const sparkCount = count >= 4 ? 6 : count === 3 ? 4 : 3;
         const col = count >= 4 ? '#F59E0B' : PALETTE[targets[0].color].bg;
         for (let i = 0; i < sparkCount; i++) {
           const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.25);
@@ -2411,60 +2528,49 @@ body.show-shapes .tile svg { display: block; }
       }
     }
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'fx-ray');
     g.innerHTML = lines.join('');
-    g.style.transition = 'opacity 0.34s ease';
     fxSvg.appendChild(g);
-    setTimeout(() => { g.style.opacity = '0'; }, isPenalty ? 90 : 110);
-    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 460);
+    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 440);
   }
 
   function spawnShards(r, c, colorHex, count) {
     if (prefersReducedMotion()) return;
     const o = cellCenter(r, c);
+    const frag = document.createDocumentFragment();
+    const els = [];
     for (let i = 0; i < count; i++) {
       const el = document.createElement('div');
       el.className = 'shard';
-      const size = 2.5 + Math.random() * 2;
-      el.style.width = `${size.toFixed(1)}px`;
-      el.style.height = `${size.toFixed(1)}px`;
-      el.style.background = colorHex;
-      el.style.left = `${o.x}px`;
-      el.style.top = `${o.y}px`;
       const ang = Math.random() * Math.PI * 2;
       const dist = cellSize * (0.38 + Math.random() * 0.42);
-      const dx = Math.cos(ang) * dist;
-      const dy = Math.sin(ang) * dist + cellSize * 0.16; // soft drop
-      const rot = (Math.random() - 0.5) * 180;
-      fxLayer.appendChild(el);
-      requestAnimationFrame(() => {
-        el.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.25) rotate(${rot.toFixed(0)}deg)`;
-        el.style.opacity = '0';
-      });
-      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 310);
+      const dx = (Math.cos(ang) * dist).toFixed(1);
+      const dy = (Math.sin(ang) * dist + cellSize * 0.16).toFixed(1);
+      const rot = ((Math.random() - 0.5) * 180).toFixed(0);
+      el.style.cssText = `background:${colorHex};left:${o.x}px;top:${o.y}px;--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg`;
+      frag.appendChild(el);
+      els.push(el);
     }
+    fxLayer.appendChild(frag);
+    setTimeout(() => {
+      for (let i = 0; i < els.length; i++) if (els[i].parentNode) els[i].parentNode.removeChild(els[i]);
+    }, 300);
   }
   function spawnShockRing(r, c, colorHex, scaleTo) {
     if (prefersReducedMotion()) return;
     const o = cellCenter(r, c);
     const el = document.createElement('div');
     el.className = 'shock-ring';
-    const d = cellSize * 0.95;
-    el.style.width = `${d}px`;
-    el.style.height = `${d}px`;
-    el.style.border = `1.8px solid ${colorHex}`;
-    el.style.left = `${o.x}px`;
-    el.style.top = `${o.y}px`;
+    const d = (cellSize * 0.95).toFixed(1);
+    el.style.cssText = `width:${d}px;height:${d}px;border:1.8px solid ${colorHex};left:${o.x}px;top:${o.y}px;--sc:${scaleTo}`;
     fxLayer.appendChild(el);
-    requestAnimationFrame(() => {
-      el.style.transform = `translate(-50%, -50%) scale(${scaleTo})`;
-      el.style.opacity = '0';
-    });
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 290);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
   }
   function flashImpact() {
     if (!hitFlash || prefersReducedMotion()) return;
-    hitFlash.classList.add('show');
-    requestAnimationFrame(() => { requestAnimationFrame(() => hitFlash.classList.remove('show')); });
+    flashFlip = !flashFlip;
+    hitFlash.classList.remove('fa', 'fb');
+    hitFlash.classList.add(flashFlip ? 'fa' : 'fb');
   }
   function spawnPop(r, c, text, cls) {
     const p = cellCenter(r, c);
@@ -2473,7 +2579,7 @@ body.show-shapes .tile svg { display: block; }
     el.textContent = text;
     el.style.left = `${p.x}px`; el.style.top = `${p.y}px`;
     fxLayer.appendChild(el);
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 660);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 640);
   }
 
   function updateStreakOnDaily() {
@@ -2488,7 +2594,7 @@ body.show-shapes .tile svg { display: block; }
 
   function finishGame(reason) {
     if (ended) return;
-    ended = true; lastReason = reason; stopTimer(); clearHint();
+    ended = true; lastReason = reason; stopTimer(); clearHint(); suspendAudioNow();
     const cfg = MODES[modeKey];
     const prevBest = parseInt(readStore(cfg.bestKey, '0'), 10) || 0;
     const prevTime = parseFloat(readStore(cfg.timeKey, '0')) || 0;
@@ -2562,11 +2668,12 @@ body.show-shapes .tile svg { display: block; }
     } else {
       nearMissText.textContent = I18N[lang].nearMissProgress(score, totalTiles);
     }
-    nearMissFill.style.width = '0%';
-    requestAnimationFrame(() => { requestAnimationFrame(() => { nearMissFill.style.width = `${pct}%`; }); });
+    nearMissFill.style.transform = 'scaleX(0)';
+    requestAnimationFrame(() => { nearMissFill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`; });
 
     resScore.textContent = score;
     newBestBadge.classList.toggle('show', isNew);
+    updateHUD();
     updateBadges();
     resultOverlay.classList.add('show');
   }
@@ -2579,13 +2686,12 @@ body.show-shapes .tile svg { display: block; }
     score = 0; remainingTiles = totalTiles; timeLeft = GAME_TIME;
     elapsedSec = 0; missCount = 0;
     started = false; ended = false; bonusUsed = false; hintsUsed = 0;
-    comboCount = 0; comboLeft = 0; lastTickBeat = -1; lastHeartBeat = -1; hitStopUntil = 0;
-    trayEl.classList.remove('pop3', 'pop4', 'urgent', 'urgent-fast', 'fever', 'clutch');
-    if (tensionVignette) tensionVignette.className = 'tension-vignette';
-    timeVal.classList.remove('crit-pulse');
+    comboCount = 0; comboLeft = 0; lastTickBeat = -1; lastHeartBeat = -1;
+    trayEl.classList.remove('pop3a', 'pop3b', 'pop4a', 'pop4b', 'urgent', 'urgent-fast', 'fever', 'clutch');
+    hudCache.trayRing = '';
     nearMissWrap.classList.remove('show', 'cleared');
     bonusTimeBtn.disabled = false; bonusTimeBtn.style.opacity = '1';
-    fxSvg.innerHTML = ''; resultOverlay.classList.remove('show');
+    fxSvg.textContent = ''; resultOverlay.classList.remove('show');
     challengeBanner.classList.remove('won');
     renderBoard(); updateHUD(); updateBadges(); refreshBoardView();
     statusLine.className = 'status-line';
@@ -2621,24 +2727,32 @@ body.show-shapes .tile svg { display: block; }
     spawnShockRing(r, c, primaryHex, matches.length >= 4 ? 1.7 : matches.length === 3 ? 1.4 : 1.25);
     if (matches.length >= 4) {
       haptic([14, 14, 22]);
-      if (!prefersReducedMotion()) hitStopUntil = performance.now() + 20;
       flashImpact();
-      trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop4');
+      popFlip = !popFlip;
+      trayEl.classList.remove('pop3a', 'pop3b', 'pop4a', 'pop4b');
+      trayEl.classList.add(popFlip ? 'pop4a' : 'pop4b');
     } else if (matches.length === 3) {
       haptic(12);
-      trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop3');
+      popFlip = !popFlip;
+      trayEl.classList.remove('pop3a', 'pop3b', 'pop4a', 'pop4b');
+      trayEl.classList.add(popFlip ? 'pop3a' : 'pop3b');
     } else {
       haptic(8);
     }
+    const shardPerTile = matches.length >= 4 ? 3 : isFeverNow ? 2 : 1;
     for (const m of matches) {
       const mColor = PALETTE[m.color].bg;
-      spawnShards(m.r, m.c, mColor, matches.length >= 4 ? 4 : isFeverNow ? 3 : 2);
+      spawnShards(m.r, m.c, mColor, shardPerTile);
       grid[m.r][m.c] = -1;
       const cell = cellEls[m.r][m.c];
       cell.classList.add('empty');
       cell.setAttribute('aria-label', `Empty cell row ${m.r + 1} column ${m.c + 1}`);
-      const tile = cell.querySelector('.tile');
-      if (tile) { tile.classList.add('clearing'); setTimeout(() => { if (tile.parentNode) tile.parentNode.removeChild(tile); }, 200); }
+      const tile = tileEls[m.r][m.c];
+      if (tile) {
+        tileEls[m.r][m.c] = null;
+        tile.classList.add('clearing');
+        setTimeout(() => { if (tile.parentNode) tile.parentNode.removeChild(tile); }, 180);
+      }
     }
     score += matches.length; remainingTiles -= matches.length;
     updateHUD();
@@ -2791,6 +2905,7 @@ body.show-shapes .tile svg { display: block; }
     writeStore('tc_sound', soundOn ? '1' : '0');
     soundBtn.classList.toggle('active', soundOn);
     soundBtn.setAttribute('aria-pressed', String(soundOn));
+    if (!soundOn) suspendAudioNow();
   });
 
   bonusTimeBtn.addEventListener('click', () => {
@@ -2822,7 +2937,11 @@ body.show-shapes .tile svg { display: block; }
     statusLine.textContent = t('copied');
   });
 
-  window.addEventListener('resize', computeLayout);
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resizeTimer = null; computeLayout(false); }, 80);
+  }, { passive: true });
 
   document.body.classList.toggle('show-shapes', showShapes);
   shapeBtn.classList.toggle('active', showShapes);

@@ -2248,12 +2248,11 @@ body.show-shapes .tile svg { display: block; }
     if (!matches.length) {
       comboCount = 0; comboLeft = 0;
       timeLeft = Math.max(0, timeLeft - PENALTY_SEC);
-      updateHUD(); playTone('penalty', 0, 0); haptic(14); flashMiss();
+      updateHUD(); playTone('penalty', 0, 0);
       drawRays(r, c, [], true);
       spawnPop(r, c, `-${PENALTY_SEC}s`, 'pen');
       statusLine.className = 'status-line penalty';
       statusLine.textContent = t('miss');
-      trayEl.classList.remove('shake', 'shake-hard'); void trayEl.offsetWidth; trayEl.classList.add('shake-hard');
       if (timeLeft <= 0) finishGame('timeout');
       return;
     }

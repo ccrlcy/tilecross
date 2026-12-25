@@ -514,6 +514,30 @@ body.show-shapes .tile svg { display: block; }
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.lb-tabs {
+  display: inline-flex;
+  background: var(--tray);
+  padding: 2px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.lb-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lb-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
 }
 .lb-title {
   margin: 0;
@@ -797,8 +821,14 @@ body.show-shapes .tile svg { display: block; }
 
       <div class="lb-panel" id="lbPanel">
         <div class="lb-head">
-          <h3 class="lb-title" id="lbTitle">Top 5 Personal Records</h3>
-          <span class="lb-note" id="lbNote">Saved in this browser</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 class="lb-title" id="lbTitle">Global Leaderboard</h3>
+            <div class="lb-tabs" role="tablist">
+              <button type="button" class="lb-tab active" data-lbtab="global" id="lbTabGlobal">Global</button>
+              <button type="button" class="lb-tab" data-lbtab="local" id="lbTabLocal">My Top 5</button>
+            </div>
+          </div>
+          <span class="lb-note" id="lbNote">Live</span>
         </div>
         <ul class="lb-list" id="lbList"></ul>
       </div>
@@ -900,6 +930,16 @@ body.show-shapes .tile svg { display: block; }
       officialFirst: '1st Try Official',
       practiceRun: 'Practice Run',
       lbTitle: 'My Top 5 Records',
+      lbGlobalDaily: 'Today Global Top 10',
+      lbGlobalWeekly: 'Weekly Global Top 10',
+      lbTabGlobal: 'Global',
+      lbTabLocal: 'My Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot} played`,
+      lbEmptyGlobal: 'Be the first on today\'s leaderboard!',
+      lbLoading: 'Loading leaderboard...',
+      lbOffline: 'Offline — showing local records',
+      globalRankLine: (r, tot, pct) => `Rank #${r} / ${tot} · Top ${pct}%`,
+      gapNextRival: (r, g) => `To reach #${r}: ${g}`,
       lbNote: 'This device · Hints add +5s',
       lbEmpty: 'Finish a round to start your leaderboard!',
       nickPrompt: 'Enter nickname for challenges (max 12 chars):',
@@ -935,6 +975,16 @@ body.show-shapes .tile svg { display: block; }
       officialFirst: '오늘 첫 판 공식',
       practiceRun: '연습 기록',
       lbTitle: '내 역대 기록 Top 5',
+      lbGlobalDaily: '오늘의 실시간 Top 10',
+      lbGlobalWeekly: '주간 실시간 Top 10',
+      lbTabGlobal: '실시간 랭킹',
+      lbTabLocal: '내 Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot}명 참여`,
+      lbEmptyGlobal: '아직 첫 기록이 없어요! 지금 1위를 선점해 보세요.',
+      lbLoading: '실시간 랭킹 불러오는 중...',
+      lbOffline: '오프라인 — 내 기기 기록 표시 중',
+      globalRankLine: (r, tot, pct) => `현재 #${r} / ${tot}명 · 상위 ${pct}%`,
+      gapNextRival: (r, g) => `#${r} 역전까지 ${g}`,
       lbNote: '이 기기 저장 · 힌트 +5초',
       lbEmpty: '한 판 완료하면 내 랭킹이 여기 쌓여요!',
       nickPrompt: '도전 링크에 보일 닉네임을 입력해 주세요 (최대 12자):',
@@ -970,6 +1020,16 @@ body.show-shapes .tile svg { display: block; }
       officialFirst: '本日1回目 公式',
       practiceRun: '練習記録',
       lbTitle: 'マイ記録 Top 5',
+      lbGlobalDaily: '本日のグローバル Top 10',
+      lbGlobalWeekly: '週間グローバル Top 10',
+      lbTabGlobal: 'ランキング',
+      lbTabLocal: 'マイ Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot}人参加`,
+      lbEmptyGlobal: 'まだ記録がありません。1位を狙おう！',
+      lbLoading: '読み込み中...',
+      lbOffline: 'オフライン — 端末記録を表示中',
+      globalRankLine: (r, tot, pct) => `順位 #${r} / ${tot}人 · 上位 ${pct}%`,
+      gapNextRival: (r, g) => `#${r}まであと ${g}`,
       lbNote: 'この端末保存 · ヒント+5秒',
       lbEmpty: '1回クリアするとランキングが記録されます！',
       nickPrompt: '挑戦リンク用ニックネーム（最大12文字）:',
@@ -1048,6 +1108,17 @@ body.show-shapes .tile svg { display: block; }
   let showShapes = readStore('tc_shapes', '0') === '1';
   let soundOn = readStore('tc_sound', '1') === '1';
   let nickname = (readStore('tc_nick', 'Player') || 'Player').slice(0, 12);
+  let lbView = 'global';
+  let lastGlobalData = null;
+  function getClientId() {
+    let id = readStore('tc_uid', '');
+    if (!id || id.length < 8) {
+      id = 'u_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6);
+      writeStore('tc_uid', id);
+    }
+    return id;
+  }
+  const clientId = getClientId();
   let bonusUsed = false;
   let hintsUsed = 0;
   let lastClearSec = 0;
@@ -1115,6 +1186,8 @@ body.show-shapes .tile svg { display: block; }
   const lbTitle = document.getElementById('lbTitle');
   const lbNote = document.getElementById('lbNote');
   const lbList = document.getElementById('lbList');
+  const lbTabGlobal = document.getElementById('lbTabGlobal');
+  const lbTabLocal = document.getElementById('lbTabLocal');
 
   function t(key) { return I18N[lang][key]; }
 
@@ -1130,13 +1203,132 @@ body.show-shapes .tile svg { display: block; }
     document.getElementById('rulesHeading').textContent = t('rulesHeading');
     document.getElementById('tipsHeading').textContent = t('tipsHeading');
     document.getElementById('faqHeading').textContent = t('faqHeading');
-    lbTitle.textContent = t('lbTitle');
-    lbNote.textContent = t('lbNote');
+    lbTabGlobal.textContent = t('lbTabGlobal');
+    lbTabLocal.textContent = t('lbTabLocal');
     nickBtn.textContent = nickname;
     renderChallengeBanner();
-    renderLocalBoard();
+    refreshBoardView();
     if (!started && !ended) statusLine.textContent = t('promptStart');
     updateBadges();
+  }
+
+  function refreshBoardView() {
+    lbTabGlobal.classList.toggle('active', lbView === 'global');
+    lbTabLocal.classList.toggle('active', lbView === 'local');
+    if (lbView === 'local') {
+      lbTitle.textContent = t('lbTitle');
+      lbNote.textContent = t('lbNote');
+      renderLocalBoard();
+    } else {
+      lbTitle.textContent = modeKey === 'daily' ? t('lbGlobalDaily') : t('lbGlobalWeekly');
+      loadGlobalBoard();
+    }
+  }
+
+  function renderGlobalBoard(data) {
+    const cfg = MODES[modeKey];
+    const tot = cfg.colors * cfg.perColor;
+    lbTitle.textContent = modeKey === 'daily' ? t('lbGlobalDaily') : t('lbGlobalWeekly');
+    lbNote.textContent = I18N[lang].lbLiveNote(data.total || 0, data.periodKey || '');
+    lbList.innerHTML = '';
+    const entries = Array.isArray(data.entries) ? data.entries : [];
+    if (!entries.length) {
+      const li = document.createElement('li');
+      li.className = 'lb-empty';
+      li.textContent = t('lbEmptyGlobal');
+      lbList.appendChild(li);
+      return;
+    }
+    entries.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'lb-row' + (item.isMe ? ' me' : '');
+      const medal = item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : `#${item.rank}`;
+      const left = document.createElement('span');
+      left.textContent = `${medal} ${item.nick || 'Player'}${item.isMe ? ' (YOU)' : ''}`;
+      const right = document.createElement('span');
+      const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+      right.textContent = item.cleared && item.time > 0
+        ? `${item.score}/${tot} · ${Number(item.time).toFixed(1)}s${hintTxt}`
+        : `${item.score}/${tot}${hintTxt}`;
+      li.appendChild(left);
+      li.appendChild(right);
+      lbList.appendChild(li);
+    });
+    if (data.myRank && data.myRank > 10 && Array.isArray(data.rivals)) {
+      const sep = document.createElement('li');
+      sep.className = 'lb-empty';
+      sep.style.padding = '2px 0';
+      sep.textContent = '···';
+      lbList.appendChild(sep);
+      data.rivals.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'lb-row' + (item.isMe ? ' me' : '');
+        const left = document.createElement('span');
+        left.textContent = `#${item.rank} ${item.nick || 'Player'}${item.isMe ? ' (YOU)' : ''}`;
+        const right = document.createElement('span');
+        const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+        right.textContent = item.cleared && item.time > 0
+          ? `${item.score}/${tot} · ${Number(item.time).toFixed(1)}s${hintTxt}`
+          : `${item.score}/${tot}${hintTxt}`;
+        li.appendChild(left);
+        li.appendChild(right);
+        lbList.appendChild(li);
+      });
+    }
+  }
+
+  async function loadGlobalBoard() {
+    lbList.innerHTML = `<li class="lb-empty">${t('lbLoading')}</li>`;
+    const period = modeKey === 'daily' ? 'daily' : 'weekly';
+    try {
+      const res = await fetch(`/api/leaderboard?mode=${encodeURIComponent(modeKey)}&period=${period}&me=${encodeURIComponent(clientId)}`);
+      if (!res.ok) throw new Error('api_fail');
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error('bad_payload');
+      lastGlobalData = data;
+      if (lbView === 'global') renderGlobalBoard(data);
+    } catch (e) {
+      if (lbView === 'global') {
+        lbNote.textContent = t('lbOffline');
+        renderLocalBoard();
+      }
+    }
+  }
+
+  async function submitGlobalScore(cleared) {
+    try {
+      const res = await fetch('/api/leaderboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: modeKey,
+          score,
+          timeSec: Number(lastClearSec.toFixed(1)),
+          hints: hintsUsed,
+          cleared,
+          nick: nickname,
+          clientId
+        })
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok) return;
+      lastGlobalData = data;
+      if (lbView === 'global') renderGlobalBoard(data);
+      if (ended && data.myRank) {
+        const tierInfo = computeTier(score, totalTiles, lastClearSec, cleared);
+        rankTierBadge.textContent = `${tierInfo.tier} · #${data.myRank}/${data.total} (Top ${data.myPercentile}%)`;
+        const above = Array.isArray(data.rivals) ? data.rivals.find(r => r.rank === data.myRank - 1) : null;
+        if (above) {
+          const gap = above.score > score
+            ? `+${above.score - score} tiles`
+            : `${Math.max(0.1, lastClearSec - (above.time || 0)).toFixed(1)}s faster`;
+          rankGapLine.textContent = I18N[lang].gapNextRival(above.rank, gap);
+        } else if (data.myRank === 1) {
+          rankGapLine.textContent = I18N[lang].globalRankLine(1, data.total, data.myPercentile);
+        }
+      }
+    } catch (e) {}
   }
 
   function renderChallengeBanner() {
@@ -1501,7 +1693,8 @@ body.show-shapes .tile svg { display: block; }
       hints: hintsUsed,
       date: todayStr()
     });
-    renderLocalBoard();
+    if (lbView === 'local') renderLocalBoard();
+    submitGlobalScore(reason === 'clear');
 
     resScore.textContent = score;
     newBestBadge.classList.toggle('show', isNew);
@@ -1519,7 +1712,7 @@ body.show-shapes .tile svg { display: block; }
     bonusTimeBtn.disabled = false; bonusTimeBtn.style.opacity = '1';
     fxSvg.innerHTML = ''; resultOverlay.classList.remove('show');
     challengeBanner.classList.remove('won');
-    renderBoard(); updateHUD(); updateBadges(); renderLocalBoard();
+    renderBoard(); updateHUD(); updateBadges(); refreshBoardView();
     statusLine.className = 'status-line';
     statusLine.textContent = t('promptStart');
   }
@@ -1593,6 +1786,9 @@ body.show-shapes .tile svg { display: block; }
     statusLine.className = 'status-line';
     statusLine.textContent = I18N[lang].hintMsg(best.matches.length);
   });
+
+  lbTabGlobal.addEventListener('click', () => { lbView = 'global'; refreshBoardView(); });
+  lbTabLocal.addEventListener('click', () => { lbView = 'local'; refreshBoardView(); });
 
   nickBtn.addEventListener('click', () => {
     const val = window.prompt(t('nickPrompt'), nickname);

@@ -411,6 +411,147 @@ body.show-shapes .tile svg { display: block; }
 .btn-primary { border: 0; background: var(--accent); color: #fff; }
 .btn-secondary { border: 1px solid var(--surface-border); background: var(--surface); color: var(--ink); }
 
+/* Competitive Ranking & Friend Challenge UI */
+.challenge-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.challenge-banner.show { display: flex; }
+.challenge-banner.won {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.10));
+  border-color: rgba(5, 150, 105, 0.45);
+}
+.challenge-clear-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.nick-btn {
+  appearance: none;
+  border: 1px solid var(--surface-border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.nick-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.official-pill {
+  display: none;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: #2563EB;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.official-pill.show { display: inline-block; }
+
+.rank-summary {
+  width: 100%;
+  max-width: 310px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.rank-tier-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 13px;
+}
+.rank-gap-line {
+  color: var(--ink-muted);
+  font-weight: 600;
+  text-align: left;
+}
+.challenge-outcome {
+  display: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.challenge-outcome.show { display: inline-block; }
+.challenge-outcome.win { background: rgba(5, 150, 105, 0.16); color: var(--ok); }
+.challenge-outcome.lose { background: rgba(220, 38, 38, 0.14); color: var(--danger); }
+
+.lb-panel {
+  margin-top: 14px;
+  background: var(--bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lb-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+}
+.lb-note {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.lb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lb-row.me { border-color: var(--accent); }
+.lb-empty {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 8px 0;
+}
+
 /* Toolbar */
 .toolbar {
   display: grid;
@@ -574,7 +715,13 @@ body.show-shapes .tile svg { display: block; }
         <div class="streak-badge">
           <span id="bestBadge">Best 0</span>
           <span id="streakBadge">Streak 0</span>
+          <button type="button" class="nick-btn" id="nickBtn">Player</button>
         </div>
+      </div>
+
+      <div class="challenge-banner" id="challengeBanner">
+        <span id="challengeText"></span>
+        <button type="button" class="challenge-clear-btn" id="challengeClearBtn" aria-label="Dismiss">&times;</button>
       </div>
 
       <div class="stats-row">
@@ -604,9 +751,13 @@ body.show-shapes .tile svg { display: block; }
           <div class="fx-layer" id="fxLayer"><svg class="fx-svg" id="fxSvg"></svg></div>
 
           <div class="result-overlay" id="resultOverlay">
-            <span class="new-best" id="newBestBadge">NEW BEST</span>
+            <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;">
+              <span class="official-pill" id="officialPill">1st Try Official</span>
+              <span class="new-best" id="newBestBadge">NEW BEST</span>
+            </div>
             <h2 class="result-title" id="resultTitle">Time Up</h2>
             <p class="result-sub" id="resultSub"></p>
+            <div class="challenge-outcome" id="challengeOutcome"></div>
             <div class="result-stats">
               <div class="result-box">
                 <div class="rl" data-i18n="score">Score</div>
@@ -617,7 +768,15 @@ body.show-shapes .tile svg { display: block; }
                 <div class="rv" id="resSecondVal">0</div>
               </div>
             </div>
+            <div class="rank-summary" id="rankSummary">
+              <div class="rank-tier-line">
+                <span id="rankTierBadge">Tier C</span>
+                <span id="rankHintNote"></span>
+              </div>
+              <div class="rank-gap-line" id="rankGapLine"></div>
+            </div>
             <div class="result-actions">
+              <button type="button" class="btn-secondary" id="challengeBtn" data-i18n="challengeFriend">Challenge Link</button>
               <button type="button" class="btn-secondary" id="shareBtn" data-i18n="share">Share Result</button>
               <button type="button" class="btn-primary" id="playAgainBtn" data-i18n="playAgain">Play Again</button>
             </div>
@@ -634,6 +793,14 @@ body.show-shapes .tile svg { display: block; }
 
       <div class="reward-row">
         <button type="button" class="reward-btn" id="bonusTimeBtn" data-i18n="bonusTime">+15s Bonus (Ad Slot Ready)</button>
+      </div>
+
+      <div class="lb-panel" id="lbPanel">
+        <div class="lb-head">
+          <h3 class="lb-title" id="lbTitle">Top 5 Personal Records</h3>
+          <span class="lb-note" id="lbNote">Saved in this browser</span>
+        </div>
+        <ul class="lb-list" id="lbList"></ul>
       </div>
     </section>
 
@@ -718,7 +885,7 @@ body.show-shapes .tile svg { display: block; }
       modeDaily: 'Daily', modeQuick: 'Quick 10×14', modeClassic: 'Classic 16×12',
       score: 'Score', left: 'Tiles Left', time: 'Time',
       newBoard: 'New', hint: 'Hint', shapes: 'Shapes', sound: 'Sound',
-      share: 'Share Result', playAgain: 'Play Again',
+      share: 'Share Result', challengeFriend: 'Challenge Link', playAgain: 'Play Again',
       bonusTime: '+15s Bonus (Ad Slot Ready)',
       promptStart: 'Tap an empty cell to match identical tiles in four directions.',
       best: 'Best', streak: 'Streak', clear: 'Clear',
@@ -726,9 +893,22 @@ body.show-shapes .tile svg { display: block; }
       allClear: 'All Clear!', noMoves: 'No Moves Left', timeUp: 'Time Up',
       clearedAll: (n) => `Cleared all ${n} tiles.`,
       leftMsg: (n) => `${n} tiles remaining.`,
-      hintMsg: (n) => `Hint: tap the pulsing empty cell (+${n}).`,
+      hintMsg: (n) => `Hint (+5s): tap the pulsing empty cell (+${n}).`,
       copied: 'Result copied to clipboard!',
+      challengeCopied: 'Challenge link copied! Send it to a friend.',
       clearTime: 'Clear Time',
+      officialFirst: '1st Try Official',
+      practiceRun: 'Practice Run',
+      lbTitle: 'My Top 5 Records',
+      lbNote: 'This device · Hints add +5s',
+      lbEmpty: 'Finish a round to start your leaderboard!',
+      nickPrompt: 'Enter nickname for challenges (max 12 chars):',
+      hintsUsed: (h) => h > 0 ? `Hints: ${h} (+${h * 5}s)` : 'No Hints',
+      gapNextTier: (t, g) => `Next tier (${t}): ${g}`,
+      gapTopTier: 'Top tier unlocked!',
+      challengeBannerText: (by, s, tot, tm) => `Challenge: ${by} scored ${s}/${tot}` + (tm > 0 ? ` in ${tm.toFixed(1)}s` : ''),
+      challengeWin: (d) => `You beat the challenge! (${d})`,
+      challengeLose: (d) => `So close! (${d}) — try again?`,
       guideTitle: 'How to Play TileCross',
       guideIntro: 'TileCross is a fast, browser-based color matching puzzle designed for quick breaks on desktop and mobile. Tap any empty cell to match the nearest tiles of the same color up, down, left, and right.',
       rulesHeading: 'Rules & Scoring',
@@ -740,7 +920,7 @@ body.show-shapes .tile svg { display: block; }
       modeDaily: '오늘의 도전', modeQuick: '빠름 10×14', modeClassic: '클래식 16×12',
       score: '점수', left: '남은 타일', time: '남은 시간',
       newBoard: '새 판', hint: '힌트', shapes: '도형', sound: '소리',
-      share: '결과 공유', playAgain: '다시 시작',
+      share: '결과 공유', challengeFriend: '친구 도전 링크', playAgain: '다시 시작',
       bonusTime: '보상형 +15초 (광고 슬롯)',
       promptStart: '빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히세요.',
       best: '최고', streak: '연승', clear: '완주',
@@ -748,9 +928,22 @@ body.show-shapes .tile svg { display: block; }
       allClear: '올 클리어!', noMoves: '남은 조합 없음', timeUp: '시간 종료',
       clearedAll: (n) => `타일 ${n}개를 전부 지웠어요.`,
       leftMsg: (n) => `타일 ${n}개가 남았어요.`,
-      hintMsg: (n) => `힌트: 깜빡이는 빈 칸을 눌러 보세요 (+${n}점).`,
+      hintMsg: (n) => `힌트 (+5초): 깜빡이는 빈 칸을 눌러 보세요 (+${n}점).`,
       copied: '결과가 클립보드에 복사됐어요!',
+      challengeCopied: '친구 도전 링크 복사 완료! 단톡방에 보내 보세요.',
       clearTime: '클리어 타임',
+      officialFirst: '오늘 첫 판 공식',
+      practiceRun: '연습 기록',
+      lbTitle: '내 역대 기록 Top 5',
+      lbNote: '이 기기 저장 · 힌트 +5초',
+      lbEmpty: '한 판 완료하면 내 랭킹이 여기 쌓여요!',
+      nickPrompt: '도전 링크에 보일 닉네임을 입력해 주세요 (최대 12자):',
+      hintsUsed: (h) => h > 0 ? `힌트 ${h}회 (+${h * 5}초)` : '노힌트',
+      gapNextTier: (t, g) => `다음 티어(${t})까지 ${g}`,
+      gapTopTier: '최고 티어 달성!',
+      challengeBannerText: (by, s, tot, tm) => `도전장: ${by}님 ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}초` : ''),
+      challengeWin: (d) => `도전 승리! (${d})`,
+      challengeLose: (d) => `아까워요! (${d}) — 한 판 더?`,
       guideTitle: 'TileCross 플레이 방법',
       guideIntro: 'TileCross는 빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 초간단 브라우저 퍼즐입니다. PC·모바일 모두 설치 없이 바로 즐길 수 있어요.',
       rulesHeading: '규칙 및 점수 계산',
@@ -762,7 +955,7 @@ body.show-shapes .tile svg { display: block; }
       modeDaily: 'デイリー', modeQuick: 'クイック 10×14', modeClassic: 'クラシック 16×12',
       score: 'スコア', left: '残り', time: '時間',
       newBoard: '新しい盤', hint: 'ヒント', shapes: '図形', sound: '音',
-      share: '結果をシェア', playAgain: 'もう一度',
+      share: '結果をシェア', challengeFriend: '挑戦リンク', playAgain: 'もう一度',
       bonusTime: 'リワード +15秒 (広告枠)',
       promptStart: '空いているマスをタップして上下左右の同じ色をそろえよう。',
       best: '最高', streak: '連続', clear: 'クリア',
@@ -770,9 +963,22 @@ body.show-shapes .tile svg { display: block; }
       allClear: 'オールクリア！', noMoves: '手詰まり', timeUp: 'タイムアップ',
       clearedAll: (n) => `${n}枚すべて消しました！`,
       leftMsg: (n) => `残り${n}枚でした。`,
-      hintMsg: (n) => `ヒント：光っているマスをタップ (+${n})`,
+      hintMsg: (n) => `ヒント(+5秒)：光っているマスをタップ (+${n})`,
       copied: '結果をコピーしました！',
+      challengeCopied: '挑戦リンクをコピーしました！',
       clearTime: 'クリアタイム',
+      officialFirst: '本日1回目 公式',
+      practiceRun: '練習記録',
+      lbTitle: 'マイ記録 Top 5',
+      lbNote: 'この端末保存 · ヒント+5秒',
+      lbEmpty: '1回クリアするとランキングが記録されます！',
+      nickPrompt: '挑戦リンク用ニックネーム（最大12文字）:',
+      hintsUsed: (h) => h > 0 ? `ヒント ${h}回 (+${h * 5}秒)` : 'ノーヒント',
+      gapNextTier: (t, g) => `次のティア(${t})まで ${g}`,
+      gapTopTier: '最高ティア達成！',
+      challengeBannerText: (by, s, tot, tm) => `挑戦状: ${by}さん ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}秒` : ''),
+      challengeWin: (d) => `挑戦クリア！ (${d})`,
+      challengeLose: (d) => `おしい！ (${d}) — もう一度？`,
       guideTitle: 'TileCross の遊び方',
       guideIntro: 'TileCrossは、空いているマスをタップして上下左右で一番近い同じ色のタイルを消していくシンプルなブラウザパズルです。',
       rulesHeading: 'ルールとスコア',
@@ -841,9 +1047,28 @@ body.show-shapes .tile svg { display: block; }
   let modeKey = 'daily';
   let showShapes = readStore('tc_shapes', '0') === '1';
   let soundOn = readStore('tc_sound', '1') === '1';
+  let nickname = (readStore('tc_nick', 'Player') || 'Player').slice(0, 12);
   let bonusUsed = false;
+  let hintsUsed = 0;
   let lastClearSec = 0;
   let lastReason = '';
+  let activeChallenge = null;
+
+  function parseChallengeParams() {
+    const p = new URLSearchParams(location.search);
+    const target = parseInt(p.get('target') || '', 10);
+    if (!Number.isFinite(target) || target <= 0) return null;
+    const m = p.get('mode');
+    if (m && MODES[m]) modeKey = m;
+    const tm = parseFloat(p.get('time') || '0') || 0;
+    const by = (p.get('by') || 'Friend').slice(0, 12);
+    return { mode: m && MODES[m] ? m : 'daily', target, time: tm, by };
+  }
+  activeChallenge = parseChallengeParams();
+  if (activeChallenge) {
+    modeKey = activeChallenge.mode;
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === modeKey));
+  }
 
   let cols = 10, rows = 14, totalTiles = 80;
   let grid = [], cellEls = [];
@@ -876,7 +1101,20 @@ body.show-shapes .tile svg { display: block; }
   const restartBtn = document.getElementById('restartBtn');
   const playAgainBtn = document.getElementById('playAgainBtn');
   const shareBtn = document.getElementById('shareBtn');
+  const challengeBtn = document.getElementById('challengeBtn');
   const bonusTimeBtn = document.getElementById('bonusTimeBtn');
+  const nickBtn = document.getElementById('nickBtn');
+  const challengeBanner = document.getElementById('challengeBanner');
+  const challengeText = document.getElementById('challengeText');
+  const challengeClearBtn = document.getElementById('challengeClearBtn');
+  const officialPill = document.getElementById('officialPill');
+  const challengeOutcome = document.getElementById('challengeOutcome');
+  const rankTierBadge = document.getElementById('rankTierBadge');
+  const rankHintNote = document.getElementById('rankHintNote');
+  const rankGapLine = document.getElementById('rankGapLine');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbNote = document.getElementById('lbNote');
+  const lbList = document.getElementById('lbList');
 
   function t(key) { return I18N[lang][key]; }
 
@@ -892,8 +1130,92 @@ body.show-shapes .tile svg { display: block; }
     document.getElementById('rulesHeading').textContent = t('rulesHeading');
     document.getElementById('tipsHeading').textContent = t('tipsHeading');
     document.getElementById('faqHeading').textContent = t('faqHeading');
+    lbTitle.textContent = t('lbTitle');
+    lbNote.textContent = t('lbNote');
+    nickBtn.textContent = nickname;
+    renderChallengeBanner();
+    renderLocalBoard();
     if (!started && !ended) statusLine.textContent = t('promptStart');
     updateBadges();
+  }
+
+  function renderChallengeBanner() {
+    if (!activeChallenge) {
+      challengeBanner.classList.remove('show', 'won');
+      return;
+    }
+    const cfg = MODES[activeChallenge.mode];
+    challengeText.textContent = I18N[lang].challengeBannerText(
+      activeChallenge.by,
+      activeChallenge.target,
+      cfg.colors * cfg.perColor,
+      activeChallenge.time
+    );
+    challengeBanner.classList.add('show');
+  }
+
+  function getHistoryKey(m) { return 'tc_hist_' + m; }
+  function loadHistory(m) {
+    try {
+      const arr = JSON.parse(readStore(getHistoryKey(m), '[]'));
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveHistoryRecord(m, rec) {
+    const arr = loadHistory(m);
+    arr.push(rec);
+    arr.sort((a, b) => (b.score - a.score) || ((a.time || 999) - (b.time || 999)));
+    const trimmed = arr.slice(0, 5);
+    writeStore(getHistoryKey(m), JSON.stringify(trimmed));
+    return trimmed;
+  }
+
+  function renderLocalBoard() {
+    const arr = loadHistory(modeKey);
+    const cfg = MODES[modeKey];
+    const tot = cfg.colors * cfg.perColor;
+    lbList.innerHTML = '';
+    if (!arr.length) {
+      const li = document.createElement('li');
+      li.className = 'lb-empty';
+      li.textContent = t('lbEmpty');
+      lbList.appendChild(li);
+      return;
+    }
+    arr.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.className = 'lb-row' + (idx === 0 ? ' me' : '');
+      const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+      const left = document.createElement('span');
+      left.textContent = `${medal} ${item.nick || 'Player'}`;
+      const right = document.createElement('span');
+      const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+      right.textContent = item.score === tot && item.time > 0
+        ? `${item.score}/${tot} · ${item.time.toFixed(1)}s${hintTxt}`
+        : `${item.score}/${tot}${hintTxt}`;
+      li.appendChild(left);
+      li.appendChild(right);
+      lbList.appendChild(li);
+    });
+  }
+
+  function computeTier(sc, tot, effSec, cleared) {
+    if (cleared && effSec <= 45) return { tier: '👑 S', gap: t('gapTopTier') };
+    if (cleared && effSec <= 70) return { tier: '🥇 A', gap: I18N[lang].gapNextTier('S', `-${(effSec - 45).toFixed(1)}s`) };
+    if (cleared) return { tier: '🥈 B', gap: I18N[lang].gapNextTier('A', `-${(effSec - 70).toFixed(1)}s`) };
+    if (sc >= Math.ceil(tot * 0.75)) return { tier: '🥉 C', gap: I18N[lang].gapNextTier('B', `+${tot - sc} tiles`) };
+    const need = Math.max(1, Math.ceil(tot * 0.75) - sc);
+    return { tier: '🎯 D', gap: I18N[lang].gapNextTier('C', `+${need} tiles`) };
+  }
+
+  function buildChallengeUrl() {
+    const u = new URL(location.href);
+    u.search = '';
+    u.searchParams.set('mode', modeKey);
+    u.searchParams.set('target', String(score));
+    if (lastReason === 'clear') u.searchParams.set('time', lastClearSec.toFixed(1));
+    u.searchParams.set('by', nickname);
+    return u.toString();
   }
 
   function updateBadges() {
@@ -1123,9 +1445,20 @@ body.show-shapes .tile svg { display: block; }
     const cfg = MODES[modeKey];
     const prevBest = parseInt(readStore(cfg.bestKey, '0'), 10) || 0;
     const prevTime = parseFloat(readStore(cfg.timeKey, '0')) || 0;
-    lastClearSec = Math.max(0.1, GAME_TIME - timeLeft);
+    const rawSec = Math.max(0.1, GAME_TIME - timeLeft);
+    lastClearSec = rawSec + (hintsUsed * 5);
 
-    if (modeKey === 'daily') updateStreakOnDaily();
+    let isOfficialDaily = false;
+    if (modeKey === 'daily') {
+      updateStreakOnDaily();
+      const offKey = 'tc_daily_off_' + todayStr();
+      if (!readStore(offKey, '')) {
+        isOfficialDaily = true;
+        writeStore(offKey, JSON.stringify({ score, time: lastClearSec, hints: hintsUsed, nick: nickname }));
+      }
+    }
+    officialPill.classList.toggle('show', modeKey === 'daily');
+    officialPill.textContent = isOfficialDaily ? t('officialFirst') : t('practiceRun');
 
     let isNew = false;
     if (reason === 'clear') {
@@ -1143,6 +1476,33 @@ body.show-shapes .tile svg { display: block; }
       resSecondVal.textContent = remainingTiles;
       if (score > prevBest) { isNew = true; writeStore(cfg.bestKey, score); }
     }
+
+    const tierInfo = computeTier(score, totalTiles, lastClearSec, reason === 'clear');
+    rankTierBadge.textContent = tierInfo.tier;
+    rankHintNote.textContent = I18N[lang].hintsUsed(hintsUsed);
+    rankGapLine.textContent = tierInfo.gap;
+
+    challengeOutcome.className = 'challenge-outcome';
+    if (activeChallenge && activeChallenge.mode === modeKey) {
+      const won = score > activeChallenge.target ||
+        (score === activeChallenge.target && reason === 'clear' && (!activeChallenge.time || lastClearSec < activeChallenge.time));
+      const diffTxt = score !== activeChallenge.target
+        ? `${won ? '+' : ''}${score - activeChallenge.target} tiles`
+        : `${(lastClearSec - activeChallenge.time).toFixed(1)}s`;
+      challengeOutcome.textContent = won ? I18N[lang].challengeWin(diffTxt) : I18N[lang].challengeLose(diffTxt);
+      challengeOutcome.classList.add('show', won ? 'win' : 'lose');
+      challengeBanner.classList.toggle('won', won);
+    }
+
+    saveHistoryRecord(modeKey, {
+      nick: nickname,
+      score,
+      time: reason === 'clear' ? lastClearSec : 0,
+      hints: hintsUsed,
+      date: todayStr()
+    });
+    renderLocalBoard();
+
     resScore.textContent = score;
     newBestBadge.classList.toggle('show', isNew);
     updateBadges();
@@ -1155,10 +1515,11 @@ body.show-shapes .tile svg { display: block; }
     cols = cfg.cols; rows = cfg.rows; totalTiles = cfg.colors * cfg.perColor;
     grid = generateBoard(cfg, modeKey === 'daily');
     score = 0; remainingTiles = totalTiles; timeLeft = GAME_TIME;
-    started = false; ended = false; bonusUsed = false;
+    started = false; ended = false; bonusUsed = false; hintsUsed = 0;
     bonusTimeBtn.disabled = false; bonusTimeBtn.style.opacity = '1';
     fxSvg.innerHTML = ''; resultOverlay.classList.remove('show');
-    renderBoard(); updateHUD(); updateBadges();
+    challengeBanner.classList.remove('won');
+    renderBoard(); updateHUD(); updateBadges(); renderLocalBoard();
     statusLine.className = 'status-line';
     statusLine.textContent = t('promptStart');
   }
@@ -1226,10 +1587,39 @@ body.show-shapes .tile svg { display: block; }
     clearHint();
     const best = findAnyValidMove(grid);
     if (!best) { finishGame('nomoves'); return; }
+    hintsUsed += 1;
     hintEl = cellEls[best.r][best.c];
     hintEl.classList.add('hint-pulse');
     statusLine.className = 'status-line';
     statusLine.textContent = I18N[lang].hintMsg(best.matches.length);
+  });
+
+  nickBtn.addEventListener('click', () => {
+    const val = window.prompt(t('nickPrompt'), nickname);
+    if (val === null) return;
+    const cleaned = val.trim().slice(0, 12);
+    if (!cleaned) return;
+    nickname = cleaned;
+    writeStore('tc_nick', nickname);
+    nickBtn.textContent = nickname;
+  });
+
+  challengeClearBtn.addEventListener('click', () => {
+    activeChallenge = null;
+    renderChallengeBanner();
+  });
+
+  challengeBtn.addEventListener('click', async () => {
+    const url = buildChallengeUrl();
+    const text = lastReason === 'clear'
+      ? `TileCross Challenge (${nickname}): ${score}/${totalTiles} in ${lastClearSec.toFixed(1)}s! Can you beat me?\n${url}`
+      : `TileCross Challenge (${nickname}): ${score}/${totalTiles}! Can you beat me?\n${url}`;
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+      if (navigator.clipboard) { await navigator.clipboard.writeText(text); }
+    } catch (e) {}
+    statusLine.className = 'status-line gain';
+    statusLine.textContent = t('challengeCopied');
   });
 
   shapeBtn.addEventListener('click', () => {
@@ -1263,10 +1653,11 @@ body.show-shapes .tile svg { display: block; }
 
   shareBtn.addEventListener('click', async () => {
     const label = modeKey === 'daily' ? `Daily ${todayStr()}` : modeKey.toUpperCase();
+    const hTag = hintsUsed > 0 ? ` · ${hintsUsed}H` : ' · No-Hint';
     const body = lastReason === 'clear'
-      ? `TileCross ${label}\n${score}/${totalTiles} cleared in ${lastClearSec.toFixed(1)}s!`
-      : `TileCross ${label}\nScore: ${score}/${totalTiles} (${remainingTiles} left)`;
-    const text = `${body}\n${location.href}`;
+      ? `TileCross ${label}\n${score}/${totalTiles} cleared in ${lastClearSec.toFixed(1)}s${hTag}`
+      : `TileCross ${label}\nScore: ${score}/${totalTiles} (${remainingTiles} left)${hTag}`;
+    const text = `${body}\n${buildChallengeUrl()}`;
     try {
       if (navigator.share) { await navigator.share({ text }); return; }
       if (navigator.clipboard) { await navigator.clipboard.writeText(text); }

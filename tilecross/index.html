@@ -789,13 +789,12 @@ body.show-shapes .tile svg { display: block; }
 }
 .tray.pop3 { animation: trayPop3 0.18s cubic-bezier(.22,1.25,.36,1); }
 .tray.pop4 { animation: trayPop4 0.28s cubic-bezier(.22,1.35,.36,1); }
-.tray.shake-hard { animation: boardShakeHard 0.34s ease; }
+.tray.shake-hard { animation: boardShakeHard 0.20s ease; }
 @keyframes boardShakeHard {
   0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-4.5px, 1px); }
-  42% { transform: translate(4.5px, -1px); }
-  66% { transform: translate(-2.5px, 0); }
-  85% { transform: translate(1.5px, 0); }
+  25% { transform: translate(-2px, 0); }
+  60% { transform: translate(2px, 0); }
+  85% { transform: translate(-1px, 0); }
 }
 @keyframes feverGlow {
   0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.22), 0 8px 20px rgba(245,158,11,0.10); }
@@ -854,10 +853,10 @@ body.show-shapes .tile svg { display: block; }
 .tension-vignette.crit { animation: vignetteHeart 1.0s ease-in-out infinite; }
 .tension-vignette.crit-fast { animation: vignetteHeart 0.52s ease-in-out infinite; }
 .tension-vignette.miss-flash {
-  opacity: 0.36 !important;
+  opacity: 0.14 !important;
   animation: none !important;
   transition: none !important;
-  background: radial-gradient(ellipse at center, rgba(220,38,38,0.03) 48%, rgba(220,38,38,0.32) 100%);
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0.01) 58%, rgba(220,38,38,0.18) 100%);
 }
 .hit-flash {
   position: absolute;
@@ -1899,9 +1898,13 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function computeLayout() {
+    const isDesktop = window.innerWidth >= 768;
     const availW = Math.max(220, stageEl.clientWidth - 14);
-    const maxH = Math.min(540, Math.max(260, window.innerHeight * 0.62));
-    cellSize = Math.max(18, Math.min(Math.floor((availW - gap * (cols - 1)) / cols), Math.floor((maxH - gap * (rows - 1)) / rows), 46));
+    const maxH = isDesktop
+      ? Math.min(480, Math.max(260, window.innerHeight * 0.56))
+      : Math.min(540, Math.max(260, window.innerHeight * 0.62));
+    const maxCell = isDesktop ? 34 : 46;
+    cellSize = Math.max(18, Math.min(Math.floor((availW - gap * (cols - 1)) / cols), Math.floor((maxH - gap * (rows - 1)) / rows), maxCell));
     boardEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
     boardEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
     boardEl.style.gap = `${gap}px`;
@@ -2243,13 +2246,11 @@ body.show-shapes .tile svg { display: block; }
     startTimer(); clearHint();
     const matches = findMatchesAt(r, c, grid);
     if (!matches.length) {
-      const hadCombo = comboCount >= 2;
       comboCount = 0; comboLeft = 0;
       timeLeft = Math.max(0, timeLeft - PENALTY_SEC);
-      updateHUD(); playTone('penalty', 0, 0); haptic(45); flashMiss();
+      updateHUD(); playTone('penalty', 0, 0); haptic(14); flashMiss();
       drawRays(r, c, [], true);
       spawnPop(r, c, `-${PENALTY_SEC}s`, 'pen');
-      if (hadCombo) setTimeout(() => spawnPop(Math.max(0, r - 0.7), c, 'COMBO LOST!', 'lost'), 65);
       statusLine.className = 'status-line penalty';
       statusLine.textContent = t('miss');
       trayEl.classList.remove('shake', 'shake-hard'); void trayEl.offsetWidth; trayEl.classList.add('shake-hard');

@@ -1,0 +1,2581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SumTen — Free Daily Make-10 Number Puzzle Game | FaithPip Play</title>
+<meta name="description" content="Play SumTen, a fast and addictive daily Make-10 number puzzle game. Drag a rectangle over numbers that add up to 10 to clear the board in 120 seconds. Free, no download required.">
+<link rel="canonical" href="https://play.faithpip.com/sumten/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="SumTen — Daily Make-10 Number Puzzle">
+<meta property="og:description" content="Drag a rectangle around numbers totaling 10 to clear tiles before the 120s timer runs out. Play today's Daily Challenge and climb the live Top 10!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.faithpip.com/sumten/">
+<meta property="og:image" content="https://play.faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://play.faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "SumTen",
+  "url": "https://play.faithpip.com/sumten/",
+  "image": "https://play.faithpip.com/og-image.png",
+  "description": "A fast browser number puzzle where you drag a rectangle around tiles whose digits add up to exactly 10 to clear the board within 120 seconds.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<!--
+  GOOGLE ADSENSE & H5 GAMES ADS SETUP:
+  1. Replace ca-pub-0000000000000000 with your approved AdSense publisher ID.
+  2. Uncomment the script tags below once your domain is approved.
+  3. Remove the "ad-inactive" class on <aside class="ad-buffer ad-inactive"> to display the bottom banner unit.
+
+<script async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000"
+  crossorigin="anonymous"></script>
+<script>
+  window.adsbygoogle = window.adsbygoogle || [];
+  var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+  adConfig({ preloadAdBreaks: 'on' });
+</script>
+-->
+<style>
+:root {
+  --bg: #F6F2EA;
+  --tray: #E7E1D6;
+  --tray-shadow: rgba(45, 38, 28, 0.10);
+  --cell-empty: #F5F1E8;
+  --cell-border: rgba(45, 38, 28, 0.06);
+  --tile-bg: #FFFDF9;
+  --tile-ink: #1D2129;
+  --tile-border: rgba(31, 27, 22, 0.10);
+  --ink: #1D2129;
+  --ink-muted: #5F6673;
+  --surface: #FFFDF9;
+  --surface-alt: #EFE9DD;
+  --border: #E5DDD0;
+  --accent: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --danger: #DC2626;
+  --ok: #059669;
+  --bar-track: #DDD6C9;
+  --overlay: rgba(20, 23, 29, 0.56);
+  --combo-bg: #FEF3C7;
+  --combo-fg: #B45309;
+  --combo-border: #FDE68A;
+  --near-miss-fg: #B45309;
+  /* Soft ceramic digit tints (light mode) */
+  --n1-bg: #FEE2E2; --n1-fg: #B91C1C;
+  --n2-bg: #FFEDD5; --n2-fg: #C2410C;
+  --n3-bg: #FEF3C7; --n3-fg: #B45309;
+  --n4-bg: #ECFCCB; --n4-fg: #4D7C0F;
+  --n5-bg: #D1FAE5; --n5-fg: #047857;
+  --n6-bg: #CFFAFE; --n6-fg: #0E7490;
+  --n7-bg: #DBEAFE; --n7-fg: #1D4ED8;
+  --n8-bg: #EDE9FE; --n8-fg: #6D28D9;
+  --n9-bg: #FCE7F3; --n9-fg: #BE185D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171D;
+    --tray: #1E232C;
+    --tray-shadow: rgba(0, 0, 0, 0.48);
+    --cell-empty: #1A1F28;
+    --cell-border: rgba(255, 255, 255, 0.05);
+    --tile-bg: #272E3B;
+    --tile-ink: #F4F6FA;
+    --tile-border: rgba(255, 255, 255, 0.10);
+    --ink: #F4F6FA;
+    --ink-muted: #9BA3B4;
+    --surface: #202631;
+    --surface-alt: #28303E;
+    --border: rgba(255, 255, 255, 0.11);
+    --accent: #60A5FA;
+    --accent-soft: rgba(96, 165, 250, 0.20);
+    --danger: #F87171;
+    --ok: #34D399;
+    --bar-track: #2E3543;
+    --overlay: rgba(8, 10, 14, 0.72);
+    --combo-bg: rgba(245, 158, 11, 0.18);
+    --combo-fg: #FCD34D;
+    --combo-border: rgba(251, 191, 36, 0.35);
+    --near-miss-fg: #FBBF24;
+    /* Crisp ceramic digit tints (dark mode) */
+    --n1-bg: #3D1F25; --n1-fg: #FCA5A5;
+    --n2-bg: #3C261A; --n2-fg: #FDBA74;
+    --n3-bg: #3A2E17; --n3-fg: #FCD34D;
+    --n4-bg: #263519; --n4-fg: #BEF264;
+    --n5-bg: #17352C; --n5-fg: #6EE7B7;
+    --n6-bg: #16333B; --n6-fg: #67E8F9;
+    --n7-bg: #1C2C46; --n7-fg: #93C5FD;
+    --n8-bg: #2B2344; --n8-fg: #C4B5FD;
+    --n9-bg: #3C1E31; --n9-fg: #F9A8D4;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14171D;
+  --tray: #1E232C;
+  --tray-shadow: rgba(0, 0, 0, 0.48);
+  --cell-empty: #1A1F28;
+  --cell-border: rgba(255, 255, 255, 0.05);
+  --tile-bg: #272E3B;
+  --tile-ink: #F4F6FA;
+  --tile-border: rgba(255, 255, 255, 0.10);
+  --ink: #F4F6FA;
+  --ink-muted: #9BA3B4;
+  --surface: #202631;
+  --surface-alt: #28303E;
+  --border: rgba(255, 255, 255, 0.11);
+  --accent: #60A5FA;
+  --accent-soft: rgba(96, 165, 250, 0.20);
+  --danger: #F87171;
+  --ok: #34D399;
+  --bar-track: #2E3543;
+  --overlay: rgba(8, 10, 14, 0.72);
+  --combo-bg: rgba(245, 158, 11, 0.18);
+  --combo-fg: #FCD34D;
+  --combo-border: rgba(251, 191, 36, 0.35);
+  --near-miss-fg: #FBBF24;
+  --n1-bg: #3D1F25; --n1-fg: #FCA5A5;
+  --n2-bg: #3C261A; --n2-fg: #FDBA74;
+  --n3-bg: #3A2E17; --n3-fg: #FCD34D;
+  --n4-bg: #263519; --n4-fg: #BEF264;
+  --n5-bg: #17352C; --n5-fg: #6EE7B7;
+  --n6-bg: #16333B; --n6-fg: #67E8F9;
+  --n7-bg: #1C2C46; --n7-fg: #93C5FD;
+  --n8-bg: #2B2344; --n8-fg: #C4B5FD;
+  --n9-bg: #3C1E31; --n9-fg: #F9A8D4;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.brand-mark span { border-radius: 3px; display: block; }
+.brand-mark .m1 { background: #E63946; }
+.brand-mark .m2 { background: #F59E0B; }
+.brand-mark .m3 { background: #2563EB; }
+.brand-mark .m4 { background: #10B981; }
+.brand-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.14);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hub-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.hub-link:hover { color: var(--ink); background: var(--surface-alt); text-decoration: none; }
+.theme-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.theme-btn:hover { background: var(--surface-alt); }
+.lang-switch {
+  display: inline-flex;
+  background: var(--tray);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+/* Game shell */
+.game-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+}
+.controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--tray);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.streak-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nick-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.nick-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.stat-label { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+.stat-val { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.stat-val.ok { color: var(--ok); }
+.stat-val.danger { color: var(--danger); }
+
+.time-bar-wrap {
+  width: 100%;
+  height: 7px;
+  background: var(--bar-track);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  contain: strict;
+}
+.time-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #2563EB);
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 0.11s linear;
+}
+.time-bar.warn { background: linear-gradient(90deg, #F59E0B, #F97316); }
+.time-bar.crit { background: linear-gradient(90deg, #EF4444, #DC2626); }
+
+.combo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  margin-top: -2px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.combo-row.show { opacity: 1; transform: translateY(0); }
+.combo-badge {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--combo-fg);
+  background: var(--combo-bg);
+  border: 1px solid var(--combo-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.combo-badge.hot {
+  color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #DC2626);
+  border-color: transparent;
+}
+.combo-badge.fever {
+  color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626);
+  border-color: transparent;
+}
+.combo-bar-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--tray);
+  border-radius: 999px;
+  overflow: hidden;
+  contain: strict;
+}
+.combo-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #F59E0B, #EF4444);
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.11s linear;
+}
+@keyframes comboDangerPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.combo-bar.danger { background: linear-gradient(90deg, #DC2626, #F87171); animation: comboDangerPulse 0.28s ease-in-out infinite; }
+@keyframes timeCritPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.stat-val.crit-pulse { animation: timeCritPulse 0.5s ease-in-out infinite; display: inline-block; transform-origin: center; }
+
+.status-line {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+.status-line.gain { color: var(--ok); }
+.status-line.penalty { color: var(--danger); }
+
+/* Board Stage */
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 260px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tray {
+  position: relative;
+  background: var(--tray);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px var(--tray-shadow);
+  contain: layout style;
+}
+.tray::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 17px;
+  border: 2.5px solid transparent;
+  pointer-events: none;
+  opacity: 0;
+}
+@keyframes ringPulse { 0%, 100% { opacity: 0.28; } 50% { opacity: 0.85; } }
+.tray.fever::after { border-color: #F59E0B; animation: ringPulse 0.9s ease-in-out infinite; }
+.tray.clutch::after { border-color: #2563EB; animation: ringPulse 0.72s ease-in-out infinite; }
+.tray.urgent::after { border-color: #DC2626; animation: ringPulse 0.9s ease-in-out infinite; }
+.tray.urgent-fast::after { border-color: #EF4444; animation: ringPulse 0.45s ease-in-out infinite; }
+
+@keyframes trayPopA { 0% { transform: scale(1); } 45% { transform: scale(1.014); } 100% { transform: scale(1); } }
+@keyframes trayPopB { 0% { transform: scale(1); } 45% { transform: scale(1.014); } 100% { transform: scale(1); } }
+.tray.popa { animation: trayPopA 0.18s cubic-bezier(.22,1.25,.36,1); }
+.tray.popb { animation: trayPopB 0.18s cubic-bezier(.22,1.25,.36,1); }
+
+.board {
+  display: grid;
+  gap: 3px;
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  contain: layout style paint;
+}
+
+.cell {
+  position: relative;
+  border-radius: 7px;
+  background: var(--cell-empty);
+  box-shadow: inset 0 0 0 1px var(--cell-border);
+  contain: layout style paint;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  border: 1px solid var(--tile-border);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.10);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+  pointer-events: none;
+}
+.tile.clearing { transform: scale(0.18) rotate(10deg); opacity: 0; }
+
+/* Color-coded digits for fast scanning */
+body.color-nums .tile[data-v="1"] { background: var(--n1-bg); color: var(--n1-fg); border-color: transparent; }
+body.color-nums .tile[data-v="2"] { background: var(--n2-bg); color: var(--n2-fg); border-color: transparent; }
+body.color-nums .tile[data-v="3"] { background: var(--n3-bg); color: var(--n3-fg); border-color: transparent; }
+body.color-nums .tile[data-v="4"] { background: var(--n4-bg); color: var(--n4-fg); border-color: transparent; }
+body.color-nums .tile[data-v="5"] { background: var(--n5-bg); color: var(--n5-fg); border-color: transparent; }
+body.color-nums .tile[data-v="6"] { background: var(--n6-bg); color: var(--n6-fg); border-color: transparent; }
+body.color-nums .tile[data-v="7"] { background: var(--n7-bg); color: var(--n7-fg); border-color: transparent; }
+body.color-nums .tile[data-v="8"] { background: var(--n8-bg); color: var(--n8-fg); border-color: transparent; }
+body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg); border-color: transparent; }
+
+/* FX & Drag Selection Overlay */
+.fx-layer {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 5;
+  contain: layout style;
+}
+.sel-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9px;
+  border: 2.5px solid #2563EB;
+  background: rgba(37, 99, 235, 0.16);
+  display: none;
+  pointer-events: none;
+  z-index: 8;
+}
+.sel-box.show { display: block; }
+.sel-box.ten {
+  border-color: #059669;
+  background: rgba(16, 185, 129, 0.24);
+}
+.sel-box.over {
+  border-color: #DC2626;
+  background: rgba(220, 38, 38, 0.14);
+}
+.sel-badge {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.sel-box.ten .sel-badge { background: #059669; }
+.sel-box.over .sel-badge { background: #DC2626; }
+
+@keyframes hintPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.hint-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9px;
+  border: 2.5px dashed var(--accent);
+  background: var(--accent-soft);
+  display: none;
+  pointer-events: none;
+  z-index: 6;
+  animation: hintPulse 0.9s ease-in-out infinite;
+}
+.hint-box.show { display: block; }
+
+@keyframes shardFly {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.8; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.25) rotate(var(--rot)); opacity: 0; }
+}
+.shard {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 1.5px;
+  pointer-events: none;
+  z-index: 9;
+  animation: shardFly 0.28s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+.float-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  background: #059669;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp 0.62s ease-out forwards;
+}
+.float-pop.big {
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+.float-pop.combo { font-size: 12.5px; font-weight: 800; background: #7C3AED; }
+.float-pop.fever-pop { font-size: 13.5px; font-weight: 900; background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626); }
+.float-pop.clutch-pop { font-size: 12.5px; font-weight: 900; background: #2563EB; }
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, -30%) scale(0.85); }
+  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95); }
+}
+
+/* Challenge banner */
+.challenge-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.challenge-banner.show { display: flex; }
+.challenge-banner.won {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.10));
+  border-color: rgba(5, 150, 105, 0.45);
+}
+.challenge-clear-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Toolbar & Reward */
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+  padding: 0 6px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.tool-btn:hover { background: var(--surface-alt); }
+.tool-btn.active { border-color: var(--accent); color: var(--accent); }
+
+.reward-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+.reward-btn {
+  appearance: none;
+  border: 1px dashed var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.reward-btn:hover:not(:disabled) { background: var(--accent-soft); }
+.reward-btn:disabled { cursor: default; }
+
+/* Leaderboard */
+.lb-panel {
+  margin-top: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  contain: layout style;
+}
+.lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.lb-tabs {
+  display: inline-flex;
+  background: var(--tray);
+  padding: 2px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.lb-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lb-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.lb-title { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; font-size: 14px; font-weight: 800; }
+.lb-note { font-size: 11px; color: var(--ink-muted); }
+.lb-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lb-row.me { border-color: var(--accent); }
+.lb-empty { font-size: 12px; color: var(--ink-muted); text-align: center; padding: 8px 0; }
+
+/* Result & Nickname Modals */
+.result-overlay, .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 60;
+}
+.modal-backdrop { z-index: 70; }
+.result-overlay.show, .modal-backdrop.show { display: flex; }
+.result-card {
+  width: 100%;
+  max-width: 396px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.result-title { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.result-sub { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.result-stats { display: flex; gap: 10px; width: 100%; justify-content: center; }
+.result-box { flex: 1; max-width: 150px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 14px; }
+.result-box .rl { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+.result-box .rv { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.official-pill { display: none; font-size: 11px; font-weight: 800; color: #fff; background: #2563EB; padding: 3px 9px; border-radius: 999px; }
+.official-pill.show { display: inline-block; }
+.new-best { display: none; font-size: 11px; font-weight: 800; color: #fff; background: #059669; padding: 3px 9px; border-radius: 999px; }
+.new-best.show { display: inline-block; }
+.challenge-outcome { display: none; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.challenge-outcome.show { display: inline-block; }
+.challenge-outcome.win { background: rgba(5, 150, 105, 0.16); color: var(--ok); }
+.challenge-outcome.lose { background: rgba(220, 38, 38, 0.14); color: var(--danger); }
+.rank-summary { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.rank-tier-line { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; gap: 8px; }
+.rank-gap-line { color: var(--ink-muted); font-weight: 600; text-align: left; }
+.near-miss-wrap { width: 100%; display: none; flex-direction: column; gap: 5px; margin-top: 2px; }
+.near-miss-wrap.show { display: flex; }
+.near-miss-label { font-size: 12px; font-weight: 800; color: var(--near-miss-fg); display: flex; justify-content: space-between; }
+.near-miss-wrap.cleared .near-miss-label { color: var(--ok); }
+.near-miss-track { height: 10px; border-radius: 999px; background: var(--tray); overflow: hidden; border: 1px solid var(--border); contain: strict; }
+.near-miss-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #F59E0B, #EA580C); transform-origin: left center; transform: scaleX(0); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.near-miss-wrap.cleared .near-miss-fill { background: linear-gradient(90deg, #10B981, #059669); }
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; width: 100%; }
+.btn-primary, .btn-secondary {
+  appearance: none;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 0 15px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.btn-primary { border: 0; background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
+.btn-secondary:hover { background: var(--surface-alt); }
+
+.modal-card { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); }
+.modal-title { font-family: 'Bricolage Grotesque', sans-serif; margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.modal-desc { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); }
+.nick-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; margin-bottom: 14px; }
+.nick-input-wrap:focus-within { border-color: var(--accent); }
+.nick-input { flex: 1; border: 0; background: transparent; color: var(--ink); font-size: 15px; font-weight: 700; padding: 8px 0; outline: none; }
+.nick-count { font-size: 11px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Safe Ad Placement Slot (150px below play area; remove .ad-inactive after AdSense approval) */
+.ad-buffer {
+  margin-top: 150px;
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ad-buffer.ad-inactive { display: none; }
+.ad-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* Editorial Guide */
+.content-section {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 22px;
+  contain: layout style;
+}
+.content-section h2 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0 0 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.content-section h3 { font-family: 'Bricolage Grotesque', sans-serif; margin: 22px 0 8px; font-size: 16px; font-weight: 700; }
+.content-section p, .content-section li { font-size: 14px; color: var(--ink-muted); }
+.content-section ul, .content-section ol { padding-left: 20px; margin: 8px 0; }
+.faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.faq-item:first-of-type { border-top: 0; }
+.faq-q { font-weight: 700; font-size: 14px; color: var(--ink); margin: 0 0 4px; }
+.faq-a { font-size: 14px; color: var(--ink-muted); margin: 0; }
+
+/* Footer */
+.site-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+
+@media (max-width: 520px) {
+  .stats-row { gap: 6px; }
+  .stat { padding: 6px 8px; }
+  .stat-val { font-size: 19px; }
+  .toolbar { gap: 6px; }
+  .tool-btn { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tray.popa, .tray.popb, .tray.fever::after, .tray.clutch::after, .tray.urgent::after, .tray.urgent-fast::after,
+  .combo-bar.danger, .stat-val.crit-pulse, .hint-box, .shard {
+    animation: none !important;
+  }
+  .near-miss-fill, .tile { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body class="color-nums">
+<div class="page">
+  <header class="site-header">
+    <a class="brand" href="/">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="m1"></span><span class="m2"></span>
+        <span class="m3"></span><span class="m4"></span>
+      </div>
+      <span class="brand-name">SumTen</span>
+      <span class="brand-pill">= 10</span>
+    </a>
+    <div class="header-actions">
+      <a class="hub-link" href="/" data-i18n="backHub">← Hub</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-shell" aria-label="SumTen Game">
+      <div class="controls-top">
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="sumten_daily" data-i18n="modeDaily">Daily 10×10</button>
+          <button type="button" class="mode-btn" data-mode="sumten_quick" data-i18n="modeQuick">Quick 10×10</button>
+          <button type="button" class="mode-btn" data-mode="sumten_classic" data-i18n="modeClassic">Classic 17×10</button>
+        </div>
+        <div class="streak-badge">
+          <span id="bestBadge">Best 0</span>
+          <span id="streakBadge">Streak 0</span>
+          <button type="button" class="nick-btn" id="nickBtn">Player</button>
+        </div>
+      </div>
+
+      <div class="challenge-banner" id="challengeBanner">
+        <span id="challengeText"></span>
+        <button type="button" class="challenge-clear-btn" id="challengeClearBtn" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label" data-i18n="score">Score</span>
+          <span class="stat-val ok" id="scoreVal">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="left">Tiles Left</span>
+          <span class="stat-val" id="leftVal">100</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="time">Time</span>
+          <span class="stat-val" id="timeVal">120</span>
+        </div>
+      </div>
+
+      <div class="time-bar-wrap" aria-hidden="true">
+        <div class="time-bar" id="timeBar"></div>
+      </div>
+
+      <div class="combo-row" id="comboRow" aria-hidden="true">
+        <span class="combo-badge" id="comboBadge">x2 COMBO</span>
+        <div class="combo-bar-wrap"><div class="combo-bar" id="comboBar"></div></div>
+      </div>
+
+      <div class="status-line" id="statusLine" aria-live="polite" aria-atomic="true">Drag a rectangle around numbers that add up to 10.</div>
+
+      <div class="stage" id="stage">
+        <div class="tray" id="tray">
+          <div class="board" id="board" role="grid" aria-label="SumTen Board"></div>
+          <div class="fx-layer" id="fxLayer">
+            <div class="hint-box" id="hintBox"></div>
+            <div class="sel-box" id="selBox"><span class="sel-badge" id="selBadge">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="tool-btn" id="restartBtn" data-i18n="newBoard">New</button>
+        <button type="button" class="tool-btn" id="hintBtn" data-i18n="hint">Hint</button>
+        <button type="button" class="tool-btn active" id="colorBtn" aria-pressed="true" data-i18n="colors">Colors</button>
+        <button type="button" class="tool-btn active" id="soundBtn" aria-pressed="true" data-i18n="sound">Sound</button>
+      </div>
+
+      <div class="reward-row">
+        <button type="button" class="reward-btn" id="bonusTimeBtn" data-i18n="bonusTime">+15s Time</button>
+      </div>
+
+      <div class="lb-panel" id="lbPanel">
+        <div class="lb-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 class="lb-title" id="lbTitle">Today Global Top 10 (UTC)</h3>
+            <div class="lb-tabs" role="tablist">
+              <button type="button" class="lb-tab active" data-lbtab="global" id="lbTabGlobal">Global</button>
+              <button type="button" class="lb-tab" data-lbtab="local" id="lbTabLocal">My Top 5</button>
+            </div>
+          </div>
+          <span class="lb-note" id="lbNote">Live</span>
+        </div>
+        <ul class="lb-list" id="lbList"></ul>
+      </div>
+    </section>
+
+    <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+    <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div id="ad-anchor-slot"></div>
+    </aside>
+
+    <!-- Editorial content for SEO & AdSense review -->
+    <article class="content-section">
+      <h2 id="guideTitle">How to Play SumTen</h2>
+      <p id="guideIntro">
+        SumTen is a fast, crisp Make-10 number puzzle inspired by classic sum-to-ten box games. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.
+      </p>
+
+      <h3 id="rulesHeading">Rules &amp; Scoring</h3>
+      <ol id="rulesList"></ol>
+
+      <h3 id="tipsHeading">Strategy Tips for Higher Scores</h3>
+      <ul id="tipsList"></ul>
+
+      <h3 id="faqHeading">Frequently Asked Questions</h3>
+      <div id="faqList"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 FaithPip Play</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Hub</a>
+      <a href="/tilecross/">TileCross</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- Result Modal -->
+<div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="result-card">
+    <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;">
+      <span class="official-pill" id="officialPill">1st Try Official</span>
+      <span class="new-best" id="newBestBadge">NEW BEST</span>
+    </div>
+    <h2 class="result-title" id="resultTitle">Time Up</h2>
+    <p class="result-sub" id="resultSub"></p>
+    <div class="near-miss-wrap" id="nearMissWrap">
+      <div class="near-miss-label">
+        <span id="nearMissText">So close!</span>
+        <span id="nearMissPct">0%</span>
+      </div>
+      <div class="near-miss-track"><div class="near-miss-fill" id="nearMissFill"></div></div>
+    </div>
+    <div class="challenge-outcome" id="challengeOutcome"></div>
+    <div class="result-stats">
+      <div class="result-box">
+        <div class="rl" data-i18n="score">Score</div>
+        <div class="rv" id="resScore">0</div>
+      </div>
+      <div class="result-box">
+        <div class="rl" id="resSecondLabel">Tiles Left</div>
+        <div class="rv" id="resSecondVal">0</div>
+      </div>
+    </div>
+    <div class="rank-summary" id="rankSummary">
+      <div class="rank-tier-line">
+        <span id="rankTierBadge">Tier C</span>
+        <span id="rankHintNote"></span>
+      </div>
+      <div class="rank-gap-line" id="rankGapLine"></div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn-secondary" id="challengeBtn" data-i18n="challengeFriend">Challenge Link</button>
+      <button type="button" class="btn-secondary" id="shareBtn" data-i18n="share">Share Result</button>
+      <button type="button" class="btn-primary" id="playAgainBtn" data-i18n="playAgain">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nickname Modal -->
+<div class="modal-backdrop" id="nickModal" role="dialog" aria-modal="true" aria-labelledby="nickModalTitle">
+  <div class="modal-card">
+    <h3 class="modal-title" id="nickModalTitle" data-i18n="nickModalTitle">Set Nickname</h3>
+    <p class="modal-desc" id="nickModalDesc" data-i18n="nickPrompt">Shown on live leaderboards and friend challenge links (max 12 chars).</p>
+    <div class="nick-input-wrap">
+      <input type="text" id="nickInput" class="nick-input" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="Player">
+      <span class="nick-count" id="nickCount">0/12</span>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="nickCancelBtn" data-i18n="cancel">Cancel</button>
+      <button type="button" class="btn-primary" id="nickSaveBtn" data-i18n="save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const GAME_TIME = 120;
+
+  const MODES = {
+    sumten_daily:   { cols: 10, rows: 10, isDaily: true,  bestKey: 'st_best_daily',   timeKey: 'st_time_daily' },
+    sumten_quick:   { cols: 10, rows: 10, isDaily: false, bestKey: 'st_best_quick',   timeKey: 'st_time_quick' },
+    sumten_classic: { cols: 17, rows: 10, isDaily: false, bestKey: 'st_best_classic', timeKey: 'st_time_classic', mobileRotate: true }
+  };
+
+  const I18N = {
+    en: {
+      backHub: '← Hub',
+      modeDaily: 'Daily 10×10', modeQuick: 'Quick 10×10', modeClassic: 'Classic 17×10',
+      score: 'Score', left: 'Tiles Left', time: 'Time',
+      newBoard: 'New', hint: 'Hint', colors: 'Colors', sound: 'Sound',
+      share: 'Share Result', challengeFriend: 'Challenge Link', playAgain: 'Play Again',
+      bonusTime: '+15s Time',
+      promptStart: 'Drag a rectangle around numbers that add up to 10.',
+      best: 'Best', streak: 'Streak', clear: 'Clear',
+      allClear: 'All Clear!', noMoves: 'No Moves Left', timeUp: 'Time Up',
+      clearedAll: (n) => `Cleared all ${n} tiles!`,
+      leftMsg: (n) => `${n} tiles remaining.`,
+      hintMsg: (n) => `Hint (+5s): drag across the highlighted box (+${n}).`,
+      hintAlready: (n) => `Hint active: drag across the highlighted box (+${n}).`,
+      copied: 'Result copied to clipboard!',
+      challengeCopied: 'Challenge link copied! Send it to a friend.',
+      clearTime: 'Clear Time',
+      officialFirst: '1st Try Official',
+      practiceRun: 'Practice Run',
+      lbTitle: 'My Top 5 Records',
+      lbGlobalDaily: 'Today Global Top 10 (UTC)',
+      lbGlobalWeekly: 'Weekly Global Top 10',
+      lbTabGlobal: 'Global',
+      lbTabLocal: 'My Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot} played`,
+      lbEmptyGlobal: 'Be the first on today\'s leaderboard!',
+      lbLoading: 'Loading leaderboard...',
+      lbOffline: 'Offline — showing local records',
+      globalRankLine: (r, tot, pct) => `Rank #${r} / ${tot} · Top ${pct}%`,
+      gapNextRival: (r, g) => `To reach #${r}: ${g}`,
+      lbNote: 'This device · Hints add +5s',
+      lbEmpty: 'Finish a round to start your leaderboard!',
+      nickModalTitle: 'Set Nickname',
+      nickPrompt: 'Shown on live leaderboards and friend challenge links (max 12 chars).',
+      cancel: 'Cancel', save: 'Save',
+      hintsUsed: (h) => h > 0 ? `Hints: ${h} (+${h * 5}s)` : 'No Hints',
+      gapNextTier: (t, g) => `Next tier (${t}): ${g}`,
+      gapTopTier: 'Top tier unlocked!',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n} tiles`,
+      fasterSec: (s) => `${s}s faster`,
+      leftPop: (n) => `${n} LEFT`,
+      perfectClear: 'Perfect Clear!',
+      nearMissFew: (n) => `Only ${n} tiles away!`,
+      nearMissProgress: (s, tot) => `${s} / ${tot} cleared`,
+      challengeBannerText: (by, s, tot, tm) => `Challenge: ${by} scored ${s}/${tot}` + (tm > 0 ? ` in ${tm.toFixed(1)}s` : ''),
+      challengeWin: (d) => `You beat the challenge! (${d})`,
+      challengeLose: (d) => `So close! (${d}) — try again?`,
+      bonusAdded: '+15s added!',
+      guideTitle: 'How to Play SumTen',
+      guideIntro: 'SumTen is a fast, crisp Make-10 number puzzle inspired by classic sum-to-ten box games. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.',
+      rulesHeading: 'Rules & Scoring',
+      rules: [
+        ['Drag to select:', 'Press and drag diagonally or straight across adjacent tiles to form a rectangle.'],
+        ['Make exactly 10:', 'When the live sum badge turns green at 10, release to clear every number tile inside the box.'],
+        ['1 tile = 1 point:', 'Clearing a 2-tile pair (like 7+3) gives +2 points; clearing 4 tiles (like 1+2+3+4) awards +4 points!'],
+        ['Empty spaces help:', 'Cleared cells count as 0, allowing you to bridge across empty gaps to combine distant numbers.'],
+        ['No drag penalty:', 'Releasing a box that does not equal 10 simply cancels without losing time, so you can scan freely.']
+      ],
+      tipsHeading: 'Strategy Tips for Higher Scores',
+      tips: [
+        ['Hunt 1s, 2s, and 9s early:', '9 can only pair with 1, and 8 pairs best with 2 or 1+1. Clearing high digits early prevents late-game deadlocks.'],
+        ['Use 3+ tile rectangles:', 'Combining three or four small numbers (e.g. 2+3+5 or 1+2+3+4) clears more tiles per second and keeps combos alive.'],
+        ['Bridge across gaps:', 'Once tiles disappear, remember you can drag right over empty squares to unite separated pairs.'],
+        ['Compete in Daily 10×10:', 'Every UTC day generates one shared 10×10 board whose sum is divisible by 10. Your first run counts on today\'s global leaderboard!']
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is SumTen free to play?', 'Yes. SumTen runs directly in your browser on mobile and desktop with no download or account required.'],
+        ['How is Classic mode different on mobile?', 'Classic has 170 tiles (17×10 on desktop). On narrow mobile screens it automatically rotates to 10×17 so every tile stays large and easy to drag.'],
+        ['Does releasing a wrong box subtract time?', 'No. Releasing a selection whose sum is not 10 simply cancels cleanly with zero time penalty.'],
+        ['How does the Daily leaderboard work?', 'Every player gets the exact same UTC-seeded 10×10 board each day. Only your first completed run is recorded as your official daily score.']
+      ]
+    },
+    ko: {
+      backHub: '← 허브',
+      modeDaily: '오늘의 도전', modeQuick: '빠름 10×10', modeClassic: '클래식 17×10',
+      score: '점수', left: '남은 타일', time: '남은 시간',
+      newBoard: '새 판', hint: '힌트', colors: '색상', sound: '소리',
+      share: '결과 공유', challengeFriend: '친구 도전 링크', playAgain: '다시 시작',
+      bonusTime: '+15초 시간 추가',
+      promptStart: '숫자 합이 10이 되도록 사각형으로 드래그하세요.',
+      best: '최고', streak: '연승', clear: '완주',
+      allClear: '올 클리어!', noMoves: '남은 조합 없음', timeUp: '시간 종료',
+      clearedAll: (n) => `타일 ${n}개를 전부 지웠어요!`,
+      leftMsg: (n) => `타일 ${n}개가 남았어요.`,
+      hintMsg: (n) => `힌트 (+5초): 표시된 사각형 영역을 드래그해 보세요 (+${n}점).`,
+      hintAlready: (n) => `이미 힌트가 표시 중이에요: 점선 영역을 드래그해 보세요 (+${n}점).`,
+      copied: '결과가 클립보드에 복사됐어요!',
+      challengeCopied: '친구 도전 링크 복사 완료! 단톡방에 보내 보세요.',
+      clearTime: '클리어 타임',
+      officialFirst: '오늘 첫 판 공식',
+      practiceRun: '연습 기록',
+      lbTitle: '내 역대 기록 Top 5',
+      lbGlobalDaily: '오늘의 실시간 Top 10 (UTC)',
+      lbGlobalWeekly: '주간 실시간 Top 10',
+      lbTabGlobal: '실시간 랭킹',
+      lbTabLocal: '내 Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot}명 참여`,
+      lbEmptyGlobal: '아직 첫 기록이 없어요! 지금 1위를 선점해 보세요.',
+      lbLoading: '실시간 랭킹 불러오는 중...',
+      lbOffline: '오프라인 — 내 기기 기록 표시 중',
+      globalRankLine: (r, tot, pct) => `현재 #${r} / ${tot}명 · 상위 ${pct}%`,
+      gapNextRival: (r, g) => `#${r} 역전까지 ${g}`,
+      lbNote: '이 기기 저장 · 힌트 +5초',
+      lbEmpty: '한 판 완료하면 내 랭킹이 여기 쌓여요!',
+      nickModalTitle: '닉네임 설정',
+      nickPrompt: '실시간 랭킹과 친구 도전 링크에 표시될 닉네임을 입력해 주세요 (최대 12자).',
+      cancel: '취소', save: '저장',
+      hintsUsed: (h) => h > 0 ? `힌트 ${h}회 (+${h * 5}초)` : '노힌트',
+      gapNextTier: (t, g) => `다음 티어(${t})까지 ${g}`,
+      gapTopTier: '최고 티어 달성!',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n}타일`,
+      fasterSec: (s) => `${s}초 단축`,
+      leftPop: (n) => `${n}개 남음`,
+      perfectClear: '완벽 클리어!',
+      nearMissFew: (n) => `딱 ${n}타일 남았어요!`,
+      nearMissProgress: (s, tot) => `${s} / ${tot}타일 달성`,
+      challengeBannerText: (by, s, tot, tm) => `도전장: ${by}님 ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}초` : ''),
+      challengeWin: (d) => `도전 승리! (${d})`,
+      challengeLose: (d) => `아까워요! (${d}) — 한 판 더?`,
+      bonusAdded: '+15초 추가됐어요!',
+      guideTitle: 'SumTen 플레이 방법',
+      guideIntro: 'SumTen은 숫자 합이 정확히 10이 되도록 사각형으로 묶어 지우는 초간단 숫자 퍼즐(사과게임 스타일)입니다. 120초 안에 최대한 많은 타일을 지우고 실시간 Top 10에 도전해 보세요.',
+      rulesHeading: '규칙 및 점수 계산',
+      rules: [
+        ['사각형 드래그:', '마우스나 손가락으로 인접한 숫자 타일들을 사각형 영역으로 드래그하세요.'],
+        ['합이 정확히 10:', '영역 우측 상단의 합계 배지가 초록색 10이 됐을 때 손을 떼면 모든 타일이 사라집니다.'],
+        ['타일 1개 = 1점:', '2개(예: 7+3)를 지우면 +2점, 4개(예: 1+2+3+4)를 한 번에 지우면 +4점을 얻습니다.'],
+        ['빈 칸 넘어가기:', '이미 지워진 빈 칸은 0으로 계산되므로 빈 공간을 가로질러 멀리 있는 숫자를 묶을 수 있어요.'],
+        ['실수 패널티 없음:', '합이 10이 아닌 상태로 손을 떼도 시간 차감 없이 깔끔하게 취소됩니다.']
+      ],
+      tipsHeading: '고득점 공략 팁',
+      tips: [
+        ['9와 1, 8과 2부터 정리:', '9는 오직 1과만 짝지을 수 있으므로 큰 숫자가 고립되지 않게 초반에 우선 제거하세요.'],
+        ['3~4타일 조합 노리기:', '작은 숫자를 3~4개씩 묶어 지우면 같은 시간에 훨씬 높은 점수와 콤보를 쌓을 수 있어요.'],
+        ['빈 통로 활용:', '중반 이후에는 빈 칸을 사이에 둔 직사각형으로 숨은 10 조합을 찾아내는 게 핵심입니다.'],
+        ['오늘의 도전 첫 판 집중:', '매일 UTC 기준으로 전 세계가 같은 10×10 보드를 풀며, 하루 첫 판 기록이 공식 랭킹에 올라갑니다.']
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['SumTen은 무료인가요?', '네. 설치나 회원가입 없이 모바일·PC 브라우저에서 완전 무료로 즐길 수 있습니다.'],
+        ['모바일에서 클래식 모드는 어떻게 보이나요?', '클래식 170타일 보드는 PC에서는 가로형 17×10, 모바일에서는 세로형 10×17로 자동 전환되어 드래그하기 편합니다.'],
+        ['합이 10이 아닐 때 손을 떼면 감점되나요?', '아니요. 시간 패널티 없이 선택만 취소되므로 편하게 탐색하며 플레이할 수 있습니다.'],
+        ['실시간 랭킹은 어떻게 집계되나요?', '오늘의 도전은 매일 UTC 첫 판 공식 기록, 빠름·클래식은 주간 최고 기록 기준으로 집계됩니다.']
+      ]
+    },
+    ja: {
+      backHub: '← ハブ',
+      modeDaily: 'デイリー 10×10', modeQuick: 'クイック 10×10', modeClassic: 'クラシック 17×10',
+      score: 'スコア', left: '残り', time: '時間',
+      newBoard: '新しい盤', hint: 'ヒント', colors: '色分け', sound: '音',
+      share: '結果をシェア', challengeFriend: '挑戦リンク', playAgain: 'もう一度',
+      bonusTime: '+15秒 追加',
+      promptStart: '合計が10になるように数字を四角くドラッグしよう。',
+      best: '最高', streak: '連続', clear: 'クリア',
+      allClear: 'オールクリア！', noMoves: '手詰まり', timeUp: 'タイムアップ',
+      clearedAll: (n) => `${n}枚すべて消しました！`,
+      leftMsg: (n) => `残り${n}枚でした。`,
+      hintMsg: (n) => `ヒント(+5秒)：点線の枠をドラッグ (+${n})`,
+      hintAlready: (n) => `ヒント表示中：点線の枠をドラッグ (+${n})`,
+      copied: '結果をコピーしました！',
+      challengeCopied: '挑戦リンクをコピーしました！',
+      clearTime: 'クリアタイム',
+      officialFirst: '本日1回目 公式',
+      practiceRun: '練習記録',
+      lbTitle: 'マイ記録 Top 5',
+      lbGlobalDaily: '本日のグローバル Top 10 (UTC)',
+      lbGlobalWeekly: '週間グローバル Top 10',
+      lbTabGlobal: 'ランキング',
+      lbTabLocal: 'マイ Top 5',
+      lbLiveNote: (tot, key) => `${key} · ${tot}人参加`,
+      lbEmptyGlobal: 'まだ記録がありません。1位を狙おう！',
+      lbLoading: '読み込み中...',
+      lbOffline: 'オフライン — 端末記録を表示中',
+      globalRankLine: (r, tot, pct) => `順位 #${r} / ${tot}人 · 上位 ${pct}%`,
+      gapNextRival: (r, g) => `#${r}まであと ${g}`,
+      lbNote: 'この端末保存 · ヒント+5秒',
+      lbEmpty: '1回クリアするとランキングが記録されます！',
+      nickModalTitle: 'ニックネーム設定',
+      nickPrompt: 'ランキングや挑戦リンクに表示する名前を入力してください（最大12文字）。',
+      cancel: 'キャンセル', save: '保存',
+      hintsUsed: (h) => h > 0 ? `ヒント ${h}回 (+${h * 5}秒)` : 'ノーヒント',
+      gapNextTier: (t, g) => `次のティア(${t})まで ${g}`,
+      gapTopTier: '最高ティア達成！',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n}枚`,
+      fasterSec: (s) => `${s}秒短縮`,
+      leftPop: (n) => `残り${n}枚`,
+      perfectClear: 'パーフェクトクリア！',
+      nearMissFew: (n) => `あとたった${n}枚！`,
+      nearMissProgress: (s, tot) => `${s} / ${tot}枚 クリア`,
+      challengeBannerText: (by, s, tot, tm) => `挑戦状: ${by}さん ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}秒` : ''),
+      challengeWin: (d) => `挑戦クリア！ (${d})`,
+      challengeLose: (d) => `おしい！ (${d}) — もう一度？`,
+      bonusAdded: '+15秒追加しました！',
+      guideTitle: 'SumTen の遊び方',
+      guideIntro: 'SumTenは、数字の合計がちょうど10になるように長方形で囲んで消す爽快ナンバーパズル（フルーツボックス系）です。120秒以内にハイスコアを目指しましょう。',
+      rulesHeading: 'ルールとスコア',
+      rules: [
+        ['ドラッグで囲む:', 'マウスや指で隣り合う数字タイルを長方形に囲みます。'],
+        ['合計ちょうど10:', '右上の合計バッジが緑の「10」になったら指を離すと、囲んだタイルがすべて消えます。'],
+        ['1タイル = 1点:', '2枚（例：7+3）で+2点、4枚（例：1+2+3+4）をまとめて消すと+4点獲得！'],
+        ['空きマスは0扱い:', '消えたマスをまたいで離れた数字同士を組み合わせることもできます。'],
+        ['ペナルティなし:', '合計が10以外のまま離しても減点されずキャンセルされるため安心です。']
+      ],
+      tipsHeading: 'ハイスコアのコツ',
+      tips: [
+        ['9と1、8と2を優先:', '9は1としか10を作れないため、序盤に大きな数字を優先して消すと手詰まりを防げます。'],
+        ['3枚以上の同時消し:', '小さい数字を3〜4枚まとめて消すと効率よくスコアとコンボが伸びます。'],
+        ['空きスペースを活用:', '中盤以降は空いたマスをまたぐ長方形を意識すると一気に盤面が開きます。'],
+        ['デイリー初回公式記録:', '毎日UTC基準で全プレイヤー共通の10×10盤面が更新されます。']
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['SumTenは無料ですか？', 'はい。登録・インストール不要でスマホでもPCでも無料で遊べます。'],
+        ['スマホのクラシック盤面は？', 'クラシック170枚はPCでは横長17×10、スマホでは縦長10×17に自動調整されます。'],
+        ['10以外で指を離すと時間が減りますか？', 'いいえ。選択が解除されるだけで時間ペナルティはありません。'],
+        ['ランキングの仕組みは？', 'デイリーは本日初回公式記録、クイック・クラシックは週間ベストで集計されます。']
+      ]
+    }
+  };
+
+  const DIGIT_COLORS = ['', '#EF4444', '#F97316', '#F59E0B', '#84CC16', '#10B981', '#06B6D4', '#2563EB', '#8B5CF6', '#EC4899'];
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersReducedMotion() { return Boolean(reducedMotionQuery && reducedMotionQuery.matches); }
+
+  function readStore(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : v; } catch (e) { return f; } }
+  function writeStore(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+
+  function todayStr(offsetDays) {
+    const d = new Date();
+    if (offsetDays) d.setUTCDate(d.getUTCDate() + offsetDays);
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  }
+
+  function mulberry32(seed) {
+    return function() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function dateSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function detectLang() {
+    const saved = readStore('fp_lang', '') || readStore('tc_lang', '');
+    if (saved && I18N[saved]) return saved;
+    const nav = (navigator.language || 'en').toLowerCase();
+    if (nav.startsWith('ko')) return 'ko';
+    if (nav.startsWith('ja')) return 'ja';
+    return 'en';
+  }
+
+  let lang = detectLang();
+  let modeKey = 'sumten_daily';
+  let colorNums = readStore('st_colors', '1') === '1';
+  let soundOn = readStore('tc_sound', '1') === '1';
+  let nickname = (readStore('tc_nick', 'Player') || 'Player').slice(0, 12);
+  let lbView = 'global';
+  function getClientId() {
+    let id = readStore('tc_uid', '');
+    if (!id || id.length < 8) {
+      id = 'u_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6);
+      writeStore('tc_uid', id);
+    }
+    return id;
+  }
+  const clientId = getClientId();
+
+  let bonusUsed = false, hintsUsed = 0, elapsedSec = 0, lastClearSec = 0, lastReason = '';
+  let activeChallenge = null;
+
+  function parseChallengeParams() {
+    const p = new URLSearchParams(location.search);
+    const target = parseInt(p.get('target') || '', 10);
+    if (!Number.isFinite(target) || target <= 0) return null;
+    const m = p.get('mode');
+    const resolved = (m && MODES[m]) ? m : 'sumten_daily';
+    const tm = parseFloat(p.get('time') || '0') || 0;
+    const by = (p.get('by') || 'Friend').slice(0, 12);
+    return { mode: resolved, target, time: tm, by };
+  }
+  activeChallenge = parseChallengeParams();
+  if (activeChallenge) {
+    modeKey = activeChallenge.mode;
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === modeKey));
+  }
+
+  let cols = 10, rows = 10, totalTiles = 100;
+  let grid = [], tileEls = [];
+  let score = 0, remainingTiles = 0, timeLeft = GAME_TIME;
+  let started = false, ended = false, timerId = null, lastTick = 0;
+  let cellSize = 36, gap = 3, lastLayoutKey = '';
+  let activeHint = null; // { r1, c1, r2, c2, cnt }
+
+  // Drag state
+  let dragging = false, activePointerId = null;
+  let dragStartR = 0, dragStartC = 0;
+  let boardRect = null;
+  let selBounds = null; // { r1, c1, r2, c2, sum, cnt }
+
+  const stageEl = document.getElementById('stage');
+  const trayEl = document.getElementById('tray');
+  const boardEl = document.getElementById('board');
+  const fxLayer = document.getElementById('fxLayer');
+  const selBox = document.getElementById('selBox');
+  const selBadge = document.getElementById('selBadge');
+  const hintBox = document.getElementById('hintBox');
+  const scoreVal = document.getElementById('scoreVal');
+  const leftVal = document.getElementById('leftVal');
+  const timeVal = document.getElementById('timeVal');
+  const timeBar = document.getElementById('timeBar');
+  const bestBadge = document.getElementById('bestBadge');
+  const streakBadge = document.getElementById('streakBadge');
+  const statusLine = document.getElementById('statusLine');
+  const comboRow = document.getElementById('comboRow');
+  const comboBadge = document.getElementById('comboBadge');
+  const comboBar = document.getElementById('comboBar');
+  const resultOverlay = document.getElementById('resultOverlay');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultSub = document.getElementById('resultSub');
+  const resScore = document.getElementById('resScore');
+  const resSecondLabel = document.getElementById('resSecondLabel');
+  const resSecondVal = document.getElementById('resSecondVal');
+  const newBestBadge = document.getElementById('newBestBadge');
+  const officialPill = document.getElementById('officialPill');
+  const challengeOutcome = document.getElementById('challengeOutcome');
+  const rankTierBadge = document.getElementById('rankTierBadge');
+  const rankHintNote = document.getElementById('rankHintNote');
+  const rankGapLine = document.getElementById('rankGapLine');
+  const nearMissWrap = document.getElementById('nearMissWrap');
+  const nearMissText = document.getElementById('nearMissText');
+  const nearMissPct = document.getElementById('nearMissPct');
+  const nearMissFill = document.getElementById('nearMissFill');
+  const colorBtn = document.getElementById('colorBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const hintBtn = document.getElementById('hintBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const playAgainBtn = document.getElementById('playAgainBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const challengeBtn = document.getElementById('challengeBtn');
+  const bonusTimeBtn = document.getElementById('bonusTimeBtn');
+  const nickBtn = document.getElementById('nickBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const nickModal = document.getElementById('nickModal');
+  const nickInput = document.getElementById('nickInput');
+  const nickCount = document.getElementById('nickCount');
+  const nickCancelBtn = document.getElementById('nickCancelBtn');
+  const nickSaveBtn = document.getElementById('nickSaveBtn');
+  const challengeBanner = document.getElementById('challengeBanner');
+  const challengeText = document.getElementById('challengeText');
+  const challengeClearBtn = document.getElementById('challengeClearBtn');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbNote = document.getElementById('lbNote');
+  const lbList = document.getElementById('lbList');
+  const lbTabGlobal = document.getElementById('lbTabGlobal');
+  const lbTabLocal = document.getElementById('lbTabLocal');
+  const rulesListEl = document.getElementById('rulesList');
+  const tipsListEl = document.getElementById('tipsList');
+  const faqListEl = document.getElementById('faqList');
+
+  const COMBO_WINDOW = 3.5;
+  let comboCount = 0, comboLeft = 0, lastTickBeat = -1, popFlip = false;
+
+  const hudCache = {
+    score: -1, left: -1, timeInt: -1, timeDanger: false, timeCrit: false,
+    barCls: '', barScale: '', trayRing: '',
+    comboShow: false, comboText: '', comboHot: false, comboFever: false,
+    comboDanger: false, comboScale: ''
+  };
+
+  function t(key) { return I18N[lang][key]; }
+  function haptic(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+  // Auto-suspending Web Audio synth
+  let audioCtx = null, audioIdleTimer = null;
+  const PENTATONIC = [392, 440, 493.88, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66];
+  function suspendAudioNow() {
+    if (audioIdleTimer) { clearTimeout(audioIdleTimer); audioIdleTimer = null; }
+    if (audioCtx && audioCtx.state === 'running') { try { audioCtx.suspend(); } catch (e) {} }
+  }
+  function scheduleAudioSuspend() {
+    if (audioIdleTimer) clearTimeout(audioIdleTimer);
+    audioIdleTimer = setTimeout(suspendAudioNow, 4000);
+  }
+  function ensureAudio() {
+    if (!soundOn) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return null; } }
+    if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+    scheduleAudioSuspend();
+    return audioCtx;
+  }
+  function playTick(fast) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fast ? 960 : 720, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(fast ? 0.045 : 0.025, now + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.055);
+    } catch (e) {}
+  }
+  function playMatch(count, combo) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const idx = Math.min(PENTATONIC.length - 1, Math.max(0, (combo || 1) - 1));
+      const baseF = PENTATONIC[idx] * (count >= 4 ? 1.122 : count === 3 ? 1.059 : 1);
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(baseF, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(count >= 4 ? 0.14 : 0.10, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.20);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.22);
+
+      if (count >= 3 || combo >= 3) {
+        const osc2 = ctx.createOscillator(), g2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(baseF * 1.5, now + 0.045);
+        g2.gain.setValueAtTime(0.001, now + 0.045);
+        g2.gain.linearRampToValueAtTime(0.08, now + 0.06);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc2.connect(g2); g2.connect(ctx.destination);
+        osc2.start(now + 0.045); osc2.stop(now + 0.26);
+      }
+      if (count >= 4 || combo >= 5) {
+        const osc3 = ctx.createOscillator(), g3 = ctx.createGain();
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(baseF * 2, now + 0.085);
+        g3.gain.setValueAtTime(0.001, now + 0.085);
+        g3.gain.linearRampToValueAtTime(0.065, now + 0.10);
+        g3.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        osc3.connect(g3); g3.connect(ctx.destination);
+        osc3.start(now + 0.085); osc3.stop(now + 0.29);
+      }
+    } catch (e) {}
+  }
+
+  // Fast 2D prefix-sum solver for Sum-10 rectangles
+  function buildPrefix(b, rLen, cLen) {
+    const stride = cLen + 1;
+    const pSum = new Int32Array((rLen + 1) * stride);
+    const pCnt = new Int32Array((rLen + 1) * stride);
+    for (let r = 0; r < rLen; r++) {
+      const row = b[r];
+      const curRow = (r + 1) * stride;
+      const prevRow = r * stride;
+      let rs = 0, rc = 0;
+      for (let c = 0; c < cLen; c++) {
+        const v = row[c];
+        if (v > 0) { rs += v; rc += 1; }
+        pSum[curRow + c + 1] = pSum[prevRow + c + 1] + rs;
+        pCnt[curRow + c + 1] = pCnt[prevRow + c + 1] + rc;
+      }
+    }
+    return { pSum, pCnt, stride };
+  }
+
+  function findBestMove(b, rLen, cLen, stopAtFirst) {
+    const { pSum, pCnt, stride } = buildPrefix(b, rLen, cLen);
+    let best = null;
+    for (let r1 = 0; r1 < rLen; r1++) {
+      const off1 = r1 * stride;
+      for (let r2 = r1; r2 < rLen; r2++) {
+        const off2 = (r2 + 1) * stride;
+        for (let c1 = 0; c1 < cLen; c1++) {
+          for (let c2 = c1; c2 < cLen; c2++) {
+            const s = pSum[off2 + c2 + 1] - pSum[off1 + c2 + 1] - pSum[off2 + c1] + pSum[off1 + c1];
+            if (s > 10) break; // Adding more columns only increases sum
+            if (s === 10) {
+              const cnt = pCnt[off2 + c2 + 1] - pCnt[off1 + c2 + 1] - pCnt[off2 + c1] + pCnt[off1 + c1];
+              if (cnt >= 2) {
+                if (stopAtFirst) return { r1, c1, r2, c2, cnt };
+                // Prefer tight bounding box with highest tile count
+                const area = (r2 - r1 + 1) * (c2 - c1 + 1);
+                if (!best || cnt > best.cnt || (cnt === best.cnt && area < best.area)) {
+                  best = { r1, c1, r2, c2, cnt, area };
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  function countValidMoves(b, rLen, cLen, limit) {
+    const { pSum, pCnt, stride } = buildPrefix(b, rLen, cLen);
+    let found = 0;
+    for (let r1 = 0; r1 < rLen; r1++) {
+      const off1 = r1 * stride;
+      for (let r2 = r1; r2 < rLen; r2++) {
+        const off2 = (r2 + 1) * stride;
+        for (let c1 = 0; c1 < cLen; c1++) {
+          for (let c2 = c1; c2 < cLen; c2++) {
+            const s = pSum[off2 + c2 + 1] - pSum[off1 + c2 + 1] - pSum[off2 + c1] + pSum[off1 + c1];
+            if (s > 10) break;
+            if (s === 10) {
+              const cnt = pCnt[off2 + c2 + 1] - pCnt[off1 + c2 + 1] - pCnt[off2 + c1] + pCnt[off1 + c1];
+              if (cnt >= 2) {
+                found++;
+                if (limit && found >= limit) return found;
+              }
+            }
+          }
+        }
+      }
+    }
+    return found;
+  }
+
+  function generateBoard(rLen, cLen, isDaily) {
+    const rng = isDaily ? mulberry32(dateSeed('sumten:' + todayStr(0))) : Math.random;
+    const total = rLen * cLen;
+    // Gently balanced weights for 1..9 so average ~4.8 (keeps Make-10 lively & fair)
+    const weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 5, 6, 7, 8, 2, 3, 4, 5, 6];
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const arr = new Array(total);
+      let sum = 0;
+      for (let i = 0; i < total; i++) {
+        const v = weights[Math.floor(rng() * weights.length)];
+        arr[i] = v;
+        sum += v;
+      }
+      // Adjust 1-2 tiles so total sum is divisible by 10 (enables 100% clear)
+      let rem = sum % 10;
+      if (rem !== 0) {
+        const idx = Math.floor(rng() * total);
+        if (arr[idx] > rem) {
+          arr[idx] -= rem;
+        } else if (arr[idx] + (10 - rem) <= 9) {
+          arr[idx] += (10 - rem);
+        } else {
+          // Spread adjustment across two tiles
+          const idx2 = (idx + 1) % total;
+          const add = 10 - rem;
+          const room1 = 9 - arr[idx];
+          const take1 = Math.min(room1, add);
+          arr[idx] += take1;
+          const leftAdd = add - take1;
+          if (arr[idx2] + leftAdd <= 9) arr[idx2] += leftAdd;
+          else arr[idx2] = Math.max(1, arr[idx2] - (10 - leftAdd));
+        }
+      }
+      const b = [];
+      for (let r = 0; r < rLen; r++) b.push(arr.slice(r * cLen, (r + 1) * cLen));
+      if (countValidMoves(b, rLen, cLen, 14) >= 14) return b;
+    }
+    const fb = [];
+    for (let r = 0; r < rLen; r++) {
+      const row = [];
+      for (let c = 0; c < cLen; c++) row.push(1 + Math.floor(rng() * 9));
+      fb.push(row);
+    }
+    return fb;
+  }
+
+  function resolveDims(cfg) {
+    if (cfg.mobileRotate && window.innerWidth < 768) {
+      return { cols: cfg.rows, rows: cfg.cols };
+    }
+    return { cols: cfg.cols, rows: cfg.rows };
+  }
+
+  function computeLayout(force) {
+    const isDesktop = window.innerWidth >= 768;
+    const availW = Math.max(220, stageEl.clientWidth - 14);
+    const maxH = isDesktop
+      ? Math.min(480, Math.max(280, window.innerHeight * 0.56))
+      : Math.min(580, Math.max(300, window.innerHeight * 0.64));
+    const maxCell = isDesktop ? (cols > 12 ? 34 : 40) : (rows > 12 ? 36 : 42);
+    const nextSize = Math.max(20, Math.min(
+      Math.floor((availW - gap * (cols - 1)) / cols),
+      Math.floor((maxH - gap * (rows - 1)) / rows),
+      maxCell
+    ));
+    const key = `${cols}x${rows}:${nextSize}`;
+    if (!force && key === lastLayoutKey) return;
+    lastLayoutKey = key;
+    cellSize = nextSize;
+    boardEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+    boardEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+    boardEl.style.gap = `${gap}px`;
+    boardEl.style.fontSize = `${Math.max(12, Math.round(cellSize * 0.52))}px`;
+    if (activeHint) positionOverlayBox(hintBox, activeHint.r1, activeHint.c1, activeHint.r2, activeHint.c2);
+  }
+
+  function positionOverlayBox(el, r1, c1, r2, c2) {
+    const x = c1 * (cellSize + gap);
+    const y = r1 * (cellSize + gap);
+    const w = (c2 - c1 + 1) * cellSize + (c2 - c1) * gap;
+    const h = (r2 - r1 + 1) * cellSize + (r2 - r1) * gap;
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
+  }
+
+  function renderBoard() {
+    boardEl.textContent = '';
+    tileEls = [];
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < rows; r++) {
+      const rowTiles = [];
+      for (let c = 0; c < cols; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        const val = grid[r][c];
+        if (val > 0) {
+          const tile = document.createElement('div');
+          tile.className = 'tile';
+          tile.dataset.v = val;
+          tile.textContent = val;
+          cell.appendChild(tile);
+          rowTiles.push(tile);
+        } else {
+          rowTiles.push(null);
+        }
+        frag.appendChild(cell);
+      }
+      tileEls.push(rowTiles);
+    }
+    boardEl.appendChild(frag);
+    computeLayout(true);
+  }
+
+  function clearHint() {
+    activeHint = null;
+    hintBox.classList.remove('show');
+  }
+
+  function hideSelection() {
+    dragging = false;
+    activePointerId = null;
+    selBounds = null;
+    selBox.classList.remove('show', 'ten', 'over');
+  }
+
+  function cellFromPoint(clientX, clientY) {
+    if (!boardRect) return { r: 0, c: 0 };
+    const step = cellSize + gap;
+    const c = Math.max(0, Math.min(cols - 1, Math.floor((clientX - boardRect.left) / step)));
+    const r = Math.max(0, Math.min(rows - 1, Math.floor((clientY - boardRect.top) / step)));
+    return { r, c };
+  }
+
+  function updateSelection(endR, endC) {
+    const r1 = Math.min(dragStartR, endR);
+    const r2 = Math.max(dragStartR, endR);
+    const c1 = Math.min(dragStartC, endC);
+    const c2 = Math.max(dragStartC, endC);
+    if (selBounds && selBounds.r1 === r1 && selBounds.r2 === r2 && selBounds.c1 === c1 && selBounds.c2 === c2) {
+      return;
+    }
+    let sum = 0, cnt = 0;
+    for (let r = r1; r <= r2; r++) {
+      const row = grid[r];
+      for (let c = c1; c <= c2; c++) {
+        const v = row[c];
+        if (v > 0) { sum += v; cnt++; }
+      }
+    }
+    selBounds = { r1, c1, r2, c2, sum, cnt };
+    positionOverlayBox(selBox, r1, c1, r2, c2);
+    const isTen = sum === 10 && cnt >= 2;
+    const isOver = sum > 10;
+    selBox.classList.add('show');
+    selBox.classList.toggle('ten', isTen);
+    selBox.classList.toggle('over', isOver);
+    selBadge.textContent = isTen ? '10 ✓' : String(sum);
+  }
+
+  function spawnShards(r, c, colorHex, count) {
+    if (prefersReducedMotion()) return;
+    const ox = c * (cellSize + gap) + cellSize / 2;
+    const oy = r * (cellSize + gap) + cellSize / 2;
+    const frag = document.createDocumentFragment();
+    const els = [];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'shard';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = cellSize * (0.35 + Math.random() * 0.45);
+      const dx = (Math.cos(ang) * dist).toFixed(1);
+      const dy = (Math.sin(ang) * dist + cellSize * 0.14).toFixed(1);
+      const rot = ((Math.random() - 0.5) * 180).toFixed(0);
+      el.style.cssText = `background:${colorHex};left:${ox}px;top:${oy}px;--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg`;
+      frag.appendChild(el);
+      els.push(el);
+    }
+    fxLayer.appendChild(frag);
+    setTimeout(() => { for (let i = 0; i < els.length; i++) if (els[i].parentNode) els[i].parentNode.removeChild(els[i]); }, 300);
+  }
+
+  function spawnPopPx(x, y, text, cls) {
+    const el = document.createElement('div');
+    el.className = 'float-pop ' + (cls || '');
+    el.textContent = text;
+    el.style.left = `${x}px`; el.style.top = `${y}px`;
+    fxLayer.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 640);
+  }
+
+  function commitSelection() {
+    if (!selBounds) { hideSelection(); return; }
+    const { r1, c1, r2, c2, sum, cnt } = selBounds;
+    hideSelection();
+    if (ended || sum !== 10 || cnt < 2) return;
+
+    startTimer();
+    clearHint();
+
+    comboCount = comboLeft > 0 ? comboCount + 1 : 1;
+    comboLeft = COMBO_WINDOW;
+    const isFeverNow = comboCount >= 5;
+
+    playMatch(cnt, comboCount);
+    if (cnt >= 4) {
+      haptic([14, 14, 22]);
+      popFlip = !popFlip;
+      trayEl.classList.remove('popa', 'popb');
+      trayEl.classList.add(popFlip ? 'popa' : 'popb');
+    } else if (cnt === 3) {
+      haptic(12);
+    } else {
+      haptic(8);
+    }
+
+    const shardPerTile = cnt >= 4 ? 2 : 1;
+    for (let r = r1; r <= r2; r++) {
+      for (let c = c1; c <= c2; c++) {
+        const v = grid[r][c];
+        if (v > 0) {
+          grid[r][c] = 0;
+          spawnShards(r, c, DIGIT_COLORS[v] || '#10B981', shardPerTile);
+          const tile = tileEls[r][c];
+          if (tile) {
+            tileEls[r][c] = null;
+            tile.classList.add('clearing');
+            setTimeout(() => { if (tile.parentNode) tile.parentNode.removeChild(tile); }, 180);
+          }
+        }
+      }
+    }
+
+    score += cnt;
+    remainingTiles -= cnt;
+    updateHUD();
+
+    const cx = ((c1 + c2 + 1) / 2) * (cellSize + gap) - gap / 2;
+    const cy = ((r1 + r2 + 1) / 2) * (cellSize + gap) - gap / 2;
+    spawnPopPx(cx, cy, `+${cnt}`, cnt >= 4 ? 'big' : '');
+    if (isFeverNow) {
+      setTimeout(() => spawnPopPx(cx, Math.max(12, cy - 22), `🔥 x${comboCount}`, 'fever-pop'), 65);
+    } else if (comboCount >= 2) {
+      setTimeout(() => spawnPopPx(cx, Math.max(12, cy - 20), `x${comboCount}!`, 'combo'), 65);
+    }
+    if (remainingTiles > 0 && remainingTiles <= 6) {
+      setTimeout(() => spawnPopPx(cx, cy + 20, I18N[lang].leftPop(remainingTiles), 'clutch-pop'), 110);
+    }
+
+    statusLine.className = 'status-line gain';
+    statusLine.textContent = isFeverNow
+      ? `+${cnt} · 🔥 x${comboCount} FEVER`
+      : comboCount >= 2 ? `+${cnt} · x${comboCount} COMBO` : `+${cnt}`;
+
+    if (remainingTiles <= 0) {
+      finishGame('clear');
+    } else if (!findBestMove(grid, rows, cols, true)) {
+      finishGame('nomoves');
+    }
+  }
+
+  boardEl.addEventListener('pointerdown', (e) => {
+    if (ended || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault();
+    startTimer();
+    boardRect = boardEl.getBoundingClientRect();
+    const { r, c } = cellFromPoint(e.clientX, e.clientY);
+    dragging = true;
+    activePointerId = e.pointerId;
+    dragStartR = r;
+    dragStartC = c;
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
+    updateSelection(r, c);
+  });
+  boardEl.addEventListener('pointermove', (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    const { r, c } = cellFromPoint(e.clientX, e.clientY);
+    updateSelection(r, c);
+  });
+  boardEl.addEventListener('pointerup', (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    try { boardEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    commitSelection();
+  });
+  boardEl.addEventListener('pointercancel', (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    hideSelection();
+  });
+
+  // Dirty-checked HUD + 10Hz low-CPU timer
+  function updateHUD() {
+    if (hudCache.score !== score) { hudCache.score = score; scoreVal.textContent = score; }
+    if (hudCache.left !== remainingTiles) { hudCache.left = remainingTiles; leftVal.textContent = remainingTiles; }
+    const d = Math.max(0, Math.ceil(timeLeft));
+    if (hudCache.timeInt !== d) { hudCache.timeInt = d; timeVal.textContent = d; }
+    const danger = d <= 20;
+    if (hudCache.timeDanger !== danger) { hudCache.timeDanger = danger; timeVal.classList.toggle('danger', danger); }
+    const critPulse = started && !ended && timeLeft <= 7 && timeLeft > 0;
+    if (hudCache.timeCrit !== critPulse) { hudCache.timeCrit = critPulse; timeVal.classList.toggle('crit-pulse', critPulse); }
+
+    const barScale = Math.max(0, Math.min(1, timeLeft / GAME_TIME)).toFixed(3);
+    if (hudCache.barScale !== barScale) { hudCache.barScale = barScale; timeBar.style.transform = `scaleX(${barScale})`; }
+    const barCls = d <= 15 ? 'time-bar crit' : d <= 45 ? 'time-bar warn' : 'time-bar';
+    if (hudCache.barCls !== barCls) { hudCache.barCls = barCls; timeBar.className = barCls; }
+
+    const isUrgent = started && !ended && timeLeft <= 15 && timeLeft > 0;
+    const isFast = isUrgent && timeLeft <= 7;
+    const isFever = started && !ended && comboCount >= 5 && comboLeft > 0;
+    const isClutch = started && !ended && remainingTiles > 0 && remainingTiles <= 10;
+    const nextRing = isFast ? 'urgent-fast' : isUrgent ? 'urgent' : isFever ? 'fever' : isClutch ? 'clutch' : '';
+    if (hudCache.trayRing !== nextRing) {
+      if (hudCache.trayRing) trayEl.classList.remove(hudCache.trayRing);
+      if (nextRing) trayEl.classList.add(nextRing);
+      hudCache.trayRing = nextRing;
+    }
+
+    const showCombo = comboCount >= 2 && comboLeft > 0 && !ended;
+    if (hudCache.comboShow !== showCombo) {
+      hudCache.comboShow = showCombo;
+      comboRow.classList.toggle('show', showCombo);
+      if (!showCombo) {
+        if (hudCache.comboHot) { comboBadge.classList.remove('hot'); hudCache.comboHot = false; }
+        if (hudCache.comboFever) { comboBadge.classList.remove('fever'); hudCache.comboFever = false; }
+        if (hudCache.comboDanger) { comboBar.classList.remove('danger'); hudCache.comboDanger = false; }
+        if (hudCache.comboScale !== '0') { comboBar.style.transform = 'scaleX(0)'; hudCache.comboScale = '0'; }
+      }
+    }
+    if (showCombo) {
+      const cText = isFever ? `🔥 x${comboCount} FEVER` : `x${comboCount} COMBO`;
+      if (hudCache.comboText !== cText) { hudCache.comboText = cText; comboBadge.textContent = cText; }
+      const cHot = comboCount >= 4 && !isFever;
+      if (hudCache.comboHot !== cHot) { hudCache.comboHot = cHot; comboBadge.classList.toggle('hot', cHot); }
+      if (hudCache.comboFever !== isFever) { hudCache.comboFever = isFever; comboBadge.classList.toggle('fever', isFever); }
+      const frac = Math.max(0, Math.min(1, comboLeft / COMBO_WINDOW));
+      const cScale = frac.toFixed(3);
+      if (hudCache.comboScale !== cScale) { hudCache.comboScale = cScale; comboBar.style.transform = `scaleX(${cScale})`; }
+      const cDanger = frac <= 0.32;
+      if (hudCache.comboDanger !== cDanger) { hudCache.comboDanger = cDanger; comboBar.classList.toggle('danger', cDanger); }
+    }
+  }
+
+  function stopTimer() { if (timerId !== null) { clearInterval(timerId); timerId = null; } }
+  function tick() {
+    if (ended || !started) return;
+    const now = performance.now();
+    const dt = Math.max(0, (now - lastTick) / 1000);
+    lastTick = now;
+    elapsedSec += dt;
+    timeLeft = Math.max(0, timeLeft - dt);
+    if (comboLeft > 0) {
+      comboLeft = Math.max(0, comboLeft - dt);
+      if (comboLeft === 0) comboCount = 0;
+    }
+    if (timeLeft <= 15 && timeLeft > 0) {
+      const fast = timeLeft <= 7;
+      const beat = fast ? Math.floor(timeLeft * 2) : Math.floor(timeLeft);
+      if (beat !== lastTickBeat) { lastTickBeat = beat; playTick(fast); if (fast) haptic(10); }
+    }
+    updateHUD();
+    if (timeLeft <= 0) finishGame('timeout');
+  }
+  function startTimer() {
+    if (!started && !ended) {
+      started = true;
+      lastTick = performance.now();
+      if (!document.hidden) timerId = setInterval(tick, 100);
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopTimer();
+      suspendAudioNow();
+    } else if (started && !ended && timerId === null) {
+      tick();
+      if (!ended) timerId = setInterval(tick, 100);
+    }
+  });
+
+  // Leaderboard & History
+  function getHistoryKey(m) { return 'st_hist_' + m; }
+  function loadHistory(m) {
+    try { const arr = JSON.parse(readStore(getHistoryKey(m), '[]')); return Array.isArray(arr) ? arr : []; }
+    catch (e) { return []; }
+  }
+  function saveHistoryRecord(m, rec) {
+    const arr = loadHistory(m);
+    arr.push(rec);
+    arr.sort((a, b) => (b.score - a.score) || ((a.time || 999) - (b.time || 999)));
+    const trimmed = arr.slice(0, 5);
+    writeStore(getHistoryKey(m), JSON.stringify(trimmed));
+    return trimmed;
+  }
+
+  function renderLocalBoard() {
+    const arr = loadHistory(modeKey);
+    const cfg = MODES[modeKey];
+    const tot = cfg.cols * cfg.rows;
+    lbList.textContent = '';
+    if (!arr.length) {
+      const li = document.createElement('li');
+      li.className = 'lb-empty';
+      li.textContent = t('lbEmpty');
+      lbList.appendChild(li);
+      return;
+    }
+    arr.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.className = 'lb-row' + (idx === 0 ? ' me' : '');
+      const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+      const left = document.createElement('span');
+      left.textContent = `${medal} ${item.nick || 'Player'}`;
+      const right = document.createElement('span');
+      const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+      right.textContent = item.score === tot && item.time > 0
+        ? `${item.score}/${tot} · ${item.time.toFixed(1)}s${hintTxt}`
+        : `${item.score}/${tot}${hintTxt}`;
+      li.appendChild(left); li.appendChild(right);
+      lbList.appendChild(li);
+    });
+  }
+
+  function renderGlobalBoard(data) {
+    const cfg = MODES[modeKey];
+    const tot = cfg.cols * cfg.rows;
+    lbTitle.textContent = cfg.isDaily ? t('lbGlobalDaily') : t('lbGlobalWeekly');
+    lbNote.textContent = I18N[lang].lbLiveNote(data.total || 0, data.periodKey || '');
+    lbList.textContent = '';
+    const entries = Array.isArray(data.entries) ? data.entries : [];
+    if (!entries.length) {
+      const li = document.createElement('li');
+      li.className = 'lb-empty';
+      li.textContent = t('lbEmptyGlobal');
+      lbList.appendChild(li);
+      return;
+    }
+    entries.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'lb-row' + (item.isMe ? ' me' : '');
+      const medal = item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : `#${item.rank}`;
+      const left = document.createElement('span');
+      left.textContent = `${medal} ${item.nick || 'Player'}${item.isMe ? ' (YOU)' : ''}`;
+      const right = document.createElement('span');
+      const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+      right.textContent = item.cleared && item.time > 0
+        ? `${item.score}/${tot} · ${Number(item.time).toFixed(1)}s${hintTxt}`
+        : `${item.score}/${tot}${hintTxt}`;
+      li.appendChild(left); li.appendChild(right);
+      lbList.appendChild(li);
+    });
+    if (data.myRank && data.myRank > 10 && Array.isArray(data.rivals)) {
+      const sep = document.createElement('li');
+      sep.className = 'lb-empty'; sep.style.padding = '2px 0'; sep.textContent = '···';
+      lbList.appendChild(sep);
+      data.rivals.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'lb-row' + (item.isMe ? ' me' : '');
+        const left = document.createElement('span');
+        left.textContent = `#${item.rank} ${item.nick || 'Player'}${item.isMe ? ' (YOU)' : ''}`;
+        const right = document.createElement('span');
+        const hintTxt = item.hints > 0 ? ` · H${item.hints}` : '';
+        right.textContent = item.cleared && item.time > 0
+          ? `${item.score}/${tot} · ${Number(item.time).toFixed(1)}s${hintTxt}`
+          : `${item.score}/${tot}${hintTxt}`;
+        li.appendChild(left); li.appendChild(right);
+        lbList.appendChild(li);
+      });
+    }
+  }
+
+  async function loadGlobalBoard() {
+    lbList.innerHTML = `<li class="lb-empty">${t('lbLoading')}</li>`;
+    const period = MODES[modeKey].isDaily ? 'daily' : 'weekly';
+    try {
+      const res = await fetch(`/api/leaderboard?mode=${encodeURIComponent(modeKey)}&period=${period}&me=${encodeURIComponent(clientId)}`);
+      if (!res.ok) throw new Error('api_fail');
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error('bad_payload');
+      if (lbView === 'global') renderGlobalBoard(data);
+    } catch (e) {
+      if (lbView === 'global') { lbNote.textContent = t('lbOffline'); renderLocalBoard(); }
+    }
+  }
+
+  async function submitGlobalScore(cleared) {
+    try {
+      const res = await fetch('/api/leaderboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: modeKey, score, timeSec: Number(lastClearSec.toFixed(1)),
+          hints: hintsUsed, cleared, nick: nickname, clientId
+        })
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok) return;
+      if (lbView === 'global') renderGlobalBoard(data);
+      if (ended && data.myRank) {
+        const tierInfo = computeTier(score, totalTiles, lastClearSec, cleared);
+        rankTierBadge.textContent = `${tierInfo.tier} · #${data.myRank}/${data.total} (Top ${data.myPercentile}%)`;
+        const above = Array.isArray(data.rivals) ? data.rivals.find(r => r.rank === data.myRank - 1) : null;
+        if (above) {
+          const gap = above.score > score
+            ? I18N[lang].tilesDelta(above.score - score)
+            : I18N[lang].fasterSec(Math.max(0.1, lastClearSec - (above.time || 0)).toFixed(1));
+          rankGapLine.textContent = I18N[lang].gapNextRival(above.rank, gap);
+        } else if (data.myRank === 1) {
+          rankGapLine.textContent = I18N[lang].globalRankLine(1, data.total, data.myPercentile);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function refreshBoardView() {
+    lbTabGlobal.classList.toggle('active', lbView === 'global');
+    lbTabLocal.classList.toggle('active', lbView === 'local');
+    if (lbView === 'local') {
+      lbTitle.textContent = t('lbTitle');
+      lbNote.textContent = t('lbNote');
+      renderLocalBoard();
+    } else {
+      lbTitle.textContent = MODES[modeKey].isDaily ? t('lbGlobalDaily') : t('lbGlobalWeekly');
+      loadGlobalBoard();
+    }
+  }
+
+  function computeTier(sc, tot, effSec, cleared) {
+    if (cleared && effSec <= 65) return { tier: '👑 S', gap: t('gapTopTier') };
+    if (cleared || sc >= Math.ceil(tot * 0.85)) {
+      return cleared
+        ? { tier: '🥇 A', gap: I18N[lang].gapNextTier('S', `-${(effSec - 65).toFixed(1)}s`) }
+        : { tier: '🥇 A', gap: I18N[lang].gapNextTier('S', I18N[lang].tilesDelta(tot - sc)) };
+    }
+    if (sc >= Math.ceil(tot * 0.65)) return { tier: '🥈 B', gap: I18N[lang].gapNextTier('A', I18N[lang].tilesDelta(Math.ceil(tot * 0.85) - sc)) };
+    if (sc >= Math.ceil(tot * 0.45)) return { tier: '🥉 C', gap: I18N[lang].gapNextTier('B', I18N[lang].tilesDelta(Math.ceil(tot * 0.65) - sc)) };
+    const need = Math.max(1, Math.ceil(tot * 0.45) - sc);
+    return { tier: '🎯 D', gap: I18N[lang].gapNextTier('C', I18N[lang].tilesDelta(need)) };
+  }
+
+  function buildChallengeUrl() {
+    const u = new URL(location.href);
+    u.search = '';
+    u.searchParams.set('mode', modeKey);
+    u.searchParams.set('target', String(score));
+    if (lastReason === 'clear') u.searchParams.set('time', lastClearSec.toFixed(1));
+    u.searchParams.set('by', nickname);
+    return u.toString();
+  }
+
+  function renderChallengeBanner() {
+    if (!activeChallenge) { challengeBanner.classList.remove('show', 'won'); return; }
+    const cfg = MODES[activeChallenge.mode];
+    challengeText.textContent = I18N[lang].challengeBannerText(
+      activeChallenge.by, activeChallenge.target, cfg.cols * cfg.rows, activeChallenge.time
+    );
+    challengeBanner.classList.add('show');
+  }
+
+  function updateBadges() {
+    const cfg = MODES[modeKey];
+    const best = parseInt(readStore(cfg.bestKey, '0'), 10) || 0;
+    const bt = parseFloat(readStore(cfg.timeKey, '0')) || 0;
+    const streak = parseInt(readStore('st_streak', '0'), 10) || 0;
+    bestBadge.textContent = (best === cfg.cols * cfg.rows && bt > 0)
+      ? `${t('clear')} ${bt.toFixed(1)}s`
+      : `${t('best')} ${best}`;
+    streakBadge.textContent = `${t('streak')} ${streak}`;
+  }
+
+  function updateStreakOnDaily() {
+    const today = todayStr(0);
+    const last = readStore('st_last_daily', '');
+    if (last === today) return;
+    const yest = todayStr(-1);
+    const streak = last === yest ? (parseInt(readStore('st_streak', '0'), 10) || 0) + 1 : 1;
+    writeStore('st_last_daily', today);
+    writeStore('st_streak', streak);
+  }
+
+  function triggerAdBreak(type, onComplete) {
+    if (typeof window.adBreak === 'function' && window.adsbygoogle && window.adsbygoogle.loaded) {
+      try {
+        window.adBreak({
+          type: type,
+          name: type === 'reward' ? 'sumten_bonus_15s' : 'sumten_restart',
+          beforeReward: (showAdFn) => { showAdFn(); },
+          adViewed: () => { if (onComplete) onComplete(true); },
+          adDismissed: () => { if (onComplete) onComplete(false); },
+          adBreakDone: () => { if (onComplete && type !== 'reward') onComplete(true); }
+        });
+        return;
+      } catch (e) {}
+    }
+    if (onComplete) onComplete(true);
+  }
+
+  function finishGame(reason) {
+    if (ended) return;
+    ended = true; lastReason = reason; stopTimer(); clearHint(); hideSelection(); suspendAudioNow();
+    const cfg = MODES[modeKey];
+    const prevBest = parseInt(readStore(cfg.bestKey, '0'), 10) || 0;
+    const prevTime = parseFloat(readStore(cfg.timeKey, '0')) || 0;
+    lastClearSec = Math.max(0.1, elapsedSec) + (hintsUsed * 5);
+
+    let isOfficialDaily = false;
+    if (cfg.isDaily) {
+      updateStreakOnDaily();
+      const offKey = 'st_daily_off_' + todayStr(0);
+      if (!readStore(offKey, '')) {
+        isOfficialDaily = true;
+        writeStore(offKey, JSON.stringify({ score, time: lastClearSec, hints: hintsUsed, nick: nickname }));
+      }
+    }
+    officialPill.classList.toggle('show', cfg.isDaily);
+    officialPill.textContent = isOfficialDaily ? t('officialFirst') : t('practiceRun');
+
+    let isNew = false;
+    if (reason === 'clear') {
+      resultTitle.textContent = t('allClear');
+      resultSub.textContent = I18N[lang].clearedAll(totalTiles);
+      resSecondLabel.textContent = t('clearTime');
+      resSecondVal.textContent = `${lastClearSec.toFixed(1)}s`;
+      if (score > prevBest || (score === prevBest && (!prevTime || lastClearSec < prevTime))) {
+        isNew = true; writeStore(cfg.bestKey, score); writeStore(cfg.timeKey, lastClearSec.toFixed(1));
+      }
+    } else {
+      resultTitle.textContent = reason === 'nomoves' ? t('noMoves') : t('timeUp');
+      resultSub.textContent = I18N[lang].leftMsg(remainingTiles);
+      resSecondLabel.textContent = t('left');
+      resSecondVal.textContent = remainingTiles;
+      if (score > prevBest) { isNew = true; writeStore(cfg.bestKey, score); }
+    }
+
+    const tierInfo = computeTier(score, totalTiles, lastClearSec, reason === 'clear');
+    rankTierBadge.textContent = tierInfo.tier;
+    rankHintNote.textContent = I18N[lang].hintsUsed(hintsUsed);
+    rankGapLine.textContent = tierInfo.gap;
+
+    challengeOutcome.className = 'challenge-outcome';
+    if (activeChallenge && activeChallenge.mode === modeKey) {
+      const won = score > activeChallenge.target ||
+        (score === activeChallenge.target && reason === 'clear' && (!activeChallenge.time || lastClearSec < activeChallenge.time));
+      const diffTxt = score !== activeChallenge.target
+        ? I18N[lang].tilesDelta(score - activeChallenge.target)
+        : `${(lastClearSec - activeChallenge.time).toFixed(1)}s`;
+      challengeOutcome.textContent = won ? I18N[lang].challengeWin(diffTxt) : I18N[lang].challengeLose(diffTxt);
+      challengeOutcome.classList.add('show', won ? 'win' : 'lose');
+      challengeBanner.classList.toggle('won', won);
+    }
+
+    saveHistoryRecord(modeKey, { nick: nickname, score, time: reason === 'clear' ? lastClearSec : 0, hints: hintsUsed, date: todayStr(0) });
+    if (lbView === 'local') renderLocalBoard();
+    submitGlobalScore(reason === 'clear');
+
+    const pct = totalTiles > 0 ? Math.round((score / totalTiles) * 100) : 0;
+    nearMissWrap.className = 'near-miss-wrap show' + (reason === 'clear' ? ' cleared' : '');
+    nearMissPct.textContent = `${pct}%`;
+    if (reason === 'clear') nearMissText.textContent = t('perfectClear');
+    else if (remainingTiles <= 12) nearMissText.textContent = I18N[lang].nearMissFew(remainingTiles);
+    else nearMissText.textContent = I18N[lang].nearMissProgress(score, totalTiles);
+    nearMissFill.style.transform = 'scaleX(0)';
+    requestAnimationFrame(() => { nearMissFill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`; });
+
+    resScore.textContent = score;
+    newBestBadge.classList.toggle('show', isNew);
+    updateHUD();
+    updateBadges();
+    resultOverlay.classList.add('show');
+  }
+
+  function newGame() {
+    stopTimer(); clearHint(); hideSelection();
+    const cfg = MODES[modeKey];
+    const dims = resolveDims(cfg);
+    cols = dims.cols; rows = dims.rows; totalTiles = cols * rows;
+    grid = generateBoard(rows, cols, cfg.isDaily);
+    score = 0; remainingTiles = totalTiles; timeLeft = GAME_TIME;
+    elapsedSec = 0; started = false; ended = false; bonusUsed = false; hintsUsed = 0;
+    comboCount = 0; comboLeft = 0; lastTickBeat = -1;
+    trayEl.classList.remove('popa', 'popb', 'urgent', 'urgent-fast', 'fever', 'clutch');
+    hudCache.trayRing = '';
+    nearMissWrap.classList.remove('show', 'cleared');
+    bonusTimeBtn.disabled = false; bonusTimeBtn.style.opacity = '1';
+    resultOverlay.classList.remove('show');
+    challengeBanner.classList.remove('won');
+    renderBoard(); updateHUD(); updateBadges(); refreshBoardView();
+    statusLine.className = 'status-line';
+    statusLine.textContent = t('promptStart');
+  }
+
+  function renderGuideContent() {
+    const dict = I18N[lang];
+    document.getElementById('guideTitle').textContent = dict.guideTitle;
+    document.getElementById('guideIntro').textContent = dict.guideIntro;
+    document.getElementById('rulesHeading').textContent = dict.rulesHeading;
+    document.getElementById('tipsHeading').textContent = dict.tipsHeading;
+    document.getElementById('faqHeading').textContent = dict.faqHeading;
+
+    rulesListEl.textContent = '';
+    dict.rules.forEach(([lead, body]) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = lead + ' ';
+      li.appendChild(strong); li.appendChild(document.createTextNode(body));
+      rulesListEl.appendChild(li);
+    });
+    tipsListEl.textContent = '';
+    dict.tips.forEach(([lead, body]) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = lead + ' ';
+      li.appendChild(strong); li.appendChild(document.createTextNode(body));
+      tipsListEl.appendChild(li);
+    });
+    faqListEl.textContent = '';
+    dict.faqs.forEach(([q, a]) => {
+      const item = document.createElement('div');
+      item.className = 'faq-item';
+      const pq = document.createElement('p'); pq.className = 'faq-q'; pq.textContent = q;
+      const pa = document.createElement('p'); pa.className = 'faq-a'; pa.textContent = a;
+      item.appendChild(pq); item.appendChild(pa);
+      faqListEl.appendChild(item);
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
+    });
+    renderGuideContent();
+    lbTabGlobal.textContent = t('lbTabGlobal');
+    lbTabLocal.textContent = t('lbTabLocal');
+    nickBtn.textContent = nickname;
+    renderChallengeBanner();
+    refreshBoardView();
+    if (!started && !ended) statusLine.textContent = t('promptStart');
+    updateBadges();
+  }
+
+  // Event listeners
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      lang = b.dataset.lang;
+      writeStore('fp_lang', lang);
+      writeStore('tc_lang', lang);
+      applyLang();
+    });
+  });
+
+  function isDarkActive() {
+    const tTheme = document.documentElement.dataset.theme;
+    if (tTheme === 'dark') return true;
+    if (tTheme === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeIcon() {
+    const dark = isDarkActive();
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = isDarkActive() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    writeStore('fp_theme', next);
+    syncThemeIcon();
+  });
+  syncThemeIcon();
+
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      if (b.dataset.mode === modeKey) return;
+      modeKey = b.dataset.mode;
+      document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === modeKey));
+      newGame();
+    });
+  });
+
+  restartBtn.addEventListener('click', newGame);
+  playAgainBtn.addEventListener('click', () => { triggerAdBreak('next', () => newGame()); });
+
+  hintBtn.addEventListener('click', () => {
+    if (ended) return;
+    startTimer();
+    if (activeHint) {
+      statusLine.className = 'status-line';
+      statusLine.textContent = I18N[lang].hintAlready(activeHint.cnt);
+      return;
+    }
+    const best = findBestMove(grid, rows, cols, false);
+    if (!best) { finishGame('nomoves'); return; }
+    hintsUsed += 1;
+    activeHint = best;
+    positionOverlayBox(hintBox, best.r1, best.c1, best.r2, best.c2);
+    hintBox.classList.add('show');
+    statusLine.className = 'status-line';
+    statusLine.textContent = I18N[lang].hintMsg(best.cnt);
+  });
+
+  colorBtn.addEventListener('click', () => {
+    colorNums = !colorNums;
+    writeStore('st_colors', colorNums ? '1' : '0');
+    document.body.classList.toggle('color-nums', colorNums);
+    colorBtn.classList.toggle('active', colorNums);
+    colorBtn.setAttribute('aria-pressed', String(colorNums));
+  });
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    writeStore('tc_sound', soundOn ? '1' : '0');
+    soundBtn.classList.toggle('active', soundOn);
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    if (!soundOn) suspendAudioNow();
+  });
+
+  bonusTimeBtn.addEventListener('click', () => {
+    if (ended || bonusUsed) return;
+    triggerAdBreak('reward', (ok) => {
+      if (!ok) return;
+      bonusUsed = true;
+      timeLeft = Math.min(GAME_TIME, timeLeft + 15);
+      updateHUD();
+      bonusTimeBtn.disabled = true;
+      bonusTimeBtn.style.opacity = '0.45';
+      statusLine.className = 'status-line gain';
+      statusLine.textContent = t('bonusAdded');
+    });
+  });
+
+  lbTabGlobal.addEventListener('click', () => { lbView = 'global'; refreshBoardView(); });
+  lbTabLocal.addEventListener('click', () => { lbView = 'local'; refreshBoardView(); });
+
+  function updateNickCount() { nickCount.textContent = `${nickInput.value.length}/12`; }
+  function openNickModal() {
+    nickInput.value = nickname;
+    updateNickCount();
+    nickModal.classList.add('show');
+    requestAnimationFrame(() => { nickInput.focus(); nickInput.select(); });
+  }
+  function closeNickModal() { nickModal.classList.remove('show'); nickBtn.focus(); }
+  function saveNickname() {
+    const cleaned = nickInput.value.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, 12);
+    if (cleaned) { nickname = cleaned; writeStore('tc_nick', nickname); nickBtn.textContent = nickname; }
+    closeNickModal();
+  }
+  nickBtn.addEventListener('click', openNickModal);
+  nickInput.addEventListener('input', updateNickCount);
+  nickInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveNickname(); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeNickModal(); }
+  });
+  nickCancelBtn.addEventListener('click', closeNickModal);
+  nickSaveBtn.addEventListener('click', saveNickname);
+  nickModal.addEventListener('click', (e) => { if (e.target === nickModal) closeNickModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nickModal.classList.contains('show')) closeNickModal(); });
+
+  challengeClearBtn.addEventListener('click', () => { activeChallenge = null; renderChallengeBanner(); });
+
+  challengeBtn.addEventListener('click', async () => {
+    const url = buildChallengeUrl();
+    const text = lastReason === 'clear'
+      ? `SumTen Challenge (${nickname}): ${score}/${totalTiles} in ${lastClearSec.toFixed(1)}s! Can you beat me?\n${url}`
+      : `SumTen Challenge (${nickname}): ${score}/${totalTiles}! Can you beat me?\n${url}`;
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+      if (navigator.clipboard) { await navigator.clipboard.writeText(text); }
+    } catch (e) {}
+    statusLine.className = 'status-line gain';
+    statusLine.textContent = t('challengeCopied');
+  });
+
+  shareBtn.addEventListener('click', async () => {
+    const label = MODES[modeKey].isDaily ? `Daily ${todayStr(0)}` : modeKey.replace('sumten_', '').toUpperCase();
+    const hTag = hintsUsed > 0 ? ` · ${hintsUsed}H` : ' · No-Hint';
+    const body = lastReason === 'clear'
+      ? `SumTen ${label}\n${score}/${totalTiles} cleared in ${lastClearSec.toFixed(1)}s${hTag}`
+      : `SumTen ${label}\nScore: ${score}/${totalTiles} (${remainingTiles} left)${hTag}`;
+    const text = `${body}\n${buildChallengeUrl()}`;
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+      if (navigator.clipboard) { await navigator.clipboard.writeText(text); }
+    } catch (e) {}
+    statusLine.className = 'status-line gain';
+    statusLine.textContent = t('copied');
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resizeTimer = null; computeLayout(false); }, 80);
+  }, { passive: true });
+
+  document.body.classList.toggle('color-nums', colorNums);
+  colorBtn.classList.toggle('active', colorNums);
+  colorBtn.setAttribute('aria-pressed', String(colorNums));
+  soundBtn.classList.toggle('active', soundOn);
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  applyLang();
+  newGame();
+})();
+</script>
+</body>
+</html>

@@ -509,7 +509,7 @@ a:focus-visible, button:focus-visible {
 
     <div class="section-head">
       <h2 data-i18n="gamesHeading">All Games</h2>
-      <span data-i18n="gamesCount">1 Live · More on the way</span>
+      <span data-i18n="gamesCount">2 Live · More on the way</span>
     </div>
 
     <section class="game-grid">
@@ -528,14 +528,20 @@ a:focus-visible, button:focus-visible {
         <span class="play-link" data-i18n="playNow">Play now →</span>
       </a>
 
-      <div class="game-card soon">
+      <a class="game-card live" href="/sumten/">
         <div class="card-top">
           <div class="game-icon">🔢</div>
-          <span class="status-pill status-soon" data-i18n="soonBadge">Soon</span>
+          <span class="status-pill status-live">Live</span>
         </div>
-        <h3 data-i18n="next1Title">Next Puzzle</h3>
-        <p data-i18n="next1Desc">A new fast-paced browser puzzle is in development. Bookmark this hub to play first when it launches.</p>
-      </div>
+        <h3>SumTen</h3>
+        <p data-i18n="stDesc">Drag a rectangle around numbers that add up to 10. Chain combos in 120s and compete on today's global board.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagDaily">Daily</span>
+          <span class="tag" data-i18n="tagRank">Live Ranking</span>
+          <span class="tag" data-i18n="tagNumbers">Numbers</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
 
       <div class="game-card soon">
         <div class="card-top">
@@ -566,7 +572,7 @@ a:focus-visible, button:focus-visible {
 <script>
 const I18N = {
   en: {
-    featuredBadge: "Featured Game · Live",
+    featuredBadge: "Featured Games · 2 Live",
     heroTitle: "Quick daily puzzles you can play right now.",
     heroDesc: "No installs, no accounts. Just crisp browser games built for short breaks, daily streaks, and live global rankings.",
     heroCta: "Play TileCross →",
@@ -574,22 +580,22 @@ const I18N = {
     meta2: "Mobile & Desktop",
     meta3: "Daily Global Board",
     gamesHeading: "All Games",
-    gamesCount: "1 Live · More on the way",
+    gamesCount: "2 Live · More on the way",
     tcDesc: "Tap an empty square to clear matching colors along the crosshairs. Beat the 120s clock and climb today's live Top 10.",
+    stDesc: "Drag a rectangle around numbers that add up to 10. Chain combos in 120s and compete on today's global board.",
     tagDaily: "Daily",
     tagRank: "Live Ranking",
     tagPuzzle: "Puzzle",
+    tagNumbers: "Numbers",
     playNow: "Play now →",
     soonBadge: "Soon",
-    next1Title: "Next Puzzle",
-    next1Desc: "A new fast-paced browser puzzle is in development. Bookmark this hub to play first when it launches.",
     next2Title: "Arcade Mini",
     next2Desc: "Bite-sized reaction and pattern games designed for 2-minute sessions on phones and desktops.",
     aboutTitle: "About FaithPip Play",
     aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. Every game opens instantly in your web browser, supports English, Korean, and Japanese, and tracks your daily streaks locally without requiring a login."
   },
   ko: {
-    featuredBadge: "대표 게임 · 서비스 중",
+    featuredBadge: "대표 게임 · 2개 오픈",
     heroTitle: "설치 없이 바로 즐기는\n데일리 브라우저 퍼즐",
     heroDesc: "회원가입도, 앱 설치도 필요 없어요. 짧은 휴식 시간에 딱 맞는 미니게임과 실시간 랭킹을 한곳에 모았어요.",
     heroCta: "TileCross 플레이 →",
@@ -597,22 +603,22 @@ const I18N = {
     meta2: "모바일 · PC 지원",
     meta3: "매일 새 보드 갱신",
     gamesHeading: "전체 게임",
-    gamesCount: "1개 오픈 · 계속 추가 예정",
+    gamesCount: "2개 오픈 · 계속 추가 예정",
     tcDesc: "빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 퍼즐. 120초 안에 오늘의 실시간 Top 10에 도전하세요.",
+    stDesc: "숫자 합이 10이 되도록 사각형으로 드래그해 지우는 숫자 퍼즐. 120초 안에 콤보를 이어 오늘의 글로벌 랭킹에 도전하세요.",
     tagDaily: "오늘의 도전",
     tagRank: "실시간 랭킹",
     tagPuzzle: "퍼즐",
+    tagNumbers: "숫자 퍼즐",
     playNow: "지금 플레이 →",
     soonBadge: "준비 중",
-    next1Title: "다음 퍼즐 게임",
-    next1Desc: "새로운 두뇌 회전 웹 퍼즐을 준비 중이에요. 즐겨찾기 해 두시면 오픈하자마자 바로 즐길 수 있어요.",
     next2Title: "아케이드 미니",
     next2Desc: "2분 안에 가볍게 승부 보는 순발력·패턴 미니게임 시리즈가 추가될 예정이에요.",
     aboutTitle: "FaithPip Play 소개",
     aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 모든 게임은 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다."
   },
   ja: {
-    featuredBadge: "注目ゲーム · 公開中",
+    featuredBadge: "注目ゲーム · 2本公開中",
     heroTitle: "今すぐ遊べる\nデイリーブラウザパズル",
     heroDesc: "インストールも登録も不要。スキマ時間に楽しめる軽快なミニゲームとリアルタイムランキングを集めました。",
     heroCta: "TileCrossを遊ぶ →",
@@ -620,15 +626,15 @@ const I18N = {
     meta2: "スマホ・PC対応",
     meta3: "毎日ボード更新",
     gamesHeading: "ゲーム一覧",
-    gamesCount: "1本公開中 · 続々追加予定",
+    gamesCount: "2本公開中 · 続々追加予定",
     tcDesc: "空きマスをタップして上下左右の同じ色タイルを消すパズル。120秒以内に今日のリアルタイムTop 10を目指そう。",
+    stDesc: "合計が10になるように数字を四角くドラッグして消すナンバーパズル。120秒以内にコンボを繋いでTop 10を目指そう。",
     tagDaily: "デイリー",
     tagRank: "ランキング",
     tagPuzzle: "パズル",
+    tagNumbers: "数字パズル",
     playNow: "今すぐ遊ぶ →",
     soonBadge: "準備中",
-    next1Title: "次回パズル",
-    next1Desc: "新しいブラウザパズルを準備中です。ブックマークしておくと公開後すぐに遊べます。",
     next2Title: "アーケードミニ",
     next2Desc: "スマホでもPCでも2分で楽しめる反射・パターン系ミニゲームを追加予定です。",
     aboutTitle: "FaithPip Playについて",

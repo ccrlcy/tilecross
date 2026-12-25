@@ -2,9 +2,12 @@
 // Uses KV_REST_API_URL / KV_REST_API_TOKEN (auto-injected by Vercel Upstash integration)
 
 const MODE_LIMITS = {
-  daily: { maxTiles: 80 },
-  quick: { maxTiles: 80 },
-  classic: { maxTiles: 120 }
+  daily:          { maxTiles: 80,  isDaily: true },
+  quick:          { maxTiles: 80,  isDaily: false },
+  classic:        { maxTiles: 120, isDaily: false },
+  sumten_daily:   { maxTiles: 100, isDaily: true },
+  sumten_quick:   { maxTiles: 100, isDaily: false },
+  sumten_classic: { maxTiles: 170, isDaily: false }
 };
 
 function getRedisCreds() {
@@ -182,7 +185,8 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const mode = MODE_LIMITS[req.query?.mode] ? req.query.mode : 'daily';
-      const period = req.query?.period === 'weekly' ? 'weekly' : (mode === 'daily' ? 'daily' : 'weekly');
+      const isDaily = MODE_LIMITS[mode].isDaily;
+      const period = req.query?.period === 'weekly' ? 'weekly' : (isDaily ? 'daily' : 'weekly');
       const me = cleanId(req.query?.me || '');
       const data = await fetchLeaderboard(mode, period, me);
       return res.status(200).json(data);
@@ -196,7 +200,7 @@ module.exports = async function handler(req, res) {
       const mode = MODE_LIMITS[body.mode] ? body.mode : '';
       if (!mode) return res.status(400).json({ ok: false, error: 'invalid_mode' });
 
-      const maxTiles = MODE_LIMITS[mode].maxTiles;
+      const { maxTiles, isDaily } = MODE_LIMITS[mode];
       const clientId = cleanId(body.clientId);
       if (!clientId) return res.status(400).json({ ok: false, error: 'invalid_client_id' });
 
@@ -217,7 +221,7 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ ok: false, error: 'suspicious_time' });
       }
 
-      const period = mode === 'daily' ? 'daily' : 'weekly';
+      const period = isDaily ? 'daily' : 'weekly';
       const zKey = boardKey(mode, period);
       const hKey = metaKey(mode, period);
       const ttl = period === 'daily' ? 60 * 60 * 24 * 14 : 60 * 60 * 24 * 35;
@@ -225,9 +229,9 @@ module.exports = async function handler(req, res) {
       const newRankScore = encodeRankScore(score, timeSec, cleared);
 
       // Atomic conditional insert/update:
-      // - Daily: NX guarantees ONLY the first try counts without race conditions
-      // - Quick / Classic: GT CH updates only when newRankScore beats the existing score (or inserts if new)
-      const zaddCmd = mode === 'daily'
+      // - Daily modes: NX guarantees ONLY the first try counts without race conditions
+      // - Quick / Classic modes: GT CH updates only when newRankScore beats the existing score (or inserts if new)
+      const zaddCmd = isDaily
         ? ['ZADD', zKey, 'NX', String(newRankScore), clientId]
         : ['ZADD', zKey, 'GT', 'CH', String(newRankScore), clientId];
 

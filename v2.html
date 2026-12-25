@@ -792,38 +792,37 @@ body.show-shapes .tile svg { display: block; }
 .tray.shake-hard { animation: boardShakeHard 0.34s ease; }
 @keyframes boardShakeHard {
   0%, 100% { transform: translate(0, 0); }
-  15% { transform: translate(-8px, 2px); }
-  32% { transform: translate(8px, -2px); }
-  50% { transform: translate(-6px, -1px); }
-  68% { transform: translate(5px, 1px); }
-  84% { transform: translate(-3px, 0); }
+  20% { transform: translate(-4.5px, 1px); }
+  42% { transform: translate(4.5px, -1px); }
+  66% { transform: translate(-2.5px, 0); }
+  85% { transform: translate(1.5px, 0); }
 }
 @keyframes feverGlow {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.38), 0 10px 28px rgba(245,158,11,0.18); }
-  50% { box-shadow: 0 0 0 5px rgba(245,158,11,0.58), 0 10px 32px rgba(239,68,68,0.24); }
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.22), 0 8px 20px rgba(245,158,11,0.10); }
+  50% { box-shadow: 0 0 0 3px rgba(245,158,11,0.34), 0 8px 24px rgba(239,68,68,0.14); }
 }
 @keyframes clutchGlow {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(37,99,235,0.38), 0 10px 28px rgba(37,99,235,0.16); }
-  50% { box-shadow: 0 0 0 5px rgba(99,102,241,0.55), 0 10px 32px rgba(37,99,235,0.28); }
+  0%, 100% { box-shadow: 0 0 0 2px rgba(37,99,235,0.22), 0 8px 20px rgba(37,99,235,0.10); }
+  50% { box-shadow: 0 0 0 3px rgba(99,102,241,0.32), 0 8px 24px rgba(37,99,235,0.16); }
 }
 @keyframes comboDangerShake {
   0%, 100% { transform: translateX(0); filter: brightness(1); }
-  50% { transform: translateX(2px); filter: brightness(1.25); }
+  50% { transform: translateX(1px); filter: brightness(1.12); }
 }
 @keyframes timeCritPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.18); }
+  50% { transform: scale(1.10); }
 }
 @keyframes vignetteWarn {
-  0%, 100% { opacity: 0.22; }
-  50% { opacity: 0.42; }
+  0%, 100% { opacity: 0.10; }
+  50% { opacity: 0.22; }
 }
 @keyframes vignetteHeart {
-  0% { opacity: 0.28; }
-  14% { opacity: 0.68; }
-  28% { opacity: 0.34; }
-  42% { opacity: 0.56; }
-  65%, 100% { opacity: 0.26; }
+  0% { opacity: 0.14; }
+  14% { opacity: 0.34; }
+  28% { opacity: 0.16; }
+  42% { opacity: 0.26; }
+  65%, 100% { opacity: 0.12; }
 }
 .tray.fever { animation: feverGlow 0.9s ease-in-out infinite; }
 .tray.clutch { animation: clutchGlow 0.72s ease-in-out infinite; }
@@ -855,30 +854,31 @@ body.show-shapes .tile svg { display: block; }
 .tension-vignette.crit { animation: vignetteHeart 1.0s ease-in-out infinite; }
 .tension-vignette.crit-fast { animation: vignetteHeart 0.52s ease-in-out infinite; }
 .tension-vignette.miss-flash {
-  opacity: 0.78 !important;
+  opacity: 0.36 !important;
   animation: none !important;
   transition: none !important;
-  background: radial-gradient(ellipse at center, rgba(220,38,38,0.08) 38%, rgba(220,38,38,0.52) 100%);
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0.03) 48%, rgba(220,38,38,0.32) 100%);
 }
 .hit-flash {
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.16s ease-out;
+  transition: opacity 0.14s ease-out;
   z-index: 6;
 }
 .hit-flash.show { opacity: 1; transition: none; }
 .shard {
   position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1.5px;
   pointer-events: none;
+  opacity: 0.72;
   transform: translate(-50%, -50%) scale(1) rotate(0deg);
-  transition: transform 0.42s cubic-bezier(.16,.84,.44,1), opacity 0.42s ease-out;
+  transition: transform 0.28s cubic-bezier(.16,.84,.44,1), opacity 0.28s ease-out;
   will-change: transform, opacity;
   z-index: 7;
 }
@@ -886,9 +886,9 @@ body.show-shapes .tile svg { display: block; }
   position: absolute;
   border-radius: 999px;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.2);
-  opacity: 0.92;
-  transition: transform 0.36s cubic-bezier(.16,.84,.44,1), opacity 0.36s ease-out;
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0.48;
+  transition: transform 0.26s cubic-bezier(.16,.84,.44,1), opacity 0.26s ease-out;
   z-index: 5;
 }
 .float-pop.big { font-size: 22px; font-weight: 900; color: #D97706; text-shadow: 0 2px 8px rgba(245,158,11,0.45); }
@@ -1728,7 +1728,7 @@ body.show-shapes .tile svg { display: block; }
         osc.frequency.setValueAtTime(i === 0 ? 78 : 64, t0);
         osc.frequency.exponentialRampToValueAtTime(34, t0 + 0.11);
         gain.gain.setValueAtTime(0.001, t0);
-        gain.gain.linearRampToValueAtTime(i === 0 ? (fast ? 0.13 : 0.09) : (fast ? 0.09 : 0.06), t0 + 0.012);
+        gain.gain.linearRampToValueAtTime(i === 0 ? (fast ? 0.08 : 0.055) : (fast ? 0.055 : 0.038), t0 + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.12);
         osc.connect(gain); gain.connect(ctx.destination);
         osc.start(t0); osc.stop(t0 + 0.13);
@@ -1773,30 +1773,30 @@ body.show-shapes .tile svg { display: block; }
         return;
       }
 
-      // 1) Tactile low punch (thump) scaled by match count
+      // 1) Tactile low punch (subtle thump) scaled by match count
       const punch = ctx.createOscillator();
       const pGain = ctx.createGain();
       punch.type = 'sine';
-      punch.frequency.setValueAtTime(count >= 4 ? 190 : count === 3 ? 165 : 140, now);
-      punch.frequency.exponentialRampToValueAtTime(48, now + (count >= 4 ? 0.12 : 0.085));
+      punch.frequency.setValueAtTime(count >= 4 ? 175 : count === 3 ? 155 : 135, now);
+      punch.frequency.exponentialRampToValueAtTime(52, now + (count >= 4 ? 0.095 : 0.07));
       pGain.gain.setValueAtTime(0.001, now);
-      pGain.gain.linearRampToValueAtTime(count >= 4 ? 0.18 : count === 3 ? 0.13 : 0.09, now + 0.008);
-      pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      pGain.gain.linearRampToValueAtTime(count >= 4 ? 0.10 : count === 3 ? 0.075 : 0.055, now + 0.008);
+      pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
       punch.connect(pGain); pGain.connect(ctx.destination);
-      punch.start(now); punch.stop(now + 0.14);
+      punch.start(now); punch.stop(now + 0.11);
 
-      // 2) Crisp ceramic snap click (short highpass noise burst)
+      // 2) Crisp ceramic snap click (subtle highpass noise burst)
       if (noiseBuf) {
         const src = ctx.createBufferSource();
         src.buffer = noiseBuf;
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
-        hp.frequency.setValueAtTime(count >= 4 ? 1900 : 1500, now);
+        hp.frequency.setValueAtTime(count >= 4 ? 1800 : 1500, now);
         const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(count >= 4 ? 0.16 : 0.10, now);
-        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        nGain.gain.setValueAtTime(count >= 4 ? 0.09 : 0.055, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
         src.connect(hp); hp.connect(nGain); nGain.connect(ctx.destination);
-        src.start(now); src.stop(now + 0.045);
+        src.start(now); src.stop(now + 0.038);
       }
 
       // 3) Rising pentatonic chime scaled by combo
@@ -2025,18 +2025,18 @@ body.show-shapes .tile svg { display: block; }
         const p = cellCenter(m.r, m.c);
         lines.push(`<line x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}" stroke="${PALETTE[m.color].bg}" stroke-width="${sw}" stroke-opacity="0.82" stroke-linecap="round"/>`);
       }
-      // Success-dependent burst sparks (Kao 2020 / 2024)
-      const sparkCount = count >= 4 ? 14 : count === 3 ? 9 : 5;
+      // Success-dependent burst sparks (softened, Kao 2020 sweet spot)
+      const sparkCount = count >= 4 ? 7 : count === 3 ? 5 : 3;
       const col = count >= 4 ? '#F59E0B' : PALETTE[targets[0].color].bg;
       for (let i = 0; i < sparkCount; i++) {
-        const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.3);
-        const rad = cellSize * (count >= 4 ? 1.1 : count === 3 ? 0.8 : 0.55);
+        const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.25);
+        const rad = cellSize * (count >= 4 ? 0.72 : count === 3 ? 0.56 : 0.42);
         const ex = o.x + Math.cos(ang) * rad;
         const ey = o.y + Math.sin(ang) * rad;
-        lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${count >= 4 ? 3.5 : 2.4}" fill="${col}" fill-opacity="0.9"/>`);
+        lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${count >= 4 ? 2.4 : 1.8}" fill="${col}" fill-opacity="0.58"/>`);
       }
       if (count >= 4) {
-        lines.push(`<circle cx="${o.x}" cy="${o.y}" r="${cellSize * 0.9}" fill="none" stroke="#F59E0B" stroke-width="3" stroke-opacity="0.75"/>`);
+        lines.push(`<circle cx="${o.x}" cy="${o.y}" r="${cellSize * 0.7}" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.45"/>`);
       }
     }
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -2052,33 +2052,33 @@ body.show-shapes .tile svg { display: block; }
     for (let i = 0; i < count; i++) {
       const el = document.createElement('div');
       el.className = 'shard';
-      const size = 4 + Math.random() * 4;
+      const size = 2.5 + Math.random() * 2;
       el.style.width = `${size.toFixed(1)}px`;
       el.style.height = `${size.toFixed(1)}px`;
       el.style.background = colorHex;
       el.style.left = `${o.x}px`;
       el.style.top = `${o.y}px`;
       const ang = Math.random() * Math.PI * 2;
-      const dist = cellSize * (0.65 + Math.random() * 0.95);
+      const dist = cellSize * (0.38 + Math.random() * 0.42);
       const dx = Math.cos(ang) * dist;
-      const dy = Math.sin(ang) * dist + cellSize * 0.35; // slight gravity drop
-      const rot = (Math.random() - 0.5) * 320;
+      const dy = Math.sin(ang) * dist + cellSize * 0.16; // soft drop
+      const rot = (Math.random() - 0.5) * 180;
       fxLayer.appendChild(el);
       requestAnimationFrame(() => {
-        el.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.18) rotate(${rot.toFixed(0)}deg)`;
+        el.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.25) rotate(${rot.toFixed(0)}deg)`;
         el.style.opacity = '0';
       });
-      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 310);
     }
   }
   function spawnShockRing(r, c, colorHex, scaleTo) {
     const o = cellCenter(r, c);
     const el = document.createElement('div');
     el.className = 'shock-ring';
-    const d = cellSize * 1.15;
+    const d = cellSize * 0.95;
     el.style.width = `${d}px`;
     el.style.height = `${d}px`;
-    el.style.border = `3px solid ${colorHex}`;
+    el.style.border = `1.8px solid ${colorHex}`;
     el.style.left = `${o.x}px`;
     el.style.top = `${o.y}px`;
     fxLayer.appendChild(el);
@@ -2086,7 +2086,7 @@ body.show-shapes .tile svg { display: block; }
       el.style.transform = `translate(-50%, -50%) scale(${scaleTo})`;
       el.style.opacity = '0';
     });
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 390);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 290);
   }
   function flashImpact() {
     if (!hitFlash) return;
@@ -2262,22 +2262,21 @@ body.show-shapes .tile svg { display: block; }
     drawRays(r, c, matches, false);
     playTone('match', matches.length, comboCount);
     const primaryHex = matches.length >= 4 ? '#F59E0B' : PALETTE[matches[0].color].bg;
-    spawnShockRing(r, c, primaryHex, matches.length >= 4 ? 2.6 : matches.length === 3 ? 2.0 : 1.5);
+    spawnShockRing(r, c, primaryHex, matches.length >= 4 ? 1.7 : matches.length === 3 ? 1.4 : 1.25);
     if (matches.length >= 4) {
-      haptic([22, 18, 36]);
-      hitStopUntil = performance.now() + 48;
+      haptic([14, 14, 22]);
+      hitStopUntil = performance.now() + 20;
       flashImpact();
       trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop4');
     } else if (matches.length === 3) {
-      haptic(18);
-      if (isFeverNow) flashImpact();
+      haptic(12);
       trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop3');
     } else {
-      haptic(isFeverNow ? 15 : 12);
+      haptic(8);
     }
     for (const m of matches) {
       const mColor = PALETTE[m.color].bg;
-      spawnShards(m.r, m.c, mColor, matches.length >= 4 ? 7 : isFeverNow ? 6 : 4);
+      spawnShards(m.r, m.c, mColor, matches.length >= 4 ? 4 : isFeverNow ? 3 : 2);
       grid[m.r][m.c] = -1;
       const cell = cellEls[m.r][m.c];
       cell.classList.add('empty');

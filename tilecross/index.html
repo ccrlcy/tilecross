@@ -3,18 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TileCross — Free Daily Color Matching Puzzle Game</title>
+<title>TileCross — Free Daily Color Matching Puzzle Game | FaithPip Play</title>
 <meta name="description" content="Play TileCross, a fast and relaxing daily color matching puzzle game. Tap any empty cell to match the nearest tiles in four directions. Free, no download required.">
+<link rel="canonical" href="https://play.faithpip.com/tilecross/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:title" content="TileCross — Daily Color Matching Puzzle">
-<meta property="og:description" content="Tap an empty square to clear matching ceramic tiles up, down, left, and right. Play today's Daily Challenge and share your streak!">
+<meta property="og:description" content="Tap an empty square to clear matching ceramic tiles up, down, left, and right. Play today's Daily Challenge and climb the live Top 10!">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://play.faithpip.com/tilecross/">
+<meta property="og:image" content="https://play.faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://play.faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "TileCross",
+  "url": "https://play.faithpip.com/tilecross/",
+  "image": "https://play.faithpip.com/og-image.png",
   "description": "A minimalist browser puzzle game where you tap empty squares to match and clear the nearest tiles of the same color across four directions.",
   "genre": "Puzzle",
   "playMode": "SinglePlayer",
@@ -30,8 +48,9 @@
 <!--
   GOOGLE ADSENSE & H5 GAMES ADS SETUP:
   1. Replace ca-pub-0000000000000000 with your approved AdSense publisher ID.
-  2. Uncomment the script tags below once your domain is connected.
-  3. While testing before approval, keep data-adbreak-test="on" (REMOVE before going live!).
+  2. Uncomment the script tags below once your domain is approved.
+  3. Remove the "ad-inactive" class on <aside class="ad-buffer ad-inactive"> to display the bottom banner unit.
+  4. While testing before approval, keep data-adbreak-test="on" (REMOVE before going live!).
 
 <script async
   src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000"
@@ -44,43 +63,83 @@
 -->
 <style>
 :root {
-  --bg: #F4F1EB;
+  --bg: #F6F2EA;
   --tray: #E7E1D6;
   --tray-shadow: rgba(45, 38, 28, 0.10);
   --cell-empty: #FBF9F5;
   --cell-empty-alt: #F3EFE8;
   --cell-border: rgba(45, 38, 28, 0.06);
-  --cell-hover: rgba(37, 99, 235, 0.12);
-  --ink: #1F1B16;
-  --ink-muted: #655D52;
-  --surface: #FFFFFF;
-  --surface-border: rgba(31, 27, 22, 0.09);
+  --cell-hover: rgba(37, 99, 235, 0.13);
+  --ink: #1D2129;
+  --ink-muted: #5F6673;
+  --surface: #FFFDF9;
+  --surface-alt: #EFE9DD;
+  --surface-border: rgba(31, 27, 22, 0.10);
+  --border: #E5DDD0;
   --accent: #2563EB;
+  --accent-hover: #1D4ED8;
   --danger: #DC2626;
   --ok: #059669;
   --bar-track: #DDD6C9;
-  --overlay: rgba(244, 241, 235, 0.90);
+  --overlay: rgba(20, 23, 29, 0.56);
+  --combo-bg: #FEF3C7;
+  --combo-fg: #B45309;
+  --combo-border: #FDE68A;
+  --near-miss-fg: #B45309;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #14171D;
     --tray: #1E232C;
     --tray-shadow: rgba(0, 0, 0, 0.48);
     --cell-empty: #242A35;
     --cell-empty-alt: #1F252F;
-    --cell-border: rgba(255, 255, 255, 0.04);
-    --cell-hover: rgba(96, 165, 250, 0.18);
+    --cell-border: rgba(255, 255, 255, 0.05);
+    --cell-hover: rgba(96, 165, 250, 0.22);
     --ink: #F4F6FA;
     --ink-muted: #9BA3B4;
     --surface: #202631;
-    --surface-border: rgba(255, 255, 255, 0.10);
+    --surface-alt: #28303E;
+    --surface-border: rgba(255, 255, 255, 0.11);
+    --border: rgba(255, 255, 255, 0.11);
     --accent: #60A5FA;
+    --accent-hover: #3B82F6;
     --danger: #F87171;
     --ok: #34D399;
     --bar-track: #2E3543;
-    --overlay: rgba(20, 23, 29, 0.92);
+    --overlay: rgba(8, 10, 14, 0.72);
+    --combo-bg: rgba(245, 158, 11, 0.18);
+    --combo-fg: #FCD34D;
+    --combo-border: rgba(251, 191, 36, 0.35);
+    --near-miss-fg: #FBBF24;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14171D;
+  --tray: #1E232C;
+  --tray-shadow: rgba(0, 0, 0, 0.48);
+  --cell-empty: #242A35;
+  --cell-empty-alt: #1F252F;
+  --cell-border: rgba(255, 255, 255, 0.05);
+  --cell-hover: rgba(96, 165, 250, 0.22);
+  --ink: #F4F6FA;
+  --ink-muted: #9BA3B4;
+  --surface: #202631;
+  --surface-alt: #28303E;
+  --surface-border: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.11);
+  --accent: #60A5FA;
+  --accent-hover: #3B82F6;
+  --danger: #F87171;
+  --ok: #34D399;
+  --bar-track: #2E3543;
+  --overlay: rgba(8, 10, 14, 0.72);
+  --combo-bg: rgba(245, 158, 11, 0.18);
+  --combo-fg: #FCD34D;
+  --combo-border: rgba(251, 191, 36, 0.35);
+  --near-miss-fg: #FBBF24;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -90,12 +149,17 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", sans-serif;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .page {
   max-width: 960px;
@@ -108,8 +172,9 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .brand {
@@ -127,10 +192,10 @@ a:hover { text-decoration: underline; }
   height: 32px;
   border-radius: 9px;
   background: var(--surface);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 2.5px;
   padding: 4px;
   flex-shrink: 0;
 }
@@ -142,10 +207,46 @@ a:hover { text-decoration: underline; }
 .brand-mark .m4 { background: #10B981; }
 
 .brand-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hub-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.hub-link:hover { color: var(--ink); background: var(--surface-alt); text-decoration: none; }
+
+.theme-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.theme-btn:hover { background: var(--surface-alt); }
 
 .lang-switch {
   display: inline-flex;
@@ -176,7 +277,7 @@ a:hover { text-decoration: underline; }
 /* Game card */
 .game-shell {
   background: var(--surface);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 14px;
   box-shadow: 0 6px 22px rgba(0,0,0,0.05);
@@ -236,7 +337,7 @@ a:hover { text-decoration: underline; }
 
 .stat {
   background: var(--bg);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   border-radius: 11px;
   padding: 7px 11px;
   display: flex;
@@ -296,16 +397,8 @@ a:hover { text-decoration: underline; }
   background: var(--tray);
   padding: 6px;
   border-radius: 14px;
-  box-shadow: 0 8px 24px var(--tray-shadow), inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: 0 8px 24px var(--tray-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
   touch-action: manipulation;
-}
-
-.tray.shake { animation: boardShake 0.28s ease; }
-@keyframes boardShake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  50% { transform: translateX(6px); }
-  75% { transform: translateX(-4px); }
 }
 
 .board { display: grid; gap: 2px; position: relative; }
@@ -318,9 +411,17 @@ a:hover { text-decoration: underline; }
   border-radius: 6px;
   background: var(--cell-empty);
   box-shadow: inset 0 0 0 1px var(--cell-border);
-  cursor: pointer;
+  cursor: default;
+  transition: background 0.1s ease, box-shadow 0.1s ease;
 }
 .cell.alt { background: var(--cell-empty-alt); }
+.cell.empty { cursor: pointer; }
+@media (hover: hover) {
+  .cell.empty:hover {
+    background: var(--cell-hover);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+}
 .cell.empty:active { background: var(--cell-hover); }
 .cell.hint-pulse { animation: hintPulse 0.9s ease-in-out infinite; z-index: 3; }
 @keyframes hintPulse {
@@ -349,67 +450,186 @@ body.show-shapes .tile svg { display: block; }
 .float-pop {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  color: #fff;
-  background: var(--ok);
+  color: #FFFFFF;
+  background: #059669;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
   pointer-events: none;
   z-index: 10;
   animation: floatUp 0.65s ease-out forwards;
 }
-.float-pop.pen { background: var(--danger); }
+.float-pop.pen { background: #DC2626; }
+.float-pop.big {
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.45);
+}
+.float-pop.combo {
+  font-size: 12.5px;
+  font-weight: 800;
+  background: #7C3AED;
+  color: #FFFFFF;
+}
+.float-pop.fever-pop {
+  font-size: 13.5px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
+}
+.float-pop.clutch-pop {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  background: #2563EB;
+  color: #FFFFFF;
+}
 @keyframes floatUp {
   0% { opacity: 1; transform: translate(-50%, -30%) scale(0.85); }
-  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.1); }
+  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.08); }
   100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95); }
 }
 
-/* Result overlay */
+/* Result Modal Overlay (viewport-safe, never clips on compact boards) */
 .result-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: var(--overlay);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: none;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 18px;
-  text-align: center;
-  z-index: 20;
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 60;
 }
 .result-overlay.show { display: flex; }
-.result-title { margin: 0; font-size: 26px; font-weight: 800; }
-.result-sub { margin: 0; font-size: 13px; color: var(--ink-muted); }
-.result-stats { display: flex; gap: 10px; }
-.result-box {
+.result-card {
+  width: 100%;
+  max-width: 396px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   background: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: 11px;
-  padding: 8px 14px;
-  min-width: 88px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.result-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.result-sub { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.result-stats { display: flex; gap: 10px; width: 100%; justify-content: center; }
+.result-box {
+  flex: 1;
+  max-width: 150px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 14px;
 }
 .result-box .rl { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-.result-box .rv { font-size: 24px; font-weight: 800; }
-.new-best { display: none; font-size: 11px; font-weight: 800; color: #fff; background: var(--ok); padding: 3px 9px; border-radius: 999px; }
+.result-box .rv { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.new-best { display: none; font-size: 11px; font-weight: 800; color: #fff; background: #059669; padding: 3px 9px; border-radius: 999px; }
 .new-best.show { display: inline-block; }
-.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; width: 100%; }
 .btn-primary, .btn-secondary {
   appearance: none;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   min-height: 42px;
-  padding: 0 18px;
+  padding: 0 15px;
   cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
 }
-.btn-primary { border: 0; background: var(--accent); color: #fff; }
-.btn-secondary { border: 1px solid var(--surface-border); background: var(--surface); color: var(--ink); }
+.btn-primary { border: 0; background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
+.btn-secondary:hover { background: var(--surface-alt); }
+
+/* Nickname Modal (works cleanly in mobile in-app browsers) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 70;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.modal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.modal-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.nick-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+}
+.nick-input-wrap:focus-within { border-color: var(--accent); }
+.nick-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 0;
+  outline: none;
+}
+.nick-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
 
 /* Competitive Ranking & Friend Challenge UI */
 .challenge-banner {
@@ -444,12 +664,12 @@ body.show-shapes .tile svg { display: block; }
 
 .nick-btn {
   appearance: none;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   background: var(--bg);
   color: var(--ink);
   font-size: 11px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -468,9 +688,8 @@ body.show-shapes .tile svg { display: block; }
 
 .rank-summary {
   width: 100%;
-  max-width: 310px;
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 9px 12px;
   display: flex;
@@ -484,6 +703,7 @@ body.show-shapes .tile svg { display: block; }
   justify-content: space-between;
   font-weight: 800;
   font-size: 13px;
+  gap: 8px;
 }
 .rank-gap-line {
   color: var(--ink-muted);
@@ -504,7 +724,7 @@ body.show-shapes .tile svg { display: block; }
 .lb-panel {
   margin-top: 14px;
   background: var(--bg);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
 }
@@ -540,8 +760,9 @@ body.show-shapes .tile svg { display: block; }
   box-shadow: 0 1px 2px rgba(0,0,0,0.08);
 }
 .lb-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 .lb-note {
@@ -562,7 +783,7 @@ body.show-shapes .tile svg { display: block; }
   justify-content: space-between;
   gap: 8px;
   background: var(--surface);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   border-radius: 9px;
   padding: 6px 10px;
   font-size: 12px;
@@ -586,7 +807,7 @@ body.show-shapes .tile svg { display: block; }
 
 .tool-btn {
   appearance: none;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   background: var(--bg);
   color: var(--ink);
   font-size: 13px;
@@ -595,7 +816,9 @@ body.show-shapes .tile svg { display: block; }
   border-radius: 11px;
   cursor: pointer;
   padding: 0 6px;
+  transition: background 0.12s ease, border-color 0.12s ease;
 }
+.tool-btn:hover { background: var(--surface-alt); }
 .tool-btn.active { border-color: var(--accent); color: var(--accent); }
 
 .reward-row {
@@ -613,17 +836,20 @@ body.show-shapes .tile svg { display: block; }
   padding: 7px 14px;
   border-radius: 999px;
   cursor: pointer;
+  transition: background 0.12s ease;
 }
+.reward-btn:hover:not(:disabled) { background: var(--cell-hover); }
+.reward-btn:disabled { cursor: default; }
 
 /*
   AD SAFE SPACING:
   Google recommends keeping ads at least 150px away from fast-tapped game areas
-  to prevent accidental clicks. Keep this buffer generous!
+  to prevent accidental clicks. Remove .ad-inactive once AdSense is approved.
 */
 .ad-buffer {
   margin-top: 150px;
   padding: 14px;
-  border: 1px dashed var(--surface-border);
+  border: 1px dashed var(--border);
   border-radius: 12px;
   background: var(--surface);
   text-align: center;
@@ -634,6 +860,7 @@ body.show-shapes .tile svg { display: block; }
   justify-content: center;
   gap: 4px;
 }
+.ad-buffer.ad-inactive { display: none; }
 .ad-label {
   font-size: 10px;
   font-weight: 700;
@@ -646,19 +873,21 @@ body.show-shapes .tile svg { display: block; }
 .content-section {
   margin-top: 28px;
   background: var(--surface);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 24px 22px;
 }
 
 .content-section h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
   margin: 0 0 10px;
   font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .content-section h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
   margin: 22px 0 8px;
   font-size: 16px;
   font-weight: 700;
@@ -675,7 +904,7 @@ body.show-shapes .tile svg { display: block; }
 }
 
 .faq-item {
-  border-top: 1px solid var(--surface-border);
+  border-top: 1px solid var(--border);
   padding: 12px 0;
 }
 .faq-item:first-of-type { border-top: 0; }
@@ -686,7 +915,7 @@ body.show-shapes .tile svg { display: block; }
 .site-footer {
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid var(--surface-border);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -709,29 +938,8 @@ body.show-shapes .tile svg { display: block; }
   .toolbar { gap: 6px; }
   .tool-btn { font-size: 12px; }
 }
-/* ===== v2 Research-Backed Game Feel ===== */
-.v2-pill {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  background: linear-gradient(135deg, #2563EB, #7C3AED);
-  color: #fff;
-  padding: 2px 7px;
-  border-radius: 999px;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.v1-link {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  text-decoration: none;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  margin-right: 4px;
-}
-.v1-link:hover { color: var(--ink); background: var(--surface-alt); }
+
+/* ===== Game Feel & Combo Feedback ===== */
 .combo-row {
   display: flex;
   align-items: center;
@@ -746,9 +954,9 @@ body.show-shapes .tile svg { display: block; }
 .combo-badge {
   font-size: 11px;
   font-weight: 900;
-  color: #B45309;
-  background: #FEF3C7;
-  border: 1px solid #FDE68A;
+  color: var(--combo-fg);
+  background: var(--combo-bg);
+  border: 1px solid var(--combo-border);
   padding: 1px 7px;
   border-radius: 999px;
   white-space: nowrap;
@@ -789,13 +997,6 @@ body.show-shapes .tile svg { display: block; }
 }
 .tray.pop3 { animation: trayPop3 0.18s cubic-bezier(.22,1.25,.36,1); }
 .tray.pop4 { animation: trayPop4 0.28s cubic-bezier(.22,1.35,.36,1); }
-.tray.shake-hard { animation: boardShakeHard 0.20s ease; }
-@keyframes boardShakeHard {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-2px, 0); }
-  60% { transform: translate(2px, 0); }
-  85% { transform: translate(-1px, 0); }
-}
 @keyframes feverGlow {
   0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.22), 0 8px 20px rgba(245,158,11,0.10); }
   50% { box-shadow: 0 0 0 3px rgba(245,158,11,0.34), 0 8px 24px rgba(239,68,68,0.14); }
@@ -838,7 +1039,6 @@ body.show-shapes .tile svg { display: block; }
   animation: comboDangerShake 0.14s linear infinite;
 }
 .stat-val.crit-pulse { animation: timeCritPulse 0.46s ease-in-out infinite; display: inline-block; transform-origin: center; }
-.time-bar.flash-pen { filter: brightness(1.55); box-shadow: 0 0 10px rgba(220,38,38,0.65); }
 
 .tension-vignette {
   position: fixed;
@@ -852,12 +1052,6 @@ body.show-shapes .tile svg { display: block; }
 .tension-vignette.warn { animation: vignetteWarn 1.5s ease-in-out infinite; }
 .tension-vignette.crit { animation: vignetteHeart 1.0s ease-in-out infinite; }
 .tension-vignette.crit-fast { animation: vignetteHeart 0.52s ease-in-out infinite; }
-.tension-vignette.miss-flash {
-  opacity: 0.14 !important;
-  animation: none !important;
-  transition: none !important;
-  background: radial-gradient(ellipse at center, rgba(220,38,38,0.01) 58%, rgba(220,38,38,0.18) 100%);
-}
 .hit-flash {
   position: absolute;
   inset: 0;
@@ -890,14 +1084,8 @@ body.show-shapes .tile svg { display: block; }
   transition: transform 0.26s cubic-bezier(.16,.84,.44,1), opacity 0.26s ease-out;
   z-index: 5;
 }
-.float-pop.big { font-size: 22px; font-weight: 900; color: #D97706; text-shadow: 0 2px 8px rgba(245,158,11,0.45); }
-.float-pop.combo { font-size: 13px; color: #7C3AED; font-weight: 800; }
-.float-pop.fever-pop { font-size: 15px; color: #EA580C; font-weight: 900; text-shadow: 0 1px 6px rgba(245,158,11,0.4); }
-.float-pop.clutch-pop { font-size: 14px; color: #2563EB; font-weight: 900; letter-spacing: 0.02em; }
-.float-pop.lost { font-size: 12px; color: #DC2626; font-weight: 900; }
 .near-miss-wrap {
   width: 100%;
-  max-width: 260px;
   display: none;
   flex-direction: column;
   gap: 5px;
@@ -907,11 +1095,11 @@ body.show-shapes .tile svg { display: block; }
 .near-miss-label {
   font-size: 12px;
   font-weight: 800;
-  color: #B45309;
+  color: var(--near-miss-fg);
   display: flex;
   justify-content: space-between;
 }
-.near-miss-wrap.cleared .near-miss-label { color: #059669; }
+.near-miss-wrap.cleared .near-miss-label { color: var(--ok); }
 .near-miss-track {
   height: 10px;
   border-radius: 999px;
@@ -929,6 +1117,15 @@ body.show-shapes .tile svg { display: block; }
 .near-miss-wrap.cleared .near-miss-fill {
   background: linear-gradient(90deg, #10B981, #059669);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .tray.pop3, .tray.pop4, .tray.fever, .tray.clutch, .tray.urgent, .tray.urgent-fast,
+  .combo-bar.danger, .stat-val.crit-pulse, .tension-vignette, .cell.hint-pulse {
+    animation: none !important;
+  }
+  .tension-vignette { display: none !important; }
+  .near-miss-fill, .tile, .shard, .shock-ring { transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -942,11 +1139,14 @@ body.show-shapes .tile svg { display: block; }
       </div>
       <span class="brand-name">TileCross</span>
     </a>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <a class="v1-link" href="/">← Hub</a>
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="ko">KO</button>
-      <button type="button" class="lang-btn" data-lang="ja">JA</button>
+    <div class="header-actions">
+      <a class="hub-link" href="/" data-i18n="backHub">← Hub</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
     </div>
   </header>
 
@@ -994,51 +1194,12 @@ body.show-shapes .tile svg { display: block; }
         <div class="combo-bar-wrap"><div class="combo-bar" id="comboBar"></div></div>
       </div>
 
-      <div class="status-line" id="statusLine">Tap an empty cell to match identical tiles in four directions.</div>
+      <div class="status-line" id="statusLine" aria-live="polite" aria-atomic="true">Tap an empty cell to match identical tiles in four directions.</div>
 
       <div class="stage" id="stage">
         <div class="tray" id="tray">
           <div class="board" id="board" role="grid" aria-label="TileCross Board"></div>
           <div class="fx-layer" id="fxLayer"><svg class="fx-svg" id="fxSvg"></svg><div class="hit-flash" id="hitFlash"></div></div>
-
-          <div class="result-overlay" id="resultOverlay">
-            <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;">
-              <span class="official-pill" id="officialPill">1st Try Official</span>
-              <span class="new-best" id="newBestBadge">NEW BEST</span>
-            </div>
-            <h2 class="result-title" id="resultTitle">Time Up</h2>
-            <p class="result-sub" id="resultSub"></p>
-            <div class="near-miss-wrap" id="nearMissWrap">
-              <div class="near-miss-label">
-                <span id="nearMissText">So close!</span>
-                <span id="nearMissPct">0%</span>
-              </div>
-              <div class="near-miss-track"><div class="near-miss-fill" id="nearMissFill"></div></div>
-            </div>
-            <div class="challenge-outcome" id="challengeOutcome"></div>
-            <div class="result-stats">
-              <div class="result-box">
-                <div class="rl" data-i18n="score">Score</div>
-                <div class="rv" id="resScore">0</div>
-              </div>
-              <div class="result-box">
-                <div class="rl" id="resSecondLabel">Tiles Left</div>
-                <div class="rv" id="resSecondVal">0</div>
-              </div>
-            </div>
-            <div class="rank-summary" id="rankSummary">
-              <div class="rank-tier-line">
-                <span id="rankTierBadge">Tier C</span>
-                <span id="rankHintNote"></span>
-              </div>
-              <div class="rank-gap-line" id="rankGapLine"></div>
-            </div>
-            <div class="result-actions">
-              <button type="button" class="btn-secondary" id="challengeBtn" data-i18n="challengeFriend">Challenge Link</button>
-              <button type="button" class="btn-secondary" id="shareBtn" data-i18n="share">Share Result</button>
-              <button type="button" class="btn-primary" id="playAgainBtn" data-i18n="playAgain">Play Again</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1050,7 +1211,7 @@ body.show-shapes .tile svg { display: block; }
       </div>
 
       <div class="reward-row">
-        <button type="button" class="reward-btn" id="bonusTimeBtn" data-i18n="bonusTime">+15s Bonus (Ad Slot Ready)</button>
+        <button type="button" class="reward-btn" id="bonusTimeBtn" data-i18n="bonusTime">+15s Time</button>
       </div>
 
       <div class="lb-panel" id="lbPanel">
@@ -1068,13 +1229,10 @@ body.show-shapes .tile svg { display: block; }
       </div>
     </section>
 
-    <!-- Safe Ad Placement Slot (kept 150px below the play area per Google guidance) -->
-    <aside class="ad-buffer" aria-label="Advertisement">
+    <!-- Safe Ad Placement Slot (150px below play area per Google guidance; remove ad-inactive once AdSense is active) -->
+    <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
       <span class="ad-label">Advertisement</span>
-      <!-- Insert your responsive AdSense display unit here after site approval -->
-      <div id="ad-anchor-slot" style="font-size:12px;color:var(--ink-muted);">
-        Ad slot ready (connect your Google AdSense publisher ID in index.html)
-      </div>
+      <div id="ad-anchor-slot"></div>
     </aside>
 
     <!-- Editorial content directly in HTML for SEO & AdSense review -->
@@ -1100,37 +1258,97 @@ body.show-shapes .tile svg { display: block; }
         <li><strong>Clear corridors first:</strong> Early 3-way and 4-way matches open long sightlines across the board, making later pairs much easier to spot.</li>
         <li><strong>Avoid rushed taps:</strong> A single mistake costs 10 full seconds. Scanning carefully for two seconds beats guessing quickly.</li>
         <li><strong>Turn on Shapes mode:</strong> Accessibility shapes help distinguish similar colors faster under time pressure and improve visual scanning speed.</li>
-        <li><strong>Build a Daily Streak:</strong> Every calendar day generates one shared Daily Challenge board. Compare your score and clear time with friends using the Share button.</li>
+        <li><strong>Build a Daily Streak:</strong> Every UTC day generates one shared Daily Challenge board. Compare your score and clear time with friends using the Share button.</li>
       </ul>
 
       <h3 id="faqHeading">Frequently Asked Questions</h3>
-      <div class="faq-item">
-        <p class="faq-q">Is TileCross free to play?</p>
-        <p class="faq-a">Yes. TileCross runs directly in your browser at no cost, with no account registration or app download required.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Are my scores and streaks saved?</p>
-        <p class="faq-a">Your best scores, clear times, Daily Challenge streak, and language preference are stored locally in your browser using localStorage.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">Can I play if I have color vision deficiency?</p>
-        <p class="faq-a">Yes. Toggle the <strong>Shapes</strong> button below the board to display a unique geometric symbol on every tile color.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-q">What is the difference between Daily, Quick, and Classic modes?</p>
-        <p class="faq-a">Daily gives every player the same seeded 10×14 board once per day to track streaks. Quick generates random 10×14 boards ideal for phones, and Classic offers a wider 16×12 board with 10 colors.</p>
+      <div id="faqList">
+        <div class="faq-item">
+          <p class="faq-q">Is TileCross free to play?</p>
+          <p class="faq-a">Yes. TileCross runs directly in your browser at no cost, with no account registration or app download required.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Are my scores and streaks saved?</p>
+          <p class="faq-a">Your best scores, clear times, Daily Challenge streak, and preferences are stored locally in your browser, and finished rounds are submitted anonymously to the live global leaderboard.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I play if I have color vision deficiency?</p>
+          <p class="faq-a">Yes. Toggle the <strong>Shapes</strong> button below the board to display a unique geometric symbol on every tile color.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">What is the difference between Daily, Quick, and Classic modes?</p>
+          <p class="faq-a">Daily gives every player the same UTC-seeded 10×14 board once per day to track streaks and first-try official ranks. Quick generates random 10×14 boards ideal for phones, and Classic offers a wider 16×12 board with 10 colors.</p>
+        </div>
       </div>
     </article>
   </main>
 
   <footer class="site-footer">
-    <span>&copy; 2026 TileCross</span>
+    <span>&copy; 2026 FaithPip Play</span>
     <nav class="footer-links" aria-label="Footer">
       <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms of Use</a>
     </nav>
   </footer>
+</div>
+
+<!-- Result Modal -->
+<div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="result-card">
+    <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;">
+      <span class="official-pill" id="officialPill">1st Try Official</span>
+      <span class="new-best" id="newBestBadge">NEW BEST</span>
+    </div>
+    <h2 class="result-title" id="resultTitle">Time Up</h2>
+    <p class="result-sub" id="resultSub"></p>
+    <div class="near-miss-wrap" id="nearMissWrap">
+      <div class="near-miss-label">
+        <span id="nearMissText">So close!</span>
+        <span id="nearMissPct">0%</span>
+      </div>
+      <div class="near-miss-track"><div class="near-miss-fill" id="nearMissFill"></div></div>
+    </div>
+    <div class="challenge-outcome" id="challengeOutcome"></div>
+    <div class="result-stats">
+      <div class="result-box">
+        <div class="rl" data-i18n="score">Score</div>
+        <div class="rv" id="resScore">0</div>
+      </div>
+      <div class="result-box">
+        <div class="rl" id="resSecondLabel">Tiles Left</div>
+        <div class="rv" id="resSecondVal">0</div>
+      </div>
+    </div>
+    <div class="rank-summary" id="rankSummary">
+      <div class="rank-tier-line">
+        <span id="rankTierBadge">Tier C</span>
+        <span id="rankHintNote"></span>
+      </div>
+      <div class="rank-gap-line" id="rankGapLine"></div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn-secondary" id="challengeBtn" data-i18n="challengeFriend">Challenge Link</button>
+      <button type="button" class="btn-secondary" id="shareBtn" data-i18n="share">Share Result</button>
+      <button type="button" class="btn-primary" id="playAgainBtn" data-i18n="playAgain">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nickname Modal -->
+<div class="modal-backdrop" id="nickModal" role="dialog" aria-modal="true" aria-labelledby="nickModalTitle">
+  <div class="modal-card">
+    <h3 class="modal-title" id="nickModalTitle" data-i18n="nickModalTitle">Set Nickname</h3>
+    <p class="modal-desc" id="nickModalDesc" data-i18n="nickPrompt">Shown on live leaderboards and friend challenge links (max 12 chars).</p>
+    <div class="nick-input-wrap">
+      <input type="text" id="nickInput" class="nick-input" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="Player">
+      <span class="nick-count" id="nickCount">0/12</span>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="nickCancelBtn" data-i18n="cancel">Cancel</button>
+      <button type="button" class="btn-primary" id="nickSaveBtn" data-i18n="save">Save</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1146,11 +1364,12 @@ body.show-shapes .tile svg { display: block; }
 
   const I18N = {
     en: {
+      backHub: '← Hub',
       modeDaily: 'Daily', modeQuick: 'Quick 10×14', modeClassic: 'Classic 16×12',
       score: 'Score', left: 'Tiles Left', time: 'Time',
       newBoard: 'New', hint: 'Hint', shapes: 'Shapes', sound: 'Sound',
       share: 'Share Result', challengeFriend: 'Challenge Link', playAgain: 'Play Again',
-      bonusTime: '+15s Bonus (Ad Slot Ready)',
+      bonusTime: '+15s Time',
       promptStart: 'Tap an empty cell to match identical tiles in four directions.',
       best: 'Best', streak: 'Streak', clear: 'Clear',
       miss: 'No match! -10s',
@@ -1158,13 +1377,14 @@ body.show-shapes .tile svg { display: block; }
       clearedAll: (n) => `Cleared all ${n} tiles.`,
       leftMsg: (n) => `${n} tiles remaining.`,
       hintMsg: (n) => `Hint (+5s): tap the pulsing empty cell (+${n}).`,
+      hintAlready: (n) => `Hint active: tap the pulsing empty cell (+${n}).`,
       copied: 'Result copied to clipboard!',
       challengeCopied: 'Challenge link copied! Send it to a friend.',
       clearTime: 'Clear Time',
       officialFirst: '1st Try Official',
       practiceRun: 'Practice Run',
       lbTitle: 'My Top 5 Records',
-      lbGlobalDaily: 'Today Global Top 10',
+      lbGlobalDaily: 'Today Global Top 10 (UTC)',
       lbGlobalWeekly: 'Weekly Global Top 10',
       lbTabGlobal: 'Global',
       lbTabLocal: 'My Top 5',
@@ -1176,26 +1396,55 @@ body.show-shapes .tile svg { display: block; }
       gapNextRival: (r, g) => `To reach #${r}: ${g}`,
       lbNote: 'This device · Hints add +5s',
       lbEmpty: 'Finish a round to start your leaderboard!',
-      nickPrompt: 'Enter nickname for challenges (max 12 chars):',
+      nickModalTitle: 'Set Nickname',
+      nickPrompt: 'Shown on live leaderboards and friend challenge links (max 12 chars).',
+      cancel: 'Cancel',
+      save: 'Save',
       hintsUsed: (h) => h > 0 ? `Hints: ${h} (+${h * 5}s)` : 'No Hints',
       gapNextTier: (t, g) => `Next tier (${t}): ${g}`,
       gapTopTier: 'Top tier unlocked!',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n} tiles`,
+      fasterSec: (s) => `${s}s faster`,
+      leftPop: (n) => `${n} LEFT`,
+      perfectClear: 'Perfect Clear!',
+      nearMissFew: (n) => `Only ${n} tiles away!`,
+      nearMissProgress: (s, tot) => `${s} / ${tot} cleared`,
       challengeBannerText: (by, s, tot, tm) => `Challenge: ${by} scored ${s}/${tot}` + (tm > 0 ? ` in ${tm.toFixed(1)}s` : ''),
       challengeWin: (d) => `You beat the challenge! (${d})`,
       challengeLose: (d) => `So close! (${d}) — try again?`,
       guideTitle: 'How to Play TileCross',
-      guideIntro: 'TileCross is a fast, browser-based color matching puzzle designed for quick breaks on desktop and mobile. Tap any empty cell to match the nearest tiles of the same color up, down, left, and right.',
+      guideIntro: 'TileCross is a fast, browser-based color matching puzzle designed for quick breaks on desktop and mobile. Unlike traditional match-three games, you never swap or drag tiles. Instead, tap any empty square and look straight up, down, left, and right to clear matching nearest tiles.',
       rulesHeading: 'Rules & Scoring',
+      rules: [
+        ['Tap an empty square:', 'Tiles cannot be clicked directly. Choose an open cell between tiles.'],
+        ['Match nearest colors:', 'If two, three, or four of the nearest visible tiles share the same color, they all clear immediately.'],
+        ['Earn 1 point per tile:', 'Clearing a pair awards +2 points, three matching tiles give +3, and four (or two pairs at once) award +4.'],
+        ['120-second timer:', 'Start with 120 seconds on the clock. Every miss that clears zero tiles subtracts 10 seconds as a penalty.'],
+        ['Clear the board:', 'Remove every tile before time runs out to record your official clear time.']
+      ],
       tipsHeading: 'Strategy Tips for Higher Scores',
+      tips: [
+        ['Clear corridors first:', 'Early 3-way and 4-way matches open long sightlines across the board, making later pairs much easier to spot.'],
+        ['Avoid rushed taps:', 'A single mistake costs 10 full seconds. Scanning carefully for two seconds beats guessing quickly.'],
+        ['Turn on Shapes mode:', 'Accessibility shapes help distinguish similar colors faster under time pressure and improve visual scanning speed.'],
+        ['Build a Daily Streak:', 'Every UTC day generates one shared Daily Challenge board. Compare your score and clear time with friends using the Share button.']
+      ],
       faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is TileCross free to play?', 'Yes. TileCross runs directly in your browser at no cost, with no account registration or app download required.'],
+        ['Are my scores and streaks saved?', 'Your best scores, clear times, Daily Challenge streak, and preferences are stored locally in your browser, and finished rounds are submitted anonymously to the live global leaderboard.'],
+        ['Can I play if I have color vision deficiency?', 'Yes. Toggle the Shapes button below the board to display a unique geometric symbol on every tile color.'],
+        ['What is the difference between Daily, Quick, and Classic modes?', 'Daily gives every player the same UTC-seeded 10×14 board once per day for streaks and first-try official ranks. Quick generates random 10×14 boards ideal for phones, and Classic offers a wider 16×12 board with 10 colors.']
+      ],
       bonusAdded: '+15s added!'
     },
     ko: {
+      backHub: '← 허브',
       modeDaily: '오늘의 도전', modeQuick: '빠름 10×14', modeClassic: '클래식 16×12',
       score: '점수', left: '남은 타일', time: '남은 시간',
       newBoard: '새 판', hint: '힌트', shapes: '도형', sound: '소리',
       share: '결과 공유', challengeFriend: '친구 도전 링크', playAgain: '다시 시작',
-      bonusTime: '보상형 +15초 (광고 슬롯)',
+      bonusTime: '+15초 시간 추가',
       promptStart: '빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히세요.',
       best: '최고', streak: '연승', clear: '완주',
       miss: '일치 없음! -10초',
@@ -1203,13 +1452,14 @@ body.show-shapes .tile svg { display: block; }
       clearedAll: (n) => `타일 ${n}개를 전부 지웠어요.`,
       leftMsg: (n) => `타일 ${n}개가 남았어요.`,
       hintMsg: (n) => `힌트 (+5초): 깜빡이는 빈 칸을 눌러 보세요 (+${n}점).`,
+      hintAlready: (n) => `이미 힌트가 표시 중이에요: 깜빡이는 빈 칸을 눌러 보세요 (+${n}점).`,
       copied: '결과가 클립보드에 복사됐어요!',
       challengeCopied: '친구 도전 링크 복사 완료! 단톡방에 보내 보세요.',
       clearTime: '클리어 타임',
       officialFirst: '오늘 첫 판 공식',
       practiceRun: '연습 기록',
       lbTitle: '내 역대 기록 Top 5',
-      lbGlobalDaily: '오늘의 실시간 Top 10',
+      lbGlobalDaily: '오늘의 실시간 Top 10 (UTC)',
       lbGlobalWeekly: '주간 실시간 Top 10',
       lbTabGlobal: '실시간 랭킹',
       lbTabLocal: '내 Top 5',
@@ -1221,26 +1471,55 @@ body.show-shapes .tile svg { display: block; }
       gapNextRival: (r, g) => `#${r} 역전까지 ${g}`,
       lbNote: '이 기기 저장 · 힌트 +5초',
       lbEmpty: '한 판 완료하면 내 랭킹이 여기 쌓여요!',
-      nickPrompt: '도전 링크에 보일 닉네임을 입력해 주세요 (최대 12자):',
+      nickModalTitle: '닉네임 설정',
+      nickPrompt: '실시간 랭킹과 친구 도전 링크에 표시될 닉네임을 입력해 주세요 (최대 12자).',
+      cancel: '취소',
+      save: '저장',
       hintsUsed: (h) => h > 0 ? `힌트 ${h}회 (+${h * 5}초)` : '노힌트',
       gapNextTier: (t, g) => `다음 티어(${t})까지 ${g}`,
       gapTopTier: '최고 티어 달성!',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n}타일`,
+      fasterSec: (s) => `${s}초 단축`,
+      leftPop: (n) => `${n}개 남음`,
+      perfectClear: '완벽 클리어!',
+      nearMissFew: (n) => `딱 ${n}타일 남았어요!`,
+      nearMissProgress: (s, tot) => `${s} / ${tot}타일 달성`,
       challengeBannerText: (by, s, tot, tm) => `도전장: ${by}님 ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}초` : ''),
       challengeWin: (d) => `도전 승리! (${d})`,
       challengeLose: (d) => `아까워요! (${d}) — 한 판 더?`,
       guideTitle: 'TileCross 플레이 방법',
-      guideIntro: 'TileCross는 빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 초간단 브라우저 퍼즐입니다. PC·모바일 모두 설치 없이 바로 즐길 수 있어요.',
+      guideIntro: 'TileCross는 빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 초간단 브라우저 퍼즐입니다. PC·모바일 모두 설치와 로그인 없이 바로 즐길 수 있어요.',
       rulesHeading: '규칙 및 점수 계산',
+      rules: [
+        ['빈 칸 클릭:', '타일은 직접 누를 수 없으며, 타일 사이의 비어 있는 칸을 눌러야 합니다.'],
+        ['가장 가까운 같은 색 매칭:', '상하좌우 시선상 가장 먼저 닿는 타일 중 같은 색이 2~4개 있으면 즉시 제거됩니다.'],
+        ['타일 1개 = 1점:', '한 쌍 제거 시 +2점, 3개 동시 제거 시 +3점, 4방향(또는 두 쌍 동시) 제거 시 +4점을 얻습니다.'],
+        ['120초 제한 시간:', '제한 시간 120초로 시작하며, 아무 타일도 지우지 못한 미스마다 -10초 패널티가 적용됩니다.'],
+        ['올 클리어 도전:', '시간 안에 모든 타일을 지우면 공식 클리어 타임이 기록됩니다.']
+      ],
       tipsHeading: '고득점 공략 팁',
+      tips: [
+        ['시야 통로부터 열기:', '초반에 3~4타일 동시 제거를 노리면 긴 시선이 열려 후반 짝 찾기가 훨씬 쉬워집니다.'],
+        ['성급한 클릭 금지:', '미스 한 번에 10초가 사라지므로 2초 더 확인하고 정확하게 누르는 편이 유리합니다.'],
+        ['도형 모드 활용:', '하단의 도형 버튼을 켜면 색상마다 고유 도형이 표시되어 색약 사용자도 빠르게 판별할 수 있습니다.'],
+        ['매일 연승 쌓기:', '매일 UTC 기준으로 전 세계가 같은 오늘의 도전 보드를 풀며 첫 판 기록이 공식 랭킹에 반영됩니다.']
+      ],
       faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['TileCross는 무료인가요?', '네. 회원가입이나 앱 설치 없이 브라우저에서 완전 무료로 즐길 수 있습니다.'],
+        ['점수와 연승 기록은 어디에 저장되나요?', '최고 기록·연승·설정은 브라우저 localStorage에 저장되며, 라운드 종료 시 닉네임과 기록이 익명으로 실시간 글로벌 랭킹에 반영됩니다.'],
+        ['색약이 있어도 플레이할 수 있나요?', '네. 보드 아래의 도형 버튼을 켜면 모든 타일 색상에 고유 기하 도형이 표시됩니다.'],
+        ['오늘의 도전, 빠름, 클래식 모드의 차이는 무엇인가요?', '오늘의 도전은 매일 같은 10×14 시드 보드로 첫 판 공식 랭킹과 연승을 기록합니다. 빠름은 10×14 랜덤 보드, 클래식은 10색 16×12 확장 보드입니다.']
+      ],
       bonusAdded: '+15초 추가됐어요!'
     },
     ja: {
+      backHub: '← ハブ',
       modeDaily: 'デイリー', modeQuick: 'クイック 10×14', modeClassic: 'クラシック 16×12',
       score: 'スコア', left: '残り', time: '時間',
       newBoard: '新しい盤', hint: 'ヒント', shapes: '図形', sound: '音',
       share: '結果をシェア', challengeFriend: '挑戦リンク', playAgain: 'もう一度',
-      bonusTime: 'リワード +15秒 (広告枠)',
+      bonusTime: '+15秒 追加',
       promptStart: '空いているマスをタップして上下左右の同じ色をそろえよう。',
       best: '最高', streak: '連続', clear: 'クリア',
       miss: '一致なし！ -10秒',
@@ -1248,13 +1527,14 @@ body.show-shapes .tile svg { display: block; }
       clearedAll: (n) => `${n}枚すべて消しました！`,
       leftMsg: (n) => `残り${n}枚でした。`,
       hintMsg: (n) => `ヒント(+5秒)：光っているマスをタップ (+${n})`,
+      hintAlready: (n) => `ヒント表示中：光っているマスをタップ (+${n})`,
       copied: '結果をコピーしました！',
       challengeCopied: '挑戦リンクをコピーしました！',
       clearTime: 'クリアタイム',
       officialFirst: '本日1回目 公式',
       practiceRun: '練習記録',
       lbTitle: 'マイ記録 Top 5',
-      lbGlobalDaily: '本日のグローバル Top 10',
+      lbGlobalDaily: '本日のグローバル Top 10 (UTC)',
       lbGlobalWeekly: '週間グローバル Top 10',
       lbTabGlobal: 'ランキング',
       lbTabLocal: 'マイ Top 5',
@@ -1266,34 +1546,65 @@ body.show-shapes .tile svg { display: block; }
       gapNextRival: (r, g) => `#${r}まであと ${g}`,
       lbNote: 'この端末保存 · ヒント+5秒',
       lbEmpty: '1回クリアするとランキングが記録されます！',
-      nickPrompt: '挑戦リンク用ニックネーム（最大12文字）:',
+      nickModalTitle: 'ニックネーム設定',
+      nickPrompt: 'ランキングや挑戦リンクに表示する名前を入力してください（最大12文字）。',
+      cancel: 'キャンセル',
+      save: '保存',
       hintsUsed: (h) => h > 0 ? `ヒント ${h}回 (+${h * 5}秒)` : 'ノーヒント',
       gapNextTier: (t, g) => `次のティア(${t})まで ${g}`,
       gapTopTier: '最高ティア達成！',
+      tilesDelta: (n) => `${n > 0 ? '+' : ''}${n}枚`,
+      fasterSec: (s) => `${s}秒短縮`,
+      leftPop: (n) => `残り${n}枚`,
+      perfectClear: 'パーフェクトクリア！',
+      nearMissFew: (n) => `あとたった${n}枚！`,
+      nearMissProgress: (s, tot) => `${s} / ${tot}枚 クリア`,
       challengeBannerText: (by, s, tot, tm) => `挑戦状: ${by}さん ${s}/${tot}` + (tm > 0 ? ` · ${tm.toFixed(1)}秒` : ''),
       challengeWin: (d) => `挑戦クリア！ (${d})`,
       challengeLose: (d) => `おしい！ (${d}) — もう一度？`,
       guideTitle: 'TileCross の遊び方',
-      guideIntro: 'TileCrossは、空いているマスをタップして上下左右で一番近い同じ色のタイルを消していくシンプルなブラウザパズルです。',
+      guideIntro: 'TileCrossは、空いているマスをタップして上下左右で一番近い同じ色のタイルを消していくシンプルなブラウザパズルです。登録・インストール不要ですぐ遊べます。',
       rulesHeading: 'ルールとスコア',
+      rules: [
+        ['空きマスをタップ:', 'タイル自体は押せません。タイルの間にある空いたマスを選びます。'],
+        ['最も近い同色を消去:', '上下左右で最初に見えるタイルのうち、同じ色が2〜4枚あれば一気に消えます。'],
+        ['1タイル = 1点:', '2枚消しで+2点、3枚消しで+3点、4方向同時（または2組同時）で+4点獲得します。'],
+        ['制限時間120秒:', '120秒からスタートし、1枚も消せないミスごとに-10秒のペナルティとなります。'],
+        ['全消しクリア:', '時間内にすべてのタイルを消すと公式クリアタイムが記録されます。']
+      ],
       tipsHeading: 'ハイスコアのコツ',
+      tips: [
+        ['見通しを広げる:', '序盤に3〜4枚消しを狙うと直線が開け、後半のペアが見つけやすくなります。'],
+        ['焦らず確実に:', '1回のミスで10秒失うため、2秒確認してからタップする方が高記録につながります。'],
+        ['図形モードを活用:', '下の図形ボタンをオンにすると色ごとに記号が表示され、視認性が上がります。'],
+        ['デイリー連続記録:', '毎日UTC基準で全プレイヤー共通のデイリー盤面が更新され、初回プレイが公式ランキングに載ります。']
+      ],
       faqHeading: 'よくある質問',
+      faqs: [
+        ['TileCrossは無料ですか？', 'はい。アカウント登録やアプリ不要で、ブラウザから完全無料で遊べます。'],
+        ['スコアや連続記録は保存されますか？', '最高スコアや設定はお使いのブラウザ（localStorage）に保存され、完走記録は匿名でリアルタイムランキングに反映されます。'],
+        ['色覚特性があっても遊べますか？', 'はい。盤面下の「図形」ボタンをオンにすると、色ごとに異なる図形が表示されます。'],
+        ['デイリー・クイック・クラシックの違いは？', 'デイリーは毎日共通の10×14盤面で初回公式スコアを競います。クイックは10×14ランダム盤、クラシックは10色・16×12のワイド盤です。']
+      ],
       bonusAdded: '+15秒追加しました！'
     }
   };
 
   const PALETTE = [
-    { bg: '#E63946', shape: '<circle cx="12" cy="12" r="5.5" fill="rgba(255,255,255,0.9)"/>' },
-    { bg: '#F59E0B', shape: '<polygon points="12,5 19,12 12,19 5,12" fill="rgba(255,255,255,0.92)"/>' },
-    { bg: '#2563EB', shape: '<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="rgba(255,255,255,0.9)"/>' },
-    { bg: '#10B981', shape: '<polygon points="12,5.5 19.5,18 4.5,18" fill="rgba(255,255,255,0.92)"/>' },
-    { bg: '#8B5CF6', shape: '<path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z" fill="rgba(255,255,255,0.9)"/>' },
-    { bg: '#EC4899', shape: '<path d="M7 7l10 10M17 7L7 17" stroke="rgba(255,255,255,0.95)" stroke-width="3.2" stroke-linecap="round"/>' },
-    { bg: '#06B6D4', shape: '<circle cx="12" cy="12" r="5.8" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="3"/>' },
-    { bg: '#84CC16', shape: '<polygon points="12,5 18.5,8.7 18.5,15.3 12,19 5.5,15.3 5.5,8.7" fill="rgba(255,255,255,0.92)"/>' },
-    { bg: '#F97316', shape: '<polygon points="12,4.8 14.3,9.5 19.5,10.2 15.7,13.9 16.6,19 12,16.5 7.4,19 8.3,13.9 4.5,10.2 9.7,9.5" fill="rgba(255,255,255,0.92)"/>' },
-    { bg: '#475569', shape: '<rect x="6" y="9.5" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.9)"/>' }
+    { name: 'Red', bg: '#E63946', shape: '<circle cx="12" cy="12" r="5.5" fill="rgba(255,255,255,0.9)"/>' },
+    { name: 'Amber', bg: '#F59E0B', shape: '<polygon points="12,5 19,12 12,19 5,12" fill="rgba(255,255,255,0.92)"/>' },
+    { name: 'Blue', bg: '#2563EB', shape: '<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="rgba(255,255,255,0.9)"/>' },
+    { name: 'Green', bg: '#10B981', shape: '<polygon points="12,5.5 19.5,18 4.5,18" fill="rgba(255,255,255,0.92)"/>' },
+    { name: 'Purple', bg: '#8B5CF6', shape: '<path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z" fill="rgba(255,255,255,0.9)"/>' },
+    { name: 'Pink', bg: '#EC4899', shape: '<path d="M7 7l10 10M17 7L7 17" stroke="rgba(255,255,255,0.95)" stroke-width="3.2" stroke-linecap="round"/>' },
+    { name: 'Cyan', bg: '#06B6D4', shape: '<circle cx="12" cy="12" r="5.8" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="3"/>' },
+    { name: 'Lime', bg: '#84CC16', shape: '<polygon points="12,5 18.5,8.7 18.5,15.3 12,19 5.5,15.3 5.5,8.7" fill="rgba(255,255,255,0.92)"/>' },
+    { name: 'Orange', bg: '#F97316', shape: '<polygon points="12,4.8 14.3,9.5 19.5,10.2 15.7,13.9 16.6,19 12,16.5 7.4,19 8.3,13.9 4.5,10.2 9.7,9.5" fill="rgba(255,255,255,0.92)"/>' },
+    { name: 'Slate', bg: '#475569', shape: '<rect x="6" y="9.5" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.9)"/>' }
   ];
+
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersReducedMotion() { return Boolean(reducedMotionQuery && reducedMotionQuery.matches); }
 
   function readStore(k, f) {
     try { const v = localStorage.getItem(k); return v === null ? f : v; } catch (e) { return f; }
@@ -1302,11 +1613,13 @@ body.show-shapes .tile svg { display: block; }
     try { localStorage.setItem(k, String(v)); } catch (e) {}
   }
 
-  function todayStr() {
+  // UTC date helpers (synchronized with /api/leaderboard getTodayKey)
+  function todayStr(offsetDays) {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
+    if (offsetDays) d.setUTCDate(d.getUTCDate() + offsetDays);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
   }
 
@@ -1329,7 +1642,7 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function detectLang() {
-    const saved = readStore('tc_lang', '');
+    const saved = readStore('fp_lang', '') || readStore('tc_lang', '');
     if (saved && I18N[saved]) return saved;
     const nav = (navigator.language || 'en').toLowerCase();
     if (nav.startsWith('ko')) return 'ko';
@@ -1355,6 +1668,8 @@ body.show-shapes .tile svg { display: block; }
   const clientId = getClientId();
   let bonusUsed = false;
   let hintsUsed = 0;
+  let elapsedSec = 0;
+  let missCount = 0;
   let lastClearSec = 0;
   let lastReason = '';
   let activeChallenge = null;
@@ -1379,7 +1694,7 @@ body.show-shapes .tile svg { display: block; }
   let grid = [], cellEls = [];
   let score = 0, remainingTiles = 0, timeLeft = GAME_TIME;
   let started = false, ended = false, timerId = null, lastTick = 0;
-  let cellSize = 32, gap = 2, hintEl = null;
+  let cellSize = 32, gap = 2, hintEl = null, hintCount = 0;
 
   const stageEl = document.getElementById('stage');
   const trayEl = document.getElementById('tray');
@@ -1409,6 +1724,12 @@ body.show-shapes .tile svg { display: block; }
   const challengeBtn = document.getElementById('challengeBtn');
   const bonusTimeBtn = document.getElementById('bonusTimeBtn');
   const nickBtn = document.getElementById('nickBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const nickModal = document.getElementById('nickModal');
+  const nickInput = document.getElementById('nickInput');
+  const nickCount = document.getElementById('nickCount');
+  const nickCancelBtn = document.getElementById('nickCancelBtn');
+  const nickSaveBtn = document.getElementById('nickSaveBtn');
   const challengeBanner = document.getElementById('challengeBanner');
   const challengeText = document.getElementById('challengeText');
   const challengeClearBtn = document.getElementById('challengeClearBtn');
@@ -1422,8 +1743,55 @@ body.show-shapes .tile svg { display: block; }
   const lbList = document.getElementById('lbList');
   const lbTabGlobal = document.getElementById('lbTabGlobal');
   const lbTabLocal = document.getElementById('lbTabLocal');
+  const rulesListEl = document.getElementById('rulesList');
+  const tipsListEl = document.getElementById('tipsList');
+  const faqListEl = document.getElementById('faqList');
 
   function t(key) { return I18N[lang][key]; }
+
+  function renderGuideContent() {
+    const dict = I18N[lang];
+    document.getElementById('guideTitle').textContent = dict.guideTitle;
+    document.getElementById('guideIntro').textContent = dict.guideIntro;
+    document.getElementById('rulesHeading').textContent = dict.rulesHeading;
+    document.getElementById('tipsHeading').textContent = dict.tipsHeading;
+    document.getElementById('faqHeading').textContent = dict.faqHeading;
+
+    rulesListEl.innerHTML = '';
+    dict.rules.forEach(([lead, body]) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = lead + ' ';
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(body));
+      rulesListEl.appendChild(li);
+    });
+
+    tipsListEl.innerHTML = '';
+    dict.tips.forEach(([lead, body]) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = lead + ' ';
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(body));
+      tipsListEl.appendChild(li);
+    });
+
+    faqListEl.innerHTML = '';
+    dict.faqs.forEach(([q, a]) => {
+      const item = document.createElement('div');
+      item.className = 'faq-item';
+      const pq = document.createElement('p');
+      pq.className = 'faq-q';
+      pq.textContent = q;
+      const pa = document.createElement('p');
+      pa.className = 'faq-a';
+      pa.textContent = a;
+      item.appendChild(pq);
+      item.appendChild(pa);
+      faqListEl.appendChild(item);
+    });
+  }
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -1432,11 +1800,7 @@ body.show-shapes .tile svg { display: block; }
       const k = el.dataset.i18n;
       if (typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
     });
-    document.getElementById('guideTitle').textContent = t('guideTitle');
-    document.getElementById('guideIntro').textContent = t('guideIntro');
-    document.getElementById('rulesHeading').textContent = t('rulesHeading');
-    document.getElementById('tipsHeading').textContent = t('tipsHeading');
-    document.getElementById('faqHeading').textContent = t('faqHeading');
+    renderGuideContent();
     lbTabGlobal.textContent = t('lbTabGlobal');
     lbTabLocal.textContent = t('lbTabLocal');
     nickBtn.textContent = nickname;
@@ -1555,8 +1919,8 @@ body.show-shapes .tile svg { display: block; }
         const above = Array.isArray(data.rivals) ? data.rivals.find(r => r.rank === data.myRank - 1) : null;
         if (above) {
           const gap = above.score > score
-            ? `+${above.score - score} tiles`
-            : `${Math.max(0.1, lastClearSec - (above.time || 0)).toFixed(1)}s faster`;
+            ? I18N[lang].tilesDelta(above.score - score)
+            : I18N[lang].fasterSec(Math.max(0.1, lastClearSec - (above.time || 0)).toFixed(1));
           rankGapLine.textContent = I18N[lang].gapNextRival(above.rank, gap);
         } else if (data.myRank === 1) {
           rankGapLine.textContent = I18N[lang].globalRankLine(1, data.total, data.myPercentile);
@@ -1629,9 +1993,9 @@ body.show-shapes .tile svg { display: block; }
     if (cleared && effSec <= 45) return { tier: '👑 S', gap: t('gapTopTier') };
     if (cleared && effSec <= 70) return { tier: '🥇 A', gap: I18N[lang].gapNextTier('S', `-${(effSec - 45).toFixed(1)}s`) };
     if (cleared) return { tier: '🥈 B', gap: I18N[lang].gapNextTier('A', `-${(effSec - 70).toFixed(1)}s`) };
-    if (sc >= Math.ceil(tot * 0.75)) return { tier: '🥉 C', gap: I18N[lang].gapNextTier('B', `+${tot - sc} tiles`) };
+    if (sc >= Math.ceil(tot * 0.75)) return { tier: '🥉 C', gap: I18N[lang].gapNextTier('B', I18N[lang].tilesDelta(tot - sc)) };
     const need = Math.max(1, Math.ceil(tot * 0.75) - sc);
-    return { tier: '🎯 D', gap: I18N[lang].gapNextTier('C', `+${need} tiles`) };
+    return { tier: '🎯 D', gap: I18N[lang].gapNextTier('C', I18N[lang].tilesDelta(need)) };
   }
 
   function buildChallengeUrl() {
@@ -1688,7 +2052,6 @@ body.show-shapes .tile svg { display: block; }
   let lastTickBeat = -1;
   let lastHeartBeat = -1;
   let hitStopUntil = 0;
-  let missFlashTimer = null;
 
   function haptic(pattern) {
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
@@ -1929,7 +2292,9 @@ body.show-shapes .tile svg { display: block; }
         const val = grid[r][c];
         if (val === -1) {
           btn.classList.add('empty');
+          btn.setAttribute('aria-label', `Empty cell row ${r + 1} column ${c + 1}`);
         } else {
+          btn.setAttribute('aria-label', `${PALETTE[val].name} tile row ${r + 1} column ${c + 1}`);
           const tile = document.createElement('div');
           tile.className = 'tile';
           tile.style.background = PALETTE[val].bg;
@@ -1944,7 +2309,7 @@ body.show-shapes .tile svg { display: block; }
     computeLayout();
   }
 
-  function clearHint() { if (hintEl) { hintEl.classList.remove('hint-pulse'); hintEl = null; } }
+  function clearHint() { if (hintEl) { hintEl.classList.remove('hint-pulse'); hintEl = null; hintCount = 0; } }
   function updateHUD() {
     scoreVal.textContent = score;
     leftVal.textContent = remainingTiles;
@@ -1965,7 +2330,7 @@ body.show-shapes .tile svg { display: block; }
     trayEl.classList.toggle('fever', isFever && !isUrgent);
     trayEl.classList.toggle('clutch', isClutch && !isUrgent && !isFever);
 
-    if (tensionVignette && !tensionVignette.classList.contains('miss-flash')) {
+    if (tensionVignette) {
       tensionVignette.className = 'tension-vignette' + (isFast ? ' crit-fast' : isUrgent ? ' crit' : isWarnTime ? ' warn' : '');
     }
 
@@ -1991,6 +2356,7 @@ body.show-shapes .tile svg { display: block; }
     if (now < hitStopUntil) { lastTick = now; timerId = requestAnimationFrame(tick); return; }
     const dt = (now - lastTick) / 1000;
     lastTick = now;
+    elapsedSec += dt;
     timeLeft = Math.max(0, timeLeft - dt);
     if (comboLeft > 0) {
       comboLeft = Math.max(0, comboLeft - dt);
@@ -2028,18 +2394,20 @@ body.show-shapes .tile svg { display: block; }
         const p = cellCenter(m.r, m.c);
         lines.push(`<line x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}" stroke="${PALETTE[m.color].bg}" stroke-width="${sw}" stroke-opacity="0.82" stroke-linecap="round"/>`);
       }
-      // Success-dependent burst sparks (softened, Kao 2020 sweet spot)
-      const sparkCount = count >= 4 ? 7 : count === 3 ? 5 : 3;
-      const col = count >= 4 ? '#F59E0B' : PALETTE[targets[0].color].bg;
-      for (let i = 0; i < sparkCount; i++) {
-        const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.25);
-        const rad = cellSize * (count >= 4 ? 0.72 : count === 3 ? 0.56 : 0.42);
-        const ex = o.x + Math.cos(ang) * rad;
-        const ey = o.y + Math.sin(ang) * rad;
-        lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${count >= 4 ? 2.4 : 1.8}" fill="${col}" fill-opacity="0.58"/>`);
-      }
-      if (count >= 4) {
-        lines.push(`<circle cx="${o.x}" cy="${o.y}" r="${cellSize * 0.7}" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.45"/>`);
+      if (!prefersReducedMotion()) {
+        // Success-dependent burst sparks (softened, Kao 2020 sweet spot)
+        const sparkCount = count >= 4 ? 7 : count === 3 ? 5 : 3;
+        const col = count >= 4 ? '#F59E0B' : PALETTE[targets[0].color].bg;
+        for (let i = 0; i < sparkCount; i++) {
+          const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.25);
+          const rad = cellSize * (count >= 4 ? 0.72 : count === 3 ? 0.56 : 0.42);
+          const ex = o.x + Math.cos(ang) * rad;
+          const ey = o.y + Math.sin(ang) * rad;
+          lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${count >= 4 ? 2.4 : 1.8}" fill="${col}" fill-opacity="0.58"/>`);
+        }
+        if (count >= 4) {
+          lines.push(`<circle cx="${o.x}" cy="${o.y}" r="${cellSize * 0.7}" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.45"/>`);
+        }
       }
     }
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -2051,6 +2419,7 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function spawnShards(r, c, colorHex, count) {
+    if (prefersReducedMotion()) return;
     const o = cellCenter(r, c);
     for (let i = 0; i < count; i++) {
       const el = document.createElement('div');
@@ -2075,6 +2444,7 @@ body.show-shapes .tile svg { display: block; }
     }
   }
   function spawnShockRing(r, c, colorHex, scaleTo) {
+    if (prefersReducedMotion()) return;
     const o = cellCenter(r, c);
     const el = document.createElement('div');
     el.className = 'shock-ring';
@@ -2092,21 +2462,9 @@ body.show-shapes .tile svg { display: block; }
     setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 290);
   }
   function flashImpact() {
-    if (!hitFlash) return;
+    if (!hitFlash || prefersReducedMotion()) return;
     hitFlash.classList.add('show');
     requestAnimationFrame(() => { requestAnimationFrame(() => hitFlash.classList.remove('show')); });
-  }
-  function flashMiss() {
-    if (tensionVignette) {
-      tensionVignette.classList.add('miss-flash');
-      clearTimeout(missFlashTimer);
-      missFlashTimer = setTimeout(() => {
-        tensionVignette.classList.remove('miss-flash');
-        updateHUD();
-      }, 220);
-    }
-    timeBar.classList.add('flash-pen');
-    setTimeout(() => timeBar.classList.remove('flash-pen'), 260);
   }
   function spawnPop(r, c, text, cls) {
     const p = cellCenter(r, c);
@@ -2119,11 +2477,10 @@ body.show-shapes .tile svg { display: block; }
   }
 
   function updateStreakOnDaily() {
-    const today = todayStr();
+    const today = todayStr(0);
     const last = readStore('tc_last_daily', '');
     if (last === today) return;
-    const prevDate = new Date(); prevDate.setDate(prevDate.getDate() - 1);
-    const yest = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}-${String(prevDate.getDate()).padStart(2, '0')}`;
+    const yest = todayStr(-1);
     const streak = last === yest ? (parseInt(readStore('tc_streak', '0'), 10) || 0) + 1 : 1;
     writeStore('tc_last_daily', today);
     writeStore('tc_streak', streak);
@@ -2135,13 +2492,14 @@ body.show-shapes .tile svg { display: block; }
     const cfg = MODES[modeKey];
     const prevBest = parseInt(readStore(cfg.bestKey, '0'), 10) || 0;
     const prevTime = parseFloat(readStore(cfg.timeKey, '0')) || 0;
-    const rawSec = Math.max(0.1, GAME_TIME - timeLeft);
+    // Track actual elapsed play time + miss penalties so +15s survival bonus cannot artificially shorten clear time
+    const rawSec = Math.max(0.1, elapsedSec + (missCount * PENALTY_SEC));
     lastClearSec = rawSec + (hintsUsed * 5);
 
     let isOfficialDaily = false;
     if (modeKey === 'daily') {
       updateStreakOnDaily();
-      const offKey = 'tc_daily_off_' + todayStr();
+      const offKey = 'tc_daily_off_' + todayStr(0);
       if (!readStore(offKey, '')) {
         isOfficialDaily = true;
         writeStore(offKey, JSON.stringify({ score, time: lastClearSec, hints: hintsUsed, nick: nickname }));
@@ -2177,7 +2535,7 @@ body.show-shapes .tile svg { display: block; }
       const won = score > activeChallenge.target ||
         (score === activeChallenge.target && reason === 'clear' && (!activeChallenge.time || lastClearSec < activeChallenge.time));
       const diffTxt = score !== activeChallenge.target
-        ? `${won ? '+' : ''}${score - activeChallenge.target} tiles`
+        ? I18N[lang].tilesDelta(score - activeChallenge.target)
         : `${(lastClearSec - activeChallenge.time).toFixed(1)}s`;
       challengeOutcome.textContent = won ? I18N[lang].challengeWin(diffTxt) : I18N[lang].challengeLose(diffTxt);
       challengeOutcome.classList.add('show', won ? 'win' : 'lose');
@@ -2189,7 +2547,7 @@ body.show-shapes .tile svg { display: block; }
       score,
       time: reason === 'clear' ? lastClearSec : 0,
       hints: hintsUsed,
-      date: todayStr()
+      date: todayStr(0)
     });
     if (lbView === 'local') renderLocalBoard();
     submitGlobalScore(reason === 'clear');
@@ -2198,15 +2556,11 @@ body.show-shapes .tile svg { display: block; }
     nearMissWrap.className = 'near-miss-wrap show' + (reason === 'clear' ? ' cleared' : '');
     nearMissPct.textContent = `${pct}%`;
     if (reason === 'clear') {
-      nearMissText.textContent = lang === 'ko' ? '완벽 클리어!' : (lang === 'ja' ? 'パーフェクトクリア！' : 'Perfect Clear!');
+      nearMissText.textContent = t('perfectClear');
     } else if (remainingTiles <= 10) {
-      nearMissText.textContent = lang === 'ko'
-        ? `딱 ${remainingTiles}타일 남았어요!`
-        : (lang === 'ja' ? `あとたった${remainingTiles}枚！` : `Only ${remainingTiles} tiles away!`);
+      nearMissText.textContent = I18N[lang].nearMissFew(remainingTiles);
     } else {
-      nearMissText.textContent = lang === 'ko'
-        ? `${score} / ${totalTiles}타일 달성`
-        : `${score} / ${totalTiles} cleared`;
+      nearMissText.textContent = I18N[lang].nearMissProgress(score, totalTiles);
     }
     nearMissFill.style.width = '0%';
     requestAnimationFrame(() => { requestAnimationFrame(() => { nearMissFill.style.width = `${pct}%`; }); });
@@ -2223,9 +2577,10 @@ body.show-shapes .tile svg { display: block; }
     cols = cfg.cols; rows = cfg.rows; totalTiles = cfg.colors * cfg.perColor;
     grid = generateBoard(cfg, modeKey === 'daily');
     score = 0; remainingTiles = totalTiles; timeLeft = GAME_TIME;
+    elapsedSec = 0; missCount = 0;
     started = false; ended = false; bonusUsed = false; hintsUsed = 0;
     comboCount = 0; comboLeft = 0; lastTickBeat = -1; lastHeartBeat = -1; hitStopUntil = 0;
-    trayEl.classList.remove('pop3', 'pop4', 'shake-hard', 'urgent', 'urgent-fast', 'fever', 'clutch');
+    trayEl.classList.remove('pop3', 'pop4', 'urgent', 'urgent-fast', 'fever', 'clutch');
     if (tensionVignette) tensionVignette.className = 'tension-vignette';
     timeVal.classList.remove('crit-pulse');
     nearMissWrap.classList.remove('show', 'cleared');
@@ -2247,6 +2602,7 @@ body.show-shapes .tile svg { display: block; }
     const matches = findMatchesAt(r, c, grid);
     if (!matches.length) {
       comboCount = 0; comboLeft = 0;
+      missCount += 1;
       timeLeft = Math.max(0, timeLeft - PENALTY_SEC);
       updateHUD(); playTone('penalty', 0, 0);
       drawRays(r, c, [], true);
@@ -2265,7 +2621,7 @@ body.show-shapes .tile svg { display: block; }
     spawnShockRing(r, c, primaryHex, matches.length >= 4 ? 1.7 : matches.length === 3 ? 1.4 : 1.25);
     if (matches.length >= 4) {
       haptic([14, 14, 22]);
-      hitStopUntil = performance.now() + 20;
+      if (!prefersReducedMotion()) hitStopUntil = performance.now() + 20;
       flashImpact();
       trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop4');
     } else if (matches.length === 3) {
@@ -2280,6 +2636,7 @@ body.show-shapes .tile svg { display: block; }
       grid[m.r][m.c] = -1;
       const cell = cellEls[m.r][m.c];
       cell.classList.add('empty');
+      cell.setAttribute('aria-label', `Empty cell row ${m.r + 1} column ${m.c + 1}`);
       const tile = cell.querySelector('.tile');
       if (tile) { tile.classList.add('clearing'); setTimeout(() => { if (tile.parentNode) tile.parentNode.removeChild(tile); }, 200); }
     }
@@ -2292,7 +2649,7 @@ body.show-shapes .tile svg { display: block; }
       setTimeout(() => spawnPop(Math.max(0, r - 0.6), c, `x${comboCount}!`, 'combo'), 65);
     }
     if (remainingTiles > 0 && remainingTiles <= 5) {
-      setTimeout(() => spawnPop(Math.min(rows - 1, r + 0.65), c, `${remainingTiles} LEFT`, 'clutch-pop'), 110);
+      setTimeout(() => spawnPop(Math.min(rows - 1, r + 0.65), c, I18N[lang].leftPop(remainingTiles), 'clutch-pop'), 110);
     }
     statusLine.className = 'status-line gain';
     statusLine.textContent = isFeverNow
@@ -2305,10 +2662,30 @@ body.show-shapes .tile svg { display: block; }
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.addEventListener('click', () => {
       lang = b.dataset.lang;
+      writeStore('fp_lang', lang);
       writeStore('tc_lang', lang);
       applyLang();
     });
   });
+
+  function isDarkActive() {
+    const tTheme = document.documentElement.dataset.theme;
+    if (tTheme === 'dark') return true;
+    if (tTheme === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeIcon() {
+    const dark = isDarkActive();
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = isDarkActive() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    writeStore('fp_theme', next);
+    syncThemeIcon();
+  });
+  syncThemeIcon();
 
   document.querySelectorAll('.mode-btn').forEach(b => {
     b.addEventListener('click', () => {
@@ -2326,27 +2703,61 @@ body.show-shapes .tile svg { display: block; }
 
   hintBtn.addEventListener('click', () => {
     if (ended) return;
-    clearHint();
+    startTimer();
+    if (hintEl) {
+      statusLine.className = 'status-line';
+      statusLine.textContent = I18N[lang].hintAlready(hintCount || 2);
+      return;
+    }
     const best = findAnyValidMove(grid);
     if (!best) { finishGame('nomoves'); return; }
     hintsUsed += 1;
+    hintCount = best.matches.length;
     hintEl = cellEls[best.r][best.c];
     hintEl.classList.add('hint-pulse');
     statusLine.className = 'status-line';
-    statusLine.textContent = I18N[lang].hintMsg(best.matches.length);
+    statusLine.textContent = I18N[lang].hintMsg(hintCount);
   });
 
   lbTabGlobal.addEventListener('click', () => { lbView = 'global'; refreshBoardView(); });
   lbTabLocal.addEventListener('click', () => { lbView = 'local'; refreshBoardView(); });
 
-  nickBtn.addEventListener('click', () => {
-    const val = window.prompt(t('nickPrompt'), nickname);
-    if (val === null) return;
-    const cleaned = val.trim().slice(0, 12);
-    if (!cleaned) return;
-    nickname = cleaned;
-    writeStore('tc_nick', nickname);
-    nickBtn.textContent = nickname;
+  function updateNickCount() {
+    nickCount.textContent = `${nickInput.value.length}/12`;
+  }
+  function openNickModal() {
+    nickInput.value = nickname;
+    updateNickCount();
+    nickModal.classList.add('show');
+    requestAnimationFrame(() => {
+      nickInput.focus();
+      nickInput.select();
+    });
+  }
+  function closeNickModal() {
+    nickModal.classList.remove('show');
+    nickBtn.focus();
+  }
+  function saveNickname() {
+    const cleaned = nickInput.value.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, 12);
+    if (cleaned) {
+      nickname = cleaned;
+      writeStore('tc_nick', nickname);
+      nickBtn.textContent = nickname;
+    }
+    closeNickModal();
+  }
+  nickBtn.addEventListener('click', openNickModal);
+  nickInput.addEventListener('input', updateNickCount);
+  nickInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveNickname(); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeNickModal(); }
+  });
+  nickCancelBtn.addEventListener('click', closeNickModal);
+  nickSaveBtn.addEventListener('click', saveNickname);
+  nickModal.addEventListener('click', (e) => { if (e.target === nickModal) closeNickModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nickModal.classList.contains('show')) closeNickModal();
   });
 
   challengeClearBtn.addEventListener('click', () => {
@@ -2397,7 +2808,7 @@ body.show-shapes .tile svg { display: block; }
   });
 
   shareBtn.addEventListener('click', async () => {
-    const label = modeKey === 'daily' ? `Daily ${todayStr()}` : modeKey.toUpperCase();
+    const label = modeKey === 'daily' ? `Daily ${todayStr(0)}` : modeKey.toUpperCase();
     const hTag = hintsUsed > 0 ? ` · ${hintsUsed}H` : ' · No-Hint';
     const body = lastReason === 'clear'
       ? `TileCross ${label}\n${score}/${totalTiles} cleared in ${lastClearSec.toFixed(1)}s${hTag}`

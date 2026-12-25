@@ -157,21 +157,42 @@ async function fetchLeaderboard(mode, period, me) {
   };
 }
 
+function parseJsonBody(rawBody) {
+  if (rawBody === undefined || rawBody === null || rawBody === '') return { ok: true, value: {} };
+  if (typeof rawBody === 'object') return { ok: true, value: rawBody };
+  if (typeof rawBody === 'string') {
+    if (rawBody.length > 4096) return { ok: false, error: 'payload_too_large' };
+    try {
+      const parsed = JSON.parse(rawBody);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return { ok: true, value: parsed };
+      }
+      return { ok: false, error: 'invalid_json' };
+    } catch (e) {
+      return { ok: false, error: 'invalid_json' };
+    }
+  }
+  return { ok: false, error: 'invalid_json' };
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
 
   try {
     if (req.method === 'GET') {
-      const mode = MODE_LIMITS[req.query.mode] ? req.query.mode : 'daily';
-      const period = req.query.period === 'weekly' ? 'weekly' : (mode === 'daily' ? 'daily' : 'weekly');
-      const me = cleanId(req.query.me || '');
+      const mode = MODE_LIMITS[req.query?.mode] ? req.query.mode : 'daily';
+      const period = req.query?.period === 'weekly' ? 'weekly' : (mode === 'daily' ? 'daily' : 'weekly');
+      const me = cleanId(req.query?.me || '');
       const data = await fetchLeaderboard(mode, period, me);
       return res.status(200).json(data);
     }
 
     if (req.method === 'POST') {
-      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+      const parsed = parseJsonBody(req.body);
+      if (!parsed.ok) return res.status(400).json({ ok: false, error: parsed.error });
+      const body = parsed.value;
+
       const mode = MODE_LIMITS[body.mode] ? body.mode : '';
       if (!mode) return res.status(400).json({ ok: false, error: 'invalid_mode' });
 
@@ -191,8 +212,8 @@ module.exports = async function handler(req, res) {
       if (!Number.isFinite(timeSec) || timeSec < 0 || timeSec > 600) {
         return res.status(400).json({ ok: false, error: 'invalid_time' });
       }
-      // Basic anti-cheat: clearing full board cannot happen faster than 8 seconds
-      if (cleared && timeSec < 8) {
+      // Basic anti-cheat: clearing full board cannot happen faster than 8s or less than hint penalty
+      if (cleared && (timeSec < 8 || timeSec < hints * 5)) {
         return res.status(400).json({ ok: false, error: 'suspicious_time' });
       }
 
@@ -203,22 +224,15 @@ module.exports = async function handler(req, res) {
 
       const newRankScore = encodeRankScore(score, timeSec, cleared);
 
-      const checkRes = await redisPipeline([['ZSCORE', zKey, clientId]]);
-      const existingRaw = checkRes[0]?.result;
-      const existingScore = existingRaw !== null && existingRaw !== undefined ? Number(existingRaw) : null;
+      // Atomic conditional insert/update:
+      // - Daily: NX guarantees ONLY the first try counts without race conditions
+      // - Quick / Classic: GT CH updates only when newRankScore beats the existing score (or inserts if new)
+      const zaddCmd = mode === 'daily'
+        ? ['ZADD', zKey, 'NX', String(newRankScore), clientId]
+        : ['ZADD', zKey, 'GT', 'CH', String(newRankScore), clientId];
 
-      let accepted = false;
-      // For Daily mode: ONLY FIRST TRY counts!
-      if (mode === 'daily') {
-        if (existingScore === null) {
-          accepted = true;
-        }
-      } else {
-        // For Quick / Classic weekly boards: keep personal best!
-        if (existingScore === null || newRankScore > existingScore) {
-          accepted = true;
-        }
-      }
+      const zaddRes = await redisPipeline([zaddCmd]);
+      const accepted = Number(zaddRes[0]?.result) === 1;
 
       if (accepted) {
         const meta = JSON.stringify({
@@ -229,7 +243,6 @@ module.exports = async function handler(req, res) {
           cleared
         });
         await redisPipeline([
-          ['ZADD', zKey, String(newRankScore), clientId],
           ['HSET', hKey, clientId, meta],
           ['EXPIRE', zKey, String(ttl)],
           ['EXPIRE', hKey, String(ttl)]

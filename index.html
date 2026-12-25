@@ -709,12 +709,234 @@ body.show-shapes .tile svg { display: block; }
   .toolbar { gap: 6px; }
   .tool-btn { font-size: 12px; }
 }
+/* ===== v2 Research-Backed Game Feel ===== */
+.v2-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.v1-link {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-right: 4px;
+}
+.v1-link:hover { color: var(--ink); background: var(--surface-alt); }
+.combo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  margin-top: -2px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.combo-row.show { opacity: 1; transform: translateY(0); }
+.combo-badge {
+  font-size: 11px;
+  font-weight: 900;
+  color: #B45309;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.combo-badge.hot {
+  color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #DC2626);
+  border-color: transparent;
+}
+.combo-bar-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--tray);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.combo-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #F59E0B, #EF4444);
+  border-radius: 999px;
+}
+@keyframes trayPop3 {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+@keyframes trayPop4 {
+  0% { transform: scale(1) translate(0, 0); }
+  22% { transform: scale(1.022) translate(-2px, 1px); }
+  48% { transform: scale(1.015) translate(2px, -1px); }
+  72% { transform: scale(1.006) translate(-1px, 0); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0), 0 8px 24px rgba(15,23,42,0.08); }
+  50% { box-shadow: 0 0 0 4px rgba(220,38,38,0.28), 0 8px 24px rgba(220,38,38,0.14); }
+}
+.tray.pop3 { animation: trayPop3 0.18s cubic-bezier(.22,1.25,.36,1); }
+.tray.pop4 { animation: trayPop4 0.28s cubic-bezier(.22,1.35,.36,1); }
+.tray.shake-hard { animation: boardShakeHard 0.34s ease; }
+@keyframes boardShakeHard {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4.5px, 1px); }
+  42% { transform: translate(4.5px, -1px); }
+  66% { transform: translate(-2.5px, 0); }
+  85% { transform: translate(1.5px, 0); }
+}
+@keyframes feverGlow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.22), 0 8px 20px rgba(245,158,11,0.10); }
+  50% { box-shadow: 0 0 0 3px rgba(245,158,11,0.34), 0 8px 24px rgba(239,68,68,0.14); }
+}
+@keyframes clutchGlow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(37,99,235,0.22), 0 8px 20px rgba(37,99,235,0.10); }
+  50% { box-shadow: 0 0 0 3px rgba(99,102,241,0.32), 0 8px 24px rgba(37,99,235,0.16); }
+}
+@keyframes comboDangerShake {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  50% { transform: translateX(1px); filter: brightness(1.12); }
+}
+@keyframes timeCritPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.10); }
+}
+@keyframes vignetteWarn {
+  0%, 100% { opacity: 0.10; }
+  50% { opacity: 0.22; }
+}
+@keyframes vignetteHeart {
+  0% { opacity: 0.14; }
+  14% { opacity: 0.34; }
+  28% { opacity: 0.16; }
+  42% { opacity: 0.26; }
+  65%, 100% { opacity: 0.12; }
+}
+.tray.fever { animation: feverGlow 0.9s ease-in-out infinite; }
+.tray.clutch { animation: clutchGlow 0.72s ease-in-out infinite; }
+.tray.urgent { animation: urgentPulse 0.9s ease-in-out infinite; }
+.tray.urgent-fast { animation: urgentPulse 0.42s ease-in-out infinite; }
+.combo-badge.fever {
+  color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #EA580C, #DC2626);
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(245,158,11,0.45);
+}
+.combo-bar.danger {
+  background: linear-gradient(90deg, #DC2626, #F87171);
+  animation: comboDangerShake 0.14s linear infinite;
+}
+.stat-val.crit-pulse { animation: timeCritPulse 0.46s ease-in-out infinite; display: inline-block; transform-origin: center; }
+.time-bar.flash-pen { filter: brightness(1.55); box-shadow: 0 0 10px rgba(220,38,38,0.65); }
+
+.tension-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0) 52%, rgba(220,38,38,0.34) 100%);
+  transition: opacity 0.25s ease;
+}
+.tension-vignette.warn { animation: vignetteWarn 1.5s ease-in-out infinite; }
+.tension-vignette.crit { animation: vignetteHeart 1.0s ease-in-out infinite; }
+.tension-vignette.crit-fast { animation: vignetteHeart 0.52s ease-in-out infinite; }
+.tension-vignette.miss-flash {
+  opacity: 0.36 !important;
+  animation: none !important;
+  transition: none !important;
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0.03) 48%, rgba(220,38,38,0.32) 100%);
+}
+.hit-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease-out;
+  z-index: 6;
+}
+.hit-flash.show { opacity: 1; transition: none; }
+.shard {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 1.5px;
+  pointer-events: none;
+  opacity: 0.72;
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  transition: transform 0.28s cubic-bezier(.16,.84,.44,1), opacity 0.28s ease-out;
+  will-change: transform, opacity;
+  z-index: 7;
+}
+.shock-ring {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0.48;
+  transition: transform 0.26s cubic-bezier(.16,.84,.44,1), opacity 0.26s ease-out;
+  z-index: 5;
+}
+.float-pop.big { font-size: 22px; font-weight: 900; color: #D97706; text-shadow: 0 2px 8px rgba(245,158,11,0.45); }
+.float-pop.combo { font-size: 13px; color: #7C3AED; font-weight: 800; }
+.float-pop.fever-pop { font-size: 15px; color: #EA580C; font-weight: 900; text-shadow: 0 1px 6px rgba(245,158,11,0.4); }
+.float-pop.clutch-pop { font-size: 14px; color: #2563EB; font-weight: 900; letter-spacing: 0.02em; }
+.float-pop.lost { font-size: 12px; color: #DC2626; font-weight: 900; }
+.near-miss-wrap {
+  width: 100%;
+  max-width: 260px;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+.near-miss-wrap.show { display: flex; }
+.near-miss-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #B45309;
+  display: flex;
+  justify-content: space-between;
+}
+.near-miss-wrap.cleared .near-miss-label { color: #059669; }
+.near-miss-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--tray);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.near-miss-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F59E0B, #EA580C);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.near-miss-wrap.cleared .near-miss-fill {
+  background: linear-gradient(90deg, #10B981, #059669);
+}
 </style>
 </head>
 <body>
+<div class="tension-vignette" id="tensionVignette" aria-hidden="true"></div>
 <div class="page">
   <header class="site-header">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <div class="brand-mark" aria-hidden="true">
         <span class="m1"></span><span class="m2"></span>
         <span class="m3"></span><span class="m4"></span>
@@ -767,12 +989,17 @@ body.show-shapes .tile svg { display: block; }
         <div class="time-bar" id="timeBar"></div>
       </div>
 
+      <div class="combo-row" id="comboRow" aria-hidden="true">
+        <span class="combo-badge" id="comboBadge">x2 COMBO</span>
+        <div class="combo-bar-wrap"><div class="combo-bar" id="comboBar"></div></div>
+      </div>
+
       <div class="status-line" id="statusLine">Tap an empty cell to match identical tiles in four directions.</div>
 
       <div class="stage" id="stage">
         <div class="tray" id="tray">
           <div class="board" id="board" role="grid" aria-label="TileCross Board"></div>
-          <div class="fx-layer" id="fxLayer"><svg class="fx-svg" id="fxSvg"></svg></div>
+          <div class="fx-layer" id="fxLayer"><svg class="fx-svg" id="fxSvg"></svg><div class="hit-flash" id="hitFlash"></div></div>
 
           <div class="result-overlay" id="resultOverlay">
             <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;">
@@ -781,6 +1008,13 @@ body.show-shapes .tile svg { display: block; }
             </div>
             <h2 class="result-title" id="resultTitle">Time Up</h2>
             <p class="result-sub" id="resultSub"></p>
+            <div class="near-miss-wrap" id="nearMissWrap">
+              <div class="near-miss-label">
+                <span id="nearMissText">So close!</span>
+                <span id="nearMissPct">0%</span>
+              </div>
+              <div class="near-miss-track"><div class="near-miss-fill" id="nearMissFill"></div></div>
+            </div>
             <div class="challenge-outcome" id="challengeOutcome"></div>
             <div class="result-stats">
               <div class="result-box">
@@ -1439,26 +1673,167 @@ body.show-shapes .tile svg { display: block; }
     if (onComplete) onComplete(true);
   }
 
+  const tensionVignette = document.getElementById('tensionVignette');
+  const hitFlash = document.getElementById('hitFlash');
+  const comboRow = document.getElementById('comboRow');
+  const comboBadge = document.getElementById('comboBadge');
+  const comboBar = document.getElementById('comboBar');
+  const nearMissWrap = document.getElementById('nearMissWrap');
+  const nearMissText = document.getElementById('nearMissText');
+  const nearMissPct = document.getElementById('nearMissPct');
+  const nearMissFill = document.getElementById('nearMissFill');
+  const COMBO_WINDOW = 3.5;
+  let comboCount = 0;
+  let comboLeft = 0;
+  let lastTickBeat = -1;
+  let lastHeartBeat = -1;
+  let hitStopUntil = 0;
+  let missFlashTimer = null;
+
+  function haptic(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
   let audioCtx = null;
-  function playTone(kind, count) {
-    if (!soundOn) return;
+  let noiseBuf = null;
+  const PENTATONIC = [392, 440, 493.88, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66];
+  function ensureAudio() {
+    if (!soundOn) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return; } }
+    if (!AC) return null;
+    if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return null; } }
     if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+    if (!noiseBuf) {
+      try {
+        const len = Math.floor(audioCtx.sampleRate * 0.045);
+        noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+      } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function playHeartbeat(fast) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
     try {
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = kind === 'penalty' ? 'sawtooth' : 'triangle';
-      const f = kind === 'penalty' ? 160 : (count >= 4 ? 660 : count === 3 ? 554 : 466);
-      osc.frequency.setValueAtTime(f, now);
-      if (kind === 'penalty') osc.frequency.exponentialRampToValueAtTime(92, now + 0.2);
+      const now = ctx.currentTime;
+      const beats = fast ? [0, 0.14] : [0, 0.2];
+      for (let i = 0; i < beats.length; i++) {
+        const t0 = now + beats[i];
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(i === 0 ? 78 : 64, t0);
+        osc.frequency.exponentialRampToValueAtTime(34, t0 + 0.11);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(i === 0 ? (fast ? 0.08 : 0.055) : (fast ? 0.055 : 0.038), t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.12);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 0.13);
+      }
+    } catch (e) {}
+  }
+  function playTick(fast) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fast ? 980 : 720, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(kind === 'penalty' ? 0.08 : 0.11, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.24);
+      gain.gain.linearRampToValueAtTime(fast ? 0.048 : 0.028, now + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.055);
+    } catch (e) {}
+  }
+  function playTone(kind, count, combo) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      if (kind === 'penalty') {
+        // Heavy low thud + dissonant crunch
+        [152, 114].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? 'sawtooth' : 'square';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.48, now + 0.24);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.095 : 0.045, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.27);
+        });
+        return;
+      }
+
+      // 1) Tactile low punch (subtle thump) scaled by match count
+      const punch = ctx.createOscillator();
+      const pGain = ctx.createGain();
+      punch.type = 'sine';
+      punch.frequency.setValueAtTime(count >= 4 ? 175 : count === 3 ? 155 : 135, now);
+      punch.frequency.exponentialRampToValueAtTime(52, now + (count >= 4 ? 0.095 : 0.07));
+      pGain.gain.setValueAtTime(0.001, now);
+      pGain.gain.linearRampToValueAtTime(count >= 4 ? 0.10 : count === 3 ? 0.075 : 0.055, now + 0.008);
+      pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+      punch.connect(pGain); pGain.connect(ctx.destination);
+      punch.start(now); punch.stop(now + 0.11);
+
+      // 2) Crisp ceramic snap click (subtle highpass noise burst)
+      if (noiseBuf) {
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(count >= 4 ? 1800 : 1500, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(count >= 4 ? 0.09 : 0.055, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+        src.connect(hp); hp.connect(nGain); nGain.connect(ctx.destination);
+        src.start(now); src.stop(now + 0.038);
+      }
+
+      // 3) Rising pentatonic chime scaled by combo
+      const idx = Math.min(PENTATONIC.length - 1, Math.max(0, (combo || 1) - 1));
+      const baseF = PENTATONIC[idx] * (count >= 4 ? 1.122 : count === 3 ? 1.059 : 1);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(baseF, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(count >= 4 ? 0.15 : 0.11, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.23);
+
+      // 4) Double-tap harmonic chord for 3+ matches or x3+ combos (extra sparkle on FEVER x5+)
+      if (count >= 3 || (combo || 0) >= 3) {
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(baseF * 1.5, now + 0.05);
+        g2.gain.setValueAtTime(0.001, now + 0.05);
+        g2.gain.linearRampToValueAtTime(count >= 4 ? 0.11 : 0.068, now + 0.062);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc2.connect(g2); g2.connect(ctx.destination);
+        osc2.start(now + 0.05); osc2.stop(now + 0.27);
+      }
+      if ((combo || 0) >= 5 || count >= 4) {
+        const osc3 = ctx.createOscillator();
+        const g3 = ctx.createGain();
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(baseF * 2, now + 0.09);
+        g3.gain.setValueAtTime(0.001, now + 0.09);
+        g3.gain.linearRampToValueAtTime(0.075, now + 0.1);
+        g3.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc3.connect(g3); g3.connect(ctx.destination);
+        osc3.start(now + 0.09); osc3.stop(now + 0.3);
+      }
     } catch (e) {}
   }
 
@@ -1572,16 +1947,62 @@ body.show-shapes .tile svg { display: block; }
     const d = Math.max(0, Math.ceil(timeLeft));
     timeVal.textContent = d;
     timeVal.classList.toggle('danger', d <= 20);
+    timeVal.classList.toggle('crit-pulse', started && !ended && timeLeft <= 7 && timeLeft > 0);
     timeBar.style.width = `${Math.max(0, Math.min(100, (timeLeft / GAME_TIME) * 100))}%`;
-    timeBar.className = 'time-bar' + (d <= 20 ? ' crit' : d <= 45 ? ' warn' : '');
+    timeBar.className = 'time-bar' + (d <= 15 ? ' crit' : d <= 45 ? ' warn' : '');
+    const isWarnTime = started && !ended && timeLeft <= 25 && timeLeft > 15;
+    const isUrgent = started && !ended && timeLeft <= 15 && timeLeft > 0;
+    const isFast = isUrgent && timeLeft <= 7;
+    const isFever = started && !ended && comboCount >= 5 && comboLeft > 0;
+    const isClutch = started && !ended && remainingTiles > 0 && remainingTiles <= 10;
+
+    trayEl.classList.toggle('urgent', isUrgent && !isFast);
+    trayEl.classList.toggle('urgent-fast', isFast);
+    trayEl.classList.toggle('fever', isFever && !isUrgent);
+    trayEl.classList.toggle('clutch', isClutch && !isUrgent && !isFever);
+
+    if (tensionVignette && !tensionVignette.classList.contains('miss-flash')) {
+      tensionVignette.className = 'tension-vignette' + (isFast ? ' crit-fast' : isUrgent ? ' crit' : isWarnTime ? ' warn' : '');
+    }
+
+    if (comboCount >= 2 && comboLeft > 0 && !ended) {
+      comboRow.classList.add('show');
+      comboBadge.textContent = isFever ? `🔥 x${comboCount} FEVER` : `x${comboCount} COMBO`;
+      comboBadge.classList.toggle('hot', comboCount >= 4 && !isFever);
+      comboBadge.classList.toggle('fever', isFever);
+      const pct = Math.max(0, Math.min(100, (comboLeft / COMBO_WINDOW) * 100));
+      comboBar.style.width = `${pct}%`;
+      comboBar.classList.toggle('danger', pct <= 32);
+    } else {
+      comboRow.classList.remove('show');
+      comboBadge.classList.remove('hot', 'fever');
+      comboBar.classList.remove('danger');
+      comboBar.style.width = '0%';
+    }
   }
 
   function stopTimer() { if (timerId !== null) { cancelAnimationFrame(timerId); timerId = null; } }
   function tick(now) {
     if (ended || !started) return;
+    if (now < hitStopUntil) { lastTick = now; timerId = requestAnimationFrame(tick); return; }
     const dt = (now - lastTick) / 1000;
     lastTick = now;
     timeLeft = Math.max(0, timeLeft - dt);
+    if (comboLeft > 0) {
+      comboLeft = Math.max(0, comboLeft - dt);
+      if (comboLeft === 0) comboCount = 0;
+    }
+    if (timeLeft <= 15 && timeLeft > 0) {
+      const fast = timeLeft <= 7;
+      const beat = fast ? Math.floor(timeLeft * 2) : Math.floor(timeLeft);
+      if (beat !== lastTickBeat) { lastTickBeat = beat; playTick(fast); }
+      const hb = fast ? Math.floor(timeLeft * 2) : Math.floor(timeLeft);
+      if (hb !== lastHeartBeat) {
+        lastHeartBeat = hb;
+        playHeartbeat(fast);
+        if (fast) haptic(10);
+      }
+    }
     updateHUD();
     if (timeLeft <= 0) { finishGame('timeout'); return; }
     timerId = requestAnimationFrame(tick);
@@ -1597,19 +2018,92 @@ body.show-shapes .tile svg { display: block; }
       lines.push(`<line x1="0" y1="${o.y}" x2="${bw}" y2="${o.y}" stroke="#DC2626" stroke-width="3" stroke-opacity="0.5"/>`);
       lines.push(`<line x1="${o.x}" y1="0" x2="${o.x}" y2="${bh}" stroke="#DC2626" stroke-width="3" stroke-opacity="0.5"/>`);
     } else {
+      const count = targets.length;
+      const sw = count >= 4 ? Math.max(5, cellSize * 0.22) : count === 3 ? Math.max(4, cellSize * 0.17) : Math.max(3, cellSize * 0.13);
       for (const m of targets) {
         const p = cellCenter(m.r, m.c);
-        lines.push(`<line x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}" stroke="${PALETTE[m.color].bg}" stroke-width="${Math.max(3, cellSize * 0.14)}" stroke-opacity="0.72" stroke-linecap="round"/>`);
+        lines.push(`<line x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}" stroke="${PALETTE[m.color].bg}" stroke-width="${sw}" stroke-opacity="0.82" stroke-linecap="round"/>`);
+      }
+      // Success-dependent burst sparks (softened, Kao 2020 sweet spot)
+      const sparkCount = count >= 4 ? 7 : count === 3 ? 5 : 3;
+      const col = count >= 4 ? '#F59E0B' : PALETTE[targets[0].color].bg;
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.25);
+        const rad = cellSize * (count >= 4 ? 0.72 : count === 3 ? 0.56 : 0.42);
+        const ex = o.x + Math.cos(ang) * rad;
+        const ey = o.y + Math.sin(ang) * rad;
+        lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${count >= 4 ? 2.4 : 1.8}" fill="${col}" fill-opacity="0.58"/>`);
+      }
+      if (count >= 4) {
+        lines.push(`<circle cx="${o.x}" cy="${o.y}" r="${cellSize * 0.7}" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.45"/>`);
       }
     }
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.innerHTML = lines.join('');
-    g.style.transition = 'opacity 0.3s ease';
+    g.style.transition = 'opacity 0.34s ease';
     fxSvg.appendChild(g);
-    setTimeout(() => { g.style.opacity = '0'; }, 80);
-    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 420);
+    setTimeout(() => { g.style.opacity = '0'; }, isPenalty ? 90 : 110);
+    setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 460);
   }
 
+  function spawnShards(r, c, colorHex, count) {
+    const o = cellCenter(r, c);
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'shard';
+      const size = 2.5 + Math.random() * 2;
+      el.style.width = `${size.toFixed(1)}px`;
+      el.style.height = `${size.toFixed(1)}px`;
+      el.style.background = colorHex;
+      el.style.left = `${o.x}px`;
+      el.style.top = `${o.y}px`;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = cellSize * (0.38 + Math.random() * 0.42);
+      const dx = Math.cos(ang) * dist;
+      const dy = Math.sin(ang) * dist + cellSize * 0.16; // soft drop
+      const rot = (Math.random() - 0.5) * 180;
+      fxLayer.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.25) rotate(${rot.toFixed(0)}deg)`;
+        el.style.opacity = '0';
+      });
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 310);
+    }
+  }
+  function spawnShockRing(r, c, colorHex, scaleTo) {
+    const o = cellCenter(r, c);
+    const el = document.createElement('div');
+    el.className = 'shock-ring';
+    const d = cellSize * 0.95;
+    el.style.width = `${d}px`;
+    el.style.height = `${d}px`;
+    el.style.border = `1.8px solid ${colorHex}`;
+    el.style.left = `${o.x}px`;
+    el.style.top = `${o.y}px`;
+    fxLayer.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(-50%, -50%) scale(${scaleTo})`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 290);
+  }
+  function flashImpact() {
+    if (!hitFlash) return;
+    hitFlash.classList.add('show');
+    requestAnimationFrame(() => { requestAnimationFrame(() => hitFlash.classList.remove('show')); });
+  }
+  function flashMiss() {
+    if (tensionVignette) {
+      tensionVignette.classList.add('miss-flash');
+      clearTimeout(missFlashTimer);
+      missFlashTimer = setTimeout(() => {
+        tensionVignette.classList.remove('miss-flash');
+        updateHUD();
+      }, 220);
+    }
+    timeBar.classList.add('flash-pen');
+    setTimeout(() => timeBar.classList.remove('flash-pen'), 260);
+  }
   function spawnPop(r, c, text, cls) {
     const p = cellCenter(r, c);
     const el = document.createElement('div');
@@ -1696,6 +2190,23 @@ body.show-shapes .tile svg { display: block; }
     if (lbView === 'local') renderLocalBoard();
     submitGlobalScore(reason === 'clear');
 
+    const pct = totalTiles > 0 ? Math.round((score / totalTiles) * 100) : 0;
+    nearMissWrap.className = 'near-miss-wrap show' + (reason === 'clear' ? ' cleared' : '');
+    nearMissPct.textContent = `${pct}%`;
+    if (reason === 'clear') {
+      nearMissText.textContent = lang === 'ko' ? '완벽 클리어!' : (lang === 'ja' ? 'パーフェクトクリア！' : 'Perfect Clear!');
+    } else if (remainingTiles <= 10) {
+      nearMissText.textContent = lang === 'ko'
+        ? `딱 ${remainingTiles}타일 남았어요!`
+        : (lang === 'ja' ? `あとたった${remainingTiles}枚！` : `Only ${remainingTiles} tiles away!`);
+    } else {
+      nearMissText.textContent = lang === 'ko'
+        ? `${score} / ${totalTiles}타일 달성`
+        : `${score} / ${totalTiles} cleared`;
+    }
+    nearMissFill.style.width = '0%';
+    requestAnimationFrame(() => { requestAnimationFrame(() => { nearMissFill.style.width = `${pct}%`; }); });
+
     resScore.textContent = score;
     newBestBadge.classList.toggle('show', isNew);
     updateBadges();
@@ -1709,6 +2220,11 @@ body.show-shapes .tile svg { display: block; }
     grid = generateBoard(cfg, modeKey === 'daily');
     score = 0; remainingTiles = totalTiles; timeLeft = GAME_TIME;
     started = false; ended = false; bonusUsed = false; hintsUsed = 0;
+    comboCount = 0; comboLeft = 0; lastTickBeat = -1; lastHeartBeat = -1; hitStopUntil = 0;
+    trayEl.classList.remove('pop3', 'pop4', 'shake-hard', 'urgent', 'urgent-fast', 'fever', 'clutch');
+    if (tensionVignette) tensionVignette.className = 'tension-vignette';
+    timeVal.classList.remove('crit-pulse');
+    nearMissWrap.classList.remove('show', 'cleared');
     bonusTimeBtn.disabled = false; bonusTimeBtn.style.opacity = '1';
     fxSvg.innerHTML = ''; resultOverlay.classList.remove('show');
     challengeBanner.classList.remove('won');
@@ -1726,19 +2242,40 @@ body.show-shapes .tile svg { display: block; }
     startTimer(); clearHint();
     const matches = findMatchesAt(r, c, grid);
     if (!matches.length) {
+      const hadCombo = comboCount >= 2;
+      comboCount = 0; comboLeft = 0;
       timeLeft = Math.max(0, timeLeft - PENALTY_SEC);
-      updateHUD(); playTone('penalty', 0);
+      updateHUD(); playTone('penalty', 0, 0); haptic(45); flashMiss();
       drawRays(r, c, [], true);
       spawnPop(r, c, `-${PENALTY_SEC}s`, 'pen');
+      if (hadCombo) setTimeout(() => spawnPop(Math.max(0, r - 0.7), c, 'COMBO LOST!', 'lost'), 65);
       statusLine.className = 'status-line penalty';
       statusLine.textContent = t('miss');
-      trayEl.classList.remove('shake'); void trayEl.offsetWidth; trayEl.classList.add('shake');
+      trayEl.classList.remove('shake', 'shake-hard'); void trayEl.offsetWidth; trayEl.classList.add('shake-hard');
       if (timeLeft <= 0) finishGame('timeout');
       return;
     }
+    comboCount = comboLeft > 0 ? comboCount + 1 : 1;
+    comboLeft = COMBO_WINDOW;
+    const isFeverNow = comboCount >= 5;
     drawRays(r, c, matches, false);
-    playTone('match', matches.length);
+    playTone('match', matches.length, comboCount);
+    const primaryHex = matches.length >= 4 ? '#F59E0B' : PALETTE[matches[0].color].bg;
+    spawnShockRing(r, c, primaryHex, matches.length >= 4 ? 1.7 : matches.length === 3 ? 1.4 : 1.25);
+    if (matches.length >= 4) {
+      haptic([14, 14, 22]);
+      hitStopUntil = performance.now() + 20;
+      flashImpact();
+      trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop4');
+    } else if (matches.length === 3) {
+      haptic(12);
+      trayEl.classList.remove('pop3', 'pop4'); void trayEl.offsetWidth; trayEl.classList.add('pop3');
+    } else {
+      haptic(8);
+    }
     for (const m of matches) {
+      const mColor = PALETTE[m.color].bg;
+      spawnShards(m.r, m.c, mColor, matches.length >= 4 ? 4 : isFeverNow ? 3 : 2);
       grid[m.r][m.c] = -1;
       const cell = cellEls[m.r][m.c];
       cell.classList.add('empty');
@@ -1746,9 +2283,20 @@ body.show-shapes .tile svg { display: block; }
       if (tile) { tile.classList.add('clearing'); setTimeout(() => { if (tile.parentNode) tile.parentNode.removeChild(tile); }, 200); }
     }
     score += matches.length; remainingTiles -= matches.length;
-    updateHUD(); spawnPop(r, c, `+${matches.length}`, '');
+    updateHUD();
+    spawnPop(r, c, `+${matches.length}`, matches.length >= 4 ? 'big' : '');
+    if (isFeverNow) {
+      setTimeout(() => spawnPop(Math.max(0, r - 0.65), c, `🔥 x${comboCount}`, 'fever-pop'), 65);
+    } else if (comboCount >= 2) {
+      setTimeout(() => spawnPop(Math.max(0, r - 0.6), c, `x${comboCount}!`, 'combo'), 65);
+    }
+    if (remainingTiles > 0 && remainingTiles <= 5) {
+      setTimeout(() => spawnPop(Math.min(rows - 1, r + 0.65), c, `${remainingTiles} LEFT`, 'clutch-pop'), 110);
+    }
     statusLine.className = 'status-line gain';
-    statusLine.textContent = `+${matches.length}`;
+    statusLine.textContent = isFeverNow
+      ? `+${matches.length} · 🔥 x${comboCount} FEVER`
+      : comboCount >= 2 ? `+${matches.length} · x${comboCount} COMBO` : `+${matches.length}`;
     if (remainingTiles <= 0) finishGame('clear');
     else if (!findAnyValidMove(grid)) finishGame('nomoves');
   });

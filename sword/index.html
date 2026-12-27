@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sword Enhance — +0 to +30 Forge Game | FaithPip Play</title>
+<meta name="description" content="Play Sword Enhance online! Forge your blade from +0 Rusty Iron Sword to +30 God Blade of Genesis with 7 evolving sword designs, shard crafting, warp tickets, a vault, and a 31-sword collection.">
+<link rel="canonical" href="https://faithpip.com/sword/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Sword Enhance — +0 to +30 Forge Game | FaithPip Play">
+<meta property="og:description" content="Enhance your sword from +0 to +30! Collect shards on break, craft high-tier blades, use warp tickets, and complete the 31-sword collection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/sword/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Sword Enhance (검 강화하기)",
+  "url": "https://faithpip.com/sword/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A browser sword forging game where you enhance a blade from +0 Rusty Sword to +30 God Blade of Genesis with evolving visuals, shard crafting, warp tickets, and a sword vault.",
+  "genre": "Casual",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #263244;
+    --primary: #60a5fa;
+    --primary-fg: #0b1120;
+    --success: #4ade80;
+    --error: #f87171;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263244;
+      --primary: #60a5fa;
+      --primary-fg: #0b1120;
+      --success: #4ade80;
+      --error: #f87171;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 8px; }
+  .home-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .home-link:hover { border-color: var(--primary); color: var(--text); }
+  h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.12s, background-color 0.12s, transform 0.08s, opacity 0.12s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+  .btn-soft {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 12px;
+  }
+  .stat-card {
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .stat-card .lbl { color: var(--muted); font-size: 11px; }
+  .stat-card .val { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+  .stage {
+    position: relative;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 14px;
+    min-height: 295px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .store-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+  }
+  .grade-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .sword-title {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .prob-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    z-index: 10;
+  }
+  .prob-pill {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-success { color: var(--success); }
+  .c-muted { color: var(--muted); }
+  .c-error { color: var(--error); }
+
+  .shield-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .shield-bar label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+  .shield-bar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+  .main-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .big-btn {
+    flex-direction: column;
+    padding: 13px 10px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    gap: 3px;
+  }
+  .big-btn .sub { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.9; }
+  .big-btn:not(.btn-primary) .sub { color: var(--muted); }
+
+  .log-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .log-text {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .result-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.24);
+    pointer-events: none;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .hidden { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+  }
+  .modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 84vh;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .shard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 400px) { .shard-grid { grid-template-columns: repeat(2, 1fr); } }
+  .shard-box {
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .sec-title { font-weight: 800; font-size: 13px; margin-top: 4px; }
+
+  .guide-card {
+    margin-top: 6px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .guide-card h2 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+  .guide-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(-2deg); }
+  }
+  .sword-float { animation: float 2.6s ease-in-out infinite; }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  .spin-slow { transform-origin: 90px 90px; animation: spinSlow 14s linear infinite; }
+  .spin-rev { transform-origin: 90px 90px; animation: spinRev 9s linear infinite; }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.25; transform: scale(0.96); }
+    50% { opacity: 0.48; transform: scale(1.06); }
+  }
+  .aura-pulse { transform-origin: 90px 90px; animation: pulseGlow 2.2s ease-in-out infinite; }
+  @keyframes forgeShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-7px, 3px); }
+    40% { transform: translate(7px, -3px); }
+    60% { transform: translate(-5px, -2px); }
+    80% { transform: translate(5px, 2px); }
+  }
+  .animate-forge { animation: forgeShake 0.28s ease-in-out; }
+  @keyframes popBanner {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(0.7); }
+    22% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -68%) scale(0.95); }
+  }
+  .result-pop { animation: popBanner 1s ease-out forwards; }
+</style>
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+        <h1 data-i18n="brand">Sword Enhance</h1>
+      </div>
+      <div class="controls">
+        <button id="btn-craft" class="btn" data-i18n="btnCraft">⚒️ Craft / Warp</button>
+        <button id="btn-vault" class="btn" data-i18n="btnVault">🎒 Vault</button>
+        <button id="btn-dex" class="btn" data-i18n="btnDex">📖 Collection</button>
+        <button id="btn-theme" class="theme-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+        <button id="btn-sound" class="theme-btn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="lbl" data-i18n="statGold">Gold</div>
+        <div id="stat-gold" class="val">1,000 G</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl" data-i18n="statBest">Best Record</div>
+        <div id="stat-best" class="val">+0</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl" data-i18n="statShields">Destruction Shields</div>
+        <div id="stat-shields" class="val">1</div>
+      </div>
+    </div>
+
+    <div id="stage" class="stage">
+      <button id="btn-store-now" class="btn store-btn hidden" data-i18n="btnStore">📥 Store</button>
+      <div style="text-align:center;z-index:10;">
+        <span id="sword-grade" class="grade-pill">Common</span>
+        <h2 id="sword-name" class="sword-title">+0 Rusty Iron Sword</h2>
+      </div>
+      <div class="sword-float" style="z-index:10;margin:4px 0;">
+        <svg id="sword-svg" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="prob-row">
+        <span class="prob-pill"><span data-i18n="probSuccess">Success</span> <strong id="prob-success" class="c-success">95%</strong></span>
+        <span class="prob-pill"><span data-i18n="probKeep">Keep</span> <strong id="prob-keep" class="c-muted">5%</strong></span>
+        <span class="prob-pill"><span data-i18n="probBreak">Break</span> <strong id="prob-break" class="c-error">0%</strong></span>
+      </div>
+      <div id="result-banner" class="result-banner hidden"></div>
+    </div>
+
+    <div class="shield-bar">
+      <label>
+        <input id="chk-shield" type="checkbox">
+        <span data-i18n="useShield">🛡️ Use a Destruction Shield</span>
+      </label>
+      <button id="btn-buy-shield" class="btn btn-soft">+1 <span data-i18n="buyLabel">Buy</span> (<span id="shield-price">800</span>G)</button>
+    </div>
+
+    <div class="main-actions">
+      <button id="btn-enhance" class="btn btn-primary big-btn">
+        <span data-i18n="btnEnhance">🔨 Enhance</span>
+        <span id="enhance-cost" class="sub">100 G</span>
+      </button>
+      <button id="btn-sell" class="btn big-btn">
+        <span data-i18n="btnSell">💰 Sell</span>
+        <span id="sell-price" class="sub">+0 G</span>
+      </button>
+    </div>
+
+    <div class="log-bar">
+      <span id="last-log" class="log-text">Even if your sword breaks, collect shards and exchange them at the Craft Shop!</span>
+      <button id="btn-work" class="btn btn-soft" style="flex-shrink:0;" data-i18n="btnWork">⛏️ Part-time Job (+250G)</button>
+    </div>
+
+    <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+    <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div id="ad-anchor-slot"></div>
+    </aside>
+
+    <!-- Editorial content directly in HTML for SEO & AdSense review -->
+    <article class="fp-article">
+      <h2 id="guideTitle">How to Play Sword Enhance</h2>
+      <p id="guideIntro">Sword Enhance is a blacksmith simulation game where you forge a blade from +0 Rusty Iron Sword all the way to +30 God Blade of Genesis. Each enhancement costs gold and has a chance to succeed, stay the same, or break the sword. As the level rises, the sword's look and aura evolve through seven visual grades — and its resale value grows exponentially, so knowing when to sell and when to push your luck is the heart of the game.</p>
+      <h3 id="rulesHeading">Rules &amp; How to Play</h3>
+      <ol id="rulesList">
+        <li><strong>Enhance:</strong> Press Enhance to pay the listed gold cost and roll the success, keep, and break chances shown above the buttons. Success raises the sword level by +1.</li>
+        <li><strong>Sell or store:</strong> Sell converts the current sword into gold and resets you to +0. Store keeps a finished sword in the vault (up to 6) so you can take it out again later.</li>
+        <li><strong>Destruction shields:</strong> If a roll would break the sword while Use Shield is checked, one shield is consumed and the sword is protected. Buy more shields with gold or craft them from Iron Shards.</li>
+        <li><strong>Shards &amp; Craft Shop:</strong> Even when a sword breaks, you earn shards based on its tier (Iron, Mana, Dragon, Divine). Exchange 3 shards at the Craft Shop for shields or ready-made +10, +15, and +20 swords.</li>
+        <li><strong>Warp tickets &amp; Collection:</strong> Warp tickets jump straight to +5, +10, or +15 for gold. Every level you reach is unlocked in the 31-sword collection, and part-time work always earns +250 G.</li>
+      </ol>
+      <h3 id="tipsHeading">Tips for Smart Forging</h3>
+      <ul id="tipsList">
+        <li><strong>Know when to cash out:</strong> Sword value grows faster than enhancement cost, but high levels break often. Selling around +10 to +14 and banking the gold is a reliable early strategy.</li>
+        <li><strong>Save shields for high tiers:</strong> At +15 and above the break chance climbs sharply. Only use a shield when you are prepared to lose gold on a break, not before.</li>
+        <li><strong>Use warps to skip risky tiers:</strong> Warping to +15 skips the risky +10 to +14 range. Compare the warp price with your current sell value before buying.</li>
+        <li><strong>Farm part-time work:</strong> The part-time job button gives +250 G every click with no risk. Use it to rebuild after a break or to save for the next shield.</li>
+      </ul>
+      <h3 id="faqHeading">Frequently Asked Questions</h3>
+      <div id="faqList">
+        <div class="faq-item">
+          <p class="faq-q">Is Sword Enhance free?</p>
+          <p class="faq-a">Yes. The game is completely free to play in your browser with no downloads or sign-up. Progress is saved locally in localStorage.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">What happens when my sword breaks?</p>
+          <p class="faq-a">You drop back to +0, but you receive shards based on the tier you broke. Shards can be exchanged for shields and high-level swords in the Craft Shop.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I lose a sword that is in the vault?</p>
+          <p class="faq-a">No. Swords stored in the vault are safe. You can take one out later to replace your current sword.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How many swords are in the collection?</p>
+          <p class="faq-a">There are 31 swords, from +0 Rusty Iron Sword to +30 God Blade of Genesis, across seven grades: Common, Uncommon, Rare, Heroic, Legendary, Mythic, and Genesis.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does the game work on mobile?</p>
+          <p class="faq-a">It runs on both desktop and mobile browsers. Your gold, shields, shards, vault, and collection are stored on your device and remain when you come back.</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- 조합소 & 워프권 모달 -->
+  <div id="craft-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 data-i18n="craftTitle">⚒️ Craft Shop &amp; Warp Tickets</h2>
+          <p data-i18n="craftDesc">Exchange shards or warp to a higher level with gold!</p>
+        </div>
+        <button data-close="craft-modal" class="btn" data-i18n="close">Close ✕</button>
+      </div>
+      <div id="craft-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 보관함 모달 -->
+  <div id="vault-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 data-i18n="vaultTitle">🎒 Sword Vault (Max 6)</h2>
+          <p data-i18n="vaultDesc">Take out a stored sword to swap it with your current one.</p>
+        </div>
+        <button data-close="vault-modal" class="btn" data-i18n="close">Close ✕</button>
+      </div>
+      <div id="vault-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 도감 모달 -->
+  <div id="dex-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 data-i18n="dexTitle">📖 Sword Collection (+0 ~ +30)</h2>
+          <p id="dex-summary">Unlocked 1 / 31</p>
+        </div>
+        <button data-close="dex-modal" class="btn" data-i18n="close">Close ✕</button>
+      </div>
+      <div id="dex-list" class="modal-body"></div>
+    </div>
+  </div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'Sword Enhance',
+    btnCraft: '⚒️ Craft / Warp',
+    btnVault: '🎒 Vault',
+    btnDex: '📖 Collection',
+    themeTitle: 'Toggle color theme',
+    soundTitle: 'Toggle sound effects',
+    statGold: 'Gold',
+    statBest: 'Best Record',
+    statShields: 'Destruction Shields',
+    btnStore: '📥 Store',
+    probSuccess: 'Success',
+    probKeep: 'Keep',
+    probBreak: 'Break',
+    useShield: '🛡️ Use a Destruction Shield',
+    buyLabel: 'Buy',
+    btnEnhance: '🔨 Enhance',
+    btnSell: '💰 Sell',
+    btnWork: '⛏️ Part-time Job (+250G)',
+    craftTitle: '⚒️ Craft Shop & Warp Tickets',
+    craftDesc: 'Exchange shards or warp to a higher level with gold!',
+    close: 'Close ✕',
+    vaultTitle: '🎒 Sword Vault (Max 6)',
+    vaultDesc: 'Take out a stored sword to swap it with your current one.',
+    dexTitle: '📖 Sword Collection (+0 ~ +30)',
+    shieldCount: (n) => `${n}`,
+    countUnit: (n) => `${n}`,
+    needLabel: 'Need:',
+    exchange: 'Exchange',
+    warp: 'Warp',
+    craftShopTitle: 'Shard Craft Shop',
+    warpShopTitle: 'Warp Ticket Shop (instant level jump)',
+    vaultEmpty: 'No stored swords yet. Use [📥 Store] to save one.',
+    sellPriceLabel: 'Sell value',
+    takeOut: 'Take out',
+    dexSummary: (u, a, b) => `Unlocked ${u} / 31 · Total enhances ${a} · Breaks ${b}`,
+    locked: 'Locked',
+    maxReached: 'MAX reached 🏆',
+    recipeShield: 'Destruction Shield x1',
+    warpSuffix: 'Warp',
+    swordNames: ['Rusty Iron Sword', 'Blunt Dagger', 'Wooden Training Sword', 'Iron Shortsword', 'Soldier\'s Longsword', 'Tempered Steel Sword', 'Knight\'s Broadsword', 'Silver Rapier', 'Keen Scimitar', 'Elite Greatsword', 'Mithril Blade', 'Runed Sword', 'Frost Saber', 'Gale Katana', 'Thunder Longsword', 'Flame Greatsword', 'Dragonblood Claymore', 'Dusk Demon Blade', 'Paladin\'s Sword', 'Sun Blade', 'Excalibur of Radiance', 'Astral Starlight', 'Storm Balmung', 'Gram of Judgment', 'Dimension Cleaver', 'Abyssal Demon Blade', 'Dragonslayer\'s Divine Sword', 'Eternal Aether Sword', 'Akasha of the Heavens', 'Chaos Apocalypse Blade', 'God Blade of Genesis'],
+    gradeNames: ['Common', 'Uncommon', 'Rare', 'Heroic', 'Legendary', 'Mythic', 'Genesis'],
+    logHintDefault: () => 'Even if your sword breaks, collect shards and exchange them at the Craft Shop!',
+    logNoGold: () => 'Not enough gold! Do a part-time job or sell your sword.',
+    logSuccess: (lv) => `+${lv} ${swordName(lv)} enhanced!`,
+    logKeep: (lv) => `No change at +${lv}.`,
+    logShield: (lv) => `A destruction shield protected your +${lv} sword!`,
+    logBreak: (lv, k, amt) => `+${lv} sword broke! You received ${shardName(k)} x${amt} instead.`,
+    logSell: (lv, gold) => `Sold +${lv} ${swordName(lv)} (+${gold} G)`,
+    logWork: (amt) => `Earned ${amt} G from a part-time forge job.`,
+    logNoGoldShield: () => 'Not enough gold to buy a destruction shield.',
+    logBuyShield: (n) => `Bought 1 destruction shield! (Owned: ${n})`,
+    logVaultFull: () => 'The vault is full! (Max 6 swords)',
+    logStored: (lv) => `Stored +${lv} ${swordName(lv)} in the vault!`,
+    logRecipeDone: (id) => { const r = RECIPES.find(x => x.id === id); return `${r ? r.title() : id} exchanged!`; },
+    logWarpDone: (lv) => `⚡ Warp to +${lv} ${swordName(lv)} complete!`,
+    logEquip: (lv) => `Took out +${lv} ${swordName(lv)}.`,
+    bannerSuccess: (lv) => `✨ Enhance success! +${lv}`,
+    bannerKeep: () => 'Enhance kept',
+    bannerShield: () => '🛡️ Destruction blocked!',
+    bannerBreak: (icon, amt) => `💥 Broken · ${icon} +${amt}`,
+    bannerSell: (amount) => `+${amount} G earned`,
+      pageTitle: 'Sword Enhance — +0 to +30 Forge Game | FaithPip Play',
+      pageDesc: 'Play Sword Enhance online! Forge your blade from +0 Rusty Iron Sword to +30 God Blade of Genesis with 7 evolving sword designs, shard crafting, warp tickets, a vault, and a 31-sword collection.',
+      ogTitle: 'Sword Enhance — +0 to +30 Forge Game | FaithPip Play',
+      ogDesc: 'Enhance your sword from +0 to +30! Collect shards on break, craft high-tier blades, use warp tickets, and complete the 31-sword collection.',
+      guideTitle: 'How to Play Sword Enhance',
+      guideIntro: 'Sword Enhance is a blacksmith simulation game where you forge a blade from +0 Rusty Iron Sword all the way to +30 God Blade of Genesis. Each enhancement costs gold and has a chance to succeed, stay the same, or break the sword. As the level rises, the sword\'s look and aura evolve through seven visual grades — and its resale value grows exponentially, so knowing when to sell and when to push your luck is the heart of the game.',
+      rulesHeading: 'Rules & How to Play',
+      rules: [
+        ['Enhance:', 'Press Enhance to pay the listed gold cost and roll the success, keep, and break chances shown above the buttons. Success raises the sword level by +1.'],
+        ['Sell or store:', 'Sell converts the current sword into gold and resets you to +0. Store keeps a finished sword in the vault (up to 6) so you can take it out again later.'],
+        ['Destruction shields:', 'If a roll would break the sword while Use Shield is checked, one shield is consumed and the sword is protected. Buy more shields with gold or craft them from Iron Shards.'],
+        ['Shards & Craft Shop:', 'Even when a sword breaks, you earn shards based on its tier (Iron, Mana, Dragon, Divine). Exchange 3 shards at the Craft Shop for shields or ready-made +10, +15, and +20 swords.'],
+        ['Warp tickets & Collection:', 'Warp tickets jump straight to +5, +10, or +15 for gold. Every level you reach is unlocked in the 31-sword collection, and part-time work always earns +250 G.'],
+      ],
+      tipsHeading: 'Tips for Smart Forging',
+      tips: [
+        ['Know when to cash out:', 'Sword value grows faster than enhancement cost, but high levels break often. Selling around +10 to +14 and banking the gold is a reliable early strategy.'],
+        ['Save shields for high tiers:', 'At +15 and above the break chance climbs sharply. Only use a shield when you are prepared to lose gold on a break, not before.'],
+        ['Use warps to skip risky tiers:', 'Warping to +15 skips the risky +10 to +14 range. Compare the warp price with your current sell value before buying.'],
+        ['Farm part-time work:', 'The part-time job button gives +250 G every click with no risk. Use it to rebuild after a break or to save for the next shield.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is Sword Enhance free?', 'Yes. The game is completely free to play in your browser with no downloads or sign-up. Progress is saved locally in localStorage.'],
+        ['What happens when my sword breaks?', 'You drop back to +0, but you receive shards based on the tier you broke. Shards can be exchanged for shields and high-level swords in the Craft Shop.'],
+        ['Can I lose a sword that is in the vault?', 'No. Swords stored in the vault are safe. You can take one out later to replace your current sword.'],
+        ['How many swords are in the collection?', 'There are 31 swords, from +0 Rusty Iron Sword to +30 God Blade of Genesis, across seven grades: Common, Uncommon, Rare, Heroic, Legendary, Mythic, and Genesis.'],
+        ['Does the game work on mobile?', 'It runs on both desktop and mobile browsers. Your gold, shields, shards, vault, and collection are stored on your device and remain when you come back.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '검 강화하기',
+    btnCraft: '⚒️ 조합/워프',
+    btnVault: '🎒 보관함',
+    btnDex: '📖 도감',
+    themeTitle: '테마 전환',
+    soundTitle: '효과음',
+    statGold: '보유 골드',
+    statBest: '최고 기록',
+    statShields: '파괴 방지권',
+    btnStore: '📥 보관하기',
+    probSuccess: '성공',
+    probKeep: '유지',
+    probBreak: '파괴',
+    useShield: '🛡️ 파괴 방지권 사용',
+    buyLabel: '구매',
+    btnEnhance: '🔨 강화하기',
+    btnSell: '💰 판매하기',
+    btnWork: '⛏️ 알바 (+250G)',
+    craftTitle: '⚒️ 조합소 & 워프권 상점',
+    craftDesc: '파괴 파편으로 교환하거나 골드로 고강화 워프!',
+    close: '닫기 ✕',
+    vaultTitle: '🎒 검 보관함 (최대 6자루)',
+    vaultDesc: '보관한 검을 꺼내 현재 검과 교체할 수 있습니다.',
+    dexTitle: '📖 검 도감 (+0 ~ +30)',
+    shieldCount: (n) => `${n}개`,
+    countUnit: (n) => `${n}개`,
+    needLabel: '필요:',
+    exchange: '교환',
+    warp: '워프',
+    craftShopTitle: '파편 조합소',
+    warpShopTitle: '워프권 상점 (즉시 강화 점프)',
+    vaultEmpty: '보관된 검이 없습니다. [📥 보관하기]로 저장해 보세요.',
+    sellPriceLabel: '판매가',
+    takeOut: '꺼내기',
+    dexSummary: (u, a, b) => `해금 ${u} / 31 · 총 강화 ${a}회 · 파괴 ${b}회`,
+    locked: '미해금',
+    maxReached: 'MAX 달성 🏆',
+    recipeShield: '파괴 방지권 1개',
+    warpSuffix: '워프',
+    swordNames: ['녹슨 쇠검', '무딘 단검', '수련용 목검', '철제 숏소드', '병사의 롱소드', '단련된 강철검', '기사의 장검', '은빛 레이피어', '날카로운 시미터', '정예 대검', '미스릴 블레이드', '룬 각인 검', '빙결의 세이버', '질풍의 카타나', '뇌전의 장검', '화염의 대검', '용혈의 클레이모어', '황혼의 마검', '성기사의 검', '태양의 검', '성광의 엑스칼리버', '별빛의 아스트랄', '폭풍의 발뭉', '심판의 그람', '차원 절단검', '심연의 마검', '용살자의 신검', '영원의 에테르검', '천공의 아카샤', '혼돈의 종말검', '창세의 신검'],
+    gradeNames: ['일반', '고급', '희귀', '영웅', '전설', '신화', '창세'],
+    logHintDefault: () => '파괴되어도 파편을 모아 조합소에서 교환할 수 있습니다!',
+    logNoGold: () => '골드가 부족합니다! 알바를 하거나 검을 판매하세요.',
+    logSuccess: (lv) => `+${lv} ${swordName(lv)} 강화 성공!`,
+    logKeep: (lv) => `+${lv}에서 변화가 없었습니다.`,
+    logShield: (lv) => `파괴 방지권이 +${lv} 검을 지켜냈습니다!`,
+    logBreak: (lv, k, amt) => `+${lv} 검 파괴! 대신 ${shardName(k)} ${amt}개를 획득했습니다.`,
+    logSell: (lv, gold) => `+${lv} ${swordName(lv)} 판매 완료 (+${gold} G)`,
+    logWork: (amt) => `대장간 알바로 ${amt} G를 벌었습니다.`,
+    logNoGoldShield: () => '파괴 방지권을 살 골드가 부족합니다.',
+    logBuyShield: (n) => `파괴 방지권 1개 구매 완료! (보유 ${n}개)`,
+    logVaultFull: () => '보관함이 가득 찼습니다! (최대 6자루)',
+    logStored: (lv) => `+${lv} ${swordName(lv)} 보관 완료!`,
+    logRecipeDone: (id) => { const r = RECIPES.find(x => x.id === id); return `${r ? r.title() : id} 교환 완료!`; },
+    logWarpDone: (lv) => `⚡ +${lv} ${swordName(lv)} 워프 완료!`,
+    logEquip: (lv) => `+${lv} ${swordName(lv)}을(를) 꺼냈습니다.`,
+    bannerSuccess: (lv) => `✨ 강화 성공! +${lv}`,
+    bannerKeep: () => '강화 유지',
+    bannerShield: () => '🛡️ 파괴 방어!',
+    bannerBreak: (icon, amt) => `💥 파괴 · ${icon} +${amt}`,
+    bannerSell: (amount) => `+${amount} G 획득`,
+      pageTitle: '검 강화하기 — +0에서 +30까지 무료 대장간 게임 | FaithPip Play',
+      pageDesc: '+0 녹슨 쇠검부터 +30 창세의 신검까지 강화에 도전하는 무료 대장간 게임. 7단계 검 외형 진화, 파편 조합소, 워프권, 보관함, 31종 검 도감을 지원합니다.',
+      ogTitle: '검 강화하기 — +0에서 +30까지 대장간 게임 | FaithPip Play',
+      ogDesc: '+0에서 +30까지 검을 강화하세요! 파괴 시 파편 획득, 고강화 검 조합, 워프권, 31종 검 도감을 완성해 보세요.',
+      guideTitle: '검 강화하기 플레이 방법',
+      guideIntro: '+0 녹슨 쇠검부터 +30 창세의 신검까지 강화에 도전하는 대장간 시뮬레이션 게임입니다. 강화를 시도할 때마다 골드가 필요하고 성공·유지·파괴 중 하나의 결과가 나옵니다. 강화 단계가 올라갈수록 검의 외형과 이펙트가 7단계 등급에 걸쳐 화려하게 진화하고 판매가도 기하급수적으로 오르기 때문에, 언제 팔고 언제 도전할지 판단하는 것이 핵심입니다.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['강화하기:', '강화하기 버튼을 누르면 표시된 골드를 내고 버튼 위에 보이는 성공·유지·파괴 확률로 추첨합니다. 성공하면 검 레벨이 +1 올라갑니다.'],
+        ['판매와 보관:', '판매하기는 현재 검을 골드로 바꾸고 +0으로 돌아갑니다. 보관하기는 완성한 검을 보관함(최대 6자루)에 저장해 두었다가 나중에 꺼낼 수 있게 합니다.'],
+        ['파괴 방지권:', '파괴 방지권 사용을 체크한 상태에서 파괴가 나오면 방지권 1개가 소모되고 검이 지켜집니다. 방지권은 골드로 사거나 철조각으로 조합할 수 있습니다.'],
+        ['파편과 조합소:', '검이 파괴되어도 등급에 맞는 파편(철조각·마력의 핵·용의 비늘·신성의 파편)을 얻습니다. 조합소에서 파편 3개로 방지권이나 +10·+15·+20 검으로 교환할 수 있습니다.'],
+        ['워프권과 도감:', '워프권을 사면 골드로 바로 +5·+10·+15로 점프할 수 있습니다. 도달한 단계는 31종 검 도감에 해금되며, 알바는 클릭할 때마다 250 G를 벌어 줍니다.'],
+      ],
+      tipsHeading: '똑똑하게 강화하는 팁',
+      tips: [
+        ['팔 타이밍을 잡으세요:', '검의 판매가는 강화 비용보다 빠르게 오르지만 고단계에서는 자주 파괴됩니다. 초반에는 +10~+14 부근에서 팔아 골드를 쌓는 것이 안정적입니다.'],
+        ['방지권은 고단계에서 아끼세요:', '+15 이상부터 파괴 확률이 크게 오릅니다. 방지권이 없을 때는 무리하지 말고, 파괴되어도 감당할 수 있을 때만 도전하세요.'],
+        ['워프로 위험 구간을 건너뛰세요:', '+15 워프는 +10~+14의 위험한 구간을 통째로 건너뜁니다. 구매 전에 현재 검의 판매가와 워프 가격을 비교해 보세요.'],
+        ['알바로 골드를 회복하세요:', '알바 버튼은 위험 없이 클릭마다 250 G를 줍니다. 파괴된 뒤 다시 시작하거나 다음 방지권을 살 때 활용하세요.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['검 강화하기는 무료인가요?', '네. 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있으며, 진행 상황은 localStorage에 저장됩니다.'],
+        ['검이 파괴되면 어떻게 되나요?', '+0으로 돌아가지만 파괴된 검의 등급에 맞는 파편을 받습니다. 파편은 조합소에서 방지권이나 고강화 검으로 교환할 수 있습니다.'],
+        ['보관함에 있는 검도 잃을 수 있나요?', '아니요. 보관함에 넣어 둔 검은 안전하며, 나중에 꺼내 현재 검과 교체할 수 있습니다.'],
+        ['도감에는 검이 몇 종류인가요?', '+0 녹슨 쇠검부터 +30 창세의 신검까지 총 31종이며, 일반·고급·희귀·영웅·전설·신화·창세 7등급으로 나뉩니다.'],
+        ['모바일에서도 플레이할 수 있나요?', '네. PC와 모바일 브라우저 모두에서 동작하며, 골드·방지권·파편·보관함·도감은 내 기기에 저장되어 다시 방문해도 유지됩니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: '剣強化',
+    btnCraft: '⚒️ 合成・ワープ',
+    btnVault: '🎒 保管庫',
+    btnDex: '📖 図鑑',
+    themeTitle: 'テーマ切替',
+    soundTitle: '効果音',
+    statGold: '所持ゴールド',
+    statBest: '最高記録',
+    statShields: '破壊防止券',
+    btnStore: '📥 保管する',
+    probSuccess: '成功',
+    probKeep: '維持',
+    probBreak: '破壊',
+    useShield: '🛡️ 破壊防止券を使う',
+    buyLabel: '購入',
+    btnEnhance: '🔨 強化する',
+    btnSell: '💰 売却する',
+    btnWork: '⛏️ アルバイト (+250G)',
+    craftTitle: '⚒️ 工房・ワープ券ショップ',
+    craftDesc: '破壊の破片で交換、またはゴールドでハイレベルへワープ！',
+    close: '閉じる ✕',
+    vaultTitle: '🎒 剣の保管庫（最大6本）',
+    vaultDesc: '保管した剣を取り出して今の剣と入れ替えられます。',
+    dexTitle: '📖 剣図鑑 (+0 〜 +30)',
+    shieldCount: (n) => `${n}枚`,
+    countUnit: (n) => `${n}個`,
+    needLabel: '必要:',
+    exchange: '交換',
+    warp: 'ワープ',
+    craftShopTitle: '破片の工房',
+    warpShopTitle: 'ワープ券ショップ（即時レベルアップ）',
+    vaultEmpty: '保管された剣はありません。[📥 保管する]で保存してみましょう。',
+    sellPriceLabel: '売却価格',
+    takeOut: '取り出す',
+    dexSummary: (u, a, b) => `解放 ${u} / 31 · 強化合計 ${a}回 · 破壊 ${b}回`,
+    locked: '未解放',
+    maxReached: 'MAX達成 🏆',
+    recipeShield: '破壊防止券 1枚',
+    warpSuffix: 'ワープ',
+    swordNames: ['錆びた鉄剣', '鈍い短剣', '稽古用木刀', '鉄のショートソード', '兵士のロングソード', '鍛え上げた鋼剣', '騎士の長剣', '銀のレイピア', '鋭いシミター', '精鋭の大剣', 'ミスリルブレード', 'ルーン刻印の剣', '氷結のサーベル', '疾風のカタナ', '雷電の長剣', '火炎の大剣', '竜血のクレイモア', '黄昏の魔剣', '聖騎士の剣', '太陽の剣', '聖光のエクスカリバー', '星光のアストラル', '嵐のバルムンク', '裁きのグラム', '次元切断剣', '深淵の魔剣', '竜殺しの神剣', '永遠のエーテル剣', '天空のアカシャ', '混沌の終末剣', '創世の神剣'],
+    gradeNames: ['一般', '上級', 'レア', '英雄', '伝説', '神話', '創世'],
+    logHintDefault: () => '壊れても破片を集めて工房で交換できます！',
+    logNoGold: () => 'ゴールドが足りません！アルバイトをするか剣を売りましょう。',
+    logSuccess: (lv) => `+${lv} ${swordName(lv)} 強化成功！`,
+    logKeep: (lv) => `+${lv} から変化はありませんでした。`,
+    logShield: (lv) => `破壊防止券が +${lv} の剣を守りました！`,
+    logBreak: (lv, k, amt) => `+${lv} の剣が破壊！代わりに ${shardName(k)} を ${amt}個 入手しました。`,
+    logSell: (lv, gold) => `+${lv} ${swordName(lv)} の売却完了（+${gold} G）`,
+    logWork: (amt) => `アルバイトで ${amt} G を稼ぎました。`,
+    logNoGoldShield: () => '破壊防止券を買うゴールドが足りません。',
+    logBuyShield: (n) => `破壊防止券を1枚購入！(所持 ${n}枚)`,
+    logVaultFull: () => '保管庫がいっぱいです！（最大6本）',
+    logStored: (lv) => `+${lv} ${swordName(lv)} を保管しました！`,
+    logRecipeDone: (id) => { const r = RECIPES.find(x => x.id === id); return `${r ? r.title() : id} の交換完了！`; },
+    logWarpDone: (lv) => `⚡ +${lv} ${swordName(lv)} へワープ完了！`,
+    logEquip: (lv) => `+${lv} ${swordName(lv)} を取り出しました。`,
+    bannerSuccess: (lv) => `✨ 強化成功！ +${lv}`,
+    bannerKeep: () => '強化維持',
+    bannerShield: () => '🛡️ 破壊を防御！',
+    bannerBreak: (icon, amt) => `💥 破壊 · ${icon} +${amt}`,
+    bannerSell: (amount) => `+${amount} G 獲得`,
+      pageTitle: '剣強化 — +0から+30を目指す無料鍛冶ゲーム | FaithPip Play',
+      pageDesc: '+0の錆びた鉄剣から+30の創世の神剣まで強化に挑む無料の鍛冶ゲーム。7段階の剣デザイン進化、破片工房、ワープ券、保管庫、31種の剣図鑑に対応しています。',
+      ogTitle: '剣強化 — +0から+30まで鍛冶ゲーム | FaithPip Play',
+      ogDesc: '+0から+30まで剣を強化しよう！破壊時の破片集め、高レベル剣の作成、ワープ券、31種の剣図鑑をコンプリート。',
+      guideTitle: '剣強化の遊び方',
+      guideIntro: '「剣強化」は、+0の錆びた鉄剣から+30の創世の神剣まで鍛え上げる鍛冶シミュレーションゲームです。強化のたびにゴールドが必要で、成功・維持・破壊のいずれかの結果が出ます。レベルが上がるほど剣の見た目とオーラが7段階のグレードで進化し、売却価格も指数関数的に跳ね上がるので、いつ売ってどこまで挑むかを見極めるのがポイントです。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['強化する:', '「強化」ボタンを押すと表示されたゴールドを支払い、ボタン上の成功・維持・破壊の確率で抽選します。成功すると剣のレベルが+1上がります。'],
+        ['売却と保管:', '「売却」は今の剣をゴールドに変えて+0に戻ります。「保管」は完成した剣を保管庫（最大6本）に預け、後で取り出せます。'],
+        ['破壊防止券:', '「破壊防止券を使う」にチェックした状態で破壊が出ると、防止券を1枚消費して剣を守ります。防止券はゴールドで買うか、鉄くずから作れます。'],
+        ['破片と工房:', '剣が壊れてもグレードに応じた破片（鉄くず・魔力の核・竜のウロコ・神聖の破片）が手に入ります。工房で破片3個を防止券や+10・+15・+20の剣と交換できます。'],
+        ['ワープ券と図鑑:', 'ワープ券を買うとゴールドで一気に+5・+10・+15へ跳べます。到達したレベルは31種の剣図鑑に登録され、アルバイトは1回250 Gを稼げます。'],
+      ],
+      tipsHeading: '賢く鍛えるためのヒント',
+      tips: [
+        ['売るタイミングを見極める:', '剣の売却価格は強化コストより速く伸びますが、高レベルではよく壊れます。序盤は+10〜+14あたりで売ってゴールドを貯めるのが安定です。'],
+        ['防止券は高レベルで使う:', '+15以上になると破壊率が大きく上がります。防止券がないときは無理をせず、壊れても平気なときだけ挑みましょう。'],
+        ['ワープで危険地帯を飛ばす:', '+15ワープは+10〜+14の危険な区間を一気に飛ばせます。買う前に今の剣の売却価格とワープ価格を比べましょう。'],
+        ['アルバイトで立て直す:', 'アルバイトボタンはリスクなしで1回250 Gを稼げます。破壊された後の立て直しや次の防止券の購入に使いましょう。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['剣強化は無料ですか？', 'はい。ダウンロードや登録なしでブラウザから無料で遊べます。進行状況はlocalStorageに保存されます。'],
+        ['剣が壊れるとどうなりますか？', '+0に戻りますが、壊した剣のグレードに応じた破片がもらえます。破片は工房で防止券や高レベルの剣と交換できます。'],
+        ['保管庫の剣は失われますか？', 'いいえ。保管庫に入れた剣は安全で、後で取り出して今の剣と入れ替えられます。'],
+        ['図鑑には何種類の剣がありますか？', '+0の錆びた鉄剣から+30の創世の神剣まで全31種で、一般・上級・レア・英雄・伝説・神話・創世の7グレードに分かれています。'],
+        ['スマホでも遊べますか？', 'はい。PCとスマホのブラウザの両方で動作し、ゴールド・防止券・破片・保管庫・図鑑は端末に保存されて次回も引き継がれます。'],
+      ],
+  }
+};
+</script>
+  <script>
+    let lang = FP.detect(FP_I18N);
+    function t(k) { return FP_I18N[lang][k]; }
+    function swordName(lv) { const a = FP_I18N[lang].swordNames || FP_I18N.en.swordNames; return a[lv] || a[0]; }
+    function gradeName(tier) { const a = FP_I18N[lang].gradeNames || FP_I18N.en.gradeNames; return a[tier] || a[0]; }
+
+    const SHARDS = {
+      iron:   { en: 'Iron Shard',     ko: '철조각',     ja: '鉄くず',     icon: '🔩' },
+      mana:   { en: 'Mana Core',      ko: '마력의 핵',  ja: '魔力の核',   icon: '💎' },
+      dragon: { en: 'Dragon Scale',   ko: '용의 비늘',  ja: '竜のウロコ', icon: '🔥' },
+      divine: { en: 'Divine Fragment', ko: '신성의 파편', ja: '神聖の破片', icon: '✨' },
+    };
+    function shardName(k) { const s = SHARDS[k]; return s ? (s[lang] || s.en) : k; }
+
+    function getGrade(lv) {
+      if (lv >= 30) return { tier: 6, name: gradeName(6), color: '#f59e0b', blade1: '#ffffff', blade2: '#fde047', edge: '#f59e0b', glow: '#f59e0b', hilt: '#b45309', gem: '#38bdf8' };
+      if (lv >= 25) return { tier: 5, name: gradeName(5), color: '#ec4899', blade1: '#fdf2f8', blade2: '#ec4899', edge: '#be185d', glow: '#ec4899', hilt: '#3b0764', gem: '#f43f5e' };
+      if (lv >= 20) return { tier: 4, name: gradeName(4), color: '#a855f7', blade1: '#f5f3ff', blade2: '#c084fc', edge: '#7e22ce', glow: '#a855f7', hilt: '#ca8a04', gem: '#38bdf8' };
+      if (lv >= 15) return { tier: 3, name: gradeName(3), color: '#ef4444', blade1: '#fef2f2', blade2: '#f97316', edge: '#dc2626', glow: '#ef4444', hilt: '#450a0a', gem: '#facc15' };
+      if (lv >= 10) return { tier: 2, name: gradeName(2), color: '#3b82f6', blade1: '#eff6ff', blade2: '#38bdf8', edge: '#2563eb', glow: '#38bdf8', hilt: '#1e3a8a', gem: '#67e8f9' };
+      if (lv >= 5)  return { tier: 1, name: gradeName(1), color: '#22c55e', blade1: '#f0fdf4', blade2: '#86efac', edge: '#16a34a', glow: '#22c55e', hilt: '#14532d', gem: '#4ade80' };
+      return         { tier: 0, name: gradeName(0), color: '#94a3b8', blade1: '#cbd5e1', blade2: '#94a3b8', edge: '#475569', glow: 'transparent', hilt: '#57534e', gem: '#94a3b8' };
+    }
+
+    function getStats(lv) {
+      const cost = lv >= 30 ? 0 : Math.round(100 * Math.pow(1.25, lv) / 10) * 10;
+      const sell = lv === 0 ? 0 : Math.round(165 * Math.pow(1.41, lv) / 10) * 10;
+      const shieldPrice = Math.max(800, Math.round(cost * 2.1 / 50) * 50);
+
+      let success, brk;
+      if (lv < 5)       { success = 95 - lv * 4; brk = 0; }
+      else if (lv < 10) { success = 75 - (lv - 5) * 4; brk = (lv - 4) * 3; }
+      else if (lv < 15) { success = 56 - (lv - 10) * 3; brk = 16 + (lv - 10) * 3; }
+      else if (lv < 20) { success = 42 - (lv - 15) * 2.5; brk = 30 + (lv - 15) * 3; }
+      else if (lv < 25) { success = 30 - (lv - 20) * 2; brk = 45 + (lv - 20) * 2; }
+      else              { success = Math.max(12, 20 - (lv - 25) * 1.6); brk = Math.min(70, 55 + (lv - 25) * 3); }
+
+      success = Math.round(success);
+      brk = Math.round(brk);
+      return { cost, sell, shieldPrice, success, keep: Math.max(0, 100 - success - brk), brk };
+    }
+
+    function renderSwordSVG(lv) {
+      const g = getGrade(lv);
+      const svg = document.getElementById('sword-svg');
+      let bgVfx = '';
+      if (g.tier >= 2) {
+        bgVfx += `<circle cx="90" cy="90" r="${g.tier >= 5 ? 66 : 52}" fill="${g.glow}" class="aura-pulse" filter="url(#glow)"/>`;
+        bgVfx += `<g class="spin-slow" opacity="${g.tier >= 4 ? 0.55 : 0.3}"><circle cx="90" cy="90" r="64" stroke="${g.edge}" stroke-width="1.2" stroke-dasharray="6 6"/></g>`;
+      }
+      if (g.tier >= 4) {
+        bgVfx += `<g class="spin-rev" opacity="0.55"><polygon points="90,20 150,125 30,125" stroke="${g.glow}" stroke-width="1.2" fill="none"/><polygon points="90,160 150,55 30,55" stroke="${g.glow}" stroke-width="1.2" fill="none"/></g>`;
+      }
+      if (g.tier === 6) {
+        bgVfx += `<circle cx="90" cy="90" r="76" stroke="#fde047" stroke-width="1.8" stroke-dasharray="10 4 2 4" class="spin-slow"/><circle cx="90" cy="30" r="4" fill="#fef08a" filter="url(#glow)"/><circle cx="150" cy="90" r="4" fill="#38bdf8" filter="url(#glow)"/><circle cx="90" cy="150" r="4" fill="#fef08a" filter="url(#glow)"/><circle cx="30" cy="90" r="4" fill="#38bdf8" filter="url(#glow)"/>`;
+      }
+
+      let swordShape = '';
+      if (g.tier === 0) {
+        swordShape = `<path d="M90 32 L98 48 L96 64 L93 67 L96 72 L95 112 L85 112 L84 82 L87 79 L84 74 L82 48 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="2"/><circle cx="88" cy="60" r="2.2" fill="#92400e" opacity="0.6"/><circle cx="92" cy="92" r="2.6" fill="#92400e" opacity="0.55"/><rect x="74" y="112" width="32" height="7" rx="2" fill="${g.hilt}"/><rect x="86" y="119" width="8" height="24" rx="2" fill="#78716c"/><circle cx="90" cy="146" r="5" fill="${g.hilt}"/>`;
+      } else if (g.tier === 1) {
+        swordShape = `<path d="M90 18 L100 36 L98 114 L82 114 L80 36 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="2"/><line x1="90" y1="26" x2="90" y2="112" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/><path d="M64 110 Q90 120 116 110 L112 120 Q90 125 68 120 Z" fill="${g.hilt}" stroke="${g.edge}" stroke-width="1.5"/><circle cx="90" cy="117" r="4.5" fill="${g.gem}"/><rect x="85.5" y="122" width="9" height="24" rx="3" fill="#1e293b"/><polygon points="90,156 97,147 90,143 83,147" fill="${g.hilt}" stroke="${g.edge}" stroke-width="1.5"/>`;
+      } else if (g.tier === 2) {
+        swordShape = `<path d="M90 14 L102 36 L99 114 L81 114 L78 36 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="2"/><path d="M90 24 L90 108" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="90,46 94,52 90,58 86,52" fill="#ffffff"/><polygon points="90,68 94,74 90,80 86,74" fill="#ffffff"/><path d="M58 106 L82 114 L98 114 L122 106 L114 120 L90 124 L66 120 Z" fill="${g.hilt}" stroke="${g.blade2}" stroke-width="1.6"/><polygon points="90,111 96,117 90,123 84,117" fill="${g.gem}"/><rect x="85.5" y="123" width="9" height="24" rx="3" fill="#0f172a"/><circle cx="90" cy="151" r="6" fill="${g.hilt}" stroke="${g.blade2}" stroke-width="1.5"/>`;
+      } else if (g.tier === 3) {
+        swordShape = `<path d="M90 10 L106 32 L101 44 L106 54 L101 66 L106 78 L102 114 L78 114 L74 78 L79 66 L74 54 L79 44 L74 32 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="2.2"/><path d="M90 22 L95 50 L90 106 L85 50 Z" fill="#fef08a" opacity="0.85"/><path d="M52 100 Q70 116 82 114 L98 114 Q110 116 128 100 L118 122 L90 127 L62 122 Z" fill="${g.hilt}" stroke="#fb923c" stroke-width="1.8"/><circle cx="90" cy="118" r="6" fill="${g.gem}" stroke="#ffffff" stroke-width="1.5"/><rect x="85" y="125" width="10" height="25" rx="3" fill="#1c1917"/><polygon points="90,162 99,150 90,145 81,150" fill="${g.hilt}" stroke="#fb923c" stroke-width="1.5"/>`;
+      } else if (g.tier === 4) {
+        swordShape = `<path d="M90 8 L104 34 L100 114 L80 114 L76 34 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="2"/><path d="M90 18 L94 36 L92 108 L88 108 L86 36 Z" fill="#ffffff" opacity="0.9"/><path d="M44 102 Q62 108 80 112 L100 112 Q118 108 136 102 Q124 122 102 122 L90 128 L78 122 Q56 122 44 102 Z" fill="#facc15" stroke="#a16207" stroke-width="1.8"/><polygon points="90,108 97,117 90,126 83,117" fill="${g.gem}" stroke="#ffffff" stroke-width="1.5"/><rect x="85.5" y="126" width="9" height="24" rx="3" fill="#4c1d95"/><circle cx="90" cy="155" r="7" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>`;
+      } else if (g.tier === 5) {
+        swordShape = `<path d="M88 10 L72 36 L77 112 L86 112 L84 44 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="1.8"/><path d="M92 10 L108 36 L103 112 L94 112 L96 44 Z" fill="url(#bladeGrad)" stroke="${g.edge}" stroke-width="1.8"/><polygon points="90,34 95,52 90,70 85,52" fill="#ffffff" filter="url(#glow)"/><circle cx="90" cy="88" r="5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/><path d="M42 96 L76 112 L104 112 L138 96 L124 124 L90 130 L56 124 Z" fill="${g.hilt}" stroke="#f472b6" stroke-width="1.8"/><rect x="85.5" y="128" width="9" height="24" rx="3" fill="#09090b"/><polygon points="90,164 99,152 90,147 81,152" fill="#f43f5e" stroke="#ffffff" stroke-width="1.4"/>`;
+      } else {
+        swordShape = `<path d="M36 82 Q60 98 78 108 L102 108 Q120 98 144 82 Q132 116 104 120 L90 130 L76 120 Q48 116 36 82 Z" fill="#fde047" stroke="#b45309" stroke-width="2"/><path d="M90 6 L108 34 L102 110 L94 110 L96 38 L90 22 L84 38 L86 110 L78 110 L72 34 Z" fill="url(#bladeGrad)" stroke="#f59e0b" stroke-width="2"/><polygon points="90,30 96,54 90,94 84,54" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" filter="url(#glow)"/><circle cx="90" cy="116" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/><rect x="85" y="126" width="10" height="25" rx="3" fill="#1e3a8a"/><polygon points="90,166 100,152 90,146 80,152" fill="#fde047" stroke="#b45309" stroke-width="1.8"/>`;
+      }
+
+      svg.innerHTML = `<defs><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${g.tier >= 5 ? 6 : 3.5}" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${g.blade1}"/><stop offset="100%" stop-color="${g.blade2}"/></linearGradient></defs>${bgVfx}<g transform="rotate(35 90 90)" ${g.tier >= 2 ? 'filter="url(#glow)"' : ''}>${swordShape}</g>`;
+    }
+
+    let audioCtx = null, soundOn = true;
+    function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + dur + 0.01);
+      } catch (_) {}
+    }
+    function playHammer() { tone(980, 0.06, 'triangle', 0.12, 0); tone(1440, 0.09, 'sine', 0.07, 0.02); }
+    function playSuccess(lv) { const b = 440 + Math.min(lv, 30) * 16; tone(b, 0.11, 'triangle', 0.1, 0); tone(b * 1.25, 0.13, 'triangle', 0.1, 0.07); tone(b * 1.5, 0.22, 'sine', 0.11, 0.14); }
+    function playKeep() { tone(320, 0.09, 'sine', 0.07, 0); tone(290, 0.11, 'sine', 0.06, 0.08); }
+    function playBreak() { tone(220, 0.14, 'sawtooth', 0.1, 0); tone(140, 0.2, 'sawtooth', 0.1, 0.08); tone(85, 0.28, 'square', 0.08, 0.16); }
+    function playCoin() { tone(987.77, 0.08, 'sine', 0.08, 0); tone(1318.5, 0.16, 'sine', 0.08, 0.07); }
+
+    const SAVE_KEY = 'fp_sword_enhance_v1';
+    let state = {
+      level: 0, gold: 1000, best: 0, shields: 1, useShield: false,
+      unlocked: [0], shards: { iron: 0, mana: 0, dragon: 0, divine: 0 },
+      vault: [], attempts: 0, breaks: 0,
+    };
+    let busy = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (saved && typeof saved === 'object') {
+        state = {
+          ...state, ...saved,
+          shards: { ...state.shards, ...(saved.shards || {}) },
+          vault: Array.isArray(saved.vault) ? saved.vault : [],
+          unlocked: Array.isArray(saved.unlocked) ? saved.unlocked : [0],
+        };
+      }
+    } catch (_) {}
+    function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function unlockLevel(lv) { if (lv > state.best) state.best = lv; if (!state.unlocked.includes(lv)) state.unlocked.push(lv); }
+
+    function showResultBanner(text, color) {
+      const el = document.getElementById('result-banner');
+      el.textContent = text; el.style.backgroundColor = color;
+      el.classList.remove('hidden', 'result-pop'); void el.offsetWidth; el.classList.add('result-pop');
+    }
+    let lastLog = { key: 'logHintDefault', args: [] };
+    function setLog(key, ...args) {
+      lastLog = { key, args };
+      document.getElementById('last-log').textContent = t(key)(...args);
+    }
+    function renderLog() {
+      document.getElementById('last-log').textContent = t(lastLog.key)(...lastLog.args);
+    }
+
+    function render() {
+      const g = getGrade(state.level), st = getStats(state.level);
+      document.getElementById('stat-gold').textContent = `${state.gold.toLocaleString()} G`;
+      document.getElementById('stat-best').textContent = `+${state.best}`;
+      document.getElementById('stat-shields').textContent = t('shieldCount')(state.shields);
+
+      const gradeEl = document.getElementById('sword-grade');
+      gradeEl.textContent = g.name; gradeEl.style.backgroundColor = g.color;
+      document.getElementById('sword-name').textContent = `+${state.level} ${swordName(state.level)}`;
+      document.getElementById('prob-success').textContent = `${st.success}%`;
+      document.getElementById('prob-keep').textContent = `${st.keep}%`;
+      document.getElementById('prob-break').textContent = `${st.brk}%`;
+
+      document.getElementById('btn-store-now').classList.toggle('hidden', state.level === 0);
+      document.getElementById('shield-price').textContent = st.shieldPrice.toLocaleString();
+      document.getElementById('chk-shield').checked = state.useShield && state.shields > 0;
+      document.getElementById('chk-shield').disabled = state.shields <= 0;
+
+      const enhanceBtn = document.getElementById('btn-enhance');
+      if (state.level >= 30) { enhanceBtn.disabled = true; document.getElementById('enhance-cost').textContent = t('maxReached'); }
+      else { enhanceBtn.disabled = busy || state.gold < st.cost; document.getElementById('enhance-cost').textContent = `${st.cost.toLocaleString()} G`; }
+
+      document.getElementById('btn-sell').disabled = busy || state.level === 0;
+      document.getElementById('sell-price').textContent = `+${st.sell.toLocaleString()} G`;
+      renderSwordSVG(state.level);
+    }
+
+    function refreshSoundIcon() {
+      const b = document.getElementById('btn-sound');
+      if (b) b.textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    function applyLang() {
+      FP.applyStatic(FP_I18N, lang);
+      refreshSoundIcon();
+      render();
+      renderLog();
+      if (!document.getElementById('craft-modal').classList.contains('hidden')) renderCraftModal();
+      if (!document.getElementById('vault-modal').classList.contains('hidden')) renderVaultModal();
+      if (!document.getElementById('dex-modal').classList.contains('hidden')) renderDex();
+    }
+
+    function getDropShard(lv) { return lv >= 20 ? 'divine' : (lv >= 14 ? 'dragon' : (lv >= 9 ? 'mana' : 'iron')); }
+
+    function doEnhance() {
+      if (busy || state.level >= 30) return;
+      const st = getStats(state.level);
+      if (state.gold < st.cost) { setLog('logNoGold'); return; }
+      busy = true; state.gold -= st.cost; state.attempts++; playHammer();
+      const stage = document.getElementById('stage');
+      stage.classList.remove('animate-forge'); void stage.offsetWidth; stage.classList.add('animate-forge');
+      render();
+
+      setTimeout(() => {
+        const roll = Math.random() * 100;
+        if (roll < st.success) {
+          state.level++; unlockLevel(state.level); playSuccess(state.level);
+          showResultBanner(t('bannerSuccess')(state.level), '#16a34a');
+          setLog('logSuccess', state.level);
+        } else if (roll < st.success + st.keep) {
+          playKeep(); showResultBanner(t('bannerKeep')(), '#64748b');
+          setLog('logKeep', state.level);
+        } else if (state.useShield && state.shields > 0) {
+          state.shields--; if (state.shields === 0) state.useShield = false;
+          playKeep(); showResultBanner(t('bannerShield')(), '#2563eb');
+          setLog('logShield', state.level);
+        } else {
+          const brokenLv = state.level, shardKey = getDropShard(brokenLv), amt = 1 + (Math.random() < 0.35 ? 1 : 0);
+          state.shards[shardKey] = (state.shards[shardKey] || 0) + amt;
+          state.level = 0; state.breaks++; playBreak();
+          showResultBanner(t('bannerBreak')(SHARDS[shardKey].icon, amt), '#dc2626');
+          setLog('logBreak', brokenLv, shardKey, amt);
+        }
+        busy = false; saveState(); render();
+      }, 260);
+    }
+
+    function doSell() {
+      if (busy || state.level === 0) return;
+      const st = getStats(state.level), soldLv = state.level;
+      state.gold += st.sell; state.level = 0; playCoin();
+      showResultBanner(t('bannerSell')(st.sell.toLocaleString()), '#d97706');
+      setLog('logSell', soldLv, st.sell.toLocaleString());
+      saveState(); render();
+    }
+
+    const RECIPES = [
+      { id: 'r-shield', title: () => `🛡️ ${t('recipeShield')}`, need: { iron: 3 }, apply: () => { state.shields++; } },
+      { id: 'r-lv10',   title: () => `⚔️ +10 ${swordName(10)}`, need: { mana: 3 }, apply: () => { state.level = 10; unlockLevel(10); } },
+      { id: 'r-lv15',   title: () => `🔥 +15 ${swordName(15)}`, need: { dragon: 3 }, apply: () => { state.level = 15; unlockLevel(15); } },
+      { id: 'r-lv20',   title: () => `✨ +20 ${swordName(20)}`, need: { divine: 3 }, apply: () => { state.level = 20; unlockLevel(20); } },
+    ];
+    const WARPS = [
+      { lv: 5,  price: 2500,   label: () => `+5 ${swordName(5)} ${t('warpSuffix')}` },
+      { lv: 10, price: 22000,  label: () => `+10 ${swordName(10)} ${t('warpSuffix')}` },
+      { lv: 15, price: 180000, label: () => `+15 ${swordName(15)} ${t('warpSuffix')}` },
+    ];
+
+    function renderCraftModal() {
+      const shardHtml = Object.entries(SHARDS).map(([k, v]) => `<div class="shard-box"><div>${v.icon} ${shardName(k)}</div><div style="font-weight:800;margin-top:2px;">${t('countUnit')(state.shards[k] || 0)}</div></div>`).join('');
+      const recipeHtml = RECIPES.map((r) => {
+        const [k, cnt] = Object.entries(r.need)[0], ok = (state.shards[k] || 0) >= cnt;
+        return `<div class="row-card"><div><div style="font-weight:700;">${r.title()}</div><div class="c-muted">${t('needLabel')} ${SHARDS[k].icon} ${shardName(k)} ${t('countUnit')(cnt)}</div></div><button data-recipe="${r.id}" ${ok ? '' : 'disabled'} class="btn btn-primary">${t('exchange')}</button></div>`;
+      }).join('');
+      const warpHtml = WARPS.map((w) => {
+        const ok = state.gold >= w.price;
+        return `<div class="row-card"><div><div style="font-weight:700;">⚡ ${w.label()}</div><div class="c-muted">${w.price.toLocaleString()} G</div></div><button data-warp="${w.lv}" ${ok ? '' : 'disabled'} class="btn btn-soft">${t('warp')}</button></div>`;
+      }).join('');
+      document.getElementById('craft-body').innerHTML = `<div class="shard-grid">${shardHtml}</div><div class="sec-title">${t('craftShopTitle')}</div>${recipeHtml}<div class="sec-title">${t('warpShopTitle')}</div>${warpHtml}`;
+    }
+
+    function renderVaultModal() {
+      const body = document.getElementById('vault-body');
+      if (state.vault.length === 0) { body.innerHTML = `<div style="padding:28px 0;text-align:center;" class="c-muted">${t('vaultEmpty')}</div>`; return; }
+      body.innerHTML = state.vault.map((lv, idx) => {
+        const g = getGrade(lv), st = getStats(lv);
+        return `<div class="row-card"><div style="display:flex;align-items:center;gap:8px;"><span class="grade-pill" style="background:${g.color};margin:0;">${g.name}</span><div><div style="font-weight:700;">+${lv} ${swordName(lv)}</div><div class="c-muted">${t('sellPriceLabel')} ${st.sell.toLocaleString()} G</div></div></div><button data-equip="${idx}" class="btn btn-primary">${t('takeOut')}</button></div>`;
+      }).join('');
+    }
+
+    function renderDex() {
+      document.getElementById('dex-summary').textContent = t('dexSummary')(state.unlocked.length, state.attempts, state.breaks);
+      document.getElementById('dex-list').innerHTML = Array.from({ length: 31 }, (_, lv) => {
+        const u = state.unlocked.includes(lv), g = getGrade(lv), st = getStats(lv);
+        return `<div class="row-card"><div style="display:flex;align-items:center;gap:8px;"><span class="grade-pill" style="background:${u ? g.color : '#64748b'};margin:0;">${g.name}</span><span style="font-weight:700;" class="${u ? '' : 'c-muted'}">${u ? `+${lv} ${swordName(lv)}` : `+${lv} ???`}</span></div><span class="c-muted">${u ? `${st.sell.toLocaleString()} G` : t('locked')}</span></div>`;
+      }).join('');
+    }
+
+    document.getElementById('btn-enhance').addEventListener('click', doEnhance);
+    document.getElementById('btn-sell').addEventListener('click', doSell);
+    document.getElementById('btn-work').addEventListener('click', () => { state.gold += 250; playCoin(); setLog('logWork', 250); saveState(); render(); });
+    document.getElementById('btn-buy-shield').addEventListener('click', () => {
+      const st = getStats(state.level);
+      if (state.gold < st.shieldPrice) { setLog('logNoGoldShield'); return; }
+      state.gold -= st.shieldPrice; state.shields++; playCoin(); setLog('logBuyShield', state.shields); saveState(); render();
+    });
+    document.getElementById('chk-shield').addEventListener('change', (e) => { state.useShield = e.target.checked; saveState(); });
+    document.getElementById('btn-store-now').addEventListener('click', () => {
+      const lv = state.level;
+      if (state.level === 0) return;
+      if (state.vault.length >= 6) { setLog('logVaultFull'); return; }
+      state.vault.push(state.level); setLog('logStored', lv);
+      state.level = 0; playCoin(); saveState(); render();
+    });
+    document.getElementById('btn-sound').addEventListener('click', () => { soundOn = !soundOn; refreshSoundIcon(); });
+    document.getElementById('btn-theme').addEventListener('click', () => { FP.toggleTheme(); });
+    FP.bindLangSwitch(FP_I18N, (l) => { lang = l; applyLang(); });
+
+    document.getElementById('btn-craft').addEventListener('click', () => { renderCraftModal(); document.getElementById('craft-modal').classList.remove('hidden'); });
+    document.getElementById('btn-vault').addEventListener('click', () => { renderVaultModal(); document.getElementById('vault-modal').classList.remove('hidden'); });
+    document.getElementById('btn-dex').addEventListener('click', () => { renderDex(); document.getElementById('dex-modal').classList.remove('hidden'); });
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden')));
+    ['craft-modal', 'vault-modal', 'dex-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) e.currentTarget.classList.add('hidden'); });
+    });
+
+    document.getElementById('craft-body').addEventListener('click', (e) => {
+      const rBtn = e.target.closest('[data-recipe]');
+      if (rBtn) {
+        const r = RECIPES.find((x) => x.id === rBtn.dataset.recipe);
+        if (!r) return;
+        const [k, cnt] = Object.entries(r.need)[0];
+        if ((state.shards[k] || 0) < cnt) return;
+        state.shards[k] -= cnt; r.apply(); playSuccess(state.level); setLog('logRecipeDone', r.id);
+        saveState(); render(); renderCraftModal(); return;
+      }
+      const wBtn = e.target.closest('[data-warp]');
+      if (wBtn) {
+        const w = WARPS.find((x) => x.lv === Number(wBtn.dataset.warp));
+        if (!w || state.gold < w.price) return;
+        state.gold -= w.price; state.level = w.lv; unlockLevel(w.lv); playSuccess(w.lv);
+        setLog('logWarpDone', w.lv); document.getElementById('craft-modal').classList.add('hidden'); saveState(); render();
+      }
+    });
+    document.getElementById('vault-body').addEventListener('click', (e) => {
+      const eqBtn = e.target.closest('[data-equip]');
+      if (!eqBtn) return;
+      const idx = Number(eqBtn.dataset.equip), picked = state.vault[idx];
+      if (state.level > 0) state.vault[idx] = state.level; else state.vault.splice(idx, 1);
+      state.level = picked; playCoin(); setLog('logEquip', picked);
+      document.getElementById('vault-modal').classList.add('hidden'); saveState(); render();
+    });
+
+    FP.syncTheme();
+    applyLang();
+  </script>
+</body>
+</html>

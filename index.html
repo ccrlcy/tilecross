@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FaithPip Play — Free Daily Browser Games &amp; Puzzles</title>
-<meta name="description" content="Play 8 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, and Subak Pop. Daily challenges, live rankings, no downloads or sign-ups.">
+<meta name="description" content="Play 9 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Daily challenges, live rankings, no downloads or sign-ups.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://faithpip.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FaithPip Play — Free Daily Browser Games">
-<meta property="og:description" content="8 free instant browser puzzle games: TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, and Subak Pop. Play free on mobile or desktop.">
+<meta property="og:description" content="9 free instant browser puzzle games: TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Play free on mobile or desktop.">
 <meta property="og:url" content="https://faithpip.com/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -56,6 +56,7 @@
   --art-sudoku: linear-gradient(145deg, #E0EAFF 0%, #DBEAFE 58%, #E0F2FE 100%);
   --art-sword: linear-gradient(145deg, #EDE9FE 0%, #DDD6FE 54%, #FDE68A 100%);
   --art-bomb: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 52%, #FEE2E2 100%);
+  --art-sand: linear-gradient(135deg, #FFF6E3 0%, #FDE6BE 52%, #F8CFA0 100%);
   --mosaic-board: rgba(255, 255, 255, 0.78);
   --mosaic-empty: rgba(255, 255, 255, 0.72);
   --mosaic-empty-border: rgba(37, 99, 235, 0.25);
@@ -94,6 +95,7 @@
     --art-sudoku: linear-gradient(145deg, #18253E 0%, #1D2D4C 58%, #152C3B 100%);
     --art-sword: linear-gradient(145deg, #241D3D 0%, #2D214A 56%, #342A1C 100%);
     --art-bomb: linear-gradient(145deg, #1F2633 0%, #262D3B 54%, #351F24 100%);
+    --art-sand: linear-gradient(135deg, #2F2417 0%, #3C2B18 54%, #47301C 100%);
     --mosaic-board: rgba(15, 21, 32, 0.65);
     --mosaic-empty: rgba(255, 255, 255, 0.06);
     --mosaic-empty-border: rgba(96, 165, 250, 0.35);
@@ -131,6 +133,7 @@
   --art-sudoku: linear-gradient(145deg, #18253E 0%, #1D2D4C 58%, #152C3B 100%);
   --art-sword: linear-gradient(145deg, #241D3D 0%, #2D214A 56%, #342A1C 100%);
   --art-bomb: linear-gradient(145deg, #1F2633 0%, #262D3B 54%, #351F24 100%);
+  --art-sand: linear-gradient(135deg, #2F2417 0%, #3C2B18 54%, #47301C 100%);
   --mosaic-board: rgba(15, 21, 32, 0.65);
   --mosaic-empty: rgba(255, 255, 255, 0.06);
   --mosaic-empty-border: rgba(96, 165, 250, 0.35);
@@ -436,6 +439,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .pip-st { background: #10B981; }
 .pip-hue { background: #EC4899; }
 .pip-bomb { background: #F59E0B; }
+.pip-sand { background: #F97316; }
 .daily-arrow {
   font-size: 11px;
   color: var(--muted);
@@ -547,6 +551,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .art-sudoku { background: var(--art-sudoku); }
 .art-sword { background: var(--art-sword); }
 .art-bomb { background: var(--art-bomb); }
+.art-sand { background: var(--art-sand); }
 
 /* Floating badges on artwork */
 .art-badges {
@@ -804,6 +809,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: #005FD1;
   color: #FFFFFF;
 }
+.bento-grid:not(.is-filtered) .card-sand .play-cta {
+  background: #D97706;
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+}
+.bento-grid:not(.is-filtered) .card-sand:hover .play-cta {
+  background: #B45309;
+  color: #FFFFFF;
+}
+.bento-grid:not(.is-filtered) .card-hero .card-art svg.sand-art {
+  max-width: 300px;
+  max-height: 224px;
+}
 
 .hero-perks {
   display: none;
@@ -999,6 +1016,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .daily-pill > span:nth-child(2) {
     margin-right: auto;
   }
+  .daily-pill:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 540px) {
@@ -1130,6 +1150,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <span data-i18n="bombcutTitle">BombCut</span>
         <span class="daily-arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="daily-pill" href="/sandpop/">
+        <span class="daily-pip pip-sand" aria-hidden="true"></span>
+        <span data-i18n="sandTitle">SandPop</span>
+        <span class="daily-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
@@ -1139,7 +1164,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <h1 data-i18n="catalogHeading">Instant Browser Arcade</h1>
         <span class="catalog-sub" data-i18n="catalogSub">No installs, no sign-ups — play right in your browser.</span>
       </div>
-      <span class="catalog-count" id="catalogCount" data-i18n="gamesCount">8 Games Live</span>
+      <span class="catalog-count" id="catalogCount" data-i18n="gamesCount">9 Games Live</span>
     </div>
 
     <section class="bento-grid" id="bentoGrid" aria-label="Game list">
@@ -1205,7 +1230,60 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 3. SumTen (1x1) -->
+      <!-- 3. SandPop (Hero 2x2, warm sand tone) -->
+      <a class="bento-card card-hero card-sand" href="/sandpop/" data-cats="daily puzzle" data-keywords="sandpop sand pop falling sand sandpile physics puzzle casual daily 모래팡 모래 퍼즐 낙하 サンドポップ 砂 パズル">
+        <div class="card-art art-sand">
+          <div class="art-badges">
+            <div class="badge-group">
+              <span class="pill-badge badge-daily" data-i18n="tagDaily">Daily</span>
+            </div>
+            <span class="pill-badge badge-genre" data-i18n="genreSand">Sand Physics</span>
+          </div>
+          <svg class="sand-art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sandWell" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E2230"/>
+                <stop offset="100%" stop-color="#12141C"/>
+              </linearGradient>
+              <clipPath id="sandWellClip"><rect x="38" y="8" width="144" height="134" rx="16"/></clipPath>
+            </defs>
+            <rect x="38" y="8" width="144" height="134" rx="16" fill="url(#sandWell)" stroke="#2E3444" stroke-width="3"/>
+            <g clip-path="url(#sandWellClip)">
+              <path d="M38 134 C 60 104, 82 118, 102 114 C 124 110, 148 100, 182 124 L182 146 L38 146 Z" fill="#F4526C"/>
+              <path d="M38 146 C 64 124, 92 132, 116 128 C 140 124, 160 120, 182 136 L182 146 Z" fill="#F7AD2C"/>
+              <path d="M98 146 C 114 126, 136 130, 152 124 C 164 120, 174 126, 182 132 L182 146 Z" fill="#20C494"/>
+              <circle cx="68" cy="102" r="2.6" fill="#F4526C"/><circle cx="78" cy="94" r="2.2" fill="#F4526C"/><circle cx="88" cy="102" r="2" fill="#F4526C"/>
+              <circle cx="132" cy="102" r="2.6" fill="#F7AD2C"/><circle cx="141" cy="96" r="2.2" fill="#F7AD2C"/><circle cx="150" cy="104" r="2" fill="#F7AD2C"/>
+              <rect x="86" y="64" width="40" height="46" rx="9" fill="rgba(72,148,248,0.16)"/>
+              <rect x="86" y="24" width="20" height="20" rx="5" fill="#4894F8"/>
+              <rect x="106" y="24" width="20" height="20" rx="5" fill="#4894F8"/>
+              <rect x="86" y="44" width="20" height="20" rx="5" fill="#4894F8"/>
+              <rect x="106" y="44" width="20" height="20" rx="5" fill="#4894F8"/>
+              <rect x="89" y="27" width="14" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+              <rect x="109" y="27" width="14" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+              <circle cx="62" cy="50" r="2.4" fill="#FCD34D"/><circle cx="154" cy="38" r="2" fill="#FCD34D"/><circle cx="160" cy="64" r="2.6" fill="#FCD34D"/>
+            </g>
+            <line x1="44" y1="78" x2="176" y2="78" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h2 data-i18n="sandTitle">SandPop</h2>
+          </div>
+          <p data-i18n="sandDesc">Drop blocks of colored sand and let the grains flow. Connect one color from the left wall to the right wall to blast it for chain combos, and refill Bomb and Shuffle as you score.</p>
+          <div class="hero-perks">
+            <span data-i18n="sandPerk1">Endless sandbox</span>
+            <span data-i18n="sandPerk2">Combo up to ×8</span>
+            <span data-i18n="sandPerk3">Daily same board</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tagSand">Sand Puzzle</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. SumTen (1x1) -->
       <a class="bento-card" href="/sumten/" data-cats="daily puzzle" data-keywords="sumten numbers ten apple game math drag daily ranking 섬텐 숫자 퍼즐 サムテン 数字">
         <div class="card-art art-st">
           <div class="art-badges">
@@ -1247,7 +1325,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 4. HueIt (1x1) -->
+      <!-- 5. HueIt (1x1) -->
       <a class="bento-card" href="/hueit/" data-cats="daily puzzle" data-keywords="hueit color paint memory wheel cielab daily 휴잇 색감 테스트 色彩">
         <div class="card-art art-hue">
           <div class="art-badges">
@@ -1282,7 +1360,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 5. Omok (1x1) -->
+      <!-- 6. Omok (1x1) -->
       <a class="bento-card" href="/omok/" data-cats="board" data-keywords="omok gomoku five in a row renju board ai 2p 오목 바둑 보드 五目並べ">
         <div class="card-art art-omok">
           <div class="art-badges">
@@ -1319,7 +1397,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 6. Sudoku 50 (1x1) -->
+      <!-- 7. Sudoku 50 (1x1) -->
       <a class="bento-card" href="/sudoku/" data-cats="puzzle board" data-keywords="sudoku 50 logic numbers levels puzzle 스도쿠 논리 数独">
         <div class="card-art art-sudoku">
           <div class="art-badges">
@@ -1351,7 +1429,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 7. Sword Enhance (1x1) -->
+      <!-- 8. Sword Enhance (1x1) -->
       <a class="bento-card" href="/sword/" data-cats="casual" data-keywords="sword enhance forge upgrade rpg blade collection 검 강화하기 대장간 剣強化">
         <div class="card-art art-sword">
           <div class="art-badges">
@@ -1395,7 +1473,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 8. BombCut (1x1) -->
+      <!-- 9. BombCut (1x1) -->
       <a class="bento-card" href="/bombcut/" data-cats="daily puzzle" data-keywords="bombcut minesweeper mines logic zero luck daily 밤컷 지뢰찾기 ボムカット マインスイーパー">
         <div class="card-art art-bomb">
           <div class="art-badges">
@@ -1445,7 +1523,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
     <section class="about-box">
       <h2 data-i18n="aboutTitle">About FaithPip Play</h2>
-      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 8 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.</p>
+      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 9 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.</p>
     </section>
   </main>
 
@@ -1463,7 +1541,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 const I18N = {
   en: {
     pageTitle: "FaithPip Play — Free Daily Browser Games & Puzzles",
-    pageDesc: "Play 8 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, and Subak Pop. Daily challenges, live rankings, no downloads or sign-ups.",
+    pageDesc: "Play 9 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Daily challenges, live rankings, no downloads or sign-ups.",
     catAll: "All",
     catDaily: "Daily",
     catPuzzle: "Puzzle",
@@ -1474,8 +1552,8 @@ const I18N = {
     dailyBarTitle: "Today's Daily",
     catalogHeading: "Instant Browser Arcade",
     catalogSub: "No installs, no sign-ups — play right in your browser.",
-    gamesCount: "8 Games Live",
-    gamesFiltered: "{n} of 8 games",
+    gamesCount: "9 Games Live",
+    gamesFiltered: "{n} of 9 games",
     emptyMsg: "No games match your current filter.",
     resetFilter: "Show all games",
     meta1: "Free forever",
@@ -1495,6 +1573,13 @@ const I18N = {
     bombcutDesc: "A zero-luck minesweeper puzzle. Every board is verified solvable by pure logic, with Daily plus Easy, Medium, Hard, and Hell boards.",
     subakTitle: "Subak Pop",
     subakDesc: "Drop and merge fruits from cherry to watermelon in a physics box. Chain combos, shake once per game, and chase your best in Classic or 90s Attack.",
+    sandTitle: "SandPop",
+    sandDesc: "Drop blocks of colored sand and let the grains flow. Connect one color from the left wall to the right wall to blast it for chain combos, and refill Bomb and Shuffle as you score.",
+    genreSand: "Sand Physics",
+    tagSand: "Sand Puzzle",
+    sandPerk1: "Endless sandbox",
+    sandPerk2: "Combo up to ×8",
+    sandPerk3: "Daily same board",
     genrePuzzle: "Puzzle",
     genrePhysics: "Physics",
     genreNumbers: "Numbers",
@@ -1516,14 +1601,14 @@ const I18N = {
     playNow: "Play now →",
     adLabel: "Advertisement",
     aboutTitle: "About FaithPip Play",
-    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 8 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.",
+    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 9 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.",
     footerAbout: "About",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Use"
   },
   ko: {
     pageTitle: "FaithPip Play — 설치 없이 바로 즐기는 무료 웹게임",
-    pageDesc: "타일크로스, 섬텐, 오목, 스도쿠 50, 검 강화하기, 휴잇, 밤컷, 수박팡까지 8개 무료 HTML5 브라우저 게임을 설치와 로그인 없이 바로 즐기세요.",
+    pageDesc: "타일크로스, 섬텐, 오목, 스도쿠 50, 검 강화하기, 휴잇, 밤컷, 수박팡, 모래팡까지 9개 무료 HTML5 브라우저 게임을 설치와 로그인 없이 바로 즐기세요.",
     catAll: "전체",
     catDaily: "데일리",
     catPuzzle: "퍼즐",
@@ -1534,8 +1619,8 @@ const I18N = {
     dailyBarTitle: "오늘의 데일리",
     catalogHeading: "바로 즐기는 웹 아케이드",
     catalogSub: "설치도 회원가입도 없이 브라우저에서 즉시 플레이하세요.",
-    gamesCount: "8개 오픈",
-    gamesFiltered: "8개 중 {n}개 표시",
+    gamesCount: "9개 오픈",
+    gamesFiltered: "9개 중 {n}개 표시",
     emptyMsg: "조건에 맞는 게임이 없습니다.",
     resetFilter: "전체 게임 보기",
     meta1: "완전 무료",
@@ -1555,6 +1640,13 @@ const I18N = {
     bombcutDesc: "찍기 없이 논리만으로 풀리도록 검증된 지뢰찾기. 데일리 보드와 쉬움·보통·어려움·지옥 4단계.",
     subakTitle: "수박팡",
     subakDesc: "체리부터 수박까지 과일을 떨어뜨려 합치는 물리 퍼즐. 콤보와 흔들기로 클래식·90초 어택 최고 점수에 도전하세요.",
+    sandTitle: "모래팡",
+    sandDesc: "컬러 모래 블록을 떨어뜨려 흘러내리게 하는 퍼즐. 같은 색 모래로 왼쪽 벽과 오른쪽 벽을 이으면 와르르 터지며 연쇄 점수가 터져요. 점수를 올리면 폭탄과 섞기가 자동 충전됩니다.",
+    genreSand: "모래 물리",
+    tagSand: "모래 퍼즐",
+    sandPerk1: "끝없는 모래 상자",
+    sandPerk2: "최대 ×8 연쇄",
+    sandPerk3: "매일 같은 판",
     genrePuzzle: "퍼즐",
     genrePhysics: "물리 퍼즐",
     genreNumbers: "숫자 퍼즐",
@@ -1576,14 +1668,14 @@ const I18N = {
     playNow: "지금 플레이 →",
     adLabel: "광고",
     aboutTitle: "FaithPip Play 소개",
-    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 8개 게임 모두 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다. 진행 상황과 최고 기록, 설정은 로그인 없이 브라우저에 저장됩니다.",
+    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 9개 게임 모두 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다. 진행 상황과 최고 기록, 설정은 로그인 없이 브라우저에 저장됩니다.",
     footerAbout: "소개",
     footerPrivacy: "개인정보처리방침",
     footerTerms: "이용약관"
   },
   ja: {
     pageTitle: "FaithPip Play — 無料で今すぐ遊べるデイリーブラウザゲーム",
-    pageDesc: "TileCross、SumTen、五目並べ、数独 50、剣強化、HueIt、ボムカット、スイカポップの全8本。インストール・登録不要でスマホやPCからすぐ遊べます。",
+    pageDesc: "TileCross、SumTen、五目並べ、数独 50、剣強化、HueIt、ボムカット、スイカポップ、サンドポップの全9本。インストール・登録不要でスマホやPCからすぐ遊べます。",
     catAll: "すべて",
     catDaily: "デイリー",
     catPuzzle: "パズル",
@@ -1594,8 +1686,8 @@ const I18N = {
     dailyBarTitle: "今日のデイリー",
     catalogHeading: "すぐ遊べるブラウザアーケード",
     catalogSub: "インストールも登録も不要。ブラウザですぐにスタート。",
-    gamesCount: "8本公開中",
-    gamesFiltered: "8本中 {n}本を表示",
+    gamesCount: "9本公開中",
+    gamesFiltered: "9本中 {n}本を表示",
     emptyMsg: "条件に合うゲームが見つかりません。",
     resetFilter: "すべてのゲームを見る",
     meta1: "完全無料",
@@ -1615,6 +1707,13 @@ const I18N = {
     bombcutDesc: "当てずっぽうなしの論理だけで解けるよう検証されたマインスイーパー。デイリーボードと4難易度。",
     subakTitle: "スイカポップ",
     subakDesc: "さくらんぼからスイカまでフルーツを落として合体させる物理パズル。コンボとシェイクでクラシック・90秒アタックに挑戦。",
+    sandTitle: "サンドポップ",
+    sandDesc: "色付きの砂ブロックを落として流れを作るパズル。同じ色の砂で左の壁と右の壁をつなぐと大爆発し、連鎖ボーナスが発生。得点を伸ばすと爆弾とシャッフルが自動で補充されます。",
+    genreSand: "砂物理",
+    tagSand: "砂パズル",
+    sandPerk1: "無限サンドボックス",
+    sandPerk2: "最大×8連鎖",
+    sandPerk3: "毎日同じ盤面",
     genrePuzzle: "パズル",
     genrePhysics: "物理パズル",
     genreNumbers: "数字パズル",
@@ -1636,7 +1735,7 @@ const I18N = {
     playNow: "今すぐ遊ぶ →",
     adLabel: "広告",
     aboutTitle: "FaithPip Playについて",
-    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。8本のゲームすべてがブラウザ上ですぐに動作し、英語・韓国語・日本語に対応しています。進行状況やベスト記録、設定はログイン不要でブラウザに保存されます。",
+    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。9本のゲームすべてがブラウザ上ですぐに動作し、英語・韓国語・日本語に対応しています。進行状況やベスト記録、設定はログイン不要でブラウザに保存されます。",
     footerAbout: "このサイトについて",
     footerPrivacy: "プライバシーポリシー",
     footerTerms: "利用規約"

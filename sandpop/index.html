@@ -1,13 +1,57 @@
-<!DOCTYPE html>
-<html lang="ko" data-wide>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>모래팡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SandPop — Free Falling-Sand Wall-to-Wall Puzzle | FaithPip Play</title>
+<meta name="description" content="Play SandPop, a free falling-sand puzzle. Drop blocks of colored sand, connect the same color from the left wall to the right wall to blast it, chain combos, and chase your best score in Practice or the date-seeded Daily mode.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://faithpip.com/sandpop/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SandPop — Free Falling-Sand Puzzle | FaithPip Play">
+<meta property="og:description" content="Drop colored sand blocks, link one color from wall to wall to set off chain blasts, and refill Bomb and Shuffle as you score. Free in your browser.">
+<meta property="og:url" content="https://faithpip.com/sandpop/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SandPop — Free Falling-Sand Puzzle | FaithPip Play">
+<meta name="twitter:description" content="Drop colored sand blocks, link one color from wall to wall to set off chain blasts, and refill Bomb and Shuffle as you score.">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "SandPop",
+  "url": "https://faithpip.com/sandpop/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A free falling-sand puzzle: drop blocks of colored sand into a 120x184 sandbox, connect the same color from the left wall to the right wall to set off chain blasts, and refill Bomb and Shuffle as you score in Practice or the date-seeded Daily mode.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #F6F4EF;
     --surface: #FFFFFF;
+    --surface-alt: #ECE8DF;
     --well-bg: #16181F;
     --well-rim: #262A36;
     --ink: #18181B;
@@ -18,9 +62,10 @@
     --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #0D0F14;
       --surface: #171A23;
+      --surface-alt: #252A36;
       --well-bg: #090B10;
       --well-rim: #2A3040;
       --ink: #F4F4F5;
@@ -29,45 +74,59 @@
       --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #0D0F14;
+    --surface: #171A23;
+    --surface-alt: #252A36;
+    --well-bg: #090B10;
+    --well-rim: #2A3040;
+    --ink: #F4F4F5;
+    --muted: #9CA3AF;
+    --line: rgba(255, 255, 255, 0.08);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
+    margin: 0; padding: 0; min-height: 100%;
     background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    overflow: hidden;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
   body {
     display: flex; flex-direction: column; align-items: center;
-    padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
   }
   .app {
-    width: 100%; max-width: 440px; height: 100%;
-    display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    width: 100%; max-width: 440px;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 8px; min-height: 0; flex-shrink: 0;
   }
+  .fp-below { width: 100%; max-width: 620px; display: flex; flex-direction: column; }
+
   /* Header */
   .topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    flex-shrink: 0;
+    flex-wrap: wrap; row-gap: 6px; flex-shrink: 0;
   }
   .brand { display: flex; align-items: center; gap: 8px; }
   .brand h1 {
-    margin: 0; font-family: Jua, Pretendard, sans-serif;
+    margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif;
     font-size: 23px; letter-spacing: -0.02em; line-height: 1;
   }
+  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
   .mode-tabs {
     display: flex; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 999px; padding: 3px; gap: 2px;
+    border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0;
   }
   .mode-btn {
     border: 0; background: transparent; color: var(--muted);
-    font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+    font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
     cursor: pointer; min-height: 30px; transition: background 0.15s, color 0.15s;
   }
   .mode-btn.active { background: var(--ink); color: var(--surface); }
   .icon-btn {
-    width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink); font-size: 16px;
+    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit;
     display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
   }
   .icon-btn:active { transform: scale(0.94); }
@@ -108,12 +167,13 @@
     display: flex; align-items: center; justify-content: center;
   }
   .well-frame {
-    position: relative; height: 100%; aspect-ratio: 120 / 184; max-width: 100%;
+    position: relative; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
     border-radius: 22px; overflow: hidden;
     background: var(--well-bg);
     border: 3px solid var(--well-rim);
     box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.12);
     touch-action: none;
+    flex-shrink: 0;
   }
   canvas#sand {
     width: 100%; height: 100%; display: block;
@@ -145,20 +205,26 @@
     padding: 20px; text-align: center; color: #fff; gap: 12px; z-index: 10;
   }
   .overlay.show { display: flex; }
-  .overlay h2 { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 28px; }
+  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 28px; }
   .overlay p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.85); }
   .ov-score {
     font-family: "Barlow Condensed", Pretendard, sans-serif;
     font-size: 52px; font-weight: 800; line-height: 1; color: #FCD34D;
   }
   .ov-best { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .overlay-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; }
   .primary-btn {
     border: 0; border-radius: 14px; padding: 13px 26px; min-height: 46px;
     background: linear-gradient(135deg, #F59E0B, #F43F5E);
-    color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
     box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
   }
   .primary-btn:active { transform: scale(0.96); }
+  .secondary-btn {
+    border: 1px solid rgba(255,255,255,0.32); border-radius: 14px; padding: 11px 22px; min-height: 44px;
+    background: rgba(255,255,255,0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .secondary-btn:active { transform: scale(0.96); }
 
   /* Tray & Tools */
   .dock {
@@ -192,7 +258,7 @@
   .tool-btn {
     position: relative; width: 56px; height: 40px;
     border-radius: 12px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink);
+    background: var(--surface); color: var(--ink); font-family: inherit;
     font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 3px;
     font-weight: 800; cursor: pointer;
   }
@@ -204,41 +270,74 @@
     text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0;
   }
 
-  /* Wide desktop enhancement */
-  @media (min-width: 720px) {
-    body { padding: 18px; }
-    .app { max-width: 500px; }
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent); color:var(--ink); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--line); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--line); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif; font-size:14px; line-height:1.7; color:var(--muted); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-size:21px; letter-spacing:-.02em; color:var(--ink); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
   }
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <h1>모래팡</h1>
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-btn active" id="btnClassic" data-mode="classic">연습</button>
-        <button class="mode-btn" id="btnDaily" data-mode="daily">경쟁</button>
-      </div>
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">SandPop</h1>
     </div>
-    <div style="display:flex; gap:6px;">
-      <button class="icon-btn" id="btnHelp" aria-label="게임 방법">?</button>
-      <button class="icon-btn" id="btnMute" aria-label="소리 켜기/끄기">🔊</button>
-      <button class="icon-btn" id="btnRestart" aria-label="새 게임">↻</button>
+    <div class="mode-tabs" role="group" aria-label="Game mode">
+      <button type="button" class="mode-btn active" id="btnClassic" data-mode="classic" data-i18n="modePractice">Practice</button>
+      <button type="button" class="mode-btn" id="btnDaily" data-mode="daily" data-i18n="modeDaily">Daily</button>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" aria-label="Toggle color theme">🌙</button>
+      <button type="button" class="icon-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play">?</button>
+      <button type="button" class="icon-btn" id="btnMute" data-i18n-title="soundTitle" data-i18n-aria="soundTitle" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="icon-btn" id="btnRestart" data-i18n-title="restartTitle" data-i18n-aria="restartTitle" aria-label="New game">↻</button>
     </div>
   </header>
 
   <section class="stats">
     <div class="stat">
-      <span class="stat-label">점수</span>
+      <span class="stat-label" data-i18n="scoreLabel">Score</span>
       <span class="stat-val" id="scoreVal">0</span>
     </div>
     <div class="stat">
-      <span class="stat-label" id="bestLabel">최고</span>
+      <span class="stat-label" id="bestLabel">Practice Best</span>
       <span class="stat-val" id="bestVal">0</span>
     </div>
     <div class="combo-pill" id="comboPill">
-      <span class="c-lbl">연쇄</span>
+      <span class="c-lbl" data-i18n="comboLabel">Combo</span>
       <span class="c-val" id="comboVal">×1</span>
     </div>
   </section>
@@ -247,45 +346,444 @@
     <div class="well-frame" id="wellFrame">
       <canvas id="sand" width="120" height="184"></canvas>
       <canvas id="fx"></canvas>
-      <div class="floating-toast" id="toast">연쇄 ×2!</div>
+      <div class="floating-toast" id="toast">Combo ×2!</div>
 
       <div class="overlay" id="gameOver">
-        <h2>모래가 넘쳤어요!</h2>
+        <h2 data-i18n="gameOverTitle">The sand overflowed!</h2>
         <div class="ov-score" id="ovScore">0</div>
-        <div class="ov-best" id="ovBest">최고 기록 0</div>
-        <p id="ovSub">같은 색 모래를 좌우 벽까지 이어 보세요.</p>
-        <button class="primary-btn" id="btnRetry">다시 하기</button>
+        <div class="ov-best" id="ovBest">Best 0</div>
+        <p data-i18n="gameOverSub">Connect same-colored sand all the way from the left wall to the right wall.</p>
+        <div class="overlay-actions">
+          <button type="button" class="primary-btn" id="btnRetry" data-i18n="retry">Play Again</button>
+          <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
+        </div>
       </div>
 
       <div class="overlay" id="helpModal">
-        <h2>어떻게 놀아요?</h2>
-        <p>
-          1. 아래 <b>3개 블록</b> 중 하나를 눌러 고른 뒤 위쪽을 탭하거나 <b>드래그해 떨어뜨려요</b>.<br><br>
-          2. 블록은 닿는 순간 <b>수백 개 모래</b>로 부서져 흘러내려요.<br><br>
-          3. 같은 색 모래가 <b>왼쪽 벽 ↔ 오른쪽 벽</b>을 이어 주면 와르르 터지며 연쇄(×8) 점수가 터져요!<br><br>
-          4. 점수가 오르면 <b>💣 폭탄</b>과 <b>🔀 섞기</b>가 자동으로 채워져요.
-        </p>
-        <button class="primary-btn" id="btnHelpClose">알겠어요</button>
+        <h2 data-i18n="helpHeading">How to Play</h2>
+        <p data-i18n-html="helpBody">1. Pick one of the <b>3 blocks</b> below, then tap or <b>drag</b> across the top to drop it.<br><br>2. The moment a block lands it crumbles into <b>hundreds of sand grains</b> and flows down.<br><br>3. Connect the same color from the <b>left wall to the right wall</b> and it bursts with a chain bonus (up to ×8)!<br><br>4. As your score rises, <b>💣 Bomb</b> and <b>🔀 Shuffle</b> refill automatically.</p>
+        <button type="button" class="primary-btn" id="btnHelpClose" data-i18n="helpClose">Got it</button>
       </div>
     </div>
   </main>
 
   <section class="dock">
     <div class="tray" id="tray">
-      <div class="slot" data-idx="0"><canvas width="58" height="58"></canvas></div>
+      <div class="slot selected" data-idx="0"><canvas width="58" height="58"></canvas></div>
       <div class="slot" data-idx="1"><canvas width="58" height="58"></canvas></div>
       <div class="slot" data-idx="2"><canvas width="58" height="58"></canvas></div>
     </div>
     <div class="tools">
-      <button class="tool-btn" id="btnBomb" title="가장 많은 색 모래 제거">💣<span id="bombCnt">1</span></button>
-      <button class="tool-btn" id="btnShuffle" title="블록 다시 뽑기">🔀<span id="shufCnt">1</span></button>
+      <button type="button" class="tool-btn" id="btnBomb" data-i18n-title="bombTitle" data-i18n-aria="bombTitle" title="Remove the most abundant color" aria-label="Remove the most abundant color">💣<span id="bombCnt">1</span></button>
+      <button type="button" class="tool-btn" id="btnShuffle" data-i18n-title="shuffleTitle" data-i18n-aria="shuffleTitle" title="Reroll the blocks" aria-label="Reroll the blocks">🔀<span id="shufCnt">1</span></button>
     </div>
   </section>
 
-  <div class="hint-line">블록 고르고 위를 탭(또는 드래그) → 좌우 벽 연결 시 폭발!</div>
+  <div class="hint-line" data-i18n="hintLine">Pick a block, tap or drag above — connect both walls to blast!</div>
+</div>
+
+<div class="fp-below">
+  <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play SandPop</h2>
+    <p id="guideIntro">SandPop is a falling-sand puzzle played in a tall 120×184 sandbox. Each turn you drop a solid block made of colored sand; the moment it touches down it crumbles into hundreds of tiny grains and flows, piles, and settles under simple sand physics. The goal is to build one unbroken bridge of a single color that touches both the left wall and the right wall — when that happens, the whole connected mass bursts and scores big. Every burst you chain without letting the sand settle raises your combo multiplier, up to ×8.</p>
+    <h3 id="rulesHeading">Rules &amp; Controls</h3>
+    <ol id="rulesList">
+      <li><strong>Choose a block:</strong> Three blocks sit in the tray at the bottom. Tap one to select it (the selected block is outlined in amber).</li>
+      <li><strong>Aim and drop:</strong> Tap the playfield or drag your finger or mouse sideways across the top of the well. Release to let the block fall. A translucent ghost preview at the top shows where it will land.</li>
+      <li><strong>Sand crumbles and flows:</strong> A falling block breaks into fine grains as soon as it hits sand or the floor. The grains tumble down and sideways to fill gaps, so the pile constantly shifts.</li>
+      <li><strong>Connect wall to wall:</strong> When grains of the same color form one connected group from the left wall to the right wall, they flash and burst. The bigger the bridge, the more points you earn.</li>
+      <li><strong>Chain for multipliers:</strong> If a burst drops sand that completes another bridge, the combo rises: ×2, ×3 and up to ×8. Combo resets to ×1 when the sand settles without a new burst.</li>
+      <li><strong>Watch the danger line:</strong> The dashed line near the top marks the limit. If any sand stays above it for about 1.5 seconds, the game ends.</li>
+      <li><strong>Bomb and Shuffle:</strong> 💣 Bomb removes every grain of the most common color on the board. 🔀 Shuffle rerolls the three blocks in the tray. Both refill automatically as your score climbs (Bomb at 1,000 and every 1,200 after, Shuffle at 800 and every 950 after).</li>
+      <li><strong>Practice and Daily:</strong> Practice is an endless casual game with your own best score. Daily uses the same block sequence for everyone on the same date, so you can compare scores with friends playing the same board.</li>
+    </ol>
+    <h3 id="tipsHeading">Tips &amp; Strategy</h3>
+    <ul id="tipsList">
+      <li><strong>Build from the walls:</strong> Start bridges at the left wall and grow them toward the right. A wide, low pile gives a color more chances to touch both sides.</li>
+      <li><strong>Use the ghost preview:</strong> Slide left and right before releasing. Dropping a block on top of an existing pile of the same color is usually faster than starting a new pile.</li>
+      <li><strong>Keep colors apart:</strong> Different colors act as walls that block flow. Mixing two colors into a checkerboard stops bridges from forming — try to stack each color in its own zone.</li>
+      <li><strong>Set up chain reactions:</strong> When one bridge bursts, the sand above it collapses. Prepare a second bridge above or beside it to trigger a combo multiplier.</li>
+      <li><strong>Save tools for a crowded board:</strong> Use Bomb when one color floods the well, and Shuffle when none of the three blocks fits the color you need.</li>
+      <li><strong>Never let a color pile up high:</strong> The danger line is unforgiving. If a single color climbs past the middle, focus on clearing it before adding more sand.</li>
+    </ul>
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is SandPop free to play?</p>
+        <p class="faq-a">Yes. SandPop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Practice and Daily modes are free.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">How do I make sand explode?</p>
+        <p class="faq-a">Build one connected group of the same color that touches both the left wall and the right wall. Diagonally touching grains also count, so a bridge can slope gently across the well.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What is the difference between Practice and Daily?</p>
+        <p class="faq-a">Practice uses a fresh random sequence of blocks every game and keeps your best score on this device. Daily uses the same deterministic block sequence for every player on the same date, so scores can be compared fairly.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are my scores saved?</p>
+        <p class="faq-a">Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does SandPop work on phones?</p>
+        <p class="faq-a">Yes. Tap or drag to aim and release to drop. The sandbox scales to fit your screen, and the sand is drawn on an HTML5 canvas at a fine 120×184 resolution.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I share my score?</p>
+        <p class="faq-a">Yes. When the game ends, press Share result to send your score with the native share sheet, or copy it to the clipboard.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 FaithPip Play</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html" data-i18n="footerAbout">About</a>
+      <a href="/privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="/terms.html" data-i18n="footerTerms">Terms of Use</a>
+    </nav>
+  </footer>
 </div>
 
 <script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+var FP_I18N = {
+  en: {
+    pageTitle: "SandPop — Free Falling-Sand Wall-to-Wall Puzzle | FaithPip Play",
+    pageDesc: "Play SandPop, a free falling-sand puzzle. Drop blocks of colored sand, connect the same color from the left wall to the right wall to blast it, chain combos, and chase your best score in Practice or the date-seeded Daily mode.",
+    ogTitle: "SandPop — Free Falling-Sand Puzzle | FaithPip Play",
+    ogDesc: "Drop colored sand blocks, link one color from wall to wall to set off chain blasts, and refill Bomb and Shuffle as you score. Free in your browser.",
+    backHub: "← Home",
+    brand: "SandPop",
+    themeTitle: "Toggle color theme",
+    helpTitle: "How to play",
+    soundTitle: "Toggle sound",
+    restartTitle: "New game",
+    modePractice: "Practice",
+    modeDaily: "Daily",
+    scoreLabel: "Score",
+    bestPractice: "Practice Best",
+    bestDaily: "Today's Daily Best",
+    comboLabel: "Combo",
+    bestRecord: "Best {n}",
+    gameOverTitle: "The sand overflowed!",
+    gameOverSub: "Connect same-colored sand all the way from the left wall to the right wall.",
+    retry: "Play Again",
+    shareBtn: "Share result",
+    shareCopied: "Result copied to clipboard!",
+    shareModePractice: "Practice",
+    shareModeDaily: "Daily",
+    shareText: "🟠 SandPop ({mode}) — {score} pts! Link the same color from wall to wall and watch it burst.",
+    helpHeading: "How to Play",
+    helpBody: "1. Pick one of the <b>3 blocks</b> below, then tap or <b>drag</b> across the top to drop it.<br><br>2. The moment a block lands it crumbles into <b>hundreds of sand grains</b> and flows down.<br><br>3. Connect the same color from the <b>left wall to the right wall</b> and it bursts with a chain bonus (up to ×8)!<br><br>4. As your score rises, <b>💣 Bomb</b> and <b>🔀 Shuffle</b> refill automatically.",
+    helpClose: "Got it",
+    bombTitle: "Remove the most abundant color",
+    shuffleTitle: "Reroll the blocks",
+    hintLine: "Pick a block, tap or drag above — connect both walls to blast!",
+    comboToast: "Combo ×{n}!",
+    bigBlastToast: "Huge blast! ✨",
+    bombToast: "💣 Bomb +1!",
+    bombUsedToast: "💣 Boom! Big cleanup",
+    shuffleToast: "🔀 New blocks!",
+    adLabel: "Advertisement",
+    footerAbout: "About",
+    footerPrivacy: "Privacy Policy",
+    footerTerms: "Terms of Use",
+    guideTitle: "How to Play SandPop",
+    guideIntro: "SandPop is a falling-sand puzzle played in a tall 120×184 sandbox. Each turn you drop a solid block made of colored sand; the moment it touches down it crumbles into hundreds of tiny grains and flows, piles, and settles under simple sand physics. The goal is to build one unbroken bridge of a single color that touches both the left wall and the right wall — when that happens, the whole connected mass bursts and scores big. Every burst you chain without letting the sand settle raises your combo multiplier, up to ×8.",
+    rulesHeading: "Rules & Controls",
+    rules: [
+      ["Choose a block:", "Three blocks sit in the tray at the bottom. Tap one to select it (the selected block is outlined in amber)."],
+      ["Aim and drop:", "Tap the playfield or drag your finger or mouse sideways across the top of the well. Release to let the block fall. A translucent ghost preview at the top shows where it will land."],
+      ["Sand crumbles and flows:", "A falling block breaks into fine grains as soon as it hits sand or the floor. The grains tumble down and sideways to fill gaps, so the pile constantly shifts."],
+      ["Connect wall to wall:", "When grains of the same color form one connected group from the left wall to the right wall, they flash and burst. The bigger the bridge, the more points you earn."],
+      ["Chain for multipliers:", "If a burst drops sand that completes another bridge, the combo rises: ×2, ×3 and up to ×8. Combo resets to ×1 when the sand settles without a new burst."],
+      ["Watch the danger line:", "The dashed line near the top marks the limit. If any sand stays above it for about 1.5 seconds, the game ends."],
+      ["Bomb and Shuffle:", "💣 Bomb removes every grain of the most common color on the board. 🔀 Shuffle rerolls the three blocks in the tray. Both refill automatically as your score climbs (Bomb at 1,000 and every 1,200 after, Shuffle at 800 and every 950 after)."],
+      ["Practice and Daily:", "Practice is an endless casual game with your own best score. Daily uses the same block sequence for everyone on the same date, so you can compare scores with friends playing the same board."]
+    ],
+    tipsHeading: "Tips & Strategy",
+    tips: [
+      ["Build from the walls:", "Start bridges at the left wall and grow them toward the right. A wide, low pile gives a color more chances to touch both sides."],
+      ["Use the ghost preview:", "Slide left and right before releasing. Dropping a block on top of an existing pile of the same color is usually faster than starting a new pile."],
+      ["Keep colors apart:", "Different colors act as walls that block flow. Mixing two colors into a checkerboard stops bridges from forming — try to stack each color in its own zone."],
+      ["Set up chain reactions:", "When one bridge bursts, the sand above it collapses. Prepare a second bridge above or beside it to trigger a combo multiplier."],
+      ["Save tools for a crowded board:", "Use Bomb when one color floods the well, and Shuffle when none of the three blocks fits the color you need."],
+      ["Never let a color pile up high:", "The danger line is unforgiving. If a single color climbs past the middle, focus on clearing it before adding more sand."]
+    ],
+    faqHeading: "Frequently Asked Questions",
+    faqs: [
+      ["Is SandPop free to play?", "Yes. SandPop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Practice and Daily modes are free."],
+      ["How do I make sand explode?", "Build one connected group of the same color that touches both the left wall and the right wall. Diagonally touching grains also count, so a bridge can slope gently across the well."],
+      ["What is the difference between Practice and Daily?", "Practice uses a fresh random sequence of blocks every game and keeps your best score on this device. Daily uses the same deterministic block sequence for every player on the same date, so scores can be compared fairly."],
+      ["Are my scores saved?", "Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server."],
+      ["Does SandPop work on phones?", "Yes. Tap or drag to aim and release to drop. The sandbox scales to fit your screen, and the sand is drawn on an HTML5 canvas at a fine 120×184 resolution."],
+      ["Can I share my score?", "Yes. When the game ends, press Share result to send your score with the native share sheet, or copy it to the clipboard."]
+    ]
+  },
+  ko: {
+    pageTitle: "모래팡 — 무료 낙하 모래 퍼즐 게임 | FaithPip Play",
+    pageDesc: "모래팡(SandPop)은 색깔 모래 블록을 떨어뜨려 같은 색 모래로 좌우 벽을 이어 폭발시키는 무료 퍼즐 게임입니다. 연습과 경쟁 모드에서 연쇄 콤보와 최고 점수에 도전하세요.",
+    ogTitle: "모래팡 — 무료 낙하 모래 퍼즐 | FaithPip Play",
+    ogDesc: "컬러 모래 블록을 떨어뜨리고 같은 색으로 좌우 벽을 이어 와르르 터뜨리세요. 연쇄 콤보와 자동 충전 폭탄·섞기로 점수를 쌓으세요.",
+    backHub: "← 홈",
+    brand: "모래팡",
+    themeTitle: "다크/라이트 테마 전환",
+    helpTitle: "게임 방법",
+    soundTitle: "소리 켜기/끄기",
+    restartTitle: "새 게임",
+    modePractice: "연습",
+    modeDaily: "경쟁",
+    scoreLabel: "점수",
+    bestPractice: "연습 최고",
+    bestDaily: "오늘 경쟁 최고",
+    comboLabel: "연쇄",
+    bestRecord: "최고 기록 {n}",
+    gameOverTitle: "모래가 넘쳤어요!",
+    gameOverSub: "같은 색 모래를 왼쪽 벽에서 오른쪽 벽까지 이어 보세요.",
+    retry: "다시 하기",
+    shareBtn: "결과 공유",
+    shareCopied: "결과가 클립보드에 복사됐어요!",
+    shareModePractice: "연습",
+    shareModeDaily: "경쟁",
+    shareText: "🟠 모래팡 ({mode}) — {score}점! 같은 색 모래로 좌우 벽을 이어 와르르 터뜨려 보세요.",
+    helpHeading: "어떻게 놀아요?",
+    helpBody: "1. 아래 <b>3개 블록</b> 중 하나를 눌러 고른 뒤 위쪽을 탭하거나 <b>드래그해 떨어뜨려요</b>.<br><br>2. 블록은 닿는 순간 <b>수백 개 모래</b>로 부서져 흘러내려요.<br><br>3. 같은 색 모래가 <b>왼쪽 벽 ↔ 오른쪽 벽</b>을 이어 주면 와르르 터지며 연쇄(×8) 점수가 터져요!<br><br>4. 점수가 오르면 <b>💣 폭탄</b>과 <b>🔀 섞기</b>가 자동으로 채워져요.",
+    helpClose: "알겠어요",
+    bombTitle: "가장 많은 색 모래 제거",
+    shuffleTitle: "블록 다시 뽑기",
+    hintLine: "블록 고르고 위를 탭(또는 드래그) → 좌우 벽 연결 시 폭발!",
+    comboToast: "연쇄 ×{n}!",
+    bigBlastToast: "대폭발! ✨",
+    bombToast: "💣 폭탄 +1!",
+    bombUsedToast: "💣 펑! 대청소",
+    shuffleToast: "🔀 새 블록!",
+    adLabel: "광고",
+    footerAbout: "소개",
+    footerPrivacy: "개인정보처리방침",
+    footerTerms: "이용약관",
+    guideTitle: "모래팡 플레이 방법",
+    guideIntro: "모래팡은 120×184 크기의 세로형 모래 상자에서 즐기는 낙하 모래 퍼즐입니다. 차례마다 색깔 모래로 만들어진 단단한 블록을 하나씩 떨어뜨리면, 바닥이나 모래에 닿는 순간 블록이 수백 개의 작은 알갱이로 부서져 흘러내리고 쌓입니다. 목표는 같은 색 모래가 왼쪽 벽과 오른쪽 벽을 모두 건드리도록 하나의 끊기지 않은 다리를 만드는 것입니다. 그 순간 이어진 모래 덩어리 전체가 번쩍이며 터지고 큰 점수를 얻습니다. 모래가 가라앉기 전에 터뜨림을 연달아 이어 가면 연쇄 배율이 최대 ×8까지 올라갑니다.",
+    rulesHeading: "규칙과 조작법",
+    rules: [
+      ["블록 고르기:", "아래 트레이에 놓인 세 개의 블록 중 하나를 탭해 고릅니다. 선택된 블록에는 호박색 테두리가 표시됩니다."],
+      ["조준하고 떨어뜨리기:", "상자 위쪽을 탭하거나 좌우로 드래그한 뒤 손을 떼면 블록이 떨어집니다. 위쪽에 반투명 고스트 프리뷰가 떠서 블록이 어디에 떨어질지 보여 줍니다."],
+      ["부서지고 흘러내리기:", "떨어지는 블록은 모래나 바닥에 닿는 순간 가는 알갱이로 부서집니다. 알갱이는 아래와 옆으로 굴러 빈 곳을 메우므로 모래 더미가 계속 움직입니다."],
+      ["좌우 벽 잇기:", "같은 색 알갱이가 왼쪽 벽에서 오른쪽 벽까지 하나로 이어지면 반짝이며 터집니다. 다리가 넓을수록 더 많은 점수를 얻습니다."],
+      ["연쇄 배율:", "터진 자리 위의 모래가 무너져 다시 좌우 벽을 잇는 다리가 완성되면 연쇄가 올라갑니다. ×2, ×3에서 최대 ×8까지 오르며, 새 터짐 없이 모래가 가라앉으면 ×1로 돌아갑니다."],
+      ["위험선 주의:", "위쪽 점선이 한계선입니다. 모래가 점선 위에 약 1.5초 동안 머물면 게임이 끝납니다."],
+      ["폭탄과 섞기:", "💣 폭탄은 판에서 가장 많은 색 모래를 모두 지웁니다. 🔀 섞기는 트레이의 블록 세 개를 다시 뽑습니다. 두 도구 모두 점수가 오르면 자동으로 충전됩니다(폭탄은 1,000점과 이후 1,200점마다, 섞기는 800점과 이후 950점마다)."],
+      ["연습과 경쟁:", "연습은 내 최고 점수에 도전하는 무한 캐주얼 모드입니다. 경쟁은 같은 날짜에 접속한 모든 사람이 같은 블록 순서로 플레이하므로 친구와 점수를 겨룰 수 있습니다."]
+    ],
+    tipsHeading: "팁과 전략",
+    tips: [
+      ["벽에서 시작하세요:", "다리는 왼쪽 벽에서 시작해 오른쪽으로 키우는 것이 좋습니다. 낮고 넓게 쌓일수록 한 색이 양쪽 벽에 닿을 기회가 많아집니다."],
+      ["고스트 프리뷰를 활용하세요:", "손을 떼기 전에 좌우로 움직여 보세요. 같은 색 더미 위에 떨어뜨리는 편이 새 더미를 만드는 것보다 보통 빠릅니다."],
+      ["색을 섞지 마세요:", "서로 다른 색은 흐름을 막는 벽이 됩니다. 두 색이 바둑판처럼 섞이면 다리가 만들어지지 않으니 색마다 구역을 나눠 쌓으세요."],
+      ["연쇄를 미리 준비하세요:", "다리 하나가 터지면 그 위의 모래가 무너집니다. 그 위나 옆에 다른 다리를 미리 준비해 두면 배율이 터집니다."],
+      ["도구는 상자가 꽉 찼을 때:", "한 색이 판을 가득 채우면 폭탄을, 필요한 색 블록이 셋 다 없을 때는 섞기를 쓰세요."],
+      ["한 색을 높이 쌓지 마세요:", "위험선은 봐주지 않습니다. 한 색이 중턱을 넘어가면 더 쌓기 전에 먼저 터뜨리는 데 집중하세요."]
+    ],
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      ["모래팡은 무료인가요?", "네. 모래팡은 브라우저에서 바로 실행되며 다운로드, 회원가입, 계정이 필요 없습니다. 연습과 경쟁 모드 모두 무료입니다."],
+      ["모래는 어떻게 터뜨리나요?", "같은 색 모래가 왼쪽 벽과 오른쪽 벽을 모두 건드리는 하나의 연결 덩어리를 만들면 터집니다. 대각선으로 맞닿은 알갱이도 연결로 치므로 완만한 비탈 다리도 인정됩니다."],
+      ["연습과 경쟁은 무엇이 다른가요?", "연습은 게임마다 블록이 새로 무작위로 나오고 최고 점수는 이 기기에 저장됩니다. 경쟁은 같은 날짜에 모든 플레이어에게 같은 블록 순서가 주어져 공정하게 점수를 비교할 수 있습니다."],
+      ["점수는 어디에 저장되나요?", "연습 최고 점수와 오늘의 경쟁 최고 점수는 브라우저의 localStorage에만 저장됩니다. 서버로 전송되는 것은 없습니다."],
+      ["휴대폰에서도 할 수 있나요?", "네. 화면을 탭하거나 드래그해 조준하고 손을 떼면 떨어집니다. 모래 상자는 화면 크기에 맞춰 조절되며 120×184 해상도의 HTML5 캔버스에 그려집니다."],
+      ["점수를 공유할 수 있나요?", "네. 게임이 끝나면 결과 공유 버튼으로 기기의 공유 시트를 열어 보내거나 클립보드에 복사할 수 있습니다."]
+    ]
+  },
+  ja: {
+    pageTitle: "サンドポップ — 無料の落砂パズルゲーム | FaithPip Play",
+    pageDesc: "サンドポップ(SandPop)は、色付きの砂ブロックを落として同じ色の砂で左右の壁をつなぎ、大爆発させる無料パズルゲームです。練習とデイリーモードで連鎖コンボとハイスコアを目指しましょう。",
+    ogTitle: "サンドポップ — 無料の落砂パズル | FaithPip Play",
+    ogDesc: "色付きの砂ブロックを落とし、同じ色で左右の壁をつないで大爆発させましょう。連鎖コンボと自動でたまる爆弾・シャッフルでスコアを伸ばそう。",
+    backHub: "← ホーム",
+    brand: "サンドポップ",
+    themeTitle: "カラーテーマ切替",
+    helpTitle: "遊び方",
+    soundTitle: "サウンド切替",
+    restartTitle: "新しいゲーム",
+    modePractice: "練習",
+    modeDaily: "デイリー",
+    scoreLabel: "スコア",
+    bestPractice: "練習ベスト",
+    bestDaily: "今日のデイリーベスト",
+    comboLabel: "連鎖",
+    bestRecord: "ベスト {n}",
+    gameOverTitle: "砂があふれた！",
+    gameOverSub: "同じ色の砂を左の壁から右の壁までつなげよう。",
+    retry: "もう一度",
+    shareBtn: "結果をシェア",
+    shareCopied: "結果をクリップボードにコピーしました！",
+    shareModePractice: "練習",
+    shareModeDaily: "デイリー",
+    shareText: "🟠 サンドポップ（{mode}）— {score}点！同じ色の砂で左右の壁をつないで大爆発させてみて。",
+    helpHeading: "遊び方",
+    helpBody: "1. 下の<b>3つのブロック</b>から1つを選び、上のほうをタップするか<b>ドラッグ</b>して落とします。<br><br>2. ブロックは着地した瞬間に<b>何百もの砂粒</b>に砕けて流れ落ちます。<br><br>3. 同じ色の砂が<b>左の壁から右の壁</b>までつながると、大爆発して連鎖ボーナス（最大×8）が発生します！<br><br>4. スコアが伸びると<b>💣 爆弾</b>と<b>🔀 シャッフル</b>が自動で補充されます。",
+    helpClose: "わかった",
+    bombTitle: "一番多い色の砂を消す",
+    shuffleTitle: "ブロックを引き直す",
+    hintLine: "ブロックを選んで上をタップ（またはドラッグ）→ 左右の壁をつなぐと大爆発！",
+    comboToast: "連鎖 ×{n}！",
+    bigBlastToast: "大爆発！ ✨",
+    bombToast: "💣 爆弾 +1！",
+    bombUsedToast: "💣 ドカン！大掃除",
+    shuffleToast: "🔀 新しいブロック！",
+    adLabel: "広告",
+    footerAbout: "このサイトについて",
+    footerPrivacy: "プライバシーポリシー",
+    footerTerms: "利用規約",
+    guideTitle: "サンドポップの遊び方",
+    guideIntro: "サンドポップは、120×184 の縦長サンドボックスで遊ぶ落砂パズルです。手番ごとに色付きの砂でできた固いブロックを1つ落とすと、床や砂に触れた瞬間に何百もの小さな粒に砕けて流れ落ち、積もっていきます。目標は、同じ色の砂を左の壁から右の壁まで途切れずつなげること。つながった瞬間、その砂の塊全体が光って大爆発し、大きな得点が入ります。砂が落ち着く前に爆発をつなげていくと、連鎖倍率は最大×8まで上がります。",
+    rulesHeading: "ルールと操作方法",
+    rules: [
+      ["ブロックを選ぶ：", "下のトレイにある3つのブロックのうち1つをタップして選びます。選んだブロックにはアンバー色の枠が付きます。"],
+      ["狙って落とす：", "サンドボックスの上部をタップするか、左右にドラッグしてから指を離すとブロックが落ちます。上部に半透明のゴーストプレビューが表示され、落ちる位置がわかります。"],
+      ["砕けて流れる：", "落ちてきたブロックは砂か床に触れた瞬間に細かい粒に砕けます。粒は下や横に転がって隙間を埋めるので、砂の山は常に動き続けます。"],
+      ["左右の壁をつなぐ：", "同じ色の粒が左の壁から右の壁までひとつにつながると、光って爆発します。橋が広いほど高得点になります。"],
+      ["連鎖倍率：", "爆発した上の砂が崩れて、もう一度左右の壁をつなぐ橋ができると連鎖が上がります。×2、×3と上がり最大×8まで。新しい爆発なしに砂が落ち着くと×1に戻ります。"],
+      ["危険ラインに注意：", "上の点線が限界線です。砂が点線より上に約1.5秒とどまるとゲームオーバーです。"],
+      ["爆弾とシャッフル：", "💣 爆弾は盤上で一番多い色の砂をすべて消します。🔀 シャッフルはトレイの3つのブロックを引き直します。どちらも得点が伸びると自動で補充されます（爆弾は1,000点とその後1,200点ごと、シャッフルは800点とその後950点ごと）。"],
+      ["練習とデイリー：", "練習は自分のベストスコアを目指すエンドレスなカジュアルモードです。デイリーは同じ日に遊ぶ全員に同じブロック順が配られるので、友達とスコアを競えます。"]
+    ],
+    tipsHeading: "攻略のヒント",
+    tips: [
+      ["壁から育てる：", "橋は左の壁から始めて右へ伸ばすのがおすすめです。低く広く積むほど、1つの色が両側の壁に触れるチャンスが増えます。"],
+      ["ゴーストプレビューを使う：", "指を離す前に左右に動かしてみましょう。同じ色の山の上に落とす方が、新しい山を作るより早くつながりやすくなります。"],
+      ["色を混ぜない：", "違う色は流れをせき止める壁になります。2色が市松模様に混ざると橋ができにくいので、色ごとに場所を分けて積みましょう。"],
+      ["連鎖を準備する：", "橋が1つ爆発すると、その上の砂が崩れ落ちます。その上や隣にもう1つ橋を準備しておくと倍率が発動します。"],
+      ["道具は詰まったときに：", "1つの色が盤面を埋め尽くしそうなときは爆弾、必要な色のブロックが1つもないときはシャッフルを使いましょう。"],
+      ["1色を高く積まない：", "危険ラインは容赦ありません。1つの色が中段を超えたら、さらに積む前にまず消すことに集中しましょう。"]
+    ],
+    faqHeading: "よくある質問",
+    faqs: [
+      ["サンドポップは無料ですか？", "はい。サンドポップはブラウザですぐに動き、ダウンロード・登録・アカウントは不要です。練習とデイリーのどちらも無料で遊べます。"],
+      ["砂はどうすれば爆発しますか？", "同じ色の砂が左の壁と右の壁の両方に触れる1つのつながった塊になると爆発します。斜めに接した粒もつながりとして数えるので、緩やかな坂の橋も成立します。"],
+      ["練習とデイリーの違いは？", "練習は毎回ランダムに新しいブロック順で始まり、ベストスコアはこの端末に保存されます。デイリーは同じ日の全プレイヤーに同じブロック順が配られ、公平にスコアを比べられます。"],
+      ["スコアはどこに保存されますか？", "練習のベストスコアと今日のデイリーベストは、ブラウザの localStorage にだけ保存されます。サーバーには送信されません。"],
+      ["スマホでも遊べますか？", "はい。画面をタップまたはドラッグして狙い、指を離すと落ちます。サンドボックスは画面サイズに合わせて調整され、120×184 の HTML5 キャンバスに描画されます。"],
+      ["スコアをシェアできますか？", "はい。ゲーム終了後に結果シェアボタンを押すと、端末の共有シートから送信したりクリップボードにコピーしたりできます。"]
+    ]
+  }
+};
+
+let currentLang = 'en';
+
+function T(key) {
+  var d = FP_I18N[currentLang] || FP_I18N.en;
+  return d[key];
+}
+
 (() => {
   'use strict';
 
@@ -343,6 +841,8 @@
   const bombCntEl = document.getElementById('bombCnt');
   const shufCntEl = document.getElementById('shufCnt');
   const btnMute = document.getElementById('btnMute');
+  const btnShare = document.getElementById('btnShare');
+  const themeBtn = document.getElementById('themeBtn');
   const slots = [...document.querySelectorAll('.slot')];
 
   // State arrays
@@ -381,7 +881,6 @@
   let muted = localStorage.getItem('sp_muted') === '1';
   let audioCtx = null;
   let lastGrainSoundAt = 0;
-  let bgIsDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   function todayStr() {
     const d = new Date();
@@ -416,7 +915,7 @@
 
   function loadBest() {
     bestScore = parseInt(localStorage.getItem(bestKey()) || '0', 10) || 0;
-    bestLabel.textContent = mode === 'daily' ? '오늘 경쟁 최고' : '연습 최고';
+    bestLabel.textContent = mode === 'daily' ? T('bestDaily') : T('bestPractice');
     bestEl.textContent = bestScore.toLocaleString();
   }
 
@@ -829,8 +1328,8 @@
       combo = Math.min(8, combo + 1);
       playClearSound(combo);
       updateHUD();
-      if (combo >= 2) showToast(`연쇄 ×${combo}!`);
-      else if (totalCleared > 260) showToast('대폭발! ✨');
+      if (combo >= 2) showToast(T('comboToast').replace('{n}', combo));
+      else if (totalCleared > 260) showToast(T('bigBlastToast'));
       return true;
     }
     return false;
@@ -871,7 +1370,7 @@
     if (score >= nextBombAt) {
       bombs++;
       nextBombAt += 1200;
-      showToast('💣 폭탄 +1!');
+      showToast(T('bombToast'));
     }
     if (score >= nextShufAt) {
       shuffles++;
@@ -899,7 +1398,7 @@
         gameOver = true;
         saveBest();
         ovScoreEl.textContent = score.toLocaleString();
-        ovBestEl.textContent = `최고 기록 ${bestScore.toLocaleString()}`;
+        ovBestEl.textContent = T('bestRecord').replace('{n}', bestScore.toLocaleString());
         gameOverEl.classList.add('show');
         updateHUD();
       }
@@ -929,7 +1428,7 @@
     clearTimer = 10;
     clearPendingCount = Math.round(cleared * 0.5);
     clearPendingColor = target;
-    showToast('💣 펑! 대청소');
+    showToast(T('bombUsedToast'));
     updateHUD();
   }
 
@@ -940,14 +1439,35 @@
     selectedIdx = 0;
     renderTray();
     updateHUD();
-    showToast('🔀 새 블록!');
+    showToast(T('shuffleToast'));
+  }
+
+  function shareResult() {
+    const d = FP_I18N[currentLang] || FP_I18N.en;
+    const modeName = mode === 'daily' ? d.shareModeDaily : d.shareModePractice;
+    const text = d.shareText.replace('{mode}', modeName).replace('{score}', score.toLocaleString());
+    const url = 'https://faithpip.com/sandpop/';
+    if (navigator.share) {
+      navigator.share({ title: d.brand, text: text, url: url }).catch(() => {});
+      return;
+    }
+    const full = text + ' ' + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(
+        () => showToast(d.shareCopied),
+        () => showToast(d.shareCopied)
+      );
+    } else {
+      showToast(d.shareCopied);
+    }
   }
 
   // Render velvety shaded sand buffer + rounded subtle highlight on dune ridges
   function renderSand() {
-    const bgR = bgIsDark ? 12 : 24;
-    const bgG = bgIsDark ? 14 : 26;
-    const bgB = bgIsDark ? 20 : 34;
+    const dark = FP.isDark();
+    const bgR = dark ? 12 : 24;
+    const bgG = dark ? 14 : 26;
+    const bgB = dark ? 20 : 34;
 
     for (let y = 0; y < H; y++) {
       const row = y * W;
@@ -1010,6 +1530,20 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
     fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  }
+
+  // Fit the 120:184 well inside the available flex space without distortion
+  function fitWell() {
+    const wrap = wellFrame.parentElement;
+    const availW = wrap.clientWidth;
+    const availH = wrap.clientHeight;
+    if (!availW || !availH) return;
+    let w = availW;
+    let h = w * H / W;
+    if (h > availH) { h = availH; w = h * W / H; }
+    wellFrame.style.width = Math.max(1, Math.floor(w)) + 'px';
+    wellFrame.style.height = Math.max(1, Math.floor(h)) + 'px';
+    resizeFX();
   }
 
   function renderFX() {
@@ -1177,6 +1711,8 @@
   document.getElementById('btnHelpClose').addEventListener('click', () => helpModal.classList.remove('show'));
   btnBomb.addEventListener('click', useBomb);
   btnShuffle.addEventListener('click', useShuffle);
+  btnShare.addEventListener('click', shareResult);
+  themeBtn.addEventListener('click', () => { FP.toggleTheme(); });
   btnMute.textContent = muted ? '🔇' : '🔊';
   btnMute.addEventListener('click', () => {
     muted = !muted;
@@ -1184,14 +1720,32 @@
     btnMute.textContent = muted ? '🔇' : '🔊';
   });
 
-  window.addEventListener('resize', resizeFX);
   if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      bgIsDark = e.matches;
-    });
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq && mq.addEventListener) mq.addEventListener('change', () => { FP.syncTheme(); });
   }
 
-  resizeFX();
+  window.addEventListener('resize', fitWell);
+  if (window.ResizeObserver) {
+    new ResizeObserver(fitWell).observe(wellFrame.parentElement);
+  }
+
+  // Localized dynamic labels (best label, game-over best line) refreshed on language change
+  function refreshDynamicTexts() {
+    loadBest();
+    ovBestEl.textContent = T('bestRecord').replace('{n}', bestScore.toLocaleString());
+  }
+  function applyLang(lang) {
+    currentLang = FP_I18N[lang] ? lang : 'en';
+    FP.applyStatic(FP_I18N, currentLang);
+    refreshDynamicTexts();
+  }
+  FP.bindLangSwitch(FP_I18N, applyLang);
+
+  currentLang = FP.detect(FP_I18N);
+  applyLang(currentLang);
+  FP.syncTheme();
+  fitWell();
   initGame();
   requestAnimationFrame(tick);
 })();

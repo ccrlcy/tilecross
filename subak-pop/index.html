@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subak Pop — Free Suika-Style Fruit Merge Puzzle | FaithPip Play</title>
+<meta name="description" content="Play Subak Pop, a relaxing fruit merge puzzle. Drop and combine fruits from cherry to watermelon, chain combos, shake the box once per game, and chase your best score in Classic or 90-second Attack mode.">
+<link rel="canonical" href="https://faithpip.com/subak-pop/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Subak Pop — Free Fruit Merge Puzzle | FaithPip Play">
+<meta property="og:description" content="Drop fruits, merge them from cherry to watermelon, and keep the box below the danger line. Classic and 90s Attack modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/subak-pop/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Subak Pop",
+  "url": "https://faithpip.com/subak-pop/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A relaxing browser fruit merge physics puzzle: drop fruits, combine matching ones from cherry to watermelon, chain combos, and keep the box below the danger line in Classic or 90-second Attack mode.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FFFDF8;
+    --box-bg: #FCF8EF;
+    --box-border: #D9C9AD;
+    --ink: #241F1A;
+    --ink-2: #6B5E4E;
+    --ink-3: #968773;
+    --line: rgba(36, 31, 26, 0.12);
+    --accent: #E04F3E;
+    --accent-2: #2E8B57;
+    --danger: #D93838;
+    --font-ui: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171512;
+      --surface: #221F1B;
+      --box-bg: #1D1A16;
+      --box-border: #4A3F32;
+      --ink: #F5EFE6;
+      --ink-2: #C2B6A6;
+      --ink-3: #8F8272;
+      --line: rgba(255, 245, 230, 0.12);
+    }
+  }
+
+  :root[data-theme="dark"] {
+      --bg: #171512;
+      --surface: #221F1B;
+      --box-bg: #1D1A16;
+      --box-border: #4A3F32;
+      --ink: #F5EFE6;
+      --ink-2: #C2B6A6;
+      --ink-3: #8F8272;
+      --line: rgba(255, 245, 230, 0.12);
+    }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    width: 100%;
+    max-width: 440px;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+
+  .fp-below {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .mode-pills {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .mode-btn {
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+
+  .hud-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hud-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+
+  .hud-val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .hud-val.danger { color: var(--danger); }
+
+  .next-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+  }
+
+  .next-card canvas {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+
+  .stage-wrap {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 560px;
+    border-radius: 18px;
+    border: 3px solid var(--box-border);
+    background: var(--box-bg);
+    overflow: hidden;
+    touch-action: none;
+    box-shadow: inset 0 4px 16px rgba(36, 31, 26, 0.06);
+  }
+
+  .game-box canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 20, 16, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+  }
+
+  .overlay.show { display: flex; }
+
+  .result-card {
+    width: 100%;
+    max-width: 320px;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--line);
+  }
+
+  .result-card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .result-score {
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .result-meta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .primary-btn {
+    width: 100%;
+    height: 46px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .primary-btn:active { transform: scale(0.97); }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tool-btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .evo-strip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .evo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .evo-item.reached {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  .evo-item canvas {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .share-box {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    resize: none;
+    user-select: text;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 72px;
+    transform: translateX(-50%);
+    background: rgba(36, 31, 26, 0.9);
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .brand { align-items: center; }
+  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .mode-pills { order: 3; margin: 0 auto; }
+  .topbar .brand .fp-home { font-size: 11.5px; padding: 5px 8px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">Subak Pop</h1>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+      <button type="button" class="icon-btn" id="soundBtn" data-i18n-aria="soundTitle" data-i18n-title="soundTitle" aria-label="Sound effects">🔊</button>
+    </div>
+    <div class="mode-pills">
+      <button type="button" class="mode-btn active" id="modeClassicBtn" data-i18n="modeClassic">Classic</button>
+      <button type="button" class="mode-btn" id="modeTimeBtn" data-i18n="modeTime">90s Attack</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="hud-card">
+      <span class="hud-label" id="hudScoreLabel" data-i18n="hudScore">Score</span>
+      <span class="hud-val" id="scoreVal">0</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label" id="hudSecondLabel">Best</span>
+      <span class="hud-val" id="secondVal">0</span>
+    </div>
+    <div class="next-card">
+      <span class="hud-label" data-i18n="hudNext">Next</span>
+      <canvas id="nextCanvas" width="76" height="76"></canvas>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="game-box" id="gameBox">
+      <canvas id="gameCanvas"></canvas>
+      <div class="overlay" id="resultOverlay">
+        <div class="result-card">
+          <h2 id="resTitle">Game Over</h2>
+          <div class="result-score" id="resScore">0</div>
+          <div class="result-meta">
+            <span id="resBest">Best 0</span>
+            <span id="resMaxFruit">Max Cherry</span>
+          </div>
+          <textarea class="share-box" id="shareText" rows="2" readonly data-i18n-aria="shareAria" aria-label="Share text"></textarea>
+          <button type="button" class="primary-btn" id="restartOverlayBtn" data-i18n="restartOverlay">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="tool-btn" id="shakeBtn">🫨 Shake (1)</button>
+    <button type="button" class="tool-btn" id="restartBtn" data-i18n="newBoard">↻ New Board</button>
+  </div>
+
+  <div class="evo-strip" id="evoStrip" data-i18n-aria="evoAria" aria-label="Fruit evolution order"></div>
+</div>
+
+<div class="fp-below">
+  <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play Subak Pop</h2>
+    <p id="guideIntro">Subak Pop is a relaxing physics puzzle in the style of a fruit-merge game. Drop fruits into a box and let gravity do the rest: when two fruits of the same kind touch, they merge into the next, bigger fruit — from Cherry all the way to Watermelon. Keep the stack below the dashed danger line; if fruits stay above the line for about two seconds, the game is over. Score as high as you can in Classic mode or beat the clock in 90s Attack.</p>
+    <h3 id="rulesHeading">Rules &amp; How to Play</h3>
+    <ol id="rulesList">
+      <li><strong>Drop a fruit:</strong> Move your finger or mouse to aim, then tap or release to drop the fruit into the box. A new fruit is ready after a short cooldown.</li>
+      <li><strong>Merge matching fruits:</strong> When two identical fruits touch, they merge into the next fruit in the evolution chain and award points. Chain merges quickly for combo bonuses.</li>
+      <li><strong>Evolution order:</strong> The strip at the bottom shows all 11 fruits: Cherry, Strawberry, Grape, Tangerine, Persimmon, Apple, Pear, Peach, Pineapple, Melon, and finally Watermelon.</li>
+      <li><strong>Watch the danger line:</strong> The dashed line near the top marks the safe limit. If a resting fruit stays above it for about 2 seconds, the game ends.</li>
+      <li><strong>Shake once per game:</strong> The Shake button gives the box one powerful jolt per game to free stuck fruits. Classic mode is endless with your best score saved; 90s Attack gives you 90 seconds to score as high as possible.</li>
+    </ol>
+    <h3 id="tipsHeading">Tips for Bigger Merges</h3>
+    <ul id="tipsList">
+      <li><strong>Keep small fruits in the center:</strong> Drop small fruits toward the middle so they can merge without getting trapped against the walls. Use the walls only to slide large fruits into place.</li>
+      <li><strong>Build chains on purpose:</strong> Merging into a medium fruit next to another of the same size can trigger a cascade. Plan two or three merges ahead for big combo multipliers.</li>
+      <li><strong>Resist filling one side:</strong> A tall stack on one side is the main cause of game over. Spread drops evenly, especially while waiting for matching partners.</li>
+      <li><strong>Save Shake for danger:</strong> Shake can break up a jammed stack or roll fruits away from the danger line. Use it only when a pile is blocking your next drop.</li>
+    </ul>
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is Subak Pop free to play?</p>
+        <p class="faq-a">Yes. Subak Pop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Classic and 90s Attack modes are free.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are my scores saved?</p>
+        <p class="faq-a">Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What happens when the box overflows?</p>
+        <p class="faq-a">If a resting fruit stays above the dashed danger line for about two seconds, the round ends and you see your score, best record, and largest fruit.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What does the Shake button do?</p>
+        <p class="faq-a">It shakes the whole box once per game, giving every fruit a strong push so stuck pieces can move and possibly merge.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does Subak Pop work on phones?</p>
+        <p class="faq-a">Yes. Touch and drag to aim, release to drop. The layout adapts to mobile screens and desktop browsers, and the fruits are drawn on an HTML5 canvas for smooth physics.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'Subak Pop',
+    themeTitle: 'Toggle color theme',
+    soundTitle: 'Sound effects',
+    modeClassic: 'Classic',
+    modeTime: '90s Attack',
+    hudScore: 'Score',
+    hudBest: 'Best',
+    hudTimeLeft: 'Time Left',
+    hudNext: 'Next',
+    evoAria: 'Fruit evolution order',
+    shakeLabel: (n) => `🫨 Shake (${n})`,
+    newBoard: '↻ New Board',
+    restartOverlay: 'Play Again',
+    resTimeUp: 'Time Up!',
+    resOverflow: 'Overflowed!',
+    resBest: (n) => `Best ${n}`,
+    resMaxFruit: (f) => `Max ${f}`,
+    timeVal: (n) => `${n}s`,
+    toastWatermelon: '🎉 Watermelon complete!!',
+    toastShake: '🫨 Shake!',
+    shareAria: 'Share text',
+    fruitNames: ['Cherry', 'Strawberry', 'Grape', 'Tangerine', 'Persimmon', 'Apple', 'Pear', 'Peach', 'Pineapple', 'Melon', 'Watermelon'],
+    shareText: (label, score, fruit) => `Subak Pop (${label}) ${score} pts · Max ${fruit}\nCan you merge bigger than me?`,
+      pageTitle: 'Subak Pop — Free Suika-Style Fruit Merge Puzzle | FaithPip Play',
+      pageDesc: 'Play Subak Pop, a relaxing fruit merge puzzle. Drop and combine fruits from cherry to watermelon, chain combos, shake the box once per game, and chase your best score in Classic or 90-second Attack mode.',
+      ogTitle: 'Subak Pop — Free Fruit Merge Puzzle | FaithPip Play',
+      ogDesc: 'Drop fruits, merge them from cherry to watermelon, and keep the box below the danger line. Classic and 90s Attack modes.',
+      guideTitle: 'How to Play Subak Pop',
+      guideIntro: 'Subak Pop is a relaxing physics puzzle in the style of a fruit-merge game. Drop fruits into a box and let gravity do the rest: when two fruits of the same kind touch, they merge into the next, bigger fruit — from Cherry all the way to Watermelon. Keep the stack below the dashed danger line; if fruits stay above the line for about two seconds, the game is over. Score as high as you can in Classic mode or beat the clock in 90s Attack.',
+      rulesHeading: 'Rules & How to Play',
+      rules: [
+        ['Drop a fruit:', 'Move your finger or mouse to aim, then tap or release to drop the fruit into the box. A new fruit is ready after a short cooldown.'],
+        ['Merge matching fruits:', 'When two identical fruits touch, they merge into the next fruit in the evolution chain and award points. Chain merges quickly for combo bonuses.'],
+        ['Evolution order:', 'The strip at the bottom shows all 11 fruits: Cherry, Strawberry, Grape, Tangerine, Persimmon, Apple, Pear, Peach, Pineapple, Melon, and finally Watermelon.'],
+        ['Watch the danger line:', 'The dashed line near the top marks the safe limit. If a resting fruit stays above it for about 2 seconds, the game ends.'],
+        ['Shake once per game:', 'The Shake button gives the box one powerful jolt per game to free stuck fruits. Classic mode is endless with your best score saved; 90s Attack gives you 90 seconds to score as high as possible.'],
+      ],
+      tipsHeading: 'Tips for Bigger Merges',
+      tips: [
+        ['Keep small fruits in the center:', 'Drop small fruits toward the middle so they can merge without getting trapped against the walls. Use the walls only to slide large fruits into place.'],
+        ['Build chains on purpose:', 'Merging into a medium fruit next to another of the same size can trigger a cascade. Plan two or three merges ahead for big combo multipliers.'],
+        ['Resist filling one side:', 'A tall stack on one side is the main cause of game over. Spread drops evenly, especially while waiting for matching partners.'],
+        ['Save Shake for danger:', 'Shake can break up a jammed stack or roll fruits away from the danger line. Use it only when a pile is blocking your next drop.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is Subak Pop free to play?', 'Yes. Subak Pop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Classic and 90s Attack modes are free.'],
+        ['Are my scores saved?', 'Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server.'],
+        ['What happens when the box overflows?', 'If a resting fruit stays above the dashed danger line for about two seconds, the round ends and you see your score, best record, and largest fruit.'],
+        ['What does the Shake button do?', 'It shakes the whole box once per game, giving every fruit a strong push so stuck pieces can move and possibly merge.'],
+        ['Does Subak Pop work on phones?', 'Yes. Touch and drag to aim, release to drop. The layout adapts to mobile screens and desktop browsers, and the fruits are drawn on an HTML5 canvas for smooth physics.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '수박팡',
+    themeTitle: '테마 전환',
+    soundTitle: '효과음',
+    modeClassic: '클래식',
+    modeTime: '90초 어택',
+    hudScore: '점수',
+    hudBest: '최고',
+    hudTimeLeft: '남은 시간',
+    hudNext: '다음',
+    evoAria: '과일 진화 순서',
+    shakeLabel: (n) => `🫨 흔들기 (${n})`,
+    newBoard: '↻ 새 판',
+    restartOverlay: '다시 시작',
+    resTimeUp: '타임 종료!',
+    resOverflow: '넘쳤어요!',
+    resBest: (n) => `최고 ${n}`,
+    resMaxFruit: (f) => `최대 ${f}`,
+    timeVal: (n) => `${n}초`,
+    toastWatermelon: '🎉 수박 완성!!',
+    toastShake: '🫨 쉐이크!',
+    shareAria: '공유 텍스트',
+    fruitNames: ['체리', '딸기', '포도', '귤', '감', '사과', '배', '복숭아', '파인애플', '멜론', '수박'],
+    shareText: (label, score, fruit) => `수박팡(${label}) ${score}점 · 최대 ${fruit}\n나보다 크게 합칠 수 있어?`,
+      pageTitle: '수박팡 — 무료 과일 합치기 퍼즐 게임 | FaithPip Play',
+      pageDesc: '체리부터 수박까지 과일을 떨어뜨려 합치는 힐링 물리 퍼즐. 같은 과일 두 개가 닿으면 더 큰 과일로 합쳐지고, 콤보와 한 번뿐인 흔들기로 최고 점수에 도전합니다. 클래식과 90초 어택 모드를 지원합니다.',
+      ogTitle: '수박팡 — 무료 과일 합치기 퍼즐 | FaithPip Play',
+      ogDesc: '과일을 떨어뜨려 체리부터 수박까지 합치고, 박스가 위험선을 넘지 않게 유지하세요. 클래식·90초 어택 모드.',
+      guideTitle: '수박팡 플레이 방법',
+      guideIntro: '수박팡은 과일 합치기 장르의 힐링 물리 퍼즐입니다. 상자에 과일을 떨어뜨리면 중력이 알아서 굴려 주고, 같은 과일 두 개가 닿으면 다음 단계의 더 큰 과일로 합쳐집니다 — 체리에서 시작해 마지막에는 수박까지 이어집니다. 쌓인 과일을 위쪽 점선(위험선) 아래로 유지하세요. 과일이 위험선 위에 약 2초간 머물면 게임이 끝납니다. 클래식 모드에서는 최고 점수를 노리고, 90초 어택 모드에서는 시간 안에 최대한 많은 점수를 쌓아 보세요.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['과일 떨어뜨리기:', '손가락이나 마우스를 움직여 조준한 뒤 누르거나 떼면 과일이 상자 안으로 떨어집니다. 잠시 후 다음 과일이 준비됩니다.'],
+        ['같은 과일 합치기:', '같은 종류의 과일 두 개가 닿으면 진화 순서상 다음 과일로 합쳐지며 점수를 얻습니다. 연달아 합치면 콤보 보너스가 붙습니다.'],
+        ['진화 순서:', '하단 스트립에 체리, 딸기, 포도, 귤, 감, 사과, 배, 복숭아, 파인애플, 멜론, 수박까지 11단계가 표시됩니다.'],
+        ['위험선 주의:', '위쪽의 점선이 안전 한계입니다. 멈춰 있는 과일이 위험선 위에 약 2초간 머물면 게임 오버가 됩니다.'],
+        ['한 판에 한 번 흔들기:', '흔들기 버튼은 한 판에 한 번 상자 전체를 강하게 흔들어 끼인 과일을 풀어 줍니다. 클래식은 최고 점수를 저장하는 무한 모드이고, 90초 어택은 90초 동안 최고 점수를 노리는 모드입니다.'],
+      ],
+      tipsHeading: '더 크게 합치기 위한 팁',
+      tips: [
+        ['작은 과일은 가운데로:', '작은 과일은 벽에 끼지 않도록 가운데 쪽에 떨어뜨리세요. 벽은 큰 과일을 자리를 잡게 할 때만 활용하는 것이 좋습니다.'],
+        ['콤보를 계획하세요:', '합쳐진 중간 과일 옆에 같은 크기 과일이 있으면 연쇄 합체가 일어납니다. 두세 수 앞을 예상하면 큰 콤보 배율을 얻을 수 있습니다.'],
+        ['한쪽만 쌓지 마세요:', '한쪽에만 높이 쌓이는 것이 게임 오버의 주된 원인입니다. 특히 짝이 될 과일을 기다리는 동안은 양쪽에 고르게 떨어뜨리세요.'],
+        ['흔들기는 위기 때만:', '흔들기는 막힌 과일 더미를 풀거나 위험선 근처의 과일을 굴려 내릴 때 쓸 수 있습니다. 다음 과일을 떨어뜨리기 어려울 때만 쓰세요.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['수박팡은 무료인가요?', '네. 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있고, 클래식과 90초 어택 모드 모두 무료입니다.'],
+        ['점수는 저장되나요?', '모드별 최고 점수와 도달한 최대 과일 단계가 브라우저 localStorage에 저장됩니다. 서버로는 전송되지 않습니다.'],
+        ['상자가 넘치면 어떻게 되나요?', '멈춰 있는 과일이 점선 위험선 위에 약 2초간 머물면 라운드가 끝나며 점수, 최고 기록, 최대 과일이 표시됩니다.'],
+        ['흔들기 버튼은 어떤 역할인가요?', '한 판에 한 번 상자 전체를 흔들어 모든 과일에 강한 힘을 줍니다. 끼인 과일이 움직이고 합쳐질 수 있습니다.'],
+        ['스마트폰에서도 할 수 있나요?', '네. 손가락으로 끌어 조준하고 떼면 과일이 떨어집니다. 모바일과 데스크톱 화면에 맞게 배치되며, 과일은 HTML5 캔버스에 그려져 부드럽게 움직입니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: 'スイカポップ',
+    themeTitle: 'テーマ切替',
+    soundTitle: '効果音',
+    modeClassic: 'クラシック',
+    modeTime: '90秒アタック',
+    hudScore: 'スコア',
+    hudBest: 'ベスト',
+    hudTimeLeft: '残り時間',
+    hudNext: '次',
+    evoAria: 'フルーツ進化の順番',
+    shakeLabel: (n) => `🫨 シェイク (${n})`,
+    newBoard: '↻ 新しい盤',
+    restartOverlay: 'もう一度',
+    resTimeUp: 'タイムアップ！',
+    resOverflow: 'あふれた！',
+    resBest: (n) => `ベスト ${n}`,
+    resMaxFruit: (f) => `最大 ${f}`,
+    timeVal: (n) => `${n}秒`,
+    toastWatermelon: '🎉 スイカ完成!!',
+    toastShake: '🫨 シェイク！',
+    shareAria: '共有テキスト',
+    fruitNames: ['さくらんぼ', 'いちご', 'ぶどう', 'みかん', '柿', 'りんご', '梨', 'もも', 'パイナップル', 'メロン', 'すいか'],
+    shareText: (label, score, fruit) => `スイカポップ（${label}） ${score}点 · 最大 ${fruit}\n私より大きく合体できる？`,
+      pageTitle: 'スイカポップ — 無料フルーツ合体パズル | FaithPip Play',
+      pageDesc: 'さくらんぼからスイカまで、フルーツを落として合体させる癒し系物理パズル。同じフルーツが2つ触れると次のフルーツに合体し、コンボと1回だけのシェイクでハイスコアに挑戦。クラシックと90秒アタックに対応。',
+      ogTitle: 'スイカポップ — 無料フルーツ合体パズル | FaithPip Play',
+      ogDesc: 'フルーツを落としてさくらんぼからスイカまで合体させ、危険ラインを超えないように。クラシック・90秒アタックモード。',
+      guideTitle: 'スイカポップの遊び方',
+      guideIntro: 'スイカポップは、フルーツ合体系の癒し物理パズルです。箱にフルーツを落とすと重力で転がり、同じフルーツ2つが触れると次の大きなフルーツに合体します — さくらんぼから始まり、最後はスイカです。積み上がったフルーツを上の点線（危険ライン）の下に保ちましょう。フルーツが危険ラインより上に約2秒とどまるとゲームオーバーです。クラシックではハイスコアを狙い、90秒アタックでは制限時間内にできるだけ多く得点しましょう。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['フルーツを落とす:', '指やマウスで狙いを定め、タップまたは離すとフルーツが箱の中に落ちます。少し待つと次のフルーツが準備されます。'],
+        ['同じフルーツを合体:', '同じ種類のフルーツ2つが触れると、進化順の次のフルーツに合体して得点が入ります。続けて合体するとコンボボーナスが付きます。'],
+        ['進化の順番:', '下のストリップに、さくらんぼ、いちご、ぶどう、みかん、柿、りんご、梨、もも、パイナップル、メロン、すいかまでの全11段階が表示されます。'],
+        ['危険ラインに注意:', '上の点線が安全な上限です。止まっているフルーツが危険ラインより上に約2秒とどまるとゲームオーバーになります。'],
+        ['シェイクは1回だけ:', 'シェイクボタンは1プレイに1回だけ箱全体を強く揺らし、詰まったフルーツをほぐします。クラシックはベストスコアを保存するエンドレスモード、90秒アタックは90秒間でできるだけ得点するモードです。'],
+      ],
+      tipsHeading: '大きく合体させるためのヒント',
+      tips: [
+        ['小さいフルーツは中央へ:', '小さいフルーツは壁に挟まれないよう中央寄りに落としましょう。壁は大きいフルーツの位置を整えるときだけ使いましょう。'],
+        ['連鎖を狙って配置する:', '合体してできた中くらいのフルーツの隣に同じ大きさがあると連鎖が起こります。2〜3手先を予測して大きなコンボ倍率を狙いましょう。'],
+        ['片側だけを積み上げない:', '片側が高く積み上がることがゲームオーバーの主な原因です。特にペアを待っている間は左右に均等に落としましょう。'],
+        ['シェイクはピンチのときに:', 'シェイクは詰まった山を崩したり、危険ライン付近のフルーツを転がしたりできます。次のフルーツが落としにくいときだけ使いましょう。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['スイカポップは無料ですか？', 'はい。ダウンロードや登録なしでブラウザから無料で遊べ、クラシックと90秒アタックの両モードが無料です。'],
+        ['スコアは保存されますか？', 'モードごとのベストスコアと到達した最大フルーツがブラウザのlocalStorageに保存されます。サーバーには送信されません。'],
+        ['箱があふれるとどうなりますか？', '止まっているフルーツが点線の危険ラインより上に約2秒とどまるとラウンドが終了し、スコア・ベスト記録・最大フルーツが表示されます。'],
+        ['シェイクボタンは何をしますか？', '1プレイに1回だけ箱全体を揺らし、すべてのフルーツに強い力を加えます。詰まったフルーツが動いて合体するかもしれません。'],
+        ['スマホでも遊べますか？', 'はい。指でドラッグして狙い、離して落とします。スマホとPCの画面に合わせてレイアウトされ、フルーツはHTML5キャンバスに描かれて滑らかに動きます。'],
+      ],
+  }
+};
+</script>
+<script>
+(function() {
+  // Logical physics world dimensions
+  const W = 380;
+  const H = 520;
+  const DANGER_Y = 82;
+  const DROP_Y = 44;
+  const GRAVITY = 1380;
+
+  let lang = FP.detect(FP_I18N);
+  function t(k) { return FP_I18N[lang][k]; }
+  function fruitName(i) { const a = t('fruitNames') || FP_I18N.en.fruitNames; return a[i]; }
+  let lastReason = 'overflow';
+  let finishedBest = 0;
+
+  const FRUITS = [
+    {     r: 15, c1: '#EF4444', c2: '#B91C1C', pts: 2,   img: 'assets/00-cherry.png',     scale: 2.16 },
+    {     r: 20, c1: '#FB7185', c2: '#E11D48', pts: 4,   img: 'assets/01-strawberry.png', scale: 2.18 },
+    {     r: 25, c1: '#A855F7', c2: '#6B21A8', pts: 8,   img: 'assets/02-grape.png',      scale: 2.18 },
+    {       r: 31, c1: '#FB923C', c2: '#EA580C', pts: 16,  img: 'assets/03-tangerine.png',  scale: 2.16 },
+    {       r: 37, c1: '#F97316', c2: '#C2410C', pts: 32,  img: 'assets/04-persimmon.png',  scale: 2.18 },
+    {     r: 44, c1: '#F43F5E', c2: '#BE123C', pts: 64,  img: 'assets/05-apple.png',      scale: 2.22 },
+    {       r: 51, c1: '#FDE047', c2: '#CA8A04', pts: 128, img: 'assets/06-pear.png',       scale: 2.22 },
+    {   r: 58, c1: '#FBCFE8', c2: '#F472B6', pts: 256, img: 'assets/07-peach.png',      scale: 2.18 },
+    { r: 66, c1: '#FACC15', c2: '#A16207', pts: 512, img: 'assets/08-pineapple.png',  scale: 2.38 },
+    {     r: 76, c1: '#A3E635', c2: '#4D7C0F', pts: 1024, img: 'assets/09-melon.png',     scale: 2.24 },
+    {     r: 88, c1: '#22C55E', c2: '#14532D', pts: 2048, img: 'assets/10-watermelon.png', scale: 2.28 }
+  ];
+
+  // Preload cute clay 3D fruit sprites
+  const fruitImages = FRUITS.map((f, idx) => {
+    const im = new Image();
+    im.onload = () => {
+      if (typeof drawEvoThumb === 'function') drawEvoThumb(idx);
+      if (typeof updateNextCanvas === 'function') updateNextCanvas();
+    };
+    im.src = f.img;
+    return im;
+  });
+
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+
+  // Audio
+  let soundOn = lsGet('sb_sound', '1') === '1';
+  let audioCtx = null;
+  function playMergeSound(tier) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const now = audioCtx.currentTime;
+      const base = 260 * Math.pow(1.09, tier);
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(base, now);
+      o.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.08);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.17);
+    } catch (e) {}
+  }
+
+  function playDropSound() {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const now = audioCtx.currentTime;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(190, now);
+      o.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+      g.gain.setValueAtTime(0.05, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.09);
+    } catch (e) {}
+  }
+
+  // Draw fruit helper (uses preloaded 3D clay PNG sprite, with canvas fallback while loading)
+  function drawFruitSprite(ctx, x, y, r, tier, rot = 0, scaleX = 1, scaleY = 1) {
+    const f = FRUITS[tier];
+    const im = fruitImages[tier];
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(scaleX, scaleY);
+
+    if (im && im.complete && im.naturalWidth > 0) {
+      const sz = r * (f.scale || 2.18);
+      ctx.drawImage(im, -sz / 2, -sz * 0.52, sz, sz);
+      ctx.restore();
+      return;
+    }
+
+    // Minimal loading fallback
+    const g = ctx.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.1, 0, 0, r);
+    g.addColorStop(0, f.c1);
+    g.addColorStop(1, f.c2);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Build evo strip
+  const evoStrip = document.getElementById('evoStrip');
+  const evoCanvases = [];
+  const evoItems = FRUITS.map((f, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'evo-item';
+    const cv = document.createElement('canvas');
+    cv.width = 48; cv.height = 48;
+    evoCanvases.push(cv);
+    drawFruitSprite(cv.getContext('2d'), 24, 24, 18, idx);
+    wrap.appendChild(cv);
+    evoStrip.appendChild(wrap);
+    return wrap;
+  });
+
+  function drawEvoThumb(idx) {
+    const cv = evoCanvases[idx];
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, 48, 48);
+    drawFruitSprite(c, 24, 25, 19, idx);
+  }
+
+  // DOM refs
+  const gameBox = document.getElementById('gameBox');
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const nextCanvas = document.getElementById('nextCanvas');
+  const nextCtx = nextCanvas.getContext('2d');
+  const modeClassicBtn = document.getElementById('modeClassicBtn');
+  const modeTimeBtn = document.getElementById('modeTimeBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const scoreVal = document.getElementById('scoreVal');
+  const secondVal = document.getElementById('secondVal');
+  const hudSecondLabel = document.getElementById('hudSecondLabel');
+  const shakeBtn = document.getElementById('shakeBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const restartOverlayBtn = document.getElementById('restartOverlayBtn');
+  const resultOverlay = document.getElementById('resultOverlay');
+  const toastEl = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1100);
+  }
+
+  // Game state
+  let mode = 'classic'; // 'classic' | 'time'
+  let bodies = [];
+  let particles = [];
+  let rings = [];
+  let pops = [];
+  let nextId = 1;
+  let score = 0;
+  let maxTier = 0;
+  let curTier = 0;
+  let nextTier = 0;
+  let aimX = W / 2;
+  let dropCooldown = 0;
+  let shakeLeft = 1;
+  let screenShake = 0;
+  let dangerTimer = 0;
+  let timeLeft = 90;
+  let combo = 0;
+  let comboTimer = 0;
+  let ended = false;
+  let lastFrame = performance.now();
+
+  function bestKey() { return mode === 'classic' ? 'sb_best_classic' : 'sb_best_time'; }
+  function randomStartTier() { return Math.floor(Math.random() * 5); } // cherry..persimmon
+
+  function updateEvoUI() {
+    evoItems.forEach((el, i) => el.classList.toggle('reached', i <= maxTier));
+  }
+
+  function updateNextCanvas() {
+    nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+    drawFruitSprite(nextCtx, 38, 38, 25, nextTier);
+  }
+
+  function updateHUD() {
+    scoreVal.textContent = score;
+    if (mode === 'classic') {
+      hudSecondLabel.textContent = t('hudBest');
+      const best = Math.max(score, parseInt(lsGet(bestKey(), '0'), 10) || 0);
+      secondVal.textContent = best;
+      secondVal.classList.remove('danger');
+    } else {
+      hudSecondLabel.textContent = t('hudTimeLeft');
+      const sec = Math.max(0, Math.ceil(timeLeft));
+      secondVal.textContent = t('timeVal')(sec);
+      secondVal.classList.toggle('danger', sec <= 15);
+    }
+    shakeBtn.textContent = t('shakeLabel')(shakeLeft);
+    shakeBtn.disabled = shakeLeft <= 0 || ended;
+  }
+
+  function resetGame() {
+    bodies = [];
+    particles = [];
+    rings = [];
+    pops = [];
+    score = 0;
+    maxTier = 0;
+    curTier = randomStartTier();
+    nextTier = randomStartTier();
+    aimX = W / 2;
+    dropCooldown = 0;
+    shakeLeft = 1;
+    dangerTimer = 0;
+    timeLeft = 90;
+    combo = 0;
+    comboTimer = 0;
+    ended = false;
+    resultOverlay.classList.remove('show');
+    updateEvoUI();
+    updateNextCanvas();
+    updateHUD();
+  }
+
+  function spawnParticles(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 70 + Math.random() * 190;
+      particles.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+        r: 3 + Math.random() * 4.5, life: 0.42 + Math.random() * 0.25, color
+      });
+    }
+  }
+
+  function dropFruit() {
+    if (ended || dropCooldown > 0) return;
+    const f = FRUITS[curTier];
+    const x = Math.max(f.r + 4, Math.min(W - f.r - 4, aimX));
+    bodies.push({
+      id: nextId++, tier: curTier, x, y: DROP_Y,
+      vx: (Math.random() - 0.5) * 6, vy: 20, r: f.r,
+      rot: 0, vrot: 0, age: 0, merged: false, sx: 1, sy: 1
+    });
+    playDropSound();
+    curTier = nextTier;
+    nextTier = randomStartTier();
+    dropCooldown = 0.42;
+    updateNextCanvas();
+  }
+
+  function finishGame(reason) {
+    if (ended) return;
+    ended = true;
+    const prevBest = parseInt(lsGet(bestKey(), '0'), 10) || 0;
+    const best = Math.max(prevBest, score);
+    if (score > prevBest) lsSet(bestKey(), score);
+    lsSet('sb_played', (parseInt(lsGet('sb_played', '0'), 10) || 0) + 1);
+    const prevMax = parseInt(lsGet('sb_max_tier', '0'), 10) || 0;
+    if (maxTier > prevMax) lsSet('sb_max_tier', maxTier);
+
+    lastReason = reason;
+    finishedBest = best;
+    document.getElementById('resScore').textContent = score;
+    renderResultTexts();
+    resultOverlay.classList.add('show');
+    updateHUD();
+  }
+
+  function renderResultTexts() {
+    document.getElementById('resTitle').textContent = lastReason === 'time' ? t('resTimeUp') : t('resOverflow');
+    document.getElementById('resBest').textContent = t('resBest')(Math.max(finishedBest, score));
+    document.getElementById('resMaxFruit').textContent = t('resMaxFruit')(fruitName(maxTier));
+    const label = mode === 'classic' ? t('modeClassic') : t('modeTime');
+    document.getElementById('shareText').value = t('shareText')(label, score, fruitName(maxTier));
+  }
+
+  function fruitProps(tier) {
+    // Reference Suika Game (Matter.js) per-tier scaling:
+    // restitution: 0.60 (cherry) -> 0.10 (watermelon)
+    // friction:    0.30 (cherry) -> 0.55 (watermelon)
+    // density:     0.80 (cherry) -> 1.30 (watermelon)
+    const t = tier / (FRUITS.length - 1);
+    const f = FRUITS[tier];
+    const density = 0.80 + 0.50 * t;
+    const mass = density * f.r * f.r;
+    const invMass = 1 / mass;
+    const inertia = 0.5 * mass * f.r * f.r;
+    return {
+      restitution: 0.60 - 0.50 * t,
+      friction: 0.30 + 0.25 * t,
+      mass,
+      invMass,
+      invInertia: 1 / inertia
+    };
+  }
+
+  function stepPhysics(dt) {
+    // Fixed Matter.js-inspired solver: 4 velocity iterations, 6 position iterations
+    // Gravity & mild air resistance (frictionAir ≈ 0.01 per 60Hz frame)
+    const airFactor = Math.pow(1 - 0.01, dt * 60);
+    const angAirFactor = Math.pow(1 - 0.025, dt * 60);
+    const floorWallRest = 0.15;
+    const floorWallFric = 0.38;
+    const mergesToRun = [];
+
+    // 1. Integrate forces & velocities
+    for (const b of bodies) {
+      const p = fruitProps(b.tier);
+      b.invMass = p.invMass;
+      b.invInertia = p.invInertia;
+      b.restitution = p.restitution;
+      b.friction = p.friction;
+
+      b.vy += GRAVITY * dt;
+      b.vx *= airFactor;
+      b.vy *= airFactor;
+      b.vrot *= angAirFactor;
+
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.rot += b.vrot * dt;
+    }
+
+    // 2. Detect merges & solve velocity impulses (4 iterations)
+    const velIters = 4;
+    for (let it = 0; it < velIters; it++) {
+      // Wall & floor contacts with real Coulomb friction + moment of inertia
+      for (const b of bodies) {
+        // Floor contact (normal = (0, -1))
+        if (b.y + b.r >= H) {
+          const vn = -b.vy; // velocity along upward normal
+          if (vn < 0) {
+            const e = Math.abs(vn) > 45 ? Math.min(b.restitution, floorWallRest + 0.12) : 0;
+            const jn = -(1 + e) * vn / b.invMass;
+            b.vy -= jn * b.invMass;
+
+            // Tangential slip velocity at bottom contact point: vt = vx + vrot * r
+            const vt = b.vx + b.vrot * b.r;
+            const kT = b.invMass + b.r * b.r * b.invInertia;
+            let jt = -vt / kT;
+            const mu = (b.friction + floorWallFric) * 0.5;
+            const maxJt = jn * mu;
+            if (Math.abs(jt) > maxJt) jt = Math.sign(jt) * maxJt;
+            // Static friction deadband for natural rolling rest
+            b.vx += jt * b.invMass;
+            b.vrot += (jt * b.r) * b.invInertia;
+            if (Math.abs(b.vx) < 3.5 && Math.abs(b.vrot * b.r) < 3.5) {
+              b.vx *= 0.85;
+              b.vrot *= 0.85;
+            }
+          }
+        }
+        // Left wall (normal = (1, 0))
+        if (b.x - b.r <= 0) {
+          const vn = b.vx;
+          if (vn < 0) {
+            const e = Math.abs(vn) > 40 ? Math.min(b.restitution, 0.25) : 0;
+            const jn = -(1 + e) * vn / b.invMass;
+            b.vx += jn * b.invMass;
+            const vt = b.vy - b.vrot * b.r;
+            const kT = b.invMass + b.r * b.r * b.invInertia;
+            let jt = -vt / kT;
+            const maxJt = jn * 0.3;
+            if (Math.abs(jt) > maxJt) jt = Math.sign(jt) * maxJt;
+            b.vy += jt * b.invMass;
+            b.vrot -= (jt * b.r) * b.invInertia;
+          }
+        }
+        // Right wall (normal = (-1, 0))
+        if (b.x + b.r >= W) {
+          const vn = -b.vx;
+          if (vn < 0) {
+            const e = Math.abs(vn) > 40 ? Math.min(b.restitution, 0.25) : 0;
+            const jn = -(1 + e) * vn / b.invMass;
+            b.vx -= jn * b.invMass;
+            const vt = b.vy + b.vrot * b.r;
+            const kT = b.invMass + b.r * b.r * b.invInertia;
+            let jt = -vt / kT;
+            const maxJt = jn * 0.3;
+            if (Math.abs(jt) > maxJt) jt = Math.sign(jt) * maxJt;
+            b.vy += jt * b.invMass;
+            b.vrot += (jt * b.r) * b.invInertia;
+          }
+        }
+      }
+
+      // Fruit-fruit contacts with real Coulomb friction & torque
+      for (let i = 0; i < bodies.length; i++) {
+        const a = bodies[i];
+        if (a.merged) continue;
+        for (let j = i + 1; j < bodies.length; j++) {
+          const b = bodies[j];
+          if (b.merged) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r;
+          if (dist >= minDist) continue;
+
+          if (it === 0 && a.tier === b.tier && a.tier < FRUITS.length - 1 && (a.mergeDelay || 0) <= 0 && (b.mergeDelay || 0) <= 0) {
+            a.merged = true;
+            b.merged = true;
+            mergesToRun.push([a, b]);
+            continue;
+          }
+
+          const nx = dist > 0.001 ? dx / dist : 0;
+          const ny = dist > 0.001 ? dy / dist : 1;
+
+          // Contact relative velocity including rotational spin
+          const tx = -ny, ty = nx;
+          const rvx = (b.vx + (-b.vrot * ny * b.r)) - (a.vx + (a.vrot * ny * a.r));
+          const rvy = (b.vy + ( b.vrot * nx * b.r)) - (a.vy + (-a.vrot * nx * a.r));
+          const vn = rvx * nx + rvy * ny;
+          if (vn >= 0) continue;
+
+          const invMassSum = a.invMass + b.invMass;
+          const e = Math.abs(vn) > 50 ? Math.min(a.restitution, b.restitution) : 0;
+          const jn = -(1 + e) * vn / invMassSum;
+
+          a.vx -= jn * nx * a.invMass;
+          a.vy -= jn * ny * a.invMass;
+          b.vx += jn * nx * b.invMass;
+          b.vy += jn * ny * b.invMass;
+
+          // Coulomb tangential friction impulse -> realistic spin on slopes & collisions!
+          const vt = rvx * tx + rvy * ty;
+          const kT = invMassSum + (a.r * a.r * a.invInertia) + (b.r * b.r * b.invInertia);
+          let jt = -vt / kT;
+          const mu = Math.sqrt(a.friction * b.friction);
+          const maxJt = jn * mu;
+          if (Math.abs(jt) > maxJt) jt = Math.sign(jt) * maxJt;
+
+          a.vx -= jt * tx * a.invMass;
+          a.vy -= jt * ty * a.invMass;
+          b.vx += jt * tx * b.invMass;
+          b.vy += jt * ty * b.invMass;
+          a.vrot += (jt * a.r) * a.invInertia;
+          b.vrot -= (jt * b.r) * b.invInertia;
+        }
+      }
+    }
+
+    // 3. Position correction (6 iterations to prevent overlap jitter in tall stacks)
+    const posIters = 6;
+    for (let it = 0; it < posIters; it++) {
+      for (let i = 0; i < bodies.length; i++) {
+        const a = bodies[i];
+        if (a.merged) continue;
+        for (let j = i + 1; j < bodies.length; j++) {
+          const b = bodies[j];
+          if (b.merged) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r;
+          if (dist >= minDist) continue;
+          const nx = dist > 0.001 ? dx / dist : 0;
+          const ny = dist > 0.001 ? dy / dist : 1;
+          const slop = 0.25;
+          const pen = Math.max(0, minDist - dist - slop);
+          if (pen <= 0) continue;
+          const corr = (pen * 0.72) / (a.invMass + b.invMass);
+          a.x -= nx * corr * a.invMass;
+          a.y -= ny * corr * a.invMass;
+          b.x += nx * corr * b.invMass;
+          b.y += ny * corr * b.invMass;
+        }
+      }
+      for (const b of bodies) {
+        if (b.x - b.r < 0) b.x = b.r;
+        if (b.x + b.r > W) b.x = W - b.r;
+        if (b.y + b.r > H) b.y = H - b.r;
+      }
+    }
+
+    // Apply merges
+    if (mergesToRun.length > 0) {
+      bodies = bodies.filter(b => !b.merged);
+      for (const [a, b] of mergesToRun) {
+        const nextT = a.tier + 1;
+        const f = FRUITS[nextT];
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        bodies.push({
+          id: nextId++, tier: nextT, x: mx, y: my,
+          vx: (a.vx + b.vx) * 0.25, vy: Math.min(-28, (a.vy + b.vy) * 0.2),
+          r: f.r, rot: (a.rot + b.rot) * 0.25, vrot: 0, age: 0, merged: false,
+          sx: 0.45, sy: 0.45, popT: 0, flash: 1, mergeDelay: 0.18
+        });
+        rings.push({ x: mx, y: my, r: f.r * 0.65, maxR: f.r * 1.75, color: f.c1, life: 0.34, maxLife: 0.34 });
+        combo = comboTimer > 0 ? combo + 1 : 1;
+        comboTimer = 1.4;
+        const gained = f.pts + (combo > 1 ? Math.round(f.pts * 0.25 * (combo - 1)) : 0);
+        score += gained;
+        if (nextT > maxTier) {
+          maxTier = nextT;
+          updateEvoUI();
+          if (nextT === FRUITS.length - 1) showToast(t('toastWatermelon'));
+        }
+        if (nextT >= 8) screenShake = Math.max(screenShake, 7);
+        spawnParticles(mx, my, f.c1, nextT >= 7 ? 18 : 10);
+        pops.push({ x: mx, y: my - f.r * 0.3, text: combo > 1 ? `+${gained} (${combo}x)` : `+${gained}`, life: 0.72 });
+        playMergeSound(nextT);
+      }
+    }
+
+    // Gentle resting decay, elastic merge pop curve & danger check
+    let overLine = false;
+    for (const b of bodies) {
+      b.age += dt;
+      if (b.mergeDelay && b.mergeDelay > 0) b.mergeDelay = Math.max(0, b.mergeDelay - dt);
+      if (b.popT !== undefined && b.popT < 1) {
+        b.popT = Math.min(1, b.popT + dt / 0.28);
+        // Smooth elastic ease-out: 0.45 -> 1.15 overshoot -> 1.00 settle
+        const t = b.popT;
+        const ease = 1 + Math.pow(2, -8 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI) / 4.2) * 0.28;
+        const base = 0.45 + 0.55 * Math.min(1, t * 2.4);
+        const s = Math.min(1.18, base * ease);
+        b.sx = s;
+        b.sy = s;
+        if (b.popT >= 1) { b.sx = 1; b.sy = 1; }
+      } else {
+        b.sx += (1 - b.sx) * Math.min(1, dt * 14);
+        b.sy += (1 - b.sy) * Math.min(1, dt * 14);
+      }
+      if (b.flash && b.flash > 0) b.flash = Math.max(0, b.flash - dt / 0.14);
+      if (b.y + b.r >= H - 1.5 && Math.abs(b.vx) < 1.8 && Math.abs(b.vy) < 1.8) {
+        b.vx = 0; b.vy = 0;
+        b.vrot *= 0.82;
+        if (Math.abs(b.vrot) < 0.03) b.vrot = 0;
+      }
+      if (b.age > 1.6 && b.y - b.r < DANGER_Y) overLine = true;
+    }
+
+    if (overLine) {
+      dangerTimer += dt;
+      if (dangerTimer >= 2.2) finishGame('overflow');
+    } else {
+      dangerTimer = Math.max(0, dangerTimer - dt * 1.5);
+    }
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const rect = gameBox.getBoundingClientRect();
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+
+  function render() {
+    const cw = canvas.width, ch = canvas.height;
+    const scaleX = cw / W;
+    const scaleY = ch / H;
+    const scale = Math.min(scaleX, scaleY);
+    const offsetX = (cw - W * scale) / 2;
+    const offsetY = (ch - H * scale) / 2;
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.save();
+    let sx = 0, sy = 0;
+    if (screenShake > 0.2) {
+      sx = (Math.random() - 0.5) * screenShake * 2;
+      sy = (Math.random() - 0.5) * screenShake * 2;
+    }
+    ctx.translate(offsetX + sx, offsetY + sy);
+    ctx.scale(scale, scale);
+
+    // Subtle vertical inner guide lines
+    ctx.strokeStyle = 'rgba(130, 110, 80, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, H); ctx.moveTo(W, 0); ctx.lineTo(W, H); ctx.stroke();
+
+    // Danger line
+    const dangerRatio = Math.min(1, dangerTimer / 2.2);
+    ctx.save();
+    ctx.setLineDash([7, 7]);
+    ctx.strokeStyle = dangerRatio > 0 ? `rgba(217, 56, 56, ${0.4 + dangerRatio * 0.6})` : 'rgba(217, 56, 56, 0.32)';
+    ctx.lineWidth = dangerRatio > 0 ? 3 : 2;
+    ctx.beginPath(); ctx.moveTo(0, DANGER_Y); ctx.lineTo(W, DANGER_Y); ctx.stroke();
+    ctx.restore();
+
+    // Aim guide & pending fruit
+    if (!ended && dropCooldown <= 0) {
+      const f = FRUITS[curTier];
+      const clampedX = Math.max(f.r + 4, Math.min(W - f.r - 4, aimX));
+      ctx.save();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = 'rgba(120, 100, 75, 0.38)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(clampedX, DROP_Y + f.r); ctx.lineTo(clampedX, H); ctx.stroke();
+      ctx.restore();
+      drawFruitSprite(ctx, clampedX, DROP_Y, f.r, curTier);
+    }
+
+    // Bodies + brief crisp white pop flash on merge
+    for (const b of bodies) {
+      drawFruitSprite(ctx, b.x, b.y, b.r, b.tier, b.rot, b.sx, b.sy);
+      if (b.flash && b.flash > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = b.flash * 0.48;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * b.sx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Expanding merge halo rings
+    for (const rg of rings) {
+      const p = 1 - rg.life / rg.maxLife;
+      const curR = rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - p, 3));
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, (1 - p) * 0.65);
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = Math.max(1.5, 5 * (1 - p));
+      ctx.beginPath();
+      ctx.arc(rg.x, rg.y, curR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Particles
+    for (const p of particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life * 2);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Floating score pops
+    ctx.font = '800 18px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    for (const pop of pops) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, pop.life * 1.8);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = 'rgba(36, 31, 26, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.strokeText(pop.text, pop.x, pop.y);
+      ctx.fillText(pop.text, pop.x, pop.y);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.033, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+
+    if (!ended) {
+      if (dropCooldown > 0) dropCooldown = Math.max(0, dropCooldown - dt);
+      if (comboTimer > 0) comboTimer = Math.max(0, comboTimer - dt);
+      if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 26);
+      if (mode === 'time') {
+        timeLeft -= dt;
+        if (timeLeft <= 0) { timeLeft = 0; finishGame('time'); }
+      }
+      stepPhysics(dt);
+      updateHUD();
+    }
+
+    for (const p of particles) {
+      p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    }
+    particles = particles.filter(p => p.life > 0);
+    for (const rg of rings) { rg.life -= dt; }
+    rings = rings.filter(rg => rg.life > 0);
+    for (const pop of pops) { pop.y -= 42 * dt; pop.life -= dt; }
+    pops = pops.filter(p => p.life > 0);
+
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // Pointer input mapping
+  function mapClientX(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    const scale = Math.min(rect.width / W, rect.height / H);
+    const offsetX = (rect.width - W * scale) / 2;
+    return (clientX - rect.left - offsetX) / scale;
+  }
+
+  let aiming = false;
+  canvas.addEventListener('pointerdown', e => {
+    if (ended) return;
+    aiming = true;
+    aimX = mapClientX(e.clientX);
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!aiming && e.pointerType === 'touch') return;
+    aimX = mapClientX(e.clientX);
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!aiming) return;
+    aiming = false;
+    aimX = mapClientX(e.clientX);
+    dropFruit();
+  });
+
+  // Buttons
+  modeClassicBtn.addEventListener('click', () => {
+    mode = 'classic';
+    modeClassicBtn.classList.add('active');
+    modeTimeBtn.classList.remove('active');
+    resetGame();
+  });
+  modeTimeBtn.addEventListener('click', () => {
+    mode = 'time';
+    modeTimeBtn.classList.add('active');
+    modeClassicBtn.classList.remove('active');
+    resetGame();
+  });
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    lsSet('sb_sound', soundOn ? '1' : '0');
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  });
+  shakeBtn.addEventListener('click', () => {
+    if (shakeLeft <= 0 || ended) return;
+    shakeLeft -= 1;
+    screenShake = 11;
+    for (const b of bodies) {
+      b.vx += (Math.random() - 0.5) * 420;
+      b.vy -= 180 + Math.random() * 140;
+    }
+    showToast(t('toastShake'));
+    updateHUD();
+  });
+  restartBtn.addEventListener('click', resetGame);
+  restartOverlayBtn.addEventListener('click', resetGame);
+
+  function applyLang() {
+    FP.applyStatic(FP_I18N, lang);
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    updateHUD();
+    if (ended) renderResultTexts();
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', () => { FP.toggleTheme(); });
+  FP.bindLangSwitch(FP_I18N, (l) => { lang = l; applyLang(); });
+
+  window.addEventListener('resize', resizeCanvas);
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  resizeCanvas();
+  resetGame();
+  FP.syncTheme();
+  applyLang();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sudoku 50 — Free 50-Level Sudoku Puzzle Game | FaithPip Play</title>
+<meta name="description" content="Play Sudoku 50, a clean and addictive 50-level Sudoku browser puzzle game from Beginner to Master. Every level guarantees a unique solution. Free, no download required.">
+<link rel="canonical" href="https://faithpip.com/sudoku/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Sudoku 50 — 50-Level Sudoku Puzzle | FaithPip Play">
+<meta property="og:description" content="Challenge yourself across 50 progressive Sudoku levels from Beginner to Master with notes mode, hints, and personal best tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/sudoku/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Sudoku 50",
+  "url": "https://faithpip.com/sudoku/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A 50-level progressive browser Sudoku puzzle game with unique-solution verification, pencil notes, auto-cleanup, hints, and local best-time tracking.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --board-border: #1e293b;
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --success: #16a34a;
+    --error: #dc2626;
+    --cell-sel: rgba(37, 99, 235, 0.24);
+    --cell-same: rgba(37, 99, 235, 0.13);
+    --cell-rel: rgba(100, 116, 139, 0.10);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #263244;
+    --board-border: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-fg: #0b1120;
+    --success: #4ade80;
+    --error: #f87171;
+    --cell-sel: rgba(96, 165, 250, 0.30);
+    --cell-same: rgba(96, 165, 250, 0.17);
+    --cell-rel: rgba(148, 163, 184, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263244;
+      --board-border: #cbd5e1;
+      --primary: #60a5fa;
+      --primary-fg: #0b1120;
+      --success: #4ade80;
+      --error: #f87171;
+      --cell-sel: rgba(96, 165, 250, 0.30);
+      --cell-same: rgba(96, 165, 250, 0.17);
+      --cell-rel: rgba(148, 163, 184, 0.12);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .home-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .home-link:hover { border-color: var(--primary); color: var(--text); }
+  h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.12s, background-color 0.12s, transform 0.08s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+  .tier-pill {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .header-controls { display: flex; align-items: center; gap: 6px; }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .stats-left { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+  .stats-left strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .stats-right { display: flex; align-items: center; gap: 8px; }
+  .timer { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .board-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 2px solid var(--board-border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    aspect-ratio: 1 / 1;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 700;
+    transition: background-color 0.08s ease;
+  }
+  @media (min-width: 480px) {
+    .cell { font-size: 24px; }
+  }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    pointer-events: none;
+  }
+  .note-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1;
+  }
+  @media (min-width: 480px) {
+    .note-item { font-size: 11px; }
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .action-btn {
+    flex-direction: column;
+    padding: 9px 6px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  .action-btn .icon { font-size: 16px; line-height: 1; }
+
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 6px;
+  }
+  .num-btn {
+    flex-direction: column;
+    padding: 9px 2px;
+    gap: 2px;
+    border-radius: 12px;
+  }
+  .num-btn .digit { font-size: 18px; font-weight: 800; line-height: 1; }
+  .num-btn .rem { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .num-btn.done { opacity: 0.35; }
+
+  .hint-text {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  kbd {
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 11px;
+  }
+
+  .win-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.86);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+    z-index: 10;
+  }
+  .win-overlay.hidden { display: none; }
+  .win-overlay h2 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; }
+  .win-overlay p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+  .win-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .tier-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .level-grid {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .lv-btn {
+    flex-direction: column;
+    padding: 8px 4px;
+    gap: 2px;
+    border-radius: 10px;
+  }
+  .lv-btn.cleared { border-color: var(--success); }
+  .lv-btn .sub { font-size: 10px; color: var(--muted); }
+  .lv-btn.btn-primary .sub { color: var(--primary-fg); opacity: 0.9; }
+
+  .guide-card {
+    margin-top: 8px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .guide-card h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .guide-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+  @keyframes pop {
+    0% { transform: scale(0.78); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  .animate-pop { animation: pop 0.16s ease-out; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  .animate-shake { animation: shake 0.22s ease-in-out; }
+
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+        <h1 data-i18n="brand">Sudoku 50</h1>
+        <button id="btn-levels" class="btn">
+          <span id="badge-level">Lv.1</span>
+          <span id="badge-tier" class="tier-pill">Beginner</span>
+          <span>▾</span>
+        </button>
+      </div>
+      <div class="header-controls">
+        <button id="btn-prev" class="btn" data-i18n-title="prevLevel" data-i18n-aria="prevLevel">◀</button>
+        <button id="btn-next" class="btn" data-i18n-title="nextLevel" data-i18n-aria="nextLevel">▶</button>
+        <button id="btn-theme" class="theme-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+        <button id="btn-sound" class="theme-btn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div class="stats-left">
+        <span><span data-i18n="statEmpty">Empty</span> <strong id="stat-empty">0</strong></span>
+        <span><span data-i18n="statMistakes">Mistakes</span> <strong id="stat-mistakes">0</strong></span>
+        <span><span data-i18n="statCleared">Cleared</span> <strong id="stat-cleared">0/50</strong></span>
+      </div>
+      <div class="stats-right">
+        <span id="stat-timer" class="timer">00:00</span>
+        <button id="btn-new-variant" class="btn" data-i18n="newBoard" data-i18n-title="newBoardTitle">New Board</button>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board-grid"></div>
+      <div id="win-overlay" class="win-overlay hidden">
+        <div style="font-size:36px;">🎉</div>
+        <div>
+          <h2 id="win-title">Lv.1 Cleared!</h2>
+          <p id="win-desc">Time 00:00 · Mistakes 0</p>
+        </div>
+        <div class="win-actions">
+          <button id="btn-win-next" class="btn btn-primary" style="padding:10px 18px;font-size:14px;">Next Level ▶</button>
+          <button id="btn-win-replay" class="btn" style="padding:10px 14px;font-size:14px;" data-i18n="replay">Replay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-undo" class="btn action-btn"><span class="icon">↩</span><span data-i18n="undo">Undo</span></button>
+      <button id="btn-erase" class="btn action-btn"><span class="icon">⌫</span><span data-i18n="erase">Erase</span></button>
+      <button id="btn-notes" class="btn action-btn"><span class="icon">✎</span><span id="notes-label">Notes OFF</span></button>
+      <button id="btn-hint" class="btn action-btn"><span class="icon">💡</span><span data-i18n="hint">Hint</span></button>
+    </div>
+
+    <div id="numpad" class="numpad"></div>
+
+    <p class="hint-text"><span data-i18n-html="kbHint">Keyboard: Arrow keys move · <kbd>1-9</kbd> enter · <kbd>N</kbd> notes · <kbd>Backspace</kbd> erase</span></p>
+
+    <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+    <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div id="ad-anchor-slot"></div>
+    </aside>
+
+    <!-- Editorial content directly in HTML for SEO & AdSense review -->
+    <article class="fp-article">
+      <h2 id="guideTitle">How to Play Sudoku 50</h2>
+      <p id="guideIntro">Sudoku 50 is a classic logic puzzle with 50 levels. Fill a 9×9 grid so that every row, every column, and each 3×3 box contains the digits 1 through 9 exactly once. Every puzzle is verified to have exactly one unique solution, so you never need to guess — pure logic is always enough.</p>
+      <h3 id="rulesHeading">Rules &amp; How to Play</h3>
+      <ol id="rulesList">
+        <li><strong>Fill the grid:</strong> Place the digits 1–9 into the empty cells so that no digit repeats in any row, column, or 3×3 box.</li>
+        <li><strong>Given numbers are fixed:</strong> Dark digits are clues from the puzzle and cannot be changed. Blue digits are your own entries.</li>
+        <li><strong>Mistakes are counted:</strong> If you enter a digit that conflicts with the unique solution, it is marked in red and your mistake counter goes up. You can erase it or use Undo.</li>
+        <li><strong>50 progressive levels:</strong> Levels are grouped into five tiers — Beginner (1–10), Easy (11–20), Intermediate (21–30), Advanced (31–40), and Master (41–50) — with more empty cells at each step.</li>
+        <li><strong>Notes mode:</strong> Turn on Notes to pencil in candidate digits. When you place a correct digit, matching notes in the same row, column, and box are cleaned up automatically.</li>
+      </ol>
+      <h3 id="tipsHeading">Tips for Solving Faster</h3>
+      <ul id="tipsList">
+        <li><strong>Start with the most common digits:</strong> Scan for digits that already appear many times. A digit missing from only one row, column, or box is often the easiest next placement.</li>
+        <li><strong>Use Notes for harder tiers:</strong> From Intermediate onward, pencil marks help you track candidates and spot naked singles and hidden pairs without guessing.</li>
+        <li><strong>Keyboard shortcuts:</strong> Use the arrow keys to move, 1–9 to enter a digit, N to toggle Notes, Backspace to erase, and Ctrl/Cmd+Z to undo.</li>
+        <li><strong>Use Hint sparingly:</strong> The Hint button fills the correct digit in the selected cell (or the first wrong cell). Try to find the deduction first — it builds real Sudoku skill.</li>
+      </ul>
+      <h3 id="faqHeading">Frequently Asked Questions</h3>
+      <div id="faqList">
+        <div class="faq-item">
+          <p class="faq-q">Is Sudoku 50 free?</p>
+          <p class="faq-a">Yes. All 50 levels are free to play in your browser with no download, sign-up, or account.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can a puzzle have more than one solution?</p>
+          <p class="faq-a">No. Every level is generated and checked so that exactly one solution exists. The game verifies uniqueness during generation.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Is my progress saved?</p>
+          <p class="faq-a">Yes. Your cleared levels, best times, and last played level are stored locally in your browser with localStorage.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">What happens if I enter a wrong number?</p>
+          <p class="faq-a">Wrong digits turn red and add one to your mistake counter. The game does not end — you can erase the digit, undo, or finish the puzzle to see your final time and mistakes.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I replay a level with a fresh board?</p>
+          <p class="faq-a">Yes. The New Board button generates a different puzzle at the same difficulty, and Replay on the win screen does the same for the current level.</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- 50단계 선택 모달 -->
+  <div id="level-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 data-i18n="modalTitle">Select Level (1–50)</h2>
+          <p data-i18n="modalDesc">Every level has a unique, verified solution.</p>
+        </div>
+        <button id="btn-close-modal" class="btn" data-i18n="close">Close ✕</button>
+      </div>
+      <div id="tier-tabs" class="tier-tabs">
+        <button data-tier="all" class="btn tier-tab" data-i18n="tierTabAll">All (1-50)</button>
+        <button data-tier="0" class="btn tier-tab" data-i18n="tierTab0">Beginner (1-10)</button>
+        <button data-tier="1" class="btn tier-tab" data-i18n="tierTab1">Easy (11-20)</button>
+        <button data-tier="2" class="btn tier-tab" data-i18n="tierTab2">Intermediate (21-30)</button>
+        <button data-tier="3" class="btn tier-tab" data-i18n="tierTab3">Advanced (31-40)</button>
+        <button data-tier="4" class="btn tier-tab" data-i18n="tierTab4">Master (41-50)</button>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </div>
+  </div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'Sudoku 50',
+    prevLevel: 'Previous level',
+    nextLevel: 'Next level',
+    themeTitle: 'Toggle color theme',
+    soundTitle: 'Toggle sound effects',
+    statEmpty: 'Empty',
+    statMistakes: 'Mistakes',
+    statCleared: 'Cleared',
+    newBoard: 'New Board',
+    newBoardTitle: 'New puzzle at the same difficulty',
+    undo: 'Undo',
+    erase: 'Erase',
+    hint: 'Hint',
+    notesOn: 'Notes ON',
+    notesOff: 'Notes OFF',
+    kbHint: 'Keyboard: Arrow keys move · <kbd>1-9</kbd> enter · <kbd>N</kbd> notes · <kbd>Backspace</kbd> erase',
+    tierNames: ['Beginner', 'Easy', 'Intermediate', 'Advanced', 'Master'],
+    winTitle: (lv) => `Lv.${lv} Cleared!`,
+    winDesc: (time, m) => `Time ${time} · Mistakes ${m}`,
+    nextLevelBtn: (lv) => `Lv.${lv} Challenge ▶`,
+    allDone: 'All 50 Levels Complete! 🏆',
+    replay: 'Replay',
+    modalTitle: 'Select Level (1–50)',
+    modalDesc: 'Every level has a unique, verified solution.',
+    close: 'Close ✕',
+    tierTabAll: 'All (1-50)',
+    tierTab0: 'Beginner (1-10)',
+    tierTab1: 'Easy (11-20)',
+    tierTab2: 'Intermediate (21-30)',
+    tierTab3: 'Advanced (31-40)',
+    tierTab4: 'Master (41-50)',
+      pageTitle: 'Sudoku 50 — Free 50-Level Sudoku Puzzle Game | FaithPip Play',
+      pageDesc: 'Play Sudoku 50, a clean and addictive 50-level Sudoku browser puzzle game from Beginner to Master. Every level guarantees a unique solution. Free, no download required.',
+      ogTitle: 'Sudoku 50 — 50-Level Sudoku Puzzle | FaithPip Play',
+      ogDesc: 'Challenge yourself across 50 progressive Sudoku levels from Beginner to Master with notes mode, hints, and personal best tracking.',
+      guideTitle: 'How to Play Sudoku 50',
+      guideIntro: 'Sudoku 50 is a classic logic puzzle with 50 levels. Fill a 9×9 grid so that every row, every column, and each 3×3 box contains the digits 1 through 9 exactly once. Every puzzle is verified to have exactly one unique solution, so you never need to guess — pure logic is always enough.',
+      rulesHeading: 'Rules & How to Play',
+      rules: [
+        ['Fill the grid:', 'Place the digits 1–9 into the empty cells so that no digit repeats in any row, column, or 3×3 box.'],
+        ['Given numbers are fixed:', 'Dark digits are clues from the puzzle and cannot be changed. Blue digits are your own entries.'],
+        ['Mistakes are counted:', 'If you enter a digit that conflicts with the unique solution, it is marked in red and your mistake counter goes up. You can erase it or use Undo.'],
+        ['50 progressive levels:', 'Levels are grouped into five tiers — Beginner (1–10), Easy (11–20), Intermediate (21–30), Advanced (31–40), and Master (41–50) — with more empty cells at each step.'],
+        ['Notes mode:', 'Turn on Notes to pencil in candidate digits. When you place a correct digit, matching notes in the same row, column, and box are cleaned up automatically.'],
+      ],
+      tipsHeading: 'Tips for Solving Faster',
+      tips: [
+        ['Start with the most common digits:', 'Scan for digits that already appear many times. A digit missing from only one row, column, or box is often the easiest next placement.'],
+        ['Use Notes for harder tiers:', 'From Intermediate onward, pencil marks help you track candidates and spot naked singles and hidden pairs without guessing.'],
+        ['Keyboard shortcuts:', 'Use the arrow keys to move, 1–9 to enter a digit, N to toggle Notes, Backspace to erase, and Ctrl/Cmd+Z to undo.'],
+        ['Use Hint sparingly:', 'The Hint button fills the correct digit in the selected cell (or the first wrong cell). Try to find the deduction first — it builds real Sudoku skill.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is Sudoku 50 free?', 'Yes. All 50 levels are free to play in your browser with no download, sign-up, or account.'],
+        ['Can a puzzle have more than one solution?', 'No. Every level is generated and checked so that exactly one solution exists. The game verifies uniqueness during generation.'],
+        ['Is my progress saved?', 'Yes. Your cleared levels, best times, and last played level are stored locally in your browser with localStorage.'],
+        ['What happens if I enter a wrong number?', 'Wrong digits turn red and add one to your mistake counter. The game does not end — you can erase the digit, undo, or finish the puzzle to see your final time and mistakes.'],
+        ['Can I replay a level with a fresh board?', 'Yes. The New Board button generates a different puzzle at the same difficulty, and Replay on the win screen does the same for the current level.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '스도쿠 50',
+    prevLevel: '이전 단계',
+    nextLevel: '다음 단계',
+    themeTitle: '테마 전환',
+    soundTitle: '효과음',
+    statEmpty: '빈 칸',
+    statMistakes: '실수',
+    statCleared: '클리어',
+    newBoard: '새 판',
+    newBoardTitle: '같은 난이도로 새 퍼즐',
+    undo: '실행취소',
+    erase: '지우기',
+    hint: '힌트',
+    notesOn: '메모 ON',
+    notesOff: '메모 OFF',
+    kbHint: '키보드: 방향키 이동 · <kbd>1-9</kbd> 입력 · <kbd>N</kbd> 메모 · <kbd>Backspace</kbd> 지우기',
+    tierNames: ['입문', '초급', '중급', '고급', '마스터'],
+    winTitle: (lv) => `Lv.${lv} 클리어!`,
+    winDesc: (time, m) => `기록 ${time} · 실수 ${m}회`,
+    nextLevelBtn: (lv) => `Lv.${lv} 도전 ▶`,
+    allDone: '50단계 완전 정복! 🏆',
+    replay: '다시 풀기',
+    modalTitle: '단계 선택 (1 ~ 50)',
+    modalDesc: '모든 단계는 유일한 정답을 가진 퍼즐입니다.',
+    close: '닫기 ✕',
+    tierTabAll: '전체 (1-50)',
+    tierTab0: '입문 (1-10)',
+    tierTab1: '초급 (11-20)',
+    tierTab2: '중급 (21-30)',
+    tierTab3: '고급 (31-40)',
+    tierTab4: '마스터 (41-50)',
+      pageTitle: '스도쿠 50 — 무료 50단계 스도쿠 퍼즐 게임 | FaithPip Play',
+      pageDesc: '입문부터 마스터까지 50단계로 구성된 스도쿠 퍼즐 게임. 모든 단계는 유일한 정답을 보장하며, 메모 모드·힌트·최고 기록 저장을 지원합니다. 설치 없이 브라우저에서 무료로 즐기세요.',
+      ogTitle: '스도쿠 50 — 50단계 무료 스도쿠 퍼즐 | FaithPip Play',
+      ogDesc: '입문부터 마스터까지 50단계 스도쿠에 도전하세요. 메모 모드, 힌트, 개인 최고 기록 저장을 지원합니다.',
+      guideTitle: '스도쿠 50 플레이 방법',
+      guideIntro: '스도쿠 50은 50개의 단계로 구성된 클래식 논리 퍼즐입니다. 가로 9줄, 세로 9줄, 그리고 3×3 박스마다 1부터 9까지의 숫자가 겹치지 않도록 9×9 격자를 채우세요. 모든 퍼즐은 정답이 단 하나만 존재하도록 검증되어 생성되므로, 추측 없이 순수한 논리만으로 풀 수 있습니다.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['격자 채우기:', '빈 칸에 1~9 숫자를 넣어 어느 행·열·3×3 박스에도 같은 숫자가 두 번 들어가지 않게 합니다.'],
+        ['주어진 숫자는 고정:', '진한 색 숫자는 문제의 힌트로 바꿀 수 없고, 파란 숫자는 내가 입력한 숫자입니다.'],
+        ['실수 횟수:', '유일한 정답과 다른 숫자를 입력하면 빨간색으로 표시되고 실수 횟수가 올라갑니다. 지우기나 실행취소로 되돌릴 수 있습니다.'],
+        ['50단계 난이도:', '입문(1~10), 초급(11~20), 중급(21~30), 고급(31~40), 마스터(41~50) 다섯 구간으로 나뉘며 단계가 올라갈수록 빈 칸이 늘어납니다.'],
+        ['메모 모드:', '메모를 켜면 후보 숫자를 작게 적어 둘 수 있습니다. 정답을 입력하면 같은 행·열·박스에 있던 같은 후보 메모가 자동으로 지워집니다.'],
+      ],
+      tipsHeading: '더 빨리 푸는 팁',
+      tips: [
+        ['자주 나온 숫자부터 보세요:', '이미 여러 번 나온 숫자를 찾아보세요. 한 행이나 박스에 한 번만 빠진 숫자는 다음에 채우기 가장 쉬운 칸입니다.'],
+        ['고급 단계에서는 메모를 활용하세요:', '중급 이후부터는 메모로 후보를 표시하면 확정 칸과 숨은 짝을 추측 없이 찾기 쉬워집니다.'],
+        ['키보드 단축키:', '방향키로 칸 이동, 1~9 입력, N 메모 전환, Backspace 지우기, Ctrl/Cmd+Z 실행취소를 쓸 수 있습니다.'],
+        ['힌트는 아껴 쓰세요:', '힌트 버튼은 선택한 칸(또는 첫 번째 오답 칸)의 정답을 채워 줍니다. 직접 추리해 보면 스도쿠 실력이 쌓입니다.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['스도쿠 50은 무료인가요?', '네. 50개 단계 모두 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있습니다.'],
+        ['정답이 여러 개인 퍼즐도 있나요?', '아니요. 모든 단계는 정답이 단 하나만 존재하도록 생성 과정에서 검증됩니다.'],
+        ['진행 상황이 저장되나요?', '네. 클리어한 단계, 최고 기록, 마지막으로 진행한 단계가 브라우저 localStorage에 저장됩니다.'],
+        ['틀린 숫자를 입력하면 어떻게 되나요?', '틀린 숫자는 빨간색으로 바뀌고 실수 횟수가 1 올라갑니다. 게임이 끝나지는 않으며, 지우기·실행취소로 고치거나 퍼즐을 끝까지 풀어 기록과 실수 횟수를 볼 수 있습니다.'],
+        ['같은 단계를 새 퍼즐로 다시 풀 수 있나요?', '네. 새 판 버튼을 누르면 같은 난이도의 다른 퍼즐이 나오고, 클리어 화면의 다시 풀기도 현재 단계를 새 퍼즐로 다시 시작합니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: '数独 50',
+    prevLevel: '前のレベル',
+    nextLevel: '次のレベル',
+    themeTitle: 'テーマ切替',
+    soundTitle: '効果音',
+    statEmpty: '空きマス',
+    statMistakes: 'ミス',
+    statCleared: 'クリア',
+    newBoard: '新しい盤',
+    newBoardTitle: '同じ難易度で新しい問題',
+    undo: '元に戻す',
+    erase: '消す',
+    hint: 'ヒント',
+    notesOn: 'メモ ON',
+    notesOff: 'メモ OFF',
+    kbHint: 'キーボード: 矢印キーで移動 · <kbd>1-9</kbd> 入力 · <kbd>N</kbd> メモ · <kbd>Backspace</kbd> 消去',
+    tierNames: ['入門', '初級', '中級', '上級', 'マスター'],
+    winTitle: (lv) => `Lv.${lv} クリア！`,
+    winDesc: (time, m) => `記録 ${time} · ミス ${m}回`,
+    nextLevelBtn: (lv) => `Lv.${lv} に挑戦 ▶`,
+    allDone: '50レベル完全制覇！ 🏆',
+    replay: 'もう一度',
+    modalTitle: 'レベル選択 (1〜50)',
+    modalDesc: 'すべてのレベルは唯一の答えを持つパズルです。',
+    close: '閉じる ✕',
+    tierTabAll: 'すべて (1-50)',
+    tierTab0: '入門 (1-10)',
+    tierTab1: '初級 (11-20)',
+    tierTab2: '中級 (21-30)',
+    tierTab3: '上級 (31-40)',
+    tierTab4: 'マスター (41-50)',
+      pageTitle: '数独 50 — 無料50レベル数独パズル | FaithPip Play',
+      pageDesc: '入門からマスターまで50レベルで遊べる数独パズル。すべてのレベルで唯一の答えを保証し、メモモード・ヒント・ベストタイム記録に対応。ダウンロード不要、ブラウザで無料で遊べます。',
+      ogTitle: '数独 50 — 50レベル無料数独パズル | FaithPip Play',
+      ogDesc: '入門からマスターまで50レベルの数独に挑戦。メモモード、ヒント、個人ベスト記録に対応しています。',
+      guideTitle: '数独 50 の遊び方',
+      guideIntro: '数独 50 は、50レベルで構成された定番の論理パズルです。9×9のマスに1〜9の数字を、すべての行・列・3×3ブロックで重複しないように埋めていきます。すべてのパズルは答えが1つだけになるよう検証して生成されているので、当てずっぽうなしの純粋な論理だけで解くことができます。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['マスを埋める:', '空きマスに1〜9の数字を入れ、どの行・列・3×3ブロックにも同じ数字が2回入らないようにします。'],
+        ['最初からある数字は固定:', '濃い色の数字は問題のヒントで変更できません。青い数字があなたの入力です。'],
+        ['ミス回数:', '唯一の答えと違う数字を入力すると赤く表示され、ミス回数が増えます。消すか「元に戻す」で取り消せます。'],
+        ['50段階の難易度:', '入門（1〜10）、初級（11〜20）、中級（21〜30）、上級（31〜40）、マスター（41〜50）の5段階に分かれ、進むほど空きマスが増えます。'],
+        ['メモモード:', 'メモをONにすると候補の数字を小さく書き込めます。正しい数字を入れると、同じ行・列・ブロックの同じ候補メモが自動で消えます。'],
+      ],
+      tipsHeading: '早く解くためのヒント',
+      tips: [
+        ['多く出ている数字から見る:', 'すでに何度も出ている数字を探しましょう。行やブロックで1か所だけ足りない数字は、次に埋めやすいマスです。'],
+        ['上の難易度ではメモを使う:', '中級以降はメモで候補を書き込むと、確定マスや隠れたペアを当てずっぽうなしで見つけやすくなります。'],
+        ['キーボード操作:', '矢印キーで移動、1〜9で数字入力、Nでメモ切替、Backspaceで消去、Ctrl/Cmd+Zで元に戻せます。'],
+        ['ヒントは控えめに:', 'ヒントボタンは選択中のマス（または最初の誤り）に正しい数字を入れます。まずは自分で推論してみましょう。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['数独 50 は無料ですか？', 'はい。50レベルすべてをダウンロードや登録なしで、ブラウザから無料で遊べます。'],
+        ['答えが複数あるパズルはありますか？', 'いいえ。すべてのレベルは答えが1つだけになるように生成時に検証されています。'],
+        ['進行状況は保存されますか？', 'はい。クリアしたレベル、ベストタイム、最後に遊んだレベルがブラウザのlocalStorageに保存されます。'],
+        ['間違った数字を入れるとどうなりますか？', '間違った数字は赤くなり、ミス回数が1増えます。ゲームは終わらず、消す・元に戻すで修正でき、最後まで解けば記録とミス回数を確認できます。'],
+        ['同じレベルを新しい問題でもう一度解けますか？', 'はい。「新しい盤」を押すと同じ難易度の別問題が出ます。クリア画面の「もう一度」でも現在のレベルの新しい問題を始められます。'],
+      ],
+  }
+};
+</script>
+  <script>
+    const TIERS = [
+      { min: 1, max: 10 },
+      { min: 11, max: 20 },
+      { min: 21, max: 30 },
+      { min: 31, max: 40 },
+      { min: 41, max: 50 },
+    ];
+    let lang = FP.detect(FP_I18N);
+    function t(k) { return FP_I18N[lang][k]; }
+
+    function getTierInfo(level) {
+      const idx = Math.min(4, Math.floor((level - 1) / 10));
+      return { index: idx, ...TIERS[idx], name: t('tierNames')[idx] };
+    }
+
+    function getTargetHoles(level) {
+      return Math.round(24 + ((level - 1) / 49) * 35);
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffle(arr, rng) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function generateFullBoard(rng) {
+      const board = new Int8Array(81);
+      const rowMask = new Int16Array(9);
+      const colMask = new Int16Array(9);
+      const boxMask = new Int16Array(9);
+
+      function solve(idx) {
+        if (idx === 81) return true;
+        const r = (idx / 9) | 0;
+        const c = idx % 9;
+        const b = ((r / 3) | 0) * 3 + ((c / 3) | 0);
+        const used = rowMask[r] | colMask[c] | boxMask[b];
+        const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        shuffle(nums, rng);
+        for (let i = 0; i < 9; i++) {
+          const n = nums[i];
+          const bit = 1 << n;
+          if (!(used & bit)) {
+            board[idx] = n;
+            rowMask[r] |= bit;
+            colMask[c] |= bit;
+            boxMask[b] |= bit;
+            if (solve(idx + 1)) return true;
+            board[idx] = 0;
+            rowMask[r] ^= bit;
+            colMask[c] ^= bit;
+            boxMask[b] ^= bit;
+          }
+        }
+        return false;
+      }
+
+      solve(0);
+      return Array.from(board);
+    }
+
+    function countSolutions(puzzle, limit = 2) {
+      const board = Int8Array.from(puzzle);
+      const rowMask = new Int16Array(9);
+      const colMask = new Int16Array(9);
+      const boxMask = new Int16Array(9);
+      const empties = [];
+
+      for (let i = 0; i < 81; i++) {
+        const v = board[i];
+        if (v !== 0) {
+          const r = (i / 9) | 0;
+          const c = i % 9;
+          const b = ((r / 3) | 0) * 3 + ((c / 3) | 0);
+          const bit = 1 << v;
+          rowMask[r] |= bit;
+          colMask[c] |= bit;
+          boxMask[b] |= bit;
+        } else {
+          empties.push(i);
+        }
+      }
+
+      let count = 0;
+      const FULL = 0x3FE;
+
+      function popcount(x) {
+        let c = 0;
+        while (x) { x &= x - 1; c++; }
+        return c;
+      }
+
+      function dfs(remaining) {
+        if (count >= limit) return;
+        if (remaining === 0) { count++; return; }
+        let bestIdx = -1;
+        let bestMask = 0;
+        let minCand = 10;
+
+        for (let k = 0; k < empties.length; k++) {
+          const idx = empties[k];
+          if (board[idx] !== 0) continue;
+          const r = (idx / 9) | 0;
+          const c = idx % 9;
+          const b = ((r / 3) | 0) * 3 + ((c / 3) | 0);
+          const avail = FULL & ~(rowMask[r] | colMask[c] | boxMask[b]);
+          if (avail === 0) return;
+          const cnt = popcount(avail);
+          if (cnt < minCand) {
+            minCand = cnt;
+            bestIdx = idx;
+            bestMask = avail;
+            if (cnt === 1) break;
+          }
+        }
+
+        const r = (bestIdx / 9) | 0;
+        const c = bestIdx % 9;
+        const b = ((r / 3) | 0) * 3 + ((c / 3) | 0);
+        let m = bestMask;
+        while (m) {
+          const bit = m & -m;
+          m ^= bit;
+          const n = Math.clz32(bit) ^ 31;
+          board[bestIdx] = n;
+          rowMask[r] |= bit;
+          colMask[c] |= bit;
+          boxMask[b] |= bit;
+          dfs(remaining - 1);
+          board[bestIdx] = 0;
+          rowMask[r] ^= bit;
+          colMask[c] ^= bit;
+          boxMask[b] ^= bit;
+          if (count >= limit) return;
+        }
+      }
+
+      dfs(empties.length);
+      return count;
+    }
+
+    function generatePuzzle(level, variant = 0) {
+      const seed = level * 10007 + variant * 7919 + 202612;
+      const rng = mulberry32(seed);
+      const solution = generateFullBoard(rng);
+      const puzzle = solution.slice();
+      const targetHoles = getTargetHoles(level);
+      const indices = Array.from({ length: 81 }, (_, i) => i);
+      shuffle(indices, rng);
+
+      let holes = 0;
+      for (let i = 0; i < 81 && holes < targetHoles; i++) {
+        const idx = indices[i];
+        const backup = puzzle[idx];
+        puzzle[idx] = 0;
+        if (countSolutions(puzzle, 2) === 1) {
+          holes++;
+        } else {
+          puzzle[idx] = backup;
+        }
+      }
+      return { puzzle, solution, holes };
+    }
+
+    let audioCtx = null;
+    let soundOn = true;
+    function playTone(freq, duration = 0.08, type = 'sine', vol = 0.07) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+    function playWinFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.18, 'triangle', 0.09), i * 90);
+      });
+    }
+
+    const STORAGE_KEY = 'fp_sudoku50_progress_v1';
+    let progress = { cleared: {}, lastLevel: 1 };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') {
+        progress.cleared = saved.cleared || {};
+        progress.lastLevel = Math.min(50, Math.max(1, saved.lastLevel || 1));
+      }
+    } catch (_) {}
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    }
+
+    let state = {
+      level: progress.lastLevel,
+      variant: 0,
+      puzzle: [],
+      solution: [],
+      board: [],
+      notes: Array.from({ length: 81 }, () => new Set()),
+      selected: -1,
+      notesMode: false,
+      mistakes: 0,
+      seconds: 0,
+      history: [],
+      won: false,
+      activeTierFilter: 'all',
+    };
+    let timerId = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!state.won) {
+          state.seconds++;
+          document.getElementById('stat-timer').textContent = formatTime(state.seconds);
+        }
+      }, 1000);
+    }
+
+    function loadLevel(level, variant = 0) {
+      const { puzzle, solution } = generatePuzzle(level, variant);
+      state.level = level;
+      state.variant = variant;
+      state.puzzle = puzzle;
+      state.solution = solution;
+      state.board = puzzle.slice();
+      state.notes = Array.from({ length: 81 }, () => new Set());
+      state.selected = puzzle.findIndex((v) => v === 0);
+      state.mistakes = 0;
+      state.seconds = 0;
+      state.history = [];
+      state.won = false;
+      progress.lastLevel = level;
+      saveProgress();
+      document.getElementById('win-overlay').classList.add('hidden');
+      startTimer();
+      renderAll();
+    }
+
+    function pushHistory(idx, prevVal, prevNotes, affectedNotes) {
+      state.history.push({ idx, prevVal, prevNotes: new Set(prevNotes), affectedNotes });
+      if (state.history.length > 200) state.history.shift();
+    }
+
+    function inputNumber(num) {
+      if (state.won || state.selected < 0) return;
+      const idx = state.selected;
+      if (state.puzzle[idx] !== 0) return;
+
+      if (state.notesMode) {
+        if (state.board[idx] !== 0) return;
+        const prevNotes = new Set(state.notes[idx]);
+        if (state.notes[idx].has(num)) {
+          state.notes[idx].delete(num);
+          playTone(320, 0.05);
+        } else {
+          state.notes[idx].add(num);
+          playTone(460, 0.05);
+        }
+        pushHistory(idx, state.board[idx], prevNotes, []);
+        renderAll();
+        return;
+      }
+
+      if (state.board[idx] === num) return;
+      const prevVal = state.board[idx];
+      const prevNotes = new Set(state.notes[idx]);
+      const affectedNotes = [];
+      state.board[idx] = num;
+      state.notes[idx].clear();
+
+      if (num === state.solution[idx]) {
+        const r = (idx / 9) | 0;
+        const c = idx % 9;
+        const br = ((r / 3) | 0) * 3;
+        const bc = ((c / 3) | 0) * 3;
+        for (let i = 0; i < 81; i++) {
+          const ir = (i / 9) | 0;
+          const ic = i % 9;
+          const inBox = ir >= br && ir < br + 3 && ic >= bc && ic < bc + 3;
+          if ((ir === r || ic === c || inBox) && state.notes[i].has(num)) {
+            state.notes[i].delete(num);
+            affectedNotes.push({ idx: i, num });
+          }
+        }
+        playTone(587.33, 0.07, 'sine', 0.07);
+      } else {
+        state.mistakes++;
+        playTone(180, 0.14, 'sawtooth', 0.06);
+      }
+
+      pushHistory(idx, prevVal, prevNotes, affectedNotes);
+      checkWin();
+      renderAll(idx, num !== state.solution[idx]);
+    }
+
+    function eraseCell() {
+      if (state.won || state.selected < 0) return;
+      const idx = state.selected;
+      if (state.puzzle[idx] !== 0) return;
+      if (state.board[idx] === 0 && state.notes[idx].size === 0) return;
+      pushHistory(idx, state.board[idx], state.notes[idx], []);
+      state.board[idx] = 0;
+      state.notes[idx].clear();
+      playTone(280, 0.05);
+      renderAll();
+    }
+
+    function undo() {
+      if (state.won || state.history.length === 0) return;
+      const last = state.history.pop();
+      state.board[last.idx] = last.prevVal;
+      state.notes[last.idx] = last.prevNotes;
+      for (const item of last.affectedNotes) state.notes[item.idx].add(item.num);
+      state.selected = last.idx;
+      playTone(360, 0.05);
+      renderAll();
+    }
+
+    function useHint() {
+      if (state.won) return;
+      let target = state.selected;
+      if (target < 0 || state.board[target] === state.solution[target]) {
+        target = state.board.findIndex((v, i) => v !== state.solution[i]);
+      }
+      if (target < 0) return;
+      state.selected = target;
+      const prev = state.notesMode;
+      state.notesMode = false;
+      inputNumber(state.solution[target]);
+      state.notesMode = prev;
+      updateNotesButton();
+    }
+
+    function checkWin() {
+      for (let i = 0; i < 81; i++) {
+        if (state.board[i] !== state.solution[i]) return;
+      }
+      state.won = true;
+      playWinFanfare();
+      const prev = progress.cleared[state.level];
+      if (!prev || state.seconds < prev.bestTime) {
+        progress.cleared[state.level] = { bestTime: state.seconds };
+      }
+      saveProgress();
+      renderWinTexts();
+      document.getElementById('win-overlay').classList.remove('hidden');
+    }
+
+    function renderWinTexts() {
+      document.getElementById('win-title').textContent = t('winTitle')(state.level);
+      document.getElementById('win-desc').textContent = t('winDesc')(formatTime(state.seconds), state.mistakes);
+      const nextBtn = document.getElementById('btn-win-next');
+      if (state.level >= 50) {
+        nextBtn.textContent = t('allDone');
+        nextBtn.disabled = true;
+      } else {
+        nextBtn.textContent = t('nextLevelBtn')(state.level + 1);
+        nextBtn.disabled = false;
+      }
+    }
+
+    function updateNotesButton() {
+      const btn = document.getElementById('btn-notes');
+      const label = document.getElementById('notes-label');
+      btn.classList.toggle('btn-primary', state.notesMode);
+      label.textContent = state.notesMode ? t('notesOn') : t('notesOff');
+    }
+
+    function refreshSoundIcon() {
+      const b = document.getElementById('btn-sound');
+      if (b) b.textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    function applyLang() {
+      FP.applyStatic(FP_I18N, lang);
+      refreshSoundIcon();
+      updateNotesButton();
+      if (state.puzzle.length) renderAll();
+      if (state.won) renderWinTexts();
+    }
+
+    function renderAll(animatedIdx = -1, isErrorAnim = false) {
+      const tier = getTierInfo(state.level);
+      document.getElementById('badge-level').textContent = `Lv.${state.level}`;
+      document.getElementById('badge-tier').textContent = tier.name;
+      document.getElementById('btn-prev').disabled = state.level <= 1;
+      document.getElementById('btn-next').disabled = state.level >= 50;
+
+      const emptyCount = state.board.filter((v, i) => v !== state.solution[i]).length;
+      document.getElementById('stat-empty').textContent = emptyCount;
+      document.getElementById('stat-mistakes').textContent = state.mistakes;
+      document.getElementById('stat-cleared').textContent = `${Object.keys(progress.cleared).length}/50`;
+      document.getElementById('stat-timer').textContent = formatTime(state.seconds);
+      updateNotesButton();
+
+      const boardEl = document.getElementById('board');
+      boardEl.innerHTML = '';
+
+      const sel = state.selected;
+      const selR = sel >= 0 ? (sel / 9) | 0 : -1;
+      const selC = sel >= 0 ? sel % 9 : -1;
+      const selB = sel >= 0 ? ((selR / 3) | 0) * 3 + ((selC / 3) | 0) : -1;
+      const selVal = sel >= 0 ? state.board[sel] : 0;
+
+      for (let i = 0; i < 81; i++) {
+        const r = (i / 9) | 0;
+        const c = i % 9;
+        const b = ((r / 3) | 0) * 3 + ((c / 3) | 0);
+        const val = state.board[i];
+        const isGiven = state.puzzle[i] !== 0;
+        const isWrong = val !== 0 && val !== state.solution[i];
+        const isSelected = i === sel;
+        const isRelated = sel >= 0 && (r === selR || c === selC || b === selB);
+        const isSameNum = selVal !== 0 && val === selVal;
+
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.style.borderRight = c === 8 ? 'none' : (c % 3 === 2 ? '2px solid var(--board-border)' : '1px solid var(--border)');
+        cell.style.borderBottom = r === 8 ? 'none' : (r % 3 === 2 ? '2px solid var(--board-border)' : '1px solid var(--border)');
+
+        if (isSelected) cell.style.backgroundColor = 'var(--cell-sel)';
+        else if (isSameNum) cell.style.backgroundColor = 'var(--cell-same)';
+        else if (isRelated) cell.style.backgroundColor = 'var(--cell-rel)';
+
+        if (val !== 0) {
+          const span = document.createElement('span');
+          span.textContent = val;
+          span.style.color = isWrong ? 'var(--error)' : (isGiven ? 'var(--text)' : 'var(--primary)');
+          if (i === animatedIdx) span.className = isErrorAnim ? 'animate-shake' : 'animate-pop';
+          cell.appendChild(span);
+        } else if (state.notes[i].size > 0) {
+          const ng = document.createElement('div');
+          ng.className = 'notes-grid';
+          for (let n = 1; n <= 9; n++) {
+            const ni = document.createElement('div');
+            ni.className = 'note-item';
+            if (state.notes[i].has(n)) {
+              ni.textContent = n;
+              if (selVal === n) {
+                ni.style.color = 'var(--primary)';
+                ni.style.fontWeight = '800';
+              }
+            }
+            ng.appendChild(ni);
+          }
+          cell.appendChild(ng);
+        }
+
+        cell.addEventListener('click', () => {
+          state.selected = i;
+          renderAll();
+        });
+        boardEl.appendChild(cell);
+      }
+
+      const counts = new Int8Array(10);
+      for (let i = 0; i < 81; i++) {
+        if (state.board[i] === state.solution[i]) counts[state.board[i]]++;
+      }
+
+      const numpadEl = document.getElementById('numpad');
+      numpadEl.innerHTML = '';
+      for (let n = 1; n <= 9; n++) {
+        const rem = 9 - counts[n];
+        const btn = document.createElement('button');
+        btn.className = `btn num-btn${rem <= 0 ? ' done' : ''}`;
+        btn.innerHTML = `<span class="digit">${n}</span><span class="rem">${Math.max(0, rem)}</span>`;
+        btn.addEventListener('click', () => inputNumber(n));
+        numpadEl.appendChild(btn);
+      }
+    }
+
+    function renderLevelModal() {
+      document.querySelectorAll('.tier-tab').forEach((tab) => {
+        tab.classList.toggle('btn-primary', tab.dataset.tier === String(state.activeTierFilter));
+      });
+      const grid = document.getElementById('level-grid');
+      grid.innerHTML = '';
+      for (let lv = 1; lv <= 50; lv++) {
+        const tier = getTierInfo(lv);
+        if (state.activeTierFilter !== 'all' && String(tier.index) !== String(state.activeTierFilter)) continue;
+        const rec = progress.cleared[lv];
+        const isCurrent = lv === state.level;
+        const btn = document.createElement('button');
+        btn.className = `btn lv-btn${isCurrent ? ' btn-primary' : (rec ? ' cleared' : '')}`;
+        btn.innerHTML = `<span>Lv.${lv}</span><span class="sub">${rec ? '✓ ' + formatTime(rec.bestTime) : tier.name}</span>`;
+        btn.addEventListener('click', () => {
+          document.getElementById('level-modal').classList.add('hidden');
+          loadLevel(lv, 0);
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', () => { if (state.level > 1) loadLevel(state.level - 1, 0); });
+    document.getElementById('btn-next').addEventListener('click', () => { if (state.level < 50) loadLevel(state.level + 1, 0); });
+    document.getElementById('btn-new-variant').addEventListener('click', () => loadLevel(state.level, state.variant + 1));
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      soundOn = !soundOn;
+      refreshSoundIcon();
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      FP.toggleTheme();
+    });
+    FP.bindLangSwitch(FP_I18N, (l) => {
+      lang = l;
+      applyLang();
+    });
+    document.getElementById('btn-undo').addEventListener('click', undo);
+    document.getElementById('btn-erase').addEventListener('click', eraseCell);
+    document.getElementById('btn-notes').addEventListener('click', () => {
+      state.notesMode = !state.notesMode;
+      updateNotesButton();
+    });
+    document.getElementById('btn-hint').addEventListener('click', useHint);
+    document.getElementById('btn-win-next').addEventListener('click', () => { if (state.level < 50) loadLevel(state.level + 1, 0); });
+    document.getElementById('btn-win-replay').addEventListener('click', () => loadLevel(state.level, state.variant + 1));
+    document.getElementById('btn-levels').addEventListener('click', () => {
+      renderLevelModal();
+      document.getElementById('level-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => document.getElementById('level-modal').classList.add('hidden'));
+    document.getElementById('level-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'level-modal') e.currentTarget.classList.add('hidden');
+    });
+    document.getElementById('tier-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tier-tab');
+      if (!btn) return;
+      state.activeTierFilter = btn.dataset.tier;
+      renderLevelModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('level-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') document.getElementById('level-modal').classList.add('hidden');
+        return;
+      }
+      if (e.key >= '1' && e.key <= '9') inputNumber(Number(e.key));
+      else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') eraseCell();
+      else if (e.key === 'n' || e.key === 'N') { state.notesMode = !state.notesMode; updateNotesButton(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+      else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        let idx = state.selected < 0 ? 0 : state.selected;
+        let r = (idx / 9) | 0;
+        let c = idx % 9;
+        if (e.key === 'ArrowUp') r = (r + 8) % 9;
+        if (e.key === 'ArrowDown') r = (r + 1) % 9;
+        if (e.key === 'ArrowLeft') c = (c + 8) % 9;
+        if (e.key === 'ArrowRight') c = (c + 1) % 9;
+        state.selected = r * 9 + c;
+        renderAll();
+      }
+    });
+
+    FP.syncTheme();
+    applyLang();
+    loadLevel(state.level, 0);
+  </script>
+</body>
+</html>

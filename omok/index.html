@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Omok — Free 15×15 Gomoku AI &amp; 2-Player Game | FaithPip Play</title>
+<meta name="description" content="Play Omok (Gomoku) online on a 15×15 board against three AI difficulty levels or a friend in 2-player mode. Supports Renju forbidden-move rules, undo, move numbers, and local win/loss tracking.">
+<link rel="canonical" href="https://faithpip.com/omok/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Omok — 15×15 Gomoku AI &amp; 2-Player Game | FaithPip Play">
+<meta property="og:description" content="Play classic 15×15 Omok (Gomoku) against Easy, Medium, or Hard AI, or challenge a friend locally. Renju rules supported.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/omok/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Omok (Gomoku)",
+  "url": "https://faithpip.com/omok/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A 15x15 browser Omok (Gomoku) board game with Easy, Medium, and Hard AI opponents, 2-player local mode, and Renju forbidden-move rules.",
+  "genre": "Board Game",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-fg: #ffffff;
+    --error: #dc2626;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #263244;
+    --primary: #60a5fa;
+    --primary-fg: #0b1120;
+    --error: #f87171;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263244;
+      --primary: #60a5fa;
+      --primary-fg: #0b1120;
+      --error: #f87171;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 8px; }
+  .home-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .home-link:hover { border-color: var(--primary); color: var(--text); }
+  h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn, select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.12s, background-color 0.12s, opacity 0.12s;
+  }
+  .btn:hover:not(:disabled), select:hover { border-color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .turn-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .turn-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: inline-block;
+  }
+  .muted { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .muted strong { color: var(--text); }
+
+  .board-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  canvas {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .toast {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--error);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    pointer-events: none;
+  }
+  .hidden { display: none !important; }
+
+  .win-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+  }
+  .win-overlay h2 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; }
+  .win-overlay p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+  .win-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+  .bottom-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .bottom-actions .btn { padding: 10px; font-size: 13px; border-radius: 12px; }
+
+  .guide-card {
+    margin-top: 8px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .guide-card h2 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+  .guide-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+        <h1 data-i18n="brand">Omok</h1>
+        <span id="mode-badge" class="badge">AI Medium</span>
+      </div>
+      <div class="controls">
+        <button id="btn-numbers" class="btn" data-i18n-title="numbersTitle">Move # OFF</button>
+        <button id="btn-renju" class="btn btn-primary" data-i18n-title="renjuTitle">Renju ON</button>
+        <button id="btn-theme" class="theme-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+        <button id="btn-sound" class="theme-btn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="bar">
+      <div class="controls">
+        <select id="sel-mode" aria-label="Mode">
+          <option value="ai-easy">AI Easy</option>
+          <option value="ai-medium" selected>AI Medium</option>
+          <option value="ai-hard">AI Hard</option>
+          <option value="pvp">2-Player</option>
+        </select>
+        <select id="sel-side" aria-label="Side">
+          <option value="1" selected>Black (First)</option>
+          <option value="2">White (Second)</option>
+        </select>
+      </div>
+      <span class="muted"><span id="record-label">Record</span> <strong id="stat-record">0W 0L</strong></span>
+    </div>
+
+    <div class="bar">
+      <div class="turn-left">
+        <span id="turn-dot" class="turn-dot"></span>
+        <span id="turn-text">Black to move</span>
+      </div>
+      <span id="move-count" class="muted">0 moves</span>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board"></canvas>
+      <div id="toast" class="toast hidden">Forbidden move</div>
+      <div id="win-overlay" class="win-overlay hidden">
+        <div id="win-emoji" style="font-size:38px;">🏆</div>
+        <div>
+          <h2 id="win-title">Black wins!</h2>
+          <p id="win-desc">Game decided in 25 moves.</p>
+        </div>
+        <div class="win-actions">
+          <button id="btn-win-restart" class="btn btn-primary" style="padding:10px 18px;font-size:14px;" data-i18n="winRestart">Play Again</button>
+          <button id="btn-win-close" class="btn" style="padding:10px 14px;font-size:14px;" data-i18n="winClose">View Board</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-actions">
+      <button id="btn-undo" class="btn" data-i18n="undo">↩ Undo</button>
+      <button id="btn-restart" class="btn btn-primary" data-i18n="restart">↻ New Game</button>
+    </div>
+
+    <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+    <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div id="ad-anchor-slot"></div>
+    </aside>
+
+    <!-- Editorial content directly in HTML for SEO & AdSense review -->
+    <article class="fp-article">
+      <h2 id="guideTitle">How to Play Omok (Gomoku)</h2>
+      <p id="guideIntro">Omok (also known as Gomoku) is a classic two-player strategy board game played on a 15×15 grid. Black and white stones take turns, and the first player to line up five stones in a row — horizontally, vertically, or diagonally — wins. This browser version lets you challenge a three-level AI or play a 2-player game on one device, with optional Renju forbidden-move rules for tournament-style fairness.</p>
+      <h3 id="rulesHeading">Rules &amp; Gameplay</h3>
+      <ol id="rulesList">
+        <li><strong>Take turns placing stones:</strong> Black moves first, then players alternate placing one stone on any empty intersection of the 15×15 board.</li>
+        <li><strong>Line up five to win:</strong> The first player to connect five consecutive stones horizontally, vertically, or diagonally wins the game immediately.</li>
+        <li><strong>Renju forbidden moves (optional):</strong> With the Renju button ON, Black may not play a double-three (3-3), double-four (4-4), or an overline of six or more stones. White has no such restrictions.</li>
+        <li><strong>Choose your opponent:</strong> Play against Easy, Medium, or Hard AI, or pick 2-Player mode to face a friend on the same device. You can also choose to play Black (first) or White (second).</li>
+        <li><strong>Full board is a draw:</strong> If all 225 intersections are filled with no five-in-a-row, the game ends in a draw.</li>
+      </ol>
+      <h3 id="tipsHeading">Strategy Tips for Stronger Play</h3>
+      <ul id="tipsList">
+        <li><strong>Control the center first:</strong> The center point and the four star points give you the most directions to build from, so opening near the center is usually strongest.</li>
+        <li><strong>Watch open threes and fours:</strong> An open three can grow into an unstoppable open four. Block your opponent early, or create a double threat so they cannot defend both sides.</li>
+        <li><strong>Use the move numbers:</strong> Turn on Move Numbers to display the order of every stone. It makes reviewing tactics and spotting your opponent's plan much easier.</li>
+        <li><strong>Use Undo to learn:</strong> Against the AI, the Undo button takes back your last move and the AI response, so you can test different continuations safely.</li>
+      </ul>
+      <h3 id="faqHeading">Frequently Asked Questions</h3>
+      <div id="faqList">
+        <div class="faq-item">
+          <p class="faq-q">Is Omok free to play?</p>
+          <p class="faq-a">Yes. Omok runs entirely in your browser with no downloads, no sign-up, and no account required.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I play against a friend on the same device?</p>
+          <p class="faq-a">Yes. Select 2-Player mode from the mode menu and two players can share the same board, taking turns on the screen.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">What is the Renju forbidden-move rule?</p>
+          <p class="faq-a">Renju adds restrictions to Black, who moves first, to balance the game: Black cannot create a double-three, double-four, or a line of six or more stones (overline). If you try a forbidden move, the game shows a message and rejects it.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Are my wins and losses saved?</p>
+          <p class="faq-a">Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Does Omok support dark mode and other languages?</p>
+          <p class="faq-a">Yes. Use the theme button to switch between light and dark mode, and the EN / KO / JA switch to change the interface language. Your choices are remembered across all FaithPip Play games.</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+  </div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'Omok',
+    numbersTitle: 'Show move numbers',
+    renjuTitle: 'Renju forbidden moves for Black (3-3 / 4-4 / overline)',
+    themeTitle: 'Toggle color theme',
+    soundTitle: 'Toggle sound effects',
+    modeEasy: 'AI Easy',
+    modeMedium: 'AI Medium',
+    modeHard: 'AI Hard',
+    modePvp: '2-Player',
+    sideBlack: 'Black (First)',
+    sideWhite: 'White (Second)',
+    recordLabel: 'Record',
+    numbersOn: 'Move # ON',
+    numbersOff: 'Move # OFF',
+    renjuOn: 'Renju ON',
+    renjuOff: 'Renju OFF',
+    recordText: (w, l) => `${w}W ${l}L`,
+    moveCount: (n) => `${n} ${n === 1 ? 'move' : 'moves'}`,
+    turnBlack: 'Black to move',
+    turnWhite: 'White to move',
+    turnAI: 'AI is thinking…',
+    gameOver: 'Game over',
+    blackName: 'Black',
+    whiteName: 'White',
+    winPvp: (n) => `${n} wins!`,
+    winHuman: 'You win!',
+    winAI: 'AI wins!',
+    winDesc: (n) => `Game decided in ${n} moves.`,
+    winDraw: 'Draw!',
+    drawDesc: 'The board is full.',
+    forbidOverline: 'Forbidden move: overline (6 or more in a row)',
+    forbid44: 'Forbidden move: double four (4-4)',
+    forbid33: 'Forbidden move: double three (3-3)',
+    winRestart: 'Play Again',
+    winClose: 'View Board',
+    undo: '↩ Undo',
+    restart: '↻ New Game',
+      pageTitle: 'Omok — Free 15×15 Gomoku AI & 2-Player Game | FaithPip Play',
+      pageDesc: 'Play Omok (Gomoku) online on a 15×15 board against three AI difficulty levels or a friend in 2-player mode. Supports Renju forbidden-move rules, undo, move numbers, and local win/loss tracking.',
+      ogTitle: 'Omok — 15×15 Gomoku AI & 2-Player Game | FaithPip Play',
+      ogDesc: 'Play classic 15×15 Omok (Gomoku) against Easy, Medium, or Hard AI, or challenge a friend locally. Renju rules supported.',
+      guideTitle: 'How to Play Omok (Gomoku)',
+      guideIntro: 'Omok (also known as Gomoku) is a classic two-player strategy board game played on a 15×15 grid. Black and white stones take turns, and the first player to line up five stones in a row — horizontally, vertically, or diagonally — wins. This browser version lets you challenge a three-level AI or play a 2-player game on one device, with optional Renju forbidden-move rules for tournament-style fairness.',
+      rulesHeading: 'Rules & Gameplay',
+      rules: [
+        ['Take turns placing stones:', 'Black moves first, then players alternate placing one stone on any empty intersection of the 15×15 board.'],
+        ['Line up five to win:', 'The first player to connect five consecutive stones horizontally, vertically, or diagonally wins the game immediately.'],
+        ['Renju forbidden moves (optional):', 'With the Renju button ON, Black may not play a double-three (3-3), double-four (4-4), or an overline of six or more stones. White has no such restrictions.'],
+        ['Choose your opponent:', 'Play against Easy, Medium, or Hard AI, or pick 2-Player mode to face a friend on the same device. You can also choose to play Black (first) or White (second).'],
+        ['Full board is a draw:', 'If all 225 intersections are filled with no five-in-a-row, the game ends in a draw.'],
+      ],
+      tipsHeading: 'Strategy Tips for Stronger Play',
+      tips: [
+        ['Control the center first:', 'The center point and the four star points give you the most directions to build from, so opening near the center is usually strongest.'],
+        ['Watch open threes and fours:', 'An open three can grow into an unstoppable open four. Block your opponent early, or create a double threat so they cannot defend both sides.'],
+        ['Use the move numbers:', 'Turn on Move Numbers to display the order of every stone. It makes reviewing tactics and spotting your opponent\'s plan much easier.'],
+        ['Use Undo to learn:', 'Against the AI, the Undo button takes back your last move and the AI response, so you can test different continuations safely.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is Omok free to play?', 'Yes. Omok runs entirely in your browser with no downloads, no sign-up, and no account required.'],
+        ['Can I play against a friend on the same device?', 'Yes. Select 2-Player mode from the mode menu and two players can share the same board, taking turns on the screen.'],
+        ['What is the Renju forbidden-move rule?', 'Renju adds restrictions to Black, who moves first, to balance the game: Black cannot create a double-three, double-four, or a line of six or more stones (overline). If you try a forbidden move, the game shows a message and rejects it.'],
+        ['Are my wins and losses saved?', 'Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server.'],
+        ['Does Omok support dark mode and other languages?', 'Yes. Use the theme button to switch between light and dark mode, and the EN / KO / JA switch to change the interface language. Your choices are remembered across all FaithPip Play games.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '오목',
+    numbersTitle: '수순 번호 표시',
+    renjuTitle: '흑 3-3/4-4/장목 금수',
+    themeTitle: '테마 전환',
+    soundTitle: '효과음',
+    modeEasy: 'AI 쉬움',
+    modeMedium: 'AI 보통',
+    modeHard: 'AI 어려움',
+    modePvp: '2인 대전',
+    sideBlack: '흑 (선공)',
+    sideWhite: '백 (후공)',
+    recordLabel: '전적',
+    numbersOn: '수순 ON',
+    numbersOff: '수순 OFF',
+    renjuOn: '금수 ON',
+    renjuOff: '금수 OFF',
+    recordText: (w, l) => `${w}승 ${l}패`,
+    moveCount: (n) => `${n}수`,
+    turnBlack: '흑 차례입니다',
+    turnWhite: '백 차례입니다',
+    turnAI: 'AI가 생각하는 중...',
+    gameOver: '게임 종료',
+    blackName: '흑',
+    whiteName: '백',
+    winPvp: (n) => `${n} 승리!`,
+    winHuman: '승리했습니다!',
+    winAI: 'AI 승리!',
+    winDesc: (n) => `총 ${n}수 만에 승부가 결정되었습니다.`,
+    winDraw: '무승부!',
+    drawDesc: '모든 칸이 채워졌습니다.',
+    forbidOverline: '장목(6목 이상) 금수입니다',
+    forbid44: '4-4 금수입니다',
+    forbid33: '3-3 금수입니다',
+    winRestart: '다시 두기',
+    winClose: '판 보기',
+    undo: '↩ 무르기',
+    restart: '↻ 새 게임',
+      pageTitle: '오목 — 15×15 AI·2인 대전 무료 오목 게임 | FaithPip Play',
+      pageDesc: '15×15 오목판에서 쉬움·보통·어려움 3단계 AI 또는 친구와 2인 대전을 즐기세요. 렌주 금수 규칙, 무르기, 수순 표시, 전적 저장을 지원하는 무료 웹게임입니다.',
+      ogTitle: '오목 — 15×15 무료 오목·고모쿠 AI 대전 | FaithPip Play',
+      ogDesc: '쉬움·보통·어려움 AI와 대결하거나 친구와 2인 대전을 즐기는 15×15 오목. 렌주 금수 규칙을 지원합니다.',
+      guideTitle: '오목(Gomoku) 플레이 방법',
+      guideIntro: '오목은 15×15 바둑판에서 흑과 백이 번갈아 돌을 놓으며 가로·세로·대각선으로 먼저 5개의 돌을 연속으로 잇는 쪽이 승리하는 클래식 보드게임입니다. 이 브라우저 버전에서는 쉬움·보통·어려움 3단계 AI와 대결하거나 한 기기에서 2인 대전을 즐길 수 있고, 공식 대회처럼 렌주 금수 규칙을 켜고 끌 수도 있습니다.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['번갈아 돌 놓기:', '흑이 먼저 시작하고, 이후 양 선수가 번갈아 15×15 교차점 중 빈 곳에 돌을 하나씩 놓습니다.'],
+        ['5목을 만들면 승리:', '가로·세로·대각선 중 어느 방향으로든 돌 5개를 먼저 연속으로 연결하면 즉시 승리합니다.'],
+        ['렌주 금수 규칙(선택):', '금수 버튼이 ON이면 선공인 흑은 3-3, 4-4, 장목(6목 이상) 착수가 금지됩니다. 백에는 제한이 없습니다.'],
+        ['상대 선택:', '쉬움·보통·어려움 AI와 대결하거나 2인 대전 모드로 같은 기기에서 친구와 둘 수 있습니다. 흑(선공)과 백(후공) 중 원하는 진영을 고르세요.'],
+        ['판이 가득 차면 무승부:', '225개 교차점이 모두 채워질 때까지 5목이 나오지 않으면 무승부로 끝납니다.'],
+      ],
+      tipsHeading: '이기는 데 도움이 되는 전략',
+      tips: [
+        ['중앙을 먼저 차지하세요:', '천원과 네 개의 화점은 돌을 이어 나갈 방향이 가장 많아, 초반에는 중앙 근처에 두는 것이 유리합니다.'],
+        ['열린 3과 4를 경계하세요:', '열린 3은 막을 수 없는 열린 4로 이어질 수 있습니다. 상대의 3은 일찍 막고, 동시에 두 곳을 위협하는 쌍삼·쌍사 모양을 만들어 보세요.'],
+        ['수순 번호를 활용하세요:', '수순 버튼을 켜면 모든 돌에 착수 순서가 표시되어 전술 복기와 상대의 의도 파악이 쉬워집니다.'],
+        ['무르기로 연습하세요:', 'AI 대전에서는 무르기 버튼으로 내 마지막 수와 AI의 응수까지 되돌릴 수 있어 여러 수를 안전하게 시험해 볼 수 있습니다.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['오목은 무료인가요?', '네. 오목은 다운로드나 회원가입 없이 브라우저에서 바로 즐길 수 있습니다.'],
+        ['같은 기기에서 친구와 둘 수 있나요?', '네. 모드 메뉴에서 2인 대전을 선택하면 두 사람이 한 화면에서 번갈아 돌을 놓을 수 있습니다.'],
+        ['렌주 금수 규칙이 무엇인가요?', '렌주는 선공인 흑에게 3-3, 4-4, 장목(6목 이상)을 금지해 공정성을 맞추는 규칙입니다. 금수 자리에 두려고 하면 안내 메시지가 뜨고 착수가 취소됩니다.'],
+        ['승패 기록은 어디에 저장되나요?', '승패 전적은 브라우저의 localStorage에 저장되어 내 기기에만 남으며 서버로 전송되지 않습니다.'],
+        ['다크 모드와 다른 언어도 지원하나요?', '네. 테마 버튼으로 라이트·다크 모드를, EN / KO / JA 버튼으로 언어를 바꿀 수 있습니다. 선택한 설정은 FaithPip Play의 모든 게임에서 유지됩니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: '五目並べ',
+    numbersTitle: '手数番号を表示',
+    renjuTitle: '黒の三三・四四・長連の禁じ手',
+    themeTitle: 'テーマ切替',
+    soundTitle: '効果音',
+    modeEasy: 'AI やさしい',
+    modeMedium: 'AI ふつう',
+    modeHard: 'AI むずかしい',
+    modePvp: '2人対戦',
+    sideBlack: '黒（先手）',
+    sideWhite: '白（後手）',
+    recordLabel: '戦績',
+    numbersOn: '手数 ON',
+    numbersOff: '手数 OFF',
+    renjuOn: '禁じ手 ON',
+    renjuOff: '禁じ手 OFF',
+    recordText: (w, l) => `${w}勝 ${l}敗`,
+    moveCount: (n) => `${n}手`,
+    turnBlack: '黒の番です',
+    turnWhite: '白の番です',
+    turnAI: 'AIが考えています…',
+    gameOver: 'ゲーム終了',
+    blackName: '黒',
+    whiteName: '白',
+    winPvp: (n) => `${n}の勝ち！`,
+    winHuman: 'あなたの勝ちです！',
+    winAI: 'AIの勝ち！',
+    winDesc: (n) => `全${n}手で勝負が決まりました。`,
+    winDraw: '引き分け！',
+    drawDesc: '盤面がすべて埋まりました。',
+    forbidOverline: '長連（6連以上）の禁じ手です',
+    forbid44: '四四の禁じ手です',
+    forbid33: '三三の禁じ手です',
+    winRestart: 'もう一度対局',
+    winClose: '盤面を見る',
+    undo: '↩ 待った',
+    restart: '↻ 新しい対局',
+      pageTitle: '五目並べ — 15×15 AI・2人対戦の無料五目並べ | FaithPip Play',
+      pageDesc: '15×15の盤で、やさしい・ふつう・むずかしいの3段階AI、または2人対戦で遊べる無料の五目並べ。連珠の禁じ手、待った、手数表示、戦績保存に対応しています。',
+      ogTitle: '五目並べ — 15×15 無料五目並べ・AI対戦 | FaithPip Play',
+      ogDesc: 'やさしい・ふつう・むずかしいのAIと対戦、または2人対戦で遊べる15×15の五目並べ。連珠の禁じ手ルールにも対応。',
+      guideTitle: '五目並べの遊び方',
+      guideIntro: '五目並べ（ゴモク）は、15×15の盤で黒と白が交互に石を置き、縦・横・斜めのいずれかに先に5つ連続で並べた方が勝ちとなる定番のボードゲームです。このブラウザ版では、3段階のAIとの対戦、同じ端末での2人対戦、連珠の禁じ手ルールのオン・オフを選べます。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['交互に石を置く:', '黒が先手で、その後は交互に15×15の空いている交点へ石を1つずつ置きます。'],
+        ['5つ並べたら勝ち:', '縦・横・斜めのいずれかに石を5つ連続で並べた時点で勝利です。'],
+        ['連珠の禁じ手（任意）:', '禁じ手ボタンがONのとき、先手の黒は三三・四四・長連（6連以上）を打つことができません。白には制限がありません。'],
+        ['対戦相手を選ぶ:', 'やさしい・ふつう・むずかしいのAI、または2人対戦モードで同じ端末の友達と対戦できます。黒（先手）・白（後手）も選べます。'],
+        ['盤面が埋まったら引き分け:', '225の交点すべてが埋まり、5連ができなかった場合は引き分けです。'],
+      ],
+      tipsHeading: '勝つためのヒント',
+      tips: [
+        ['まず中央を押さえる:', '中心（天元）と星の位置は石を伸ばせる方向が最も多いため、序盤は中央付近に打つのがおすすめです。'],
+        ['空き三と空き四に注意:', '空き三は止められない空き四に育ちます。相手の三は早めに止め、同時に2方向を狙う二重の脅威を作りましょう。'],
+        ['手数番号を表示する:', '手数ボタンをONにすると、すべての石に打った順番が表示され、戦術の振り返りや相手の狙いの把握がしやすくなります。'],
+        ['待ったで試す:', 'AI対戦では「待った」で自分の最後の一手とAIの応手を戻せるので、いろいろな展開を安全に試せます。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['五目並べは無料ですか？', 'はい。ダウンロードや登録なしで、ブラウザ上ですぐに遊べます。'],
+        ['同じ端末で友達と対戦できますか？', 'はい。モードメニューで2人対戦を選ぶと、1つの画面で交代しながら対戦できます。'],
+        ['連珠の禁じ手ルールとは何ですか？', '先手の黒に三三・四四・長連（6連以上）を禁じて公平さを保つルールです。禁じ手に打とうとするとメッセージが表示され、その手は無効になります。'],
+        ['勝敗記録はどこに保存されますか？', '勝敗の記録はブラウザのlocalStorageに保存され、端末内にのみ残ります。サーバーには送信されません。'],
+        ['ダークモードや他の言語に対応していますか？', 'はい。テーマボタンでライト・ダークを切り替え、EN / KO / JAボタンで言語を切り替えられます。設定はFaithPip Playのすべてのゲームで引き継がれます。'],
+      ],
+  }
+};
+</script>
+  <script>
+    const SIZE = 15;
+    const EMPTY = 0, BLACK = 1, WHITE = 2;
+    const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
+    const STAR_POINTS = [[3, 3], [3, 11], [7, 7], [11, 3], [11, 11]];
+
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+
+    let board = Array.from({ length: SIZE }, () => Array(SIZE).fill(EMPTY));
+    let moves = [];
+    let turn = BLACK;
+    let gameOver = false;
+    let winLine = null;
+    let hoverCell = null;
+    let aiThinking = false;
+
+    let mode = 'ai-medium';
+    let lang = FP.detect(FP_I18N);
+    let lastResult = null;
+    function t(k) { return FP_I18N[lang][k]; }
+    let humanColor = BLACK;
+    let renjuRule = true;
+    let showNumbers = false;
+    let soundOn = true;
+
+    const RECORD_KEY = 'fp_omok_record_v1';
+    let record = { wins: 0, losses: 0 };
+    try {
+      const saved = JSON.parse(localStorage.getItem(RECORD_KEY));
+      if (saved) record = { wins: saved.wins || 0, losses: saved.losses || 0 };
+    } catch (_) {}
+    function saveRecord() {
+      try { localStorage.setItem(RECORD_KEY, JSON.stringify(record)); } catch (_) {}
+    }
+
+    let audioCtx = null;
+    function playStoneSound() {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.055);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      } catch (_) {}
+    }
+
+    function playWinSound(isWin) {
+      if (!soundOn) return;
+      const notes = isWin ? [523.25, 659.25, 783.99, 1046.5] : [330, 293.66, 246.94];
+      notes.forEach((f, i) => {
+        setTimeout(() => {
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          } catch (_) {}
+        }, i * 95);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 1500);
+    }
+
+    function inBounds(r, c) {
+      return r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+    }
+
+    function getWinLine(r, c, player) {
+      for (const [dr, dc] of DIRS) {
+        const line = [[r, c]];
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc) && board[nr][nc] === player) { line.push([nr, nc]); nr += dr; nc += dc; }
+        nr = r - dr; nc = c - dc;
+        while (inBounds(nr, nc) && board[nr][nc] === player) { line.unshift([nr, nc]); nr -= dr; nc -= dc; }
+        if (player === BLACK && renjuRule) {
+          if (line.length === 5) return line;
+        } else if (line.length >= 5) {
+          return line;
+        }
+      }
+      return null;
+    }
+
+    function isOverline(r, c) {
+      for (const [dr, dc] of DIRS) {
+        let cnt = 1;
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc) && board[nr][nc] === BLACK) { cnt++; nr += dr; nc += dc; }
+        nr = r - dr; nc = c - dc;
+        while (inBounds(nr, nc) && board[nr][nc] === BLACK) { cnt++; nr -= dr; nc -= dc; }
+        if (cnt > 5) return true;
+      }
+      return false;
+    }
+
+    function checkForbiddenBlack(r, c) {
+      if (!renjuRule) return null;
+      board[r][c] = BLACK;
+      if (getWinLine(r, c, BLACK)) { board[r][c] = EMPTY; return null; }
+      if (isOverline(r, c)) { board[r][c] = EMPTY; return 'forbidOverline'; }
+
+      let openThrees = 0;
+      let fours = 0;
+      for (const [dr, dc] of DIRS) {
+        let s = '';
+        for (let k = -4; k <= 4; k++) {
+          const nr = r + dr * k, nc = c + dc * k;
+          if (!inBounds(nr, nc)) s += 'W';
+          else if (board[nr][nc] === BLACK) s += 'B';
+          else if (board[nr][nc] === WHITE) s += 'W';
+          else s += '.';
+        }
+        if (/\.BBBB\.|WBBBB\.|\.BBBBW|BBB\.B|B\.BBB|BB\.BB/.test(s)) {
+          fours++;
+        } else if (/\.{1}BBB\.{2}|\.{2}BBB\.{1}|\.BB\.B\.|\.B\.BB\./.test(s)) {
+          openThrees++;
+        }
+      }
+      board[r][c] = EMPTY;
+      if (fours >= 2) return 'forbid44';
+      if (openThrees >= 2) return 'forbid33';
+      return null;
+    }
+
+    function evaluatePoint(r, c, player) {
+      let total = 0;
+      for (const [dr, dc] of DIRS) {
+        let count = 1, open1 = false, open2 = false;
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc) && board[nr][nc] === player) { count++; nr += dr; nc += dc; }
+        if (inBounds(nr, nc) && board[nr][nc] === EMPTY) open1 = true;
+
+        nr = r - dr; nc = c - dc;
+        while (inBounds(nr, nc) && board[nr][nc] === player) { count++; nr -= dr; nc -= dc; }
+        if (inBounds(nr, nc) && board[nr][nc] === EMPTY) open2 = true;
+
+        const openEnds = (open1 ? 1 : 0) + (open2 ? 1 : 0);
+        if (count >= 5) total += 1000000;
+        else if (count === 4) total += openEnds === 2 ? 100000 : (openEnds === 1 ? 12000 : 0);
+        else if (count === 3) total += openEnds === 2 ? 10000 : (openEnds === 1 ? 800 : 0);
+        else if (count === 2) total += openEnds === 2 ? 600 : (openEnds === 1 ? 80 : 0);
+        else if (count === 1 && openEnds === 2) total += 15;
+      }
+      const dist = Math.abs(r - 7) + Math.abs(c - 7);
+      return total + (14 - dist) * 2;
+    }
+
+    function getCandidates() {
+      const cands = [];
+      const visited = Array.from({ length: SIZE }, () => Array(SIZE).fill(false));
+      if (moves.length === 0) return [[7, 7]];
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          if (board[r][c] !== EMPTY) {
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const nr = r + dr, nc = c + dc;
+                if (inBounds(nr, nc) && board[nr][nc] === EMPTY && !visited[nr][nc]) {
+                  visited[nr][nc] = true;
+                  cands.push([nr, nc]);
+                }
+              }
+            }
+          }
+        }
+      }
+      return cands;
+    }
+
+    function chooseAIMove(aiColor) {
+      const oppColor = aiColor === BLACK ? WHITE : BLACK;
+      const cands = getCandidates();
+      const scored = [];
+      for (const [r, c] of cands) {
+        if (aiColor === BLACK && checkForbiddenBlack(r, c)) continue;
+        const atk = evaluatePoint(r, c, aiColor);
+        const def = evaluatePoint(r, c, oppColor);
+        scored.push({ r, c, score: atk * 1.08 + def, atk, def });
+      }
+      if (scored.length === 0) return null;
+      scored.sort((a, b) => b.score - a.score);
+      if (scored[0].atk >= 1000000 || scored[0].def >= 1000000) return scored[0];
+
+      if (mode === 'ai-easy') {
+        const pool = scored.slice(0, Math.min(6, scored.length));
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      if (mode === 'ai-medium') {
+        const pool = scored.slice(0, Math.min(2, scored.length));
+        return Math.random() < 0.8 ? pool[0] : pool[pool.length - 1];
+      }
+
+      const top = scored.slice(0, Math.min(10, scored.length));
+      let bestMove = top[0], bestVal = -Infinity;
+      for (const m of top) {
+        board[m.r][m.c] = aiColor;
+        let worstOpp = 0;
+        for (const [nr, nc] of getCandidates()) {
+          if (oppColor === BLACK && checkForbiddenBlack(nr, nc)) continue;
+          const oppAtk = evaluatePoint(nr, nc, oppColor);
+          if (oppAtk > worstOpp) worstOpp = oppAtk;
+        }
+        board[m.r][m.c] = EMPTY;
+        const net = m.score - worstOpp * 0.85;
+        if (net > bestVal) { bestVal = net; bestMove = m; }
+      }
+      return bestMove;
+    }
+
+    function placeStone(r, c) {
+      if (gameOver || board[r][c] !== EMPTY) return false;
+      if (turn === BLACK) {
+        const forbid = checkForbiddenBlack(r, c);
+        if (forbid) { showToast(t(forbid)); return false; }
+      }
+      board[r][c] = turn;
+      moves.push({ r, c, player: turn });
+      playStoneSound();
+
+      const line = getWinLine(r, c, turn);
+      if (line) {
+        winLine = line;
+        gameOver = true;
+        handleWin(turn);
+      } else if (moves.length === SIZE * SIZE) {
+        gameOver = true;
+        handleDraw();
+      } else {
+        turn = turn === BLACK ? WHITE : BLACK;
+      }
+      updateUI();
+      draw();
+      return true;
+    }
+
+    function renderWinOverlay() {
+      if (!lastResult) return;
+      const emojiEl = document.getElementById('win-emoji');
+      const titleEl = document.getElementById('win-title');
+      const descEl = document.getElementById('win-desc');
+      if (lastResult.type === 'draw') {
+        emojiEl.textContent = '🤝';
+        titleEl.textContent = t('winDraw');
+        descEl.textContent = t('drawDesc');
+        return;
+      }
+      const winner = lastResult.winner;
+      emojiEl.textContent = lastResult.isHumanWin ? '🏆' : '🤖';
+      if (mode === 'pvp') {
+        titleEl.textContent = t('winPvp')(winner === BLACK ? t('blackName') : t('whiteName'));
+      } else {
+        titleEl.textContent = lastResult.isHumanWin ? t('winHuman') : t('winAI');
+      }
+      descEl.textContent = t('winDesc')(moves.length);
+    }
+
+    function handleWin(winner) {
+      let isHumanWin = true;
+      if (mode !== 'pvp') {
+        isHumanWin = winner === humanColor;
+        if (isHumanWin) record.wins++; else record.losses++;
+        saveRecord();
+      }
+      lastResult = { type: 'win', winner, isHumanWin };
+      playWinSound(isHumanWin);
+      renderWinOverlay();
+      document.getElementById('win-overlay').classList.remove('hidden');
+    }
+
+    function handleDraw() {
+      lastResult = { type: 'draw' };
+      renderWinOverlay();
+      document.getElementById('win-overlay').classList.remove('hidden');
+    }
+
+    function triggerAITurn() {
+      if (gameOver || mode === 'pvp' || turn === humanColor) return;
+      aiThinking = true;
+      updateUI();
+      setTimeout(() => {
+        const move = chooseAIMove(turn);
+        aiThinking = false;
+        if (move) placeStone(move.r, move.c);
+      }, 220);
+    }
+
+    function undoMove() {
+      if (aiThinking || moves.length === 0) return;
+      document.getElementById('win-overlay').classList.add('hidden');
+      winLine = null;
+      gameOver = false;
+      const steps = (mode !== 'pvp' && turn === humanColor && moves.length >= 2) ? 2 : 1;
+      for (let i = 0; i < steps && moves.length > 0; i++) {
+        const last = moves.pop();
+        board[last.r][last.c] = EMPTY;
+        turn = last.player;
+      }
+      updateUI();
+      draw();
+    }
+
+    function resetGame() {
+      board = Array.from({ length: SIZE }, () => Array(SIZE).fill(EMPTY));
+      moves = [];
+      turn = BLACK;
+      gameOver = false;
+      winLine = null;
+      aiThinking = false;
+      lastResult = null;
+      document.getElementById('win-overlay').classList.add('hidden');
+      updateUI();
+      draw();
+      if (mode !== 'pvp' && humanColor === WHITE) triggerAITurn();
+    }
+
+    function isDarkTheme() {
+      const cur = document.documentElement.dataset.theme;
+      return cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(w * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dark = isDarkTheme();
+      const pad = w * 0.055;
+      const cell = (w - pad * 2) / (SIZE - 1);
+
+      ctx.fillStyle = dark ? '#b88f52' : '#e8c488';
+      ctx.fillRect(0, 0, w, w);
+
+      ctx.strokeStyle = dark ? 'rgba(30, 20, 8, 0.78)' : 'rgba(60, 40, 15, 0.72)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < SIZE; i++) {
+        const pos = pad + i * cell;
+        ctx.beginPath(); ctx.moveTo(pad, pos); ctx.lineTo(w - pad, pos); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pos, pad); ctx.lineTo(pos, w - pad); ctx.stroke();
+      }
+
+      ctx.fillStyle = dark ? '#1e1408' : '#3c280f';
+      for (const [sr, sc] of STAR_POINTS) {
+        ctx.beginPath();
+        ctx.arc(pad + sc * cell, pad + sr * cell, Math.max(2.5, cell * 0.11), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (hoverCell && !gameOver && !aiThinking && board[hoverCell.r][hoverCell.c] === EMPTY) {
+        ctx.beginPath();
+        ctx.arc(pad + hoverCell.c * cell, pad + hoverCell.r * cell, cell * 0.42, 0, Math.PI * 2);
+        ctx.fillStyle = turn === BLACK ? 'rgba(15, 15, 15, 0.35)' : 'rgba(255, 255, 255, 0.55)';
+        ctx.fill();
+      }
+
+      const lastMove = moves[moves.length - 1];
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const p = board[r][c];
+          if (p === EMPTY) continue;
+          const x = pad + c * cell, y = pad + r * cell, rad = cell * 0.44;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.32)';
+          ctx.shadowBlur = 4;
+          ctx.shadowOffsetX = 1;
+          ctx.shadowOffsetY = 2;
+          const grad = ctx.createRadialGradient(x - rad * 0.3, y - rad * 0.3, rad * 0.1, x, y, rad);
+          if (p === BLACK) { grad.addColorStop(0, '#4b5563'); grad.addColorStop(1, '#09090b'); }
+          else { grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#d1d5db'); }
+          ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      if (showNumbers) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 ${Math.max(10, Math.floor(cell * 0.38))}px sans-serif`;
+        moves.forEach((m, idx) => {
+          ctx.fillStyle = m.player === BLACK ? '#ffffff' : '#111827';
+          ctx.fillText(String(idx + 1), pad + m.c * cell, pad + m.r * cell + 0.5);
+        });
+      } else if (lastMove) {
+        ctx.beginPath();
+        ctx.arc(pad + lastMove.c * cell, pad + lastMove.r * cell, Math.max(3, cell * 0.14), 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+      }
+
+      if (winLine && winLine.length >= 5) {
+        const first = winLine[0], last = winLine[winLine.length - 1];
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = Math.max(3, cell * 0.14);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pad + first[1] * cell, pad + first[0] * cell);
+        ctx.lineTo(pad + last[1] * cell, pad + last[0] * cell);
+        ctx.stroke();
+      }
+    }
+
+    function getCellFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const pad = rect.width * 0.055;
+      const cell = (rect.width - pad * 2) / (SIZE - 1);
+      const c = Math.round((clientX - rect.left - pad) / cell);
+      const r = Math.round((clientY - rect.top - pad) / cell);
+      return inBounds(r, c) ? { r, c } : null;
+    }
+
+    function refreshControls() {
+      document.getElementById('btn-numbers').textContent = showNumbers ? t('numbersOn') : t('numbersOff');
+      document.getElementById('btn-renju').textContent = renjuRule ? t('renjuOn') : t('renjuOff');
+      document.getElementById('btn-renju').classList.toggle('btn-primary', renjuRule);
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('record-label').textContent = t('recordLabel');
+    }
+
+    function updateUI() {
+      const modeNames = { 'ai-easy': t('modeEasy'), 'ai-medium': t('modeMedium'), 'ai-hard': t('modeHard'), 'pvp': t('modePvp') };
+      document.getElementById('mode-badge').textContent = modeNames[mode];
+      document.getElementById('sel-side').classList.toggle('hidden', mode === 'pvp');
+      document.getElementById('stat-record').textContent = t('recordText')(record.wins, record.losses);
+      document.getElementById('move-count').textContent = t('moveCount')(moves.length);
+      document.getElementById('turn-dot').style.backgroundColor = turn === BLACK ? '#111827' : '#ffffff';
+      const txt = document.getElementById('turn-text');
+      if (gameOver) txt.textContent = t('gameOver');
+      else if (aiThinking) txt.textContent = t('turnAI');
+      else txt.textContent = turn === BLACK ? t('turnBlack') : t('turnWhite');
+      refreshControls();
+    }
+
+    function applyLang() {
+      FP.applyStatic(FP_I18N, lang);
+      document.getElementById('sel-mode').value = mode;
+      document.getElementById('sel-side').value = String(humanColor);
+      refreshControls();
+      updateUI();
+      renderWinOverlay();
+      draw();
+    }
+
+    canvas.addEventListener('mousemove', (e) => { hoverCell = getCellFromEvent(e); draw(); });
+    canvas.addEventListener('mouseleave', () => { hoverCell = null; draw(); });
+    canvas.addEventListener('click', (e) => {
+      if (aiThinking || gameOver) return;
+      if (mode !== 'pvp' && turn !== humanColor) return;
+      const cell = getCellFromEvent(e);
+      if (cell && placeStone(cell.r, cell.c)) triggerAITurn();
+    });
+
+    document.getElementById('sel-mode').addEventListener('change', (e) => { mode = e.target.value; resetGame(); });
+    document.getElementById('sel-side').addEventListener('change', (e) => { humanColor = Number(e.target.value); resetGame(); });
+    document.getElementById('btn-undo').addEventListener('click', undoMove);
+    document.getElementById('btn-restart').addEventListener('click', resetGame);
+    document.getElementById('btn-win-restart').addEventListener('click', resetGame);
+    document.getElementById('btn-win-close').addEventListener('click', () => document.getElementById('win-overlay').classList.add('hidden'));
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      soundOn = !soundOn;
+      refreshControls();
+    });
+    document.getElementById('btn-numbers').addEventListener('click', () => {
+      showNumbers = !showNumbers;
+      refreshControls();
+      draw();
+    });
+    document.getElementById('btn-renju').addEventListener('click', () => {
+      renjuRule = !renjuRule;
+      refreshControls();
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      FP.toggleTheme();
+      draw();
+    });
+    FP.bindLangSwitch(FP_I18N, (l) => {
+      lang = l;
+      applyLang();
+    });
+
+    window.addEventListener('resize', draw);
+    FP.syncTheme();
+    resetGame();
+    applyLang();
+  </script>
+</body>
+</html>

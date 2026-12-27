@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FaithPip Play — Free Daily Browser Games &amp; Puzzles</title>
-<meta name="description" content="Play free instant browser puzzle games with daily challenges and live global rankings. No downloads or sign-ups required. Featuring TileCross.">
+<meta name="description" content="Play 8 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, and Subak Pop. Daily challenges, live rankings, no downloads or sign-ups.">
 <link rel="canonical" href="https://faithpip.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FaithPip Play — Free Daily Browser Games">
-<meta property="og:description" content="Instant browser puzzle games with daily challenges and live rankings. Play TileCross free on mobile or desktop.">
+<meta property="og:description" content="8 free instant browser puzzle games: TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, and Subak Pop. Play free on mobile or desktop.">
 <meta property="og:url" content="https://faithpip.com/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -327,8 +327,8 @@ a:focus-visible, button:focus-visible {
 /* Game grid */
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 .game-card {
   background: var(--surface);
@@ -383,7 +383,7 @@ a:focus-visible, button:focus-visible {
 }
 .game-card h3 {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   margin: 2px 0 0;
   letter-spacing: -0.02em;
 }
@@ -452,8 +452,15 @@ a:focus-visible, button:focus-visible {
 }
 .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 
+@media (max-width: 920px) {
+  .game-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 780px) {
   .hero { grid-template-columns: 1fr; padding: 24px; }
+}
+
+@media (max-width: 540px) {
   .game-grid { grid-template-columns: 1fr; }
 }
 
@@ -490,7 +497,7 @@ a:focus-visible, button:focus-visible {
   <main>
     <section class="hero">
       <div>
-        <div class="hero-badge"><span class="dot"></span><span data-i18n="featuredBadge">Featured Game · Live</span></div>
+        <div class="hero-badge"><span class="dot"></span><span data-i18n="featuredBadge">Featured Games · 8 Live</span></div>
         <h1 data-i18n="heroTitle">Quick daily puzzles you can play right now.</h1>
         <p data-i18n="heroDesc">No installs, no accounts. Just crisp browser games built for short breaks, daily streaks, and live global rankings.</p>
         <a class="hero-cta" href="/tilecross/" data-i18n="heroCta">Play TileCross →</a>
@@ -510,7 +517,7 @@ a:focus-visible, button:focus-visible {
 
     <div class="section-head">
       <h2 data-i18n="gamesHeading">All Games</h2>
-      <span data-i18n="gamesCount">2 Live · More on the way</span>
+      <span data-i18n="gamesCount">8 Live · New games on the way</span>
     </div>
 
     <section class="game-grid">
@@ -544,19 +551,100 @@ a:focus-visible, button:focus-visible {
         <span class="play-link" data-i18n="playNow">Play now →</span>
       </a>
 
-      <div class="game-card soon">
+      <a class="game-card live" href="/omok/">
         <div class="card-top">
-          <div class="game-icon">⚡</div>
-          <span class="status-pill status-soon" data-i18n="soonBadge">Soon</span>
+          <div class="game-icon">⚫</div>
+          <span class="status-pill status-live">Live</span>
         </div>
-        <h3 data-i18n="next2Title">Arcade Mini</h3>
-        <p data-i18n="next2Desc">Bite-sized reaction and pattern games designed for 2-minute sessions on phones and desktops.</p>
-      </div>
+        <h3 data-i18n="omokTitle">Omok</h3>
+        <p data-i18n="omokDesc">Play 15×15 Omok against a 3-level AI or a friend in 2-player mode, with Renju forbidden-move rules, undo, and move numbers.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagBoard">Board</span>
+          <span class="tag" data-i18n="tagAI">vs AI</span>
+          <span class="tag" data-i18n="tagLocal">Local 2P</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
+
+      <a class="game-card live" href="/sudoku/">
+        <div class="card-top">
+          <div class="game-icon">✏️</div>
+          <span class="status-pill status-live">Live</span>
+        </div>
+        <h3 data-i18n="sudokuTitle">Sudoku 50</h3>
+        <p data-i18n="sudokuDesc">Solve 50 progressive Sudoku levels from Beginner to Master. Every puzzle has a unique solution, with notes mode, hints, and best-time tracking.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagPuzzle">Puzzle</span>
+          <span class="tag" data-i18n="tagLogic">Logic</span>
+          <span class="tag" data-i18n="tagLevels">50 Levels</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
+
+      <a class="game-card live" href="/sword/">
+        <div class="card-top">
+          <div class="game-icon">⚔️</div>
+          <span class="status-pill status-live">Live</span>
+        </div>
+        <h3 data-i18n="swordTitle">Sword Enhance</h3>
+        <p data-i18n="swordDesc">Forge a blade from +0 Rusty Iron Sword to +30 God Blade of Genesis. Collect shards, craft rare swords, use warp tickets, and complete the 31-sword collection.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagCasual">Casual</span>
+          <span class="tag" data-i18n="tagUpgrade">Upgrade</span>
+          <span class="tag" data-i18n="tagCollection">Collection</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
+
+      <a class="game-card live" href="/hueit/">
+        <div class="card-top">
+          <div class="game-icon">🎨</div>
+          <span class="status-pill status-live">Live</span>
+        </div>
+        <h3 data-i18n="hueitTitle">HueIt</h3>
+        <p data-i18n="hueitDesc">Memorize a color for 4 seconds, then recreate it with sliders, real paint mixing, or a color wheel. Daily 5-color test scored with CIELAB ΔE.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagDaily">Daily</span>
+          <span class="tag" data-i18n="tagColor">Color</span>
+          <span class="tag" data-i18n="tagTest">Memory Test</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
+
+      <a class="game-card live" href="/bombcut/">
+        <div class="card-top">
+          <div class="game-icon">💣</div>
+          <span class="status-pill status-live">Live</span>
+        </div>
+        <h3 data-i18n="bombcutTitle">BombCut</h3>
+        <p data-i18n="bombcutDesc">A zero-luck minesweeper puzzle. Every board is verified solvable by pure logic, with Daily plus Easy, Medium, Hard, and Hell boards.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagDaily">Daily</span>
+          <span class="tag" data-i18n="tagLogic">Logic</span>
+          <span class="tag" data-i18n="tagNoLuck">Zero Luck</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
+
+      <a class="game-card live" href="/subak-pop/">
+        <div class="card-top">
+          <div class="game-icon">🍉</div>
+          <span class="status-pill status-live">Live</span>
+        </div>
+        <h3 data-i18n="subakTitle">Subak Pop</h3>
+        <p data-i18n="subakDesc">Drop and merge fruits from cherry to watermelon in a physics box. Chain combos, shake once per game, and chase your best in Classic or 90s Attack.</p>
+        <div class="card-tags">
+          <span class="tag" data-i18n="tagPuzzle">Puzzle</span>
+          <span class="tag" data-i18n="tagCasual">Casual</span>
+          <span class="tag" data-i18n="tagMerge">Merge</span>
+        </div>
+        <span class="play-link" data-i18n="playNow">Play now →</span>
+      </a>
     </section>
 
     <section class="about-box">
       <h2 data-i18n="aboutTitle">About FaithPip Play</h2>
-      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. Every game opens instantly in your web browser, supports English, Korean, and Japanese, and tracks your daily streaks locally without requiring a login.</p>
+      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 8 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.</p>
     </section>
   </main>
 
@@ -573,7 +661,7 @@ a:focus-visible, button:focus-visible {
 <script>
 const I18N = {
   en: {
-    featuredBadge: "Featured Games · 2 Live",
+    featuredBadge: "Featured Games · 8 Live",
     heroTitle: "Quick daily puzzles you can play right now.",
     heroDesc: "No installs, no accounts. Just crisp browser games built for short breaks, daily streaks, and live global rankings.",
     heroCta: "Play TileCross →",
@@ -581,22 +669,43 @@ const I18N = {
     meta2: "Mobile & Desktop",
     meta3: "Daily Global Board",
     gamesHeading: "All Games",
-    gamesCount: "2 Live · More on the way",
+    gamesCount: "8 Live · New games on the way",
     tcDesc: "Tap an empty square to clear matching colors along the crosshairs. Beat the 120s clock and climb today's live Top 10.",
     stDesc: "Drag a rectangle around numbers that add up to 10. Chain combos in 120s and compete on today's global board.",
+    omokTitle: "Omok",
+    omokDesc: "Play 15×15 Omok against a 3-level AI or a friend in 2-player mode, with Renju forbidden-move rules, undo, and move numbers.",
+    sudokuTitle: "Sudoku 50",
+    sudokuDesc: "Solve 50 progressive Sudoku levels from Beginner to Master. Every puzzle has a unique solution, with notes mode, hints, and best-time tracking.",
+    swordTitle: "Sword Enhance",
+    swordDesc: "Forge a blade from +0 Rusty Iron Sword to +30 God Blade of Genesis. Collect shards, craft rare swords, use warp tickets, and complete the 31-sword collection.",
+    hueitTitle: "HueIt",
+    hueitDesc: "Memorize a color for 4 seconds, then recreate it with sliders, real paint mixing, or a color wheel. Daily 5-color test scored with CIELAB ΔE.",
+    bombcutTitle: "BombCut",
+    bombcutDesc: "A zero-luck minesweeper puzzle. Every board is verified solvable by pure logic, with Daily plus Easy, Medium, Hard, and Hell boards.",
+    subakTitle: "Subak Pop",
+    subakDesc: "Drop and merge fruits from cherry to watermelon in a physics box. Chain combos, shake once per game, and chase your best in Classic or 90s Attack.",
     tagDaily: "Daily",
     tagRank: "Live Ranking",
     tagPuzzle: "Puzzle",
     tagNumbers: "Numbers",
+    tagBoard: "Board",
+    tagAI: "vs AI",
+    tagLocal: "Local 2P",
+    tagLogic: "Logic",
+    tagLevels: "50 Levels",
+    tagCasual: "Casual",
+    tagUpgrade: "Upgrade",
+    tagCollection: "Collection",
+    tagColor: "Color",
+    tagTest: "Memory Test",
+    tagNoLuck: "Zero Luck",
+    tagMerge: "Merge",
     playNow: "Play now →",
-    soonBadge: "Soon",
-    next2Title: "Arcade Mini",
-    next2Desc: "Bite-sized reaction and pattern games designed for 2-minute sessions on phones and desktops.",
     aboutTitle: "About FaithPip Play",
-    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. Every game opens instantly in your web browser, supports English, Korean, and Japanese, and tracks your daily streaks locally without requiring a login."
+    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 8 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login."
   },
   ko: {
-    featuredBadge: "대표 게임 · 2개 오픈",
+    featuredBadge: "대표 게임 · 8개 오픈",
     heroTitle: "설치 없이 바로 즐기는\n데일리 브라우저 퍼즐",
     heroDesc: "회원가입도, 앱 설치도 필요 없어요. 짧은 휴식 시간에 딱 맞는 미니게임과 실시간 랭킹을 한곳에 모았어요.",
     heroCta: "TileCross 플레이 →",
@@ -604,22 +713,43 @@ const I18N = {
     meta2: "모바일 · PC 지원",
     meta3: "매일 새 보드 갱신",
     gamesHeading: "전체 게임",
-    gamesCount: "2개 오픈 · 계속 추가 예정",
+    gamesCount: "8개 오픈 · 계속 추가 예정",
     tcDesc: "빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 퍼즐. 120초 안에 오늘의 실시간 Top 10에 도전하세요.",
     stDesc: "숫자 합이 10이 되도록 사각형으로 드래그해 지우는 숫자 퍼즐. 120초 안에 콤보를 이어 오늘의 글로벌 랭킹에 도전하세요.",
+    omokTitle: "오목",
+    omokDesc: "15×15 오목판에서 3단계 AI 또는 친구와 2인 대전. 렌주 금수 규칙, 무르기, 수순 표시를 지원합니다.",
+    sudokuTitle: "스도쿠 50",
+    sudokuDesc: "입문부터 마스터까지 50단계 스도쿠. 모든 퍼즐은 유일한 정답을 보장하며 메모 모드, 힌트, 최고 기록을 지원합니다.",
+    swordTitle: "검 강화하기",
+    swordDesc: "+0 녹슨 쇠검부터 +30 창세의 신검까지 강화하는 대장간 게임. 파편 조합, 워프권, 보관함, 31종 검 도감이 기다립니다.",
+    hueitTitle: "휴잇",
+    hueitDesc: "4초간 본 색을 기억해 슬라이더·물감 섞기·컬러 휠로 재현하는 색감 테스트. 매일 같은 5색, CIELAB ΔE 채점.",
+    bombcutTitle: "밤컷",
+    bombcutDesc: "찍기 없이 논리만으로 풀리도록 검증된 지뢰찾기. 데일리 보드와 쉬움·보통·어려움·지옥 4단계.",
+    subakTitle: "수박팡",
+    subakDesc: "체리부터 수박까지 과일을 떨어뜨려 합치는 물리 퍼즐. 콤보와 흔들기로 클래식·90초 어택 최고 점수에 도전하세요.",
     tagDaily: "오늘의 도전",
     tagRank: "실시간 랭킹",
     tagPuzzle: "퍼즐",
     tagNumbers: "숫자 퍼즐",
+    tagBoard: "보드게임",
+    tagAI: "AI 대전",
+    tagLocal: "2인 대전",
+    tagLogic: "논리",
+    tagLevels: "50단계",
+    tagCasual: "캐주얼",
+    tagUpgrade: "강화",
+    tagCollection: "도감",
+    tagColor: "색감",
+    tagTest: "기억 테스트",
+    tagNoLuck: "운빨 0%",
+    tagMerge: "합치기",
     playNow: "지금 플레이 →",
-    soonBadge: "준비 중",
-    next2Title: "아케이드 미니",
-    next2Desc: "2분 안에 가볍게 승부 보는 순발력·패턴 미니게임 시리즈가 추가될 예정이에요.",
     aboutTitle: "FaithPip Play 소개",
-    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 모든 게임은 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다."
+    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 8개 게임 모두 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다. 진행 상황과 최고 기록, 설정은 로그인 없이 브라우저에 저장됩니다."
   },
   ja: {
-    featuredBadge: "注目ゲーム · 2本公開中",
+    featuredBadge: "注目ゲーム · 8本公開中",
     heroTitle: "今すぐ遊べる\nデイリーブラウザパズル",
     heroDesc: "インストールも登録も不要。スキマ時間に楽しめる軽快なミニゲームとリアルタイムランキングを集めました。",
     heroCta: "TileCrossを遊ぶ →",
@@ -627,19 +757,40 @@ const I18N = {
     meta2: "スマホ・PC対応",
     meta3: "毎日ボード更新",
     gamesHeading: "ゲーム一覧",
-    gamesCount: "2本公開中 · 続々追加予定",
+    gamesCount: "8本公開中 · 続々追加予定",
     tcDesc: "空きマスをタップして上下左右の同じ色タイルを消すパズル。120秒以内に今日のリアルタイムTop 10を目指そう。",
     stDesc: "合計が10になるように数字を四角くドラッグして消すナンバーパズル。120秒以内にコンボを繋いでTop 10を目指そう。",
+    omokTitle: "五目並べ",
+    omokDesc: "15×15の盤で3段階AIまたは友達と2人対戦。連珠の禁じ手、待った、手数表示に対応。",
+    sudokuTitle: "数独 50",
+    sudokuDesc: "入門からマスターまで50レベルの数独。すべての問題が唯一の答えを持ち、メモモード・ヒント・ベスト記録に対応。",
+    swordTitle: "剣強化",
+    swordDesc: "+0の錆びた鉄剣から+30の創世の神剣まで強化する鍛冶ゲーム。破片合成、ワープ券、保管庫、31種の剣図鑑をコンプリート。",
+    hueitTitle: "HueIt",
+    hueitDesc: "4秒間見た色を覚えて、スライダー・絵の具混ぜ・カラーホイールで再現。毎日同じ5色、CIELAB ΔEで採点。",
+    bombcutTitle: "ボムカット",
+    bombcutDesc: "当てずっぽうなしの論理だけで解けるよう検証されたマインスイーパー。デイリーボードと4難易度。",
+    subakTitle: "スイカポップ",
+    subakDesc: "さくらんぼからスイカまでフルーツを落として合体させる物理パズル。コンボとシェイクでクラシック・90秒アタックに挑戦。",
     tagDaily: "デイリー",
     tagRank: "ランキング",
     tagPuzzle: "パズル",
     tagNumbers: "数字パズル",
+    tagBoard: "ボード",
+    tagAI: "AI対戦",
+    tagLocal: "2人対戦",
+    tagLogic: "論理",
+    tagLevels: "50レベル",
+    tagCasual: "カジュアル",
+    tagUpgrade: "強化",
+    tagCollection: "図鑑",
+    tagColor: "色彩",
+    tagTest: "記憶テスト",
+    tagNoLuck: "運頼みゼロ",
+    tagMerge: "合体",
     playNow: "今すぐ遊ぶ →",
-    soonBadge: "準備中",
-    next2Title: "アーケードミニ",
-    next2Desc: "スマホでもPCでも2分で楽しめる反射・パターン系ミニゲームを追加予定です。",
     aboutTitle: "FaithPip Playについて",
-    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。すべてのゲームはブラウザ上でそのまま動作し、英語・韓国語・日本語に対応しています。"
+    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。8本のゲームすべてがブラウザ上ですぐに動作し、英語・韓国語・日本語に対応しています。進行状況やベスト記録、設定はログイン不要でブラウザに保存されます。"
   }
 };
 

@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>BombCut — Zero-Luck Logic Minesweeper Puzzle | FaithPip Play</title>
+<meta name="description" content="Play BombCut, a zero-luck minesweeper puzzle. Every board is verified solvable by pure logic without guessing. Daily challenge plus 4 difficulties, hints, local records, and share cards.">
+<link rel="canonical" href="https://faithpip.com/bombcut/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="BombCut — Zero-Luck Logic Minesweeper | FaithPip Play">
+<meta property="og:description" content="Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/bombcut/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "BombCut",
+  "url": "https://faithpip.com/bombcut/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A zero-luck minesweeper puzzle where every board is verified solvable by pure logic without guessing, with a daily board, four difficulty modes, hints, local records, and share cards.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F2F4F8;
+    --surface: #FFFFFF;
+    --tray: #DCE2EC;
+    --tile-up: #FFFFFF;
+    --tile-up-border: #C8D1DF;
+    --tile-up-hi: rgba(255,255,255,0.95);
+    --tile-up-sh: rgba(100,116,139,0.22);
+    --tile-open: #E9EDF4;
+    --tile-open-border: #D6DDE8;
+    --ink: #111827;
+    --ink-muted: #64748B;
+    --accent: #2563EB;
+    --danger: #EF4444;
+    --safe: #10B981;
+    --flag: #EF4444;
+    --shadow-card: 0 4px 18px rgba(15,23,42,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1117;
+      --surface: #171C26;
+      --tray: #0B0E14;
+      --tile-up: #242B38;
+      --tile-up-border: #323B4C;
+      --tile-up-hi: rgba(255,255,255,0.06);
+      --tile-up-sh: rgba(0,0,0,0.45);
+      --tile-open: #131720;
+      --tile-open-border: #1E2430;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --accent: #60A5FA;
+      --danger: #F87171;
+      --safe: #34D399;
+      --flag: #FB7185;
+      --shadow-card: 0 6px 24px rgba(0,0,0,0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+      --bg: #0E1117;
+      --surface: #171C26;
+      --tray: #0B0E14;
+      --tile-up: #242B38;
+      --tile-up-border: #323B4C;
+      --tile-up-hi: rgba(255,255,255,0.06);
+      --tile-up-sh: rgba(0,0,0,0.45);
+      --tile-open: #131720;
+      --tile-open-border: #1E2430;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --accent: #60A5FA;
+      --danger: #F87171;
+      --safe: #34D399;
+      --flag: #FB7185;
+      --shadow-card: 0 6px 24px rgba(0,0,0,0.4);
+    }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 12px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+  }
+  .badge-ng {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--safe);
+    background: color-mix(in srgb, var(--safe) 14%, transparent);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .modes {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    padding: 3px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-btn.active {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .hud {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .hud-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-stat.right { justify-content: flex-end; }
+  .hud-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .reset-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--tile-up-border);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s;
+  }
+  .reset-btn:active { transform: scale(0.94); }
+  .reset-btn.won {
+    background: color-mix(in srgb, var(--safe) 15%, var(--bg));
+    border-color: var(--safe);
+    color: var(--safe);
+  }
+  .reset-btn.lost {
+    background: color-mix(in srgb, var(--danger) 14%, var(--bg));
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .board-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .board {
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    background: var(--tray);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 6px rgba(15,23,42,0.12);
+    max-width: 100%;
+  }
+
+  .cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    font-family: "JetBrains Mono", 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    background: var(--tile-up);
+    border: 1px solid var(--tile-up-border);
+    box-shadow: inset 0 2px 0 var(--tile-up-hi), 0 1px 2px var(--tile-up-sh);
+    transition: transform 0.06s, background 0.1s;
+  }
+  .cell:active:not(.open) {
+    transform: scale(0.93);
+  }
+  .cell.open {
+    background: var(--tile-open);
+    border-color: var(--tile-open-border);
+    box-shadow: none;
+  }
+  .cell.mine-hit {
+    background: var(--danger);
+    border-color: #DC2626;
+    color: #fff;
+  }
+  .cell.wrong-flag::after {
+    content: '✕';
+    position: absolute;
+    color: var(--danger);
+    font-size: 1.1em;
+    font-weight: 900;
+  }
+  .cell.hint-glow {
+    box-shadow: 0 0 0 2.5px var(--safe) inset, 0 0 10px color-mix(in srgb, var(--safe) 45%, transparent);
+    animation: pulseHint 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes pulseHint {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.08); }
+  }
+
+  /* Classic vivid crisp number colors */
+  .n1 { color: #2563EB; }
+  .n2 { color: #16A34A; }
+  .n3 { color: #DC2626; }
+  .n4 { color: #4338CA; }
+  .n5 { color: #9F1239; }
+  .n6 { color: #0D9488; }
+  .n7 { color: #334155; }
+  .n8 { color: #64748B; }
+  @media (prefers-color-scheme: dark) {
+    .n1 { color: #60A5FA; }
+    .n2 { color: #4ADE80; }
+    .n3 { color: #F87171; }
+    .n4 { color: #A5B4FC; }
+    .n5 { color: #FDA4AF; }
+    .n6 { color: #2DD4BF; }
+    .n7 { color: #E2E8F0; }
+    .n8 { color: #94A3B8; }
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tool-toggle {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .tool-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.14s, color 0.14s;
+  }
+  .tool-btn.active.dig {
+    background: var(--accent);
+    color: #fff;
+  }
+  .tool-btn.active.flag {
+    background: var(--flag);
+    color: #fff;
+  }
+
+  .sub-btn {
+    border: 1px solid var(--tile-up-border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 52px;
+    padding: 0 11px;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--shadow-card);
+  }
+  .sub-btn:active { transform: scale(0.95); }
+
+  .stats-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 0 4px;
+  }
+  .stats-line b { color: var(--ink); }
+
+  /* Overlay modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 40;
+    backdrop-filter: blur(4px);
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+  }
+  .modal h2 {
+    margin: 0 0 6px;
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+  }
+  .modal p {
+    margin: 0 0 16px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .m-stat {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 8px;
+  }
+  .m-stat span { display: block; font-size: 11px; color: var(--ink-muted); }
+  .m-stat b { font-size: 20px; font-family: "JetBrains Mono", monospace; }
+  .share-box {
+    background: var(--bg);
+    border: 1px dashed var(--tile-up-border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+    white-space: pre-wrap;
+    color: var(--ink);
+    user-select: text;
+    -webkit-user-select: text;
+    display: none;
+  }
+  .share-box.show { display: block; }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-main, .btn-sec {
+    min-height: 46px;
+    border-radius: 12px;
+    border: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-sec { background: var(--bg); color: var(--ink); border: 1px solid var(--tile-up-border); }
+
+  .period-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .period-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 0;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .period-tab.active {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .rec-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rec-chip {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .rec-chip span { display: block; font-size: 10.5px; color: var(--ink-muted); }
+  .rec-chip b { font-size: 15px; font-family: "JetBrains Mono", monospace; }
+  .rec-list {
+    max-height: 200px;
+    overflow-y: auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .rec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+  .rec-row.rank-1 {
+    background: linear-gradient(135deg, rgba(245,197,66,0.16), rgba(245,197,66,0.04));
+    border-color: rgba(245,197,66,0.45);
+  }
+  .rec-row.rank-2 {
+    background: linear-gradient(135deg, rgba(148,163,184,0.14), rgba(148,163,184,0.03));
+    border-color: rgba(148,163,184,0.38);
+  }
+  .rec-row.rank-3 {
+    background: linear-gradient(135deg, rgba(217,119,6,0.13), rgba(217,119,6,0.03));
+    border-color: rgba(217,119,6,0.34);
+  }
+  .r-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .rank-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--ink-muted);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .rank-badge.b1 {
+    color: #1F1600;
+    background: linear-gradient(145deg, #FDE68A, #F59E0B);
+    box-shadow: 0 2px 10px rgba(245,158,11,0.38), inset 0 1px 0 rgba(255,255,255,0.65);
+  }
+  .rank-badge.b2 {
+    color: #0F172A;
+    background: linear-gradient(145deg, #F1F5F9, #94A3B8);
+    box-shadow: 0 2px 8px rgba(148,163,184,0.32), inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+  .rank-badge.b3 {
+    color: #1F1003;
+    background: linear-gradient(145deg, #FDBA74, #B45309);
+    box-shadow: 0 2px 8px rgba(180,83,9,0.30), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .r-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .r-name {
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rec-row .r-time {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .rec-row.rank-1 .r-time { color: #D97706; }
+  @media (prefers-color-scheme: dark) {
+    .rec-row.rank-1 .r-time { color: #FCD34D; }
+  }
+  .rec-row .r-meta { color: var(--ink-muted); font-size: 10.5px; }
+  .rec-empty {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    padding: 18px 0;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(10px);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+  .topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .brand { align-items: center; }
+  .topbar .brand .fp-home { font-size: 11.5px; padding: 5px 8px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">BombCut</h1>
+      <span class="badge-ng" id="ngBadge">Zero Luck 0%</span>
+    </div>
+    <div class="topbar-right">
+      <div class="modes" id="modes">
+        <button class="mode-btn" data-mode="daily" data-i18n="mode_daily">Daily</button>
+        <button class="mode-btn active" data-mode="easy" data-i18n="mode_easy">Easy</button>
+        <button class="mode-btn" data-mode="medium" data-i18n="mode_medium">Medium</button>
+        <button class="mode-btn" data-mode="hard" data-i18n="mode_hard">Hard</button>
+        <button class="mode-btn" data-mode="hell" data-i18n="mode_hell">Hell</button>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-stat">
+      <span>💣</span>
+      <span id="minesLeft">10</span>
+    </div>
+    <button class="reset-btn" id="resetBtn" data-i18n-aria="newGameAria" aria-label="Start a new board">↻ New Game</button>
+    <div class="hud-stat right">
+      <span id="timerText">00:00</span>
+    </div>
+  </div>
+
+  <div class="board-wrap" id="boardWrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="controls">
+    <div class="tool-toggle">
+      <button class="tool-btn active dig" id="digBtn" data-i18n="digBtn">⛏️ Dig</button>
+      <button class="tool-btn flag" id="flagBtn" data-i18n="flagBtn">🚩 Flag</button>
+    </div>
+    <button class="sub-btn" id="hintBtn" data-i18n="hintBtn">💡 Hint</button>
+    <button class="sub-btn" id="recBtn" data-i18n="recBtn">📊 My Records</button>
+    <button class="sub-btn" id="topShareBtn" data-i18n="shareBtn">📤 Share</button>
+  </div>
+
+  <div class="stats-line">
+    <span id="bestLine">Best: <b>-</b></span>
+    <span id="streakLine">Long-press to place a flag</span>
+  </div>
+
+  <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play BombCut</h2>
+    <p id="guideIntro">BombCut is a "zero-luck" minesweeper puzzle. Every board is generated and verified by a logic solver so that it can be cleared completely by pure deduction — with no 50/50 guesses. Choose a difficulty, open your first cell to start the timer, and use the numbers to mark mines with flags and uncover every safe cell. Daily mode gives everyone the same board each UTC day.</p>
+    <h3 id="rulesHeading">Rules &amp; How to Play</h3>
+    <ol id="rulesList">
+      <li><strong>Open a cell:</strong> With the Dig tool selected, tap a covered cell to open it. Your first tap is always safe — if a mine would be there, it is swapped with another cell before the timer starts.</li>
+      <li><strong>Read the numbers:</strong> A number shows how many mines sit in the eight neighboring cells. Use those counts to deduce which covered cells must be mines and which are safe.</li>
+      <li><strong>Flag mines:</strong> Switch to the Flag tool, right-click, or long-press a covered cell to place a flag. The counter at the top shows how many mines are still unflagged.</li>
+      <li><strong>Chord to clear faster:</strong> Tap an already-open number when the matching number of flags surrounds it to open all remaining neighbors at once. Tap carefully — a mistake ends the round.</li>
+      <li><strong>Modes and zero-luck boards:</strong> Daily is a 10×14 board with 26 mines shared by all players each UTC day. Easy (9×9, 10), Medium (12×16, 32), Hard (16×20, 56), and Hell (18×24, 90) scale the size and mine count. The badge shows whether the board was verified solvable without guessing.</li>
+    </ol>
+    <h3 id="tipsHeading">Tips for Clearing Boards Faster</h3>
+    <ul id="tipsList">
+      <li><strong>Start on a zero:</strong> Your first tap never has a mine, and opening a cell with a 0 automatically reveals its whole surrounding area, giving you a big head start.</li>
+      <li><strong>Use the hint when stuck:</strong> The Hint button highlights one safe covered cell in green. It marks the record as "Hint used", so save it for when you are truly stuck.</li>
+      <li><strong>Work from the numbers outward:</strong> Scan numbers with the fewest covered neighbors first. When a number's remaining mine count equals its covered neighbor count, all of them are mines.</li>
+      <li><strong>Compare two adjacent numbers:</strong> If two neighboring numbers differ by one, the extra covered cell next to the larger number must be a mine. This simple subtraction solves most boards.</li>
+    </ul>
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is BombCut really never a guessing game?</p>
+        <p class="faq-a">That is the goal: while a board is generated, a logic solver checks that it can be solved by constraint propagation alone. If a random board cannot be solved this way, a new one is generated. The top badge says "Zero Luck verified" when the check succeeds.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What is the same for everyone in Daily mode?</p>
+        <p class="faq-a">Daily boards are seeded from the UTC date, so the mine layout is the same for every player on the same day. Your first tap is always safe: if a mine is in the tapped cell or its neighbors, it is swapped to a free cell before play begins.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Where are my records stored?</p>
+        <p class="faq-a">Times, best scores, daily streaks, and records are saved only in your browser with localStorage. The My Records screen shows local records on this device — there is no server leaderboard upload.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What do Easy, Medium, Hard, and Hell change?</p>
+        <p class="faq-a">They change the board size and mine count: Easy is 9×9 with 10 mines, Medium is 12×16 with 32, Hard is 16×20 with 56, and Hell is 18×24 with 90.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I share my result?</p>
+        <p class="faq-a">Yes. After clearing a board you can open the share sheet to copy a text summary or save a result card image from the browser. Sharing is optional and is never done automatically.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="modalTitle">🎉 Cleared!</h2>
+    <p id="modalSub">Every mine found by pure logic — zero luck.</p>
+    <div class="modal-grid">
+      <div class="m-stat"><span data-i18n="mTimeLabel">Time</span><b id="mTime">00:00</b></div>
+      <div class="m-stat"><span data-i18n="mBestLabel">Best</span><b id="mBest">-</b></div>
+    </div>
+    <div class="share-box" id="shareBox"></div>
+    <div class="modal-actions">
+      <button class="btn-sec" id="shareBtn" data-i18n="shareCardBtn">📤 Share Card</button>
+      <button class="btn-main" id="replayBtn" data-i18n="playAgain">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="shareModalBg">
+  <div class="modal">
+    <h2 data-i18n="shareTitle">📤 Share My Record</h2>
+    <p id="shareModalSub" data-i18n="shareSub">Save or copy your zero-luck verified record card.</p>
+    <div class="share-box show" id="recordSummaryBox"></div>
+    <div class="modal-actions">
+      <button class="btn-sec" id="closeShareBtn" data-i18n="close">Close</button>
+      <button class="btn-main" id="dlCardBtn" data-i18n="shareImageBtn">Share Image</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="recModalBg">
+  <div class="modal">
+    <h2 data-i18n="recTitle">📊 My Records</h2>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+      <input id="nickInput" type="text" maxlength="10" placeholder="Your nickname (e.g. Min)" data-i18n-placeholder="nickPlaceholder" style="flex:1;min-width:0;border:1px solid var(--tile-up-border);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;" />
+      <button id="saveNickBtn" style="border:none;background:var(--ink);color:var(--surface);border-radius:10px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;" data-i18n="saveNick">Save</button>
+    </div>
+    <div class="period-tabs" id="periodTabs" style="grid-template-columns:repeat(4,1fr);">
+      <button class="period-tab active" data-period="rank" data-i18n="tabMy">My Records</button>
+      <button class="period-tab" data-period="day" data-i18n="tabToday">Today</button>
+      <button class="period-tab" data-period="week" data-i18n="tabWeek">7 Days</button>
+      <button class="period-tab" data-period="month" data-i18n="tabMonth">30 Days</button>
+    </div>
+    <div class="rec-summary" id="recSummary"></div>
+    <div class="rec-list" id="recList"></div>
+    <div class="modal-actions" style="grid-template-columns:1fr;">
+      <button class="btn-main" id="closeRecBtn" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'BombCut',
+    themeTitle: 'Toggle color theme',
+    mode_daily: 'Daily',
+    mode_easy: 'Easy',
+    mode_medium: 'Medium',
+    mode_hard: 'Hard',
+    mode_hell: 'Hell',
+    ngDefault: 'Zero Luck 0%',
+    ngVerified: 'Zero Luck verified',
+    ngNormal: 'Standard board',
+    newGame: '↻ New Game',
+    newGameAria: 'Start a new board',
+    playAgainReset: '↻ Retry',
+    digBtn: '⛏️ Dig',
+    flagBtn: '🚩 Flag',
+    hintBtn: '💡 Hint',
+    recBtn: '📊 My Records',
+    shareBtn: '📤 Share',
+    todayBest: "Today's best:",
+    bestLabel: 'Best:',
+    dailyStreakVal: (n) => `Daily streak ${n} ${n === 1 ? 'day' : 'days'}`,
+    longPressHint: 'Long-press to place a flag',
+    winNewBest: '🏆 New Record!',
+    winTitle: '🎉 Cleared!',
+    winSubHint: (m) => `${m} complete! (Hint used)`,
+    winSubClean: (m) => `${m} · cleared clean with zero luck!`,
+    mTimeLabel: 'Time',
+    mBestLabel: 'Best',
+    shareCardBtn: '📤 Share Card',
+    playAgain: 'Play Again',
+    shareTitle: '📤 Share My Record',
+    shareSub: 'Save or copy your zero-luck verified record card.',
+    close: 'Close',
+    shareImageBtn: 'Share Image',
+    recTitle: '📊 My Records',
+    nickPlaceholder: 'Your nickname (e.g. Min)',
+    saveNick: 'Save',
+    tabMy: 'My Records',
+    tabToday: 'Today',
+    tabWeek: '7 Days',
+    tabMonth: '30 Days',
+    recCurrentMode: 'Current mode',
+    recRecordCount: 'Records',
+    recClears: 'Cleared',
+    recNoHint: 'No hint',
+    recBest: 'Best',
+    recTop: 'BEST',
+    recCountVal: (n) => `${n}`,
+    recEmptyMode: (m) => `No ${m} records yet.<br>Clear your first board to start!`,
+    recEmptyPeriod: 'No cleared records in this period yet.',
+    tagHintUsed: 'Hint used',
+    tagHintShort: 'Hint',
+    tagNoHint: 'No hint',
+    defaultNick: 'Player',
+    toastLost: 'So close! Try one more board.',
+    toastStartFirst: 'Open a cell first to start.',
+    toastSafeCell: 'The glowing green cell is safe!',
+    toastPoster: 'Result card opened!',
+    toastNickSaved: (n) => `Nickname '${n}' saved!`,
+    shareHead: '💣 BombCut (Zero-Luck Minesweeper)',
+    shareCurrent: (tag, time, tagText) => `🏆 Just cleared: ${tag} · ${time} (${tagText})`,
+    shareDaily: (date, time, streak) => `• Daily (${date}): ${time} · Streak ${streak} ${streak === 1 ? 'day' : 'days'}`,
+    shareModeLine: (m, time) => `• ${m}: ${time}`,
+    shareNone: 'No cleared records yet! Try your first board.',
+    posterT1: (m) => m === 'hell' ? 'Hell itself,' : (m === 'hard' ? 'The minefield,' : 'Zero luck,'),
+    posterT2: (m, noHint) => m === 'hell' ? 'conquered.' : (m === 'hard' ? 'devoured.' : (noHint ? 'cleared pure.' : 'cleared.')),
+    posterHook: 'Zero luck. Can you beat this record?',
+    posterClearTime: 'CLEAR TIME',
+    posterBestRecord: 'BEST RECORD',
+      pageTitle: 'BombCut — Zero-Luck Logic Minesweeper Puzzle | FaithPip Play',
+      pageDesc: 'Play BombCut, a zero-luck minesweeper puzzle. Every board is verified solvable by pure logic without guessing. Daily challenge plus 4 difficulties, hints, local records, and share cards.',
+      ogTitle: 'BombCut — Zero-Luck Logic Minesweeper | FaithPip Play',
+      ogDesc: 'Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.',
+      guideTitle: 'How to Play BombCut',
+      guideIntro: 'BombCut is a "zero-luck" minesweeper puzzle. Every board is generated and verified by a logic solver so that it can be cleared completely by pure deduction — with no 50/50 guesses. Choose a difficulty, open your first cell to start the timer, and use the numbers to mark mines with flags and uncover every safe cell. Daily mode gives everyone the same board each UTC day.',
+      rulesHeading: 'Rules & How to Play',
+      rules: [
+        ['Open a cell:', 'With the Dig tool selected, tap a covered cell to open it. Your first tap is always safe — if a mine would be there, it is swapped with another cell before the timer starts.'],
+        ['Read the numbers:', 'A number shows how many mines sit in the eight neighboring cells. Use those counts to deduce which covered cells must be mines and which are safe.'],
+        ['Flag mines:', 'Switch to the Flag tool, right-click, or long-press a covered cell to place a flag. The counter at the top shows how many mines are still unflagged.'],
+        ['Chord to clear faster:', 'Tap an already-open number when the matching number of flags surrounds it to open all remaining neighbors at once. Tap carefully — a mistake ends the round.'],
+        ['Modes and zero-luck boards:', 'Daily is a 10×14 board with 26 mines shared by all players each UTC day. Easy (9×9, 10), Medium (12×16, 32), Hard (16×20, 56), and Hell (18×24, 90) scale the size and mine count. The badge shows whether the board was verified solvable without guessing.'],
+      ],
+      tipsHeading: 'Tips for Clearing Boards Faster',
+      tips: [
+        ['Start on a zero:', 'Your first tap never has a mine, and opening a cell with a 0 automatically reveals its whole surrounding area, giving you a big head start.'],
+        ['Use the hint when stuck:', 'The Hint button highlights one safe covered cell in green. It marks the record as "Hint used", so save it for when you are truly stuck.'],
+        ['Work from the numbers outward:', 'Scan numbers with the fewest covered neighbors first. When a number\'s remaining mine count equals its covered neighbor count, all of them are mines.'],
+        ['Compare two adjacent numbers:', 'If two neighboring numbers differ by one, the extra covered cell next to the larger number must be a mine. This simple subtraction solves most boards.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is BombCut really never a guessing game?', 'That is the goal: while a board is generated, a logic solver checks that it can be solved by constraint propagation alone. If a random board cannot be solved this way, a new one is generated. The top badge says "Zero Luck verified" when the check succeeds.'],
+        ['What is the same for everyone in Daily mode?', 'Daily boards are seeded from the UTC date, so the mine layout is the same for every player on the same day. Your first tap is always safe: if a mine is in the tapped cell or its neighbors, it is swapped to a free cell before play begins.'],
+        ['Where are my records stored?', 'Times, best scores, daily streaks, and records are saved only in your browser with localStorage. The My Records screen shows local records on this device — there is no server leaderboard upload.'],
+        ['What do Easy, Medium, Hard, and Hell change?', 'They change the board size and mine count: Easy is 9×9 with 10 mines, Medium is 12×16 with 32, Hard is 16×20 with 56, and Hell is 18×24 with 90.'],
+        ['Can I share my result?', 'Yes. After clearing a board you can open the share sheet to copy a text summary or save a result card image from the browser. Sharing is optional and is never done automatically.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '밤컷',
+    themeTitle: '테마 전환',
+    mode_daily: '데일리',
+    mode_easy: '쉬움',
+    mode_medium: '보통',
+    mode_hard: '어려움',
+    mode_hell: '지옥',
+    ngDefault: '운빨 0%',
+    ngVerified: '운빨 0% 검증됨',
+    ngNormal: '일반 보드',
+    newGame: '↻ 새 판',
+    newGameAria: '새 판 시작',
+    playAgainReset: '↻ 다시',
+    digBtn: '⛏️ 열기',
+    flagBtn: '🚩 깃발',
+    hintBtn: '💡 힌트',
+    recBtn: '📊 내 기록',
+    shareBtn: '📤 공유',
+    todayBest: '오늘 최고:',
+    bestLabel: '최고 기록:',
+    dailyStreakVal: (n) => `데일리 연속 ${n}일`,
+    longPressHint: '길게 눌러 깃발 꽂기',
+    winNewBest: '🏆 신기록 클리어!',
+    winTitle: '🎉 클리어!',
+    winSubHint: (m) => `${m} 완주! (힌트 사용)`,
+    winSubClean: (m) => `${m} · 운빨 없이 깔끔하게 클리어!`,
+    mTimeLabel: '걸린 시간',
+    mBestLabel: '최고 기록',
+    shareCardBtn: '📤 카드 공유',
+    playAgain: '다시 하기',
+    shareTitle: '📤 내 기록 공유',
+    shareSub: '운빨 0% 검증 기록 카드를 저장하거나 텍스트로 복사하세요.',
+    close: '닫기',
+    shareImageBtn: '이미지 공유',
+    recTitle: '📊 내 기록',
+    nickPlaceholder: '내 닉네임 (예: 민수)',
+    saveNick: '저장',
+    tabMy: '내 기록',
+    tabToday: '오늘',
+    tabWeek: '주간',
+    tabMonth: '월간',
+    recCurrentMode: '현재 모드',
+    recRecordCount: '기록 수',
+    recClears: '클리어',
+    recNoHint: '노힌트',
+    recBest: '최고 기록',
+    recTop: '최고',
+    recCountVal: (n) => `${n}회`,
+    recEmptyMode: (m) => `아직 ${m} 기록이 없어요.<br>첫 판을 클리어해 보세요!`,
+    recEmptyPeriod: '이 기간에 클리어 기록이 아직 없어요.',
+    tagHintUsed: '힌트 사용',
+    tagHintShort: '힌트',
+    tagNoHint: '노힌트',
+    defaultNick: '플레이어',
+    toastLost: '아쉽다! 다시 한 판 도전해 보세요',
+    toastStartFirst: '먼저 한 칸을 열어 시작해 주세요',
+    toastSafeCell: '초록 빛나는 칸은 안전해요!',
+    toastPoster: '포스터 카드를 열었어요!',
+    toastNickSaved: (n) => `닉네임 '${n}' 저장 완료!`,
+    shareHead: '💣 밤컷 (운빨 0% 지뢰찾기)',
+    shareCurrent: (tag, time, tagText) => `🏆 방금 클리어: ${tag} · ${time} (${tagText})`,
+    shareDaily: (date, time, streak) => `• 데일리(${date}): ${time} · 연속 ${streak}일`,
+    shareModeLine: (m, time) => `• ${m}: ${time}`,
+    shareNone: '아직 클리어 기록이 없어요! 첫 판 도전해 보세요.',
+    posterT1: (m) => m === 'hell' ? '지옥을' : (m === 'hard' ? '지뢰밭을' : '운빨 없이'),
+    posterT2: (m, noHint) => m === 'hell' ? '지배함.' : (m === 'hard' ? '씹어먹음.' : (noHint ? '다 뚫음.' : '클리어.')),
+    posterHook: '운빨 0%. 너도 이 기록 깰 수 있음?',
+    posterClearTime: 'CLEAR TIME',
+    posterBestRecord: 'BEST RECORD',
+      pageTitle: '밤컷 — 운빨 0% 논리 지뢰찾기 퍼즐 | FaithPip Play',
+      pageDesc: '추측 없이 순수한 논리만으로 풀 수 있도록 검증된 지뢰찾기 퍼즐. 데일리 보드와 쉬움·보통·어려움·지옥 4단계, 힌트, 내 기록, 공유 카드를 지원합니다.',
+      ogTitle: '밤컷 — 운빨 0% 논리 지뢰찾기 | FaithPip Play',
+      ogDesc: '찍기 없는 지뢰찾기: 모든 보드가 논리만으로 풀리도록 검증됩니다. 데일리 보드와 쉬움·보통·어려움·지옥 모드.',
+      guideTitle: '밤컷 플레이 방법',
+      guideIntro: '밤컷은 "운빨 0%"를 표방하는 논리 지뢰찾기 퍼즐입니다. 모든 보드는 논리 솔버로 검증되어 50 대 50 찍기 없이 순수한 추리만으로 끝까지 풀 수 있습니다. 난이도를 고르고 첫 칸을 열어 타이머를 시작한 뒤, 숫자를 단서로 지뢰에 깃발을 꽂고 안전한 칸을 모두 열어 보세요. 데일리 모드는 UTC 날짜 기준으로 모든 플레이어에게 같은 보드를 줍니다.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['칸 열기:', '열기 도구를 선택한 상태에서 가려진 칸을 누르면 열립니다. 첫 칸은 항상 안전하며, 그 자리에 지뢰가 있다면 타이머 시작 전에 다른 칸으로 옮겨집니다.'],
+        ['숫자 읽기:', '숫자는 주변 여덟 칸에 숨어 있는 지뢰 수를 뜻합니다. 이 숫자를 이용해 어느 가려진 칸이 지뢰이고 어느 칸이 안전한지 추리합니다.'],
+        ['깃발 꽂기:', '깃발 도구로 바꾸거나, 오른쪽 클릭 또는 길게 누르기로 가려진 칸에 깃발을 꽂습니다. 화면 위 카운터는 아직 깃발을 꽂지 않은 지뢰 수를 보여 줍니다.'],
+        ['코드(Chord)로 빠르게 열기:', '열린 숫자 주변에 그 숫자만큼 깃발이 꽂혀 있을 때 그 숫자를 누르면 남은 주변 칸이 한 번에 열립니다. 실수로 지뢰를 열면 판이 끝나니 조심하세요.'],
+        ['모드와 운빨 0% 보드:', '데일리는 10×14 크기에 지뢰 26개로, UTC 날짜마다 모든 플레이어가 같은 보드를 씁니다. 쉬움(9×9, 10개), 보통(12×16, 32개), 어려움(16×20, 56개), 지옥(18×24, 90개)은 크기와 지뢰 수가 커집니다. 상단 배지는 찍기 없이 풀리도록 검증된 보드인지 알려 줍니다.'],
+      ],
+      tipsHeading: '더 빨리 클리어하는 팁',
+      tips: [
+        ['0이 있는 칸부터 시작하세요:', '첫 칸은 절대 지뢰가 아니며, 0인 칸을 열면 주변 지역이 자동으로 모두 열려 좋은 출발점이 됩니다.'],
+        ['막혔을 때만 힌트를 쓰세요:', '힌트 버튼은 안전한 가려진 칸 하나를 초록색으로 비춰 줍니다. 사용하면 기록에 "힌트 사용"이 표시되니 정말 막혔을 때만 쓰세요.'],
+        ['숫자에서 바깥으로 추리하세요:', '가려진 이웃 칸이 적은 숫자부터 보세요. 남은 지뢰 수와 가려진 이웃 칸 수가 같다면 그 칸들은 모두 지뢰입니다.'],
+        ['이웃한 두 숫자를 비교하세요:', '이웃한 두 숫자의 차이가 1이라면 더 큰 숫자 옆의 추가 가려진 칸은 반드시 지뢰입니다. 이 간단한 뺄셈으로 대부분의 보드를 풀 수 있습니다.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['밤컷은 정말 찍기 없이 풀 수 있나요?', '그것이 목표입니다. 보드를 만들 때 논리 솔버가 제약 전파만으로 풀리는지 검사하고, 풀리지 않는 무작위 보드는 새로 생성합니다. 검증에 성공하면 상단 배지가 "운빨 0% 검증됨"으로 표시됩니다.'],
+        ['데일리 모드에서 무엇이 모두에게 같나요?', '데일리 보드는 UTC 날짜로 시드가 정해져 같은 날 모든 플레이어의 지뢰 배치가 같습니다. 첫 칸은 항상 안전하며, 누른 칸이나 주변에 지뢰가 있으면 시작 전에 빈 칸으로 옮겨집니다.'],
+        ['기록은 어디에 저장되나요?', '클리어 시간, 최고 기록, 데일리 연속 일수 등은 브라우저 localStorage에만 저장됩니다. 내 기록 화면은 이 기기의 기록만 보여 주며 서버 랭킹으로 업로드하지 않습니다.'],
+        ['쉬움·보통·어려움·지옥은 무엇이 다른가요?', '판 크기와 지뢰 수가 달라집니다. 쉬움은 9×9·10개, 보통은 12×16·32개, 어려움은 16×20·56개, 지옥은 18×24·90개입니다.'],
+        ['결과를 공유할 수 있나요?', '네. 판을 클리어한 뒤 공유 창을 열어 텍스트 요약을 복사하거나 결과 카드 이미지를 저장할 수 있습니다. 공유는 원할 때만 하며 자동으로 이뤄지지 않습니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: 'ボムカット',
+    themeTitle: 'テーマ切替',
+    mode_daily: 'デイリー',
+    mode_easy: 'やさしい',
+    mode_medium: 'ふつう',
+    mode_hard: 'むずかしい',
+    mode_hell: '地獄',
+    ngDefault: '運頼みゼロ 0%',
+    ngVerified: '運頼みゼロ 検証済み',
+    ngNormal: '通常ボード',
+    newGame: '↻ 新しい盤',
+    newGameAria: '新しい盤を始める',
+    playAgainReset: '↻ もう一度',
+    digBtn: '⛏️ 開く',
+    flagBtn: '🚩 旗',
+    hintBtn: '💡 ヒント',
+    recBtn: '📊 マイ記録',
+    shareBtn: '📤 共有',
+    todayBest: '今日のベスト:',
+    bestLabel: 'ベスト記録:',
+    dailyStreakVal: (n) => `デイリー連続 ${n}日`,
+    longPressHint: '長押しで旗を立てる',
+    winNewBest: '🏆 新記録クリア！',
+    winTitle: '🎉 クリア！',
+    winSubHint: (m) => `${m} 完走！（ヒント使用）`,
+    winSubClean: (m) => `${m} · 運頼みゼロでクリア！`,
+    mTimeLabel: 'クリアタイム',
+    mBestLabel: 'ベスト記録',
+    shareCardBtn: '📤 カード共有',
+    playAgain: 'もう一度',
+    shareTitle: '📤 マイ記録を共有',
+    shareSub: '運頼みゼロ検証の記録カードを保存したりテキストでコピーしたりできます。',
+    close: '閉じる',
+    shareImageBtn: '画像を共有',
+    recTitle: '📊 マイ記録',
+    nickPlaceholder: 'ニックネーム（例: ミンス）',
+    saveNick: '保存',
+    tabMy: 'マイ記録',
+    tabToday: '今日',
+    tabWeek: '7日間',
+    tabMonth: '30日間',
+    recCurrentMode: '現在のモード',
+    recRecordCount: '記録数',
+    recClears: 'クリア',
+    recNoHint: 'ヒントなし',
+    recBest: 'ベスト記録',
+    recTop: 'ベスト',
+    recCountVal: (n) => `${n}回`,
+    recEmptyMode: (m) => `まだ ${m} の記録はありません。<br>最初の盤をクリアしてみましょう！`,
+    recEmptyPeriod: 'この期間のクリア記録はまだありません。',
+    tagHintUsed: 'ヒント使用',
+    tagHintShort: 'ヒント',
+    tagNoHint: 'ヒントなし',
+    defaultNick: 'プレイヤー',
+    toastLost: '惜しい！もう一回挑戦してみましょう',
+    toastStartFirst: 'まず1マス開いて始めてください',
+    toastSafeCell: '緑に光るマスは安全です！',
+    toastPoster: '結果カードを開きました！',
+    toastNickSaved: (n) => `ニックネーム「${n}」を保存しました！`,
+    shareHead: '💣 ボムカット（運頼みゼロのマインスイーパー）',
+    shareCurrent: (tag, time, tagText) => `🏆 クリア：${tag} · ${time}（${tagText}）`,
+    shareDaily: (date, time, streak) => `• デイリー（${date}）: ${time} · 連続 ${streak}日`,
+    shareModeLine: (m, time) => `• ${m}: ${time}`,
+    shareNone: 'まだクリア記録がありません！最初の盤に挑戦してみましょう。',
+    posterT1: (m) => m === 'hell' ? '地獄を' : (m === 'hard' ? '地雷原を' : '運頼みゼロで'),
+    posterT2: (m, noHint) => m === 'hell' ? '支配した。' : (m === 'hard' ? '踏み砕いた。' : (noHint ? '完全突破。' : 'クリア。')),
+    posterHook: '運頼みゼロ。この記録、破れる？',
+    posterClearTime: 'CLEAR TIME',
+    posterBestRecord: 'BEST RECORD',
+      pageTitle: 'ボムカット — 運に頼らない論理マインスイーパー | FaithPip Play',
+      pageDesc: '当てずっぽうなしの純粋な論理だけで解けるよう検証されたマインスイーパー。デイリーボードとやさしい・ふつう・むずかしい・地獄の4難易度、ヒント、記録、共有カードに対応。',
+      ogTitle: 'ボムカット — 運頼みゼロの論理マインスイーパー | FaithPip Play',
+      ogDesc: '勘なしのマインスイーパー：すべてのボードが論理だけで解けるよう検証されます。デイリーと4つの難易度モード。',
+      guideTitle: 'ボムカットの遊び方',
+      guideIntro: 'ボムカットは「運頼みゼロ」を掲げた論理マインスイーパーです。すべてのボードは論理ソルバーで検証され、50対50の勘当てなしに純粋な推理だけで最後まで解けます。難易度を選び、最初のマスを開いてタイマーをスタートさせ、数字を手がかりに地雷へ旗を立てて安全なマスをすべて開きましょう。デイリーモードはUTCの日付を基準に全プレイヤーへ同じボードを出題します。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['マスを開く:', '「開く」ツールで覆われたマスをタップすると開きます。最初のタップは必ず安全で、そこに地雷がある場合はタイマー開始前に別のマスへ移されます。'],
+        ['数字を読む:', '数字は周囲8マスにある地雷の数を表します。その数を使って、どの覆われたマスが地雷でどれが安全かを推理します。'],
+        ['地雷に旗を立てる:', '「旗」ツールに切り替えるか、右クリックまたは長押しで覆われたマスに旗を立てます。上部のカウンターはまだ旗を立てていない地雷の数を表示します。'],
+        ['コード（同時開放）で速く開く:', '開いた数字の周りにその数字と同じ数の旗が立っているとき、その数字をタップすると残りの隣接マスがまとめて開きます。地雷を開いてしまうとラウンド終了なので注意しましょう。'],
+        ['モードと運頼みゼロのボード:', 'デイリーは10×14・地雷26個で、UTCの日付ごとに全プレイヤーが同じボードを使います。やさしい（9×9・10個）、ふつう（12×16・32個）、むずかしい（16×20・56個）、地獄（18×24・90個）と大きさと地雷数が増えます。上部のバッジは勘なしで解けると検証されたボードかどうかを示します。'],
+      ],
+      tipsHeading: '早くクリアするためのヒント',
+      tips: [
+        ['0のマスから始める:', '最初のタップは必ず地雷ではなく、0のマスを開くと周囲が自動で広く開くので、良いスタートになります。'],
+        ['詰まったときだけヒントを使う:', 'ヒントボタンは安全な覆われたマスを1つ緑色に光らせます。使うと記録に「ヒント使用」と付くので、本当に詰まったときにとっておきましょう。'],
+        ['数字から外側へ推理する:', '覆われた隣接マスが少ない数字から見ましょう。残りの地雷数と覆われた隣接マスの数が同じなら、そのマスはすべて地雷です。'],
+        ['隣り合う2つの数字を比べる:', '隣り合う数字の差が1なら、大きい数字の横にある追加の覆われたマスは必ず地雷です。この単純な引き算でほとんどのボードを解けます。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['ボムカットは本当に当てずっぽうなしで解けますか？', 'それが目標です。ボード生成時に論理ソルバーが制約伝播だけで解けるかを検査し、解けないランダムボードは作り直します。検証に成功すると上部のバッジが「運頼みゼロ 検証済み」になります。'],
+        ['デイリーモードでみんな同じなのは何ですか？', 'デイリーボードはUTCの日付からシードが決まり、同じ日に全プレイヤーの地雷配置が同じになります。最初のタップは必ず安全で、押したマスやその周囲に地雷があれば開始前に空きマスへ移されます。'],
+        ['記録はどこに保存されますか？', 'クリアタイム、ベスト記録、デイリー連続日数などはブラウザのlocalStorageにのみ保存されます。マイ記録画面はこの端末の記録だけを表示し、サーバーのランキングには送信しません。'],
+        ['やさしい・ふつう・むずかしい・地獄は何が違いますか？', '盤の大きさと地雷数が変わります。やさしいは9×9・10個、ふつうは12×16・32個、むずかしいは16×20・56個、地獄は18×24・90個です。'],
+        ['結果を共有できますか？', 'はい。ボードをクリアした後、共有シートを開いてテキスト要約をコピーしたり、結果カード画像を保存したりできます。共有は任意で、自動的に行われることはありません。'],
+      ],
+  }
+};
+</script>
+<script>
+(() => {
+  const MODES = {
+    daily:  { cols: 10, rows: 14, mines: 26, daily: true },
+    easy:   { cols: 9,  rows: 9,  mines: 10 },
+    medium: { cols: 12, rows: 16, mines: 32 },
+    hard:   { cols: 16, rows: 20, mines: 56, transposeLand: true },
+    hell:   { cols: 18, rows: 24, mines: 90, transposeLand: true }
+  };
+  let lang = FP.detect(FP_I18N);
+  function t(k) { return FP_I18N[lang][k]; }
+  function modeLabel(m) { return t('mode_' + m); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  let ngStatus = 'default';
+  let winInfo = null;
+
+  let curMode = 'easy';
+  let cols = 9, rows = 9, totalMines = 10;
+  let tool = 'dig'; // 'dig' | 'flag'
+  let board = [];   // flat array of cells
+  let state = 'idle'; // 'idle' | 'playing' | 'won' | 'lost'
+  let elapsed = 0;
+  let timerId = null;
+  let usedHint = false;
+  let isVerifiedNG = true;
+  let hintCell = -1;
+  let longPressTimer = null;
+  let longPressFired = false;
+  const recModalBgRef = () => document.getElementById('recModalBg');
+
+  const boardEl = document.getElementById('board');
+  const boardWrap = document.getElementById('boardWrap');
+  const minesLeftEl = document.getElementById('minesLeft');
+  const timerEl = document.getElementById('timerText');
+  const resetBtn = document.getElementById('resetBtn');
+  const ngBadge = document.getElementById('ngBadge');
+  const bestLine = document.getElementById('bestLine');
+  const streakLine = document.getElementById('streakLine');
+  const digBtn = document.getElementById('digBtn');
+  const flagBtn = document.getElementById('flagBtn');
+  const hintBtn = document.getElementById('hintBtn');
+  const modalBg = document.getElementById('modalBg');
+  const toastEl = document.getElementById('toast');
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function strSeed(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function getBest(mode) {
+    const key = mode === 'daily' ? `ms_best_daily_${todayKey()}` : `ms_best_${mode}`;
+    const v = localStorage.getItem(key);
+    return v ? Number(v) : null;
+  }
+  function setBest(mode, sec) {
+    const key = mode === 'daily' ? `ms_best_daily_${todayKey()}` : `ms_best_${mode}`;
+    const cur = getBest(mode);
+    if (cur === null || sec < cur) {
+      localStorage.setItem(key, String(sec));
+      return true;
+    }
+    return false;
+  }
+  function getStreak() {
+    return Number(localStorage.getItem('ms_daily_streak') || '0');
+  }
+  function bumpDailyStreak() {
+    const tk = todayKey();
+    if (localStorage.getItem('ms_daily_last') === tk) return getStreak();
+    const y = new Date(Date.now() - 86400000);
+    const yk = `${y.getUTCFullYear()}-${String(y.getUTCMonth()+1).padStart(2,'0')}-${String(y.getUTCDate()).padStart(2,'0')}`;
+    const next = localStorage.getItem('ms_daily_last') === yk ? getStreak() + 1 : 1;
+    localStorage.setItem('ms_daily_last', tk);
+    localStorage.setItem('ms_daily_streak', String(next));
+    return next;
+  }
+
+  function getNick() {
+    return (sessionStorage.getItem('ms_nick') || '').trim() || t('defaultNick');
+  }
+  function setNick(v) {
+    const clean = (v || '').trim().slice(0, 10);
+    if (clean) sessionStorage.setItem('ms_nick', clean);
+    return getNick();
+  }
+
+  const REC_PREFIX = 'ms_rec:';
+  function saveRecord(mode, sec, hintUsed, ng) {
+    const now = Date.now();
+    const rec = { mode, sec, ts: now, hint: !!hintUsed, ng: !!ng, nick: getNick() };
+    try { localStorage.setItem(`${REC_PREFIX}${now}`, JSON.stringify(rec)); } catch (e) {}
+  }
+  function loadRecords() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(REC_PREFIX)) continue;
+      try {
+        const v = JSON.parse(localStorage.getItem(k));
+        if (v && typeof v.sec === 'number' && typeof v.ts === 'number') out.push(v);
+      } catch (e) {}
+    }
+    out.sort((a, b) => b.ts - a.ts);
+    return out;
+  }
+  function getPeriodCutoff(period) {
+    const now = new Date();
+    if (period === 'day') {
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    }
+    if (period === 'week') {
+      return now.getTime() - 7 * 86400000;
+    }
+    return now.getTime() - 30 * 86400000;
+  }
+  function fmtDateShort(ts) {
+    const d = new Date(ts);
+    return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  let curPeriod = 'rank';
+  function renderRecordsModal() {
+    const all = loadRecords();
+    const nickIn = document.getElementById('nickInput');
+    if (nickIn && !nickIn.value) {
+      const saved = sessionStorage.getItem('ms_nick');
+      if (saved) nickIn.value = saved;
+    }
+
+    const sumEl = document.getElementById('recSummary');
+    const listEl = document.getElementById('recList');
+
+    if (curPeriod === 'rank') {
+      const modeList = all.filter(r => r.mode === curMode).slice().sort((a, b) => a.sec - b.sec);
+      const topSec = modeList.length ? modeList[0].sec : null;
+      sumEl.innerHTML = `
+        <div class="rec-chip"><span>${esc(t('recCurrentMode'))}</span><b>${esc(modeLabel(curMode))}</b></div>
+        <div class="rec-chip"><span>${esc(t('recRecordCount'))}</span><b>${esc(t('recCountVal')(modeList.length))}</b></div>
+        <div class="rec-chip"><span>${esc(t('recBest'))}</span><b>${topSec !== null ? fmtTime(topSec) : '-'}</b></div>
+      `;
+      if (!modeList.length) {
+        listEl.innerHTML = `<div class="rec-empty">${t('recEmptyMode')(esc(modeLabel(curMode)))}</div>`;
+        return;
+      }
+      listEl.innerHTML = modeList.slice(0, 30).map((r, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const bCls = i === 0 ? 'b1' : (i === 1 ? 'b2' : (i === 2 ? 'b3' : ''));
+        const rCls = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+        const who = esc(r.nick || t('defaultNick'));
+        const tag = r.hint ? t('tagHintUsed') : t('tagNoHint');
+        const crown = i === 0 ? ' · ' + t('recTop') : '';
+        return `<div class="rec-row ${rCls}"><div class="r-left"><span class="rank-badge ${bCls}">${num}</span><div class="r-info"><span class="r-name">${who}</span><span class="r-meta">${esc(tag)} · ${fmtDateShort(r.ts)}${esc(crown)}</span></div></div><span class="r-time">${fmtTime(r.sec)}</span></div>`;
+      }).join('');
+      return;
+    }
+
+    const cutoff = getPeriodCutoff(curPeriod);
+    const list = all.filter(r => r.ts >= cutoff);
+    const noHintCnt = list.filter(r => !r.hint).length;
+    const bestSec = list.length ? Math.min(...list.map(r => r.sec)) : null;
+
+    sumEl.innerHTML = `
+      <div class="rec-chip"><span>${esc(t('recClears'))}</span><b>${esc(t('recCountVal')(list.length))}</b></div>
+      <div class="rec-chip"><span>${esc(t('recNoHint'))}</span><b>${esc(t('recCountVal')(noHintCnt))}</b></div>
+      <div class="rec-chip"><span>${esc(t('recBest'))}</span><b>${bestSec !== null ? fmtTime(bestSec) : '-'}</b></div>
+    `;
+
+    if (!list.length) {
+      listEl.innerHTML = `<div class="rec-empty">${esc(t('recEmptyPeriod'))}</div>`;
+      return;
+    }
+    listEl.innerHTML = list.slice(0, 40).map(r => {
+      const mLabel = MODES[r.mode] ? modeLabel(r.mode) : r.mode;
+      const who = esc(r.nick || t('defaultNick'));
+      const tag = r.hint ? t('tagHintShort') : t('tagNoHint');
+      return `<div class="rec-row"><div><b>${who}</b> <span class="r-meta">· ${esc(mLabel)} · ${esc(tag)} · ${fmtDateShort(r.ts)}</span></div><span class="r-time">${fmtTime(r.sec)}</span></div>`;
+    }).join('');
+  }
+
+  function updateStatsUI() {
+    const b = getBest(curMode);
+    bestLine.innerHTML = curMode === 'daily'
+      ? `${esc(t('todayBest'))} <b>${b !== null ? fmtTime(b) : '-'}</b>`
+      : `${esc(t('bestLabel'))} <b>${b !== null ? fmtTime(b) : '-'}</b>`;
+    streakLine.textContent = curMode === 'daily'
+      ? t('dailyStreakVal')(getStreak())
+      : t('longPressHint');
+  }
+
+  function neighbors(idx) {
+    const r = Math.floor(idx / cols);
+    const c = idx % cols;
+    const out = [];
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+          out.push(nr * cols + nc);
+        }
+      }
+    }
+    return out;
+  }
+
+  function computeLayout() {
+    const m = MODES[curMode];
+    const land = window.innerWidth > window.innerHeight + 60;
+    if (m.transposeLand && land) {
+      cols = Math.max(m.cols, m.rows);
+      rows = Math.min(m.cols, m.rows);
+    } else {
+      cols = m.cols;
+      rows = m.rows;
+    }
+    totalMines = m.mines;
+  }
+
+  function initEmptyBoard() {
+    stopTimer();
+    computeLayout();
+    state = 'idle';
+    elapsed = 0;
+    usedHint = false;
+    hintCell = -1;
+    isVerifiedNG = true;
+    timerEl.textContent = '00:00';
+    minesLeftEl.textContent = String(totalMines);
+    resetBtn.textContent = t('newGame');
+    resetBtn.classList.remove('won', 'lost');
+    ngStatus = 'default';
+    ngBadge.textContent = t('ngDefault');
+    winInfo = null;
+    document.getElementById('shareBox').classList.remove('show');
+    document.getElementById('shareBox').textContent = '';
+    modalBg.classList.remove('show');
+
+    board = new Array(rows * cols).fill(null).map(() => ({
+      mine: false, num: 0, open: false, flag: false, hit: false
+    }));
+    renderBoard();
+    updateStatsUI();
+  }
+
+  function sizeCells() {
+    const wrapW = Math.max(260, boardWrap.clientWidth || (window.innerWidth - 24));
+    const maxBoardH = Math.max(280, window.innerHeight - 255);
+    const gap = 2;
+    const pad = 12;
+    const byW = Math.floor((wrapW - pad - gap * (cols - 1)) / cols);
+    const byH = Math.floor((maxBoardH - pad - gap * (rows - 1)) / rows);
+    const sz = Math.max(17, Math.min(44, byW, byH));
+    boardEl.style.gridTemplateColumns = `repeat(${cols}, ${sz}px)`;
+    boardEl.style.gridTemplateRows = `repeat(${rows}, ${sz}px)`;
+    const cells = boardEl.children;
+    const fz = Math.max(11, Math.floor(sz * 0.56));
+    for (let i = 0; i < cells.length; i++) {
+      cells[i].style.width = `${sz}px`;
+      cells[i].style.height = `${sz}px`;
+      cells[i].style.fontSize = `${fz}px`;
+    }
+  }
+
+  function renderBoard() {
+    boardEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < board.length; i++) {
+      const div = document.createElement('div');
+      div.className = 'cell';
+      div.dataset.idx = String(i);
+      frag.appendChild(div);
+    }
+    boardEl.appendChild(frag);
+    sizeCells();
+    paintAll();
+  }
+
+  function paintCell(i) {
+    const el = boardEl.children[i];
+    if (!el) return;
+    const c = board[i];
+    el.className = 'cell';
+    el.textContent = '';
+
+    if (i === hintCell && !c.open) el.classList.add('hint-glow');
+
+    if (c.open) {
+      el.classList.add('open');
+      if (c.mine) {
+        el.textContent = '💣';
+        if (c.hit) el.classList.add('mine-hit');
+      } else if (c.num > 0) {
+        el.textContent = String(c.num);
+        el.classList.add(`n${c.num}`);
+      }
+    } else if (c.flag) {
+      el.textContent = '🚩';
+      if (state === 'lost' && !c.mine) el.classList.add('wrong-flag');
+    } else if (state === 'lost' && c.mine) {
+      el.classList.add('open');
+      el.textContent = '💣';
+    }
+  }
+
+  function paintAll() {
+    for (let i = 0; i < board.length; i++) paintCell(i);
+    const flags = board.reduce((acc, c) => acc + (c.flag ? 1 : 0), 0);
+    minesLeftEl.textContent = String(totalMines - flags);
+  }
+
+  // Fast deterministic constraint-propagation + coupled-subset solver
+  // Returns true if 100% logically solvable from firstIdx without guessing
+  function solveNoGuess(minesArr, numsArr, firstIdx) {
+    const N = rows * cols;
+    const knownSafe = new Uint8Array(N);
+    const knownMine = new Uint8Array(N);
+    const queue = [firstIdx];
+    knownSafe[firstIdx] = 1;
+    let safeOpened = 0;
+    const totalSafe = N - totalMines;
+
+    const expand = () => {
+      while (queue.length) {
+        const idx = queue.pop();
+        safeOpened++;
+        if (numsArr[idx] === 0) {
+          const ns = neighbors(idx);
+          for (const ni of ns) {
+            if (!knownSafe[ni] && !knownMine[ni]) {
+              knownSafe[ni] = 1;
+              queue.push(ni);
+            }
+          }
+        }
+      }
+    };
+
+    expand();
+
+    let guard = 0;
+    while (safeOpened < totalSafe && guard < 200) {
+      guard++;
+      let progressed = false;
+
+      // Collect active frontier constraints
+      const constraints = [];
+      for (let i = 0; i < N; i++) {
+        if (!knownSafe[i] || numsArr[i] === 0) continue;
+        const ns = neighbors(i);
+        let flagged = 0;
+        const unk = [];
+        for (const ni of ns) {
+          if (knownMine[ni]) flagged++;
+          else if (!knownSafe[ni]) unk.push(ni);
+        }
+        if (unk.length === 0) continue;
+        const rem = numsArr[i] - flagged;
+        if (rem === 0) {
+          for (const u of unk) {
+            if (!knownSafe[u]) { knownSafe[u] = 1; queue.push(u); progressed = true; }
+          }
+        } else if (rem === unk.length) {
+          for (const u of unk) {
+            if (!knownMine[u]) { knownMine[u] = 1; progressed = true; }
+          }
+        } else {
+          constraints.push({ cells: unk, rem });
+        }
+      }
+
+      if (progressed) { expand(); continue; }
+
+      // Coupled subset rule: if A ⊆ B, then B \ A has (remB - remA) mines
+      for (let a = 0; a < constraints.length && !progressed; a++) {
+        const A = constraints[a];
+        if (A.cells.length > 4) continue;
+        for (let b = 0; b < constraints.length; b++) {
+          if (a === b) continue;
+          const B = constraints[b];
+          if (B.cells.length <= A.cells.length) continue;
+          // Check A subset of B
+          let isSub = true;
+          for (let k = 0; k < A.cells.length; k++) {
+            if (B.cells.indexOf(A.cells[k]) === -1) { isSub = false; break; }
+          }
+          if (!isSub) continue;
+          const diff = B.cells.filter(x => A.cells.indexOf(x) === -1);
+          const diffRem = B.rem - A.rem;
+          if (diffRem === 0) {
+            for (const u of diff) {
+              if (!knownSafe[u]) { knownSafe[u] = 1; queue.push(u); progressed = true; }
+            }
+          } else if (diffRem === diff.length) {
+            for (const u of diff) {
+              if (!knownMine[u]) { knownMine[u] = 1; progressed = true; }
+            }
+          }
+          if (progressed) break;
+        }
+      }
+
+      if (progressed) { expand(); continue; }
+      break;
+    }
+
+    return safeOpened === totalSafe;
+  }
+
+  function generateBoard(firstIdx) {
+    const N = rows * cols;
+    const forbidden = new Set([firstIdx, ...neighbors(firstIdx)]);
+    const safePool = [];
+    for (let i = 0; i < N; i++) if (!forbidden.has(i)) safePool.push(i);
+
+    const maxTries = curMode === 'hell' ? 35 : (curMode === 'hard' ? 55 : (curMode === 'medium' ? 80 : 120));
+    // Daily boards are seeded by the UTC date alone (no firstIdx), so every player gets the same
+    // base board on the same day. First-click safety is handled by a minimal safe-zone swap below.
+    const seedBase = curMode === 'daily' ? strSeed(`ms-${todayKey()}`) : Math.floor(Math.random() * 1e9);
+
+    let fallbackMines = null;
+    let fallbackNums = null;
+    let solved = false;
+
+    for (let attempt = 0; attempt < maxTries; attempt++) {
+      const rng = mulberry32(seedBase + attempt * 7919);
+      const copy = [];
+      for (let i = 0; i < N; i++) copy.push(i);
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      const minesArr = new Uint8Array(N);
+      for (let m = 0; m < totalMines; m++) minesArr[copy[m]] = 1;
+      // Keep the first tap and its neighbors mine-free without changing the date seed: any mine
+      // that lands in the safe zone is swapped with a non-mine cell outside it.
+      const freeOutside = safePool.filter(i => minesArr[i] === 0);
+      for (const f of forbidden) {
+        if (!minesArr[f]) continue;
+        const swapIdx = freeOutside.splice(Math.floor(rng() * freeOutside.length), 1)[0];
+        minesArr[f] = 0;
+        minesArr[swapIdx] = 1;
+      }
+      const numsArr = new Uint8Array(N);
+      for (let i = 0; i < N; i++) {
+        if (minesArr[i]) continue;
+        let cnt = 0;
+        for (const ni of neighbors(i)) if (minesArr[ni]) cnt++;
+        numsArr[i] = cnt;
+      }
+      if (!fallbackMines) { fallbackMines = minesArr; fallbackNums = numsArr; }
+      if (solveNoGuess(minesArr, numsArr, firstIdx)) {
+        fallbackMines = minesArr;
+        fallbackNums = numsArr;
+        solved = true;
+        break;
+      }
+    }
+
+    for (let i = 0; i < N; i++) {
+      board[i].mine = fallbackMines[i] === 1;
+      board[i].num = fallbackNums[i];
+    }
+    isVerifiedNG = solved;
+    ngStatus = solved ? 'verified' : 'normal';
+    ngBadge.textContent = solved ? t('ngVerified') : t('ngNormal');
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerId = setInterval(() => {
+      elapsed++;
+      timerEl.textContent = fmtTime(elapsed);
+    }, 1000);
+  }
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function floodOpen(startIdx) {
+    const stack = [startIdx];
+    while (stack.length) {
+      const idx = stack.pop();
+      const c = board[idx];
+      if (c.open || c.flag) continue;
+      c.open = true;
+      paintCell(idx);
+      if (c.num === 0 && !c.mine) {
+        for (const ni of neighbors(idx)) {
+          if (!board[ni].open && !board[ni].flag) stack.push(ni);
+        }
+      }
+    }
+  }
+
+  function renderWinModalTexts() {
+    if (!winInfo) return;
+    document.getElementById('modalTitle').textContent = winInfo.isNew ? t('winNewBest') : t('winTitle');
+    document.getElementById('modalSub').textContent = winInfo.usedHint
+      ? t('winSubHint')(modeLabel(curMode))
+      : t('winSubClean')(modeLabel(curMode));
+    document.getElementById('mTime').textContent = fmtTime(winInfo.elapsed);
+    document.getElementById('mBest').textContent = winInfo.best !== null ? fmtTime(winInfo.best) : '-';
+  }
+
+  function checkWin() {
+    const leftSafe = board.some(c => !c.mine && !c.open);
+    if (!leftSafe) {
+      state = 'won';
+      stopTimer();
+      resetBtn.textContent = t('playAgainReset');
+      resetBtn.classList.add('won');
+      for (const c of board) if (c.mine) c.flag = true;
+      paintAll();
+      if (curMode === 'daily') bumpDailyStreak();
+      saveRecord(curMode, elapsed, usedHint, isVerifiedNG);
+      const isNew = setBest(curMode, elapsed);
+      updateStatsUI();
+      const best = getBest(curMode);
+      winInfo = { isNew, best, usedHint, elapsed };
+      renderWinModalTexts();
+      setTimeout(() => modalBg.classList.add('show'), 280);
+    }
+  }
+
+  function triggerLoss(hitIdx) {
+    state = 'lost';
+    stopTimer();
+    board[hitIdx].open = true;
+    board[hitIdx].hit = true;
+    resetBtn.textContent = t('playAgainReset');
+    resetBtn.classList.add('lost');
+    if (navigator.vibrate) try { navigator.vibrate([40, 30, 80]); } catch (e) {}
+    paintAll();
+    showToast(t('toastLost'));
+  }
+
+  function handleReveal(idx) {
+    if (state === 'won' || state === 'lost') return;
+    hintCell = -1;
+    if (state === 'idle') {
+      generateBoard(idx);
+      state = 'playing';
+      startTimer();
+    }
+    const c = board[idx];
+    if (c.flag) return;
+    // Chord on already-revealed number
+    if (c.open) {
+      if (c.num === 0) return;
+      const ns = neighbors(idx);
+      const flags = ns.filter(ni => board[ni].flag).length;
+      if (flags === c.num) {
+        for (const ni of ns) {
+          if (!board[ni].open && !board[ni].flag) {
+            if (board[ni].mine) { triggerLoss(ni); return; }
+            floodOpen(ni);
+          }
+        }
+        checkWin();
+      }
+      return;
+    }
+    if (c.mine) { triggerLoss(idx); return; }
+    floodOpen(idx);
+    checkWin();
+  }
+
+  function handleFlag(idx) {
+    if (state === 'idle' || state === 'won' || state === 'lost') return;
+    const c = board[idx];
+    if (c.open) return;
+    hintCell = -1;
+    c.flag = !c.flag;
+    if (navigator.vibrate) try { navigator.vibrate(14); } catch (e) {}
+    paintAll();
+  }
+
+  function giveHint() {
+    if (state !== 'playing') { showToast(t('toastStartFirst')); return; }
+    // Find a safe unrevealed cell
+    const safeUnopened = [];
+    for (let i = 0; i < board.length; i++) {
+      if (!board[i].open && !board[i].mine && !board[i].flag) safeUnopened.push(i);
+    }
+    if (!safeUnopened.length) return;
+    usedHint = true;
+    hintCell = safeUnopened[Math.floor(Math.random() * safeUnopened.length)];
+    paintCell(hintCell);
+    showToast(t('toastSafeCell'));
+  }
+
+  // Pointer & long-press handling
+  boardEl.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.cell');
+    if (!el) return;
+    const idx = Number(el.dataset.idx);
+    if (e.button === 2) { handleFlag(idx); return; }
+    longPressFired = false;
+    clearTimeout(longPressTimer);
+    if (tool === 'dig' && state === 'playing' && !board[idx].open) {
+      longPressTimer = setTimeout(() => {
+        longPressFired = true;
+        handleFlag(idx);
+      }, 310);
+    }
+  });
+  boardEl.addEventListener('pointerup', (e) => {
+    clearTimeout(longPressTimer);
+    const el = e.target.closest('.cell');
+    if (!el || longPressFired) return;
+    const idx = Number(el.dataset.idx);
+    if (tool === 'flag') handleFlag(idx);
+    else handleReveal(idx);
+  });
+  boardEl.addEventListener('pointercancel', () => clearTimeout(longPressTimer));
+  boardEl.addEventListener('pointerleave', () => clearTimeout(longPressTimer));
+  boardEl.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // UI controls
+  document.getElementById('modes').addEventListener('click', (e) => {
+    const btn = e.target.closest('.mode-btn');
+    if (!btn) return;
+    curMode = btn.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+    initEmptyBoard();
+  });
+
+  digBtn.addEventListener('click', () => {
+    tool = 'dig';
+    digBtn.classList.add('active');
+    flagBtn.classList.remove('active');
+  });
+  flagBtn.addEventListener('click', () => {
+    tool = 'flag';
+    flagBtn.classList.add('active');
+    digBtn.classList.remove('active');
+  });
+
+  resetBtn.addEventListener('click', initEmptyBoard);
+  hintBtn.addEventListener('click', giveHint);
+  function buildSummaryText(includeCurrent = false) {
+    const dBest = getBest('daily');
+    const eBest = getBest('easy');
+    const mBest = getBest('medium');
+    const hBest = getBest('hard');
+    const hellBest = getBest('hell');
+    const lines = [t('shareHead')];
+    if (includeCurrent && state === 'won') {
+      const tag = curMode === 'daily' ? `${modeLabel('daily')} ${todayKey()}` : modeLabel(curMode);
+      lines.push(t('shareCurrent')(tag, fmtTime(elapsed), usedHint ? t('tagHintUsed') : t('tagNoHint')));
+    }
+    if (dBest !== null) lines.push(t('shareDaily')(todayKey(), fmtTime(dBest), getStreak()));
+    if (eBest !== null) lines.push(t('shareModeLine')(modeLabel('easy'), fmtTime(eBest)));
+    if (mBest !== null) lines.push(t('shareModeLine')(modeLabel('medium'), fmtTime(mBest)));
+    if (hBest !== null) lines.push(t('shareModeLine')(modeLabel('hard'), fmtTime(hBest)));
+    if (hellBest !== null) lines.push(t('shareModeLine')(modeLabel('hell'), fmtTime(hellBest)));
+    if (lines.length === 1) lines.push(t('shareNone'));
+    return lines.join('\n');
+  }
+
+  function downloadRecordCard(isWinCard = false) {
+    const cv = document.createElement('canvas');
+    cv.width = 640; cv.height = 640;
+    const ctx = cv.getContext('2d');
+
+    const heroMode = isWinCard ? curMode : (getBest(curMode) !== null ? curMode : 'daily');
+    const heroTime = isWinCard ? elapsed : getBest(heroMode);
+    const heroLabel = heroMode === 'daily' ? `DAILY ${todayKey()}` : `${modeLabel(heroMode).toUpperCase()} MODE`;
+    const timeStr = heroTime !== null ? fmtTime(heroTime) : '--:--';
+    const isNoHint = isWinCard ? !usedHint : true;
+
+    // 1. Jet noir background + subtle mine-grid hairline lattice
+    ctx.fillStyle = '#090A0D';
+    ctx.fillRect(0, 0, 640, 640);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= 640; x += 64) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 640); ctx.stroke();
+    }
+    for (let y = 0; y <= 640; y += 64) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(640, y); ctx.stroke();
+    }
+
+    // 2. Dramatic top-right acid-volt & bottom-left hazard-red glow
+    const g1 = ctx.createRadialGradient(540, 120, 10, 540, 120, 290);
+    g1.addColorStop(0, 'rgba(184,255,60,0.22)');
+    g1.addColorStop(1, 'rgba(9,10,13,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, 640, 640);
+
+    const g2 = ctx.createRadialGradient(90, 540, 10, 90, 540, 240);
+    g2.addColorStop(0, 'rgba(255,77,79,0.16)');
+    g2.addColorStop(1, 'rgba(9,10,13,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, 640, 640);
+
+    // 3. Giant background watermark "0%"
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.045)';
+    ctx.font = '900 280px Pretendard, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('0%', 652, 345);
+    ctx.restore();
+
+    // 4. Outer Swiss hairline frame
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(24, 24, 592, 592);
+
+    // 5. Top bar metadata
+    ctx.fillStyle = '#B8FF3C';
+    ctx.font = '800 16px Pretendard, sans-serif';
+    ctx.fillText('● BOMBCUT // ZERO LUCK', 48, 66);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.58)';
+    ctx.font = '700 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(heroLabel, 592, 66);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.moveTo(48, 84); ctx.lineTo(592, 84); ctx.stroke();
+
+    // 6. Tilted neon sticker badge
+    ctx.save();
+    ctx.translate(495, 134);
+    ctx.rotate(-0.11);
+    ctx.fillStyle = '#B8FF3C';
+    ctx.fillRect(-98, -20, 196, 38);
+    ctx.fillStyle = '#090A0D';
+    ctx.font = '900 14px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(isNoHint ? 'NO HINT // 100% LOGIC' : 'VERIFIED // LOGIC', 0, 5);
+    ctx.restore();
+
+    // 7. Bold provocative headline
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 62px Pretendard, sans-serif';
+    const title1 = t('posterT1')(heroMode);
+    const title2 = t('posterT2')(heroMode, isNoHint);
+    ctx.fillText(title1, 48, 178);
+    ctx.fillStyle = '#B8FF3C';
+    ctx.fillText(title2, 48, 250);
+
+    // 8. Giant time hero metric
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '700 15px monospace';
+    ctx.fillText(isWinCard ? t('posterClearTime') : t('posterBestRecord'), 48, 326);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 128px monospace';
+    ctx.fillText(timeStr, 44, 442);
+
+    // Small decorative mini bomb/grid accent on right
+    ctx.fillStyle = '#FF4D4F';
+    ctx.beginPath(); ctx.arc(544, 392, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 22px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('💣', 544, 400);
+    ctx.textAlign = 'left';
+
+    // 9. Challenge hook callout bar
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.fillRect(48, 476, 544, 52);
+    ctx.fillStyle = '#B8FF3C';
+    ctx.fillRect(48, 476, 5, 52);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '800 19px Pretendard, sans-serif';
+    ctx.fillText(t('posterHook'), 68, 509);
+
+    // 10. Bottom 4-column bests strip
+    const items = [
+      [modeLabel('easy'), getBest('easy')],
+      [modeLabel('medium'), getBest('medium')],
+      [modeLabel('hard'), getBest('hard')],
+      [modeLabel('hell'), getBest('hell')]
+    ];
+    items.forEach(([k, v], i) => {
+      const x = 48 + i * 140;
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.font = '700 12px monospace';
+      ctx.fillText(k, x, 562);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 21px monospace';
+      ctx.fillText(typeof v === 'number' ? fmtTime(v) : (v === null ? '--:--' : v), x, 590);
+    });
+
+    const url = cv.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bombcut-${todayKey()}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(t('toastPoster'));
+  }
+
+  const recModalBg = document.getElementById('recModalBg');
+  document.getElementById('recBtn').addEventListener('click', () => {
+    renderRecordsModal();
+    recModalBg.classList.add('show');
+  });
+  document.getElementById('saveNickBtn').addEventListener('click', () => {
+    const n = setNick(document.getElementById('nickInput').value);
+    showToast(t('toastNickSaved')(n));
+  });
+  document.getElementById('closeRecBtn').addEventListener('click', () => {
+    recModalBg.classList.remove('show');
+  });
+  document.getElementById('periodTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.period-tab');
+    if (!btn) return;
+    curPeriod = btn.dataset.period;
+    document.querySelectorAll('.period-tab').forEach(b => b.classList.toggle('active', b === btn));
+    renderRecordsModal();
+  });
+
+  const shareModalBg = document.getElementById('shareModalBg');
+  const recordSummaryBox = document.getElementById('recordSummaryBox');
+  document.getElementById('topShareBtn').addEventListener('click', () => {
+    recordSummaryBox.textContent = buildSummaryText(state === 'won');
+    shareModalBg.classList.add('show');
+  });
+  document.getElementById('closeShareBtn').addEventListener('click', () => {
+    shareModalBg.classList.remove('show');
+  });
+  document.getElementById('dlCardBtn').addEventListener('click', () => {
+    downloadRecordCard(state === 'won');
+  });
+
+  document.getElementById('replayBtn').addEventListener('click', initEmptyBoard);
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const txt = buildSummaryText(true);
+    const box = document.getElementById('shareBox');
+    box.textContent = txt;
+    box.classList.add('show');
+    downloadRecordCard(true);
+  });
+
+  function applyLang() {
+    FP.applyStatic(FP_I18N, lang);
+    updateStatsUI();
+    if (state === 'idle') { resetBtn.textContent = t('newGame'); }
+    else if (state === 'won' || state === 'lost') { resetBtn.textContent = t('playAgainReset'); }
+    ngBadge.textContent = ngStatus === 'verified' ? t('ngVerified') : (ngStatus === 'normal' ? t('ngNormal') : t('ngDefault'));
+    if (state === 'won' && winInfo) renderWinModalTexts();
+    if (shareModalBg.classList.contains('show')) recordSummaryBox.textContent = buildSummaryText(state === 'won');
+    if (recModalBg.classList.contains('show')) renderRecordsModal();
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', () => { FP.toggleTheme(); });
+  FP.bindLangSwitch(FP_I18N, (l) => { lang = l; applyLang(); });
+
+  window.addEventListener('resize', () => {
+    if (state === 'idle') {
+      const m = MODES[curMode];
+      if (m.transposeLand) { initEmptyBoard(); return; }
+    }
+    sizeCells();
+  });
+
+  FP.syncTheme();
+  initEmptyBoard();
+  applyLang();
+})();
+</script>
+</body>
+</html>

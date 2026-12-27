@@ -1,0 +1,2438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HueIt — Free Daily Color Memory &amp; Matching Game | FaithPip Play</title>
+<meta name="description" content="Play HueIt, a free daily color memory game. Memorize a color for 4 seconds, then recreate it with HSB sliders, real subtractive paint mixing, or a 360° color wheel. Scored with CIELAB ΔE out of 50 points.">
+<link rel="canonical" href="https://faithpip.com/hueit/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="HueIt — Daily Color Memory &amp; Matching Game | FaithPip Play">
+<meta property="og:description" content="Memorize a color for 4 seconds, then recreate it with sliders, real paint mixing, or a color wheel. Scored with CIELAB ΔE.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faithpip.com/hueit/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "HueIt",
+  "url": "https://faithpip.com/hueit/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "A browser color memory and matching game. Memorize a color for 4 seconds, then recreate it with HSB sliders, real subtractive paint mixing, or a 360° color wheel, scored with CIELAB ΔE.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F1F1EE;
+    --surface: #FFFFFF;
+    --surface-2: #E7E7E3;
+    --line: rgba(17, 17, 19, 0.10);
+    --line-strong: rgba(17, 17, 19, 0.22);
+    --ink: #121214;
+    --ink-2: #525258;
+    --ink-3: #7A7A82;
+    --accent: #121214;
+    --accent-ink: #FFFFFF;
+    --radius: 14px;
+    --font-ui: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113;
+      --surface: #1A1A1E;
+      --surface-2: #242429;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --ink: #F4F4F6;
+      --ink-2: #B0B0B8;
+      --ink-3: #83838D;
+      --accent: #F4F4F6;
+      --accent-ink: #111113;
+    }
+  }
+
+  :root[data-theme="dark"] {
+      --bg: #111113;
+      --surface: #1A1A1E;
+      --surface-2: #242429;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --ink: #F4F4F6;
+      --ink-2: #B0B0B8;
+      --ink-3: #83838D;
+      --accent: #F4F4F6;
+      --accent-ink: #111113;
+    }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .brand .sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .chip-btn:active { transform: scale(0.96); }
+  .chip-btn.icon-only { width: 36px; padding: 0; }
+  .chip-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .control-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .segmented.full {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .seg-btn {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .segmented.full .seg-btn {
+    border-radius: 9px;
+    height: 38px;
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .pips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pip {
+    width: 20px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .pip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    transform: scaleY(1.2);
+  }
+
+  .pip.done { border-color: transparent; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .hero-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .sealed-chip {
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sealed-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 7px,
+      var(--line) 7px,
+      var(--line) 8px
+    );
+    opacity: 0.45;
+  }
+
+  .sealed-chip span {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+
+  .intro-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .intro-copy h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .intro-copy p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .tool-picker-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: -7px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-cell {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  .stat-val {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .diff-row { display: flex; gap: 6px; }
+  .diff-btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .diff-btn.active {
+    border-color: var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .seed-bar { display: flex; gap: 6px; align-items: center; }
+  .seed-input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .seed-input::placeholder {
+    font-family: var(--font-ui);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+
+  /* Swatch stage */
+  .stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .mono-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .swatch-frame {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    height: 204px;
+    display: flex;
+    background: var(--surface-2);
+  }
+
+  .swatch-half {
+    flex: 1;
+    position: relative;
+    transition: background-color 0.05s linear;
+  }
+
+  .swatch-label {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(18, 18, 20, 0.56);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .swatch-label.right { left: auto; right: 10px; }
+
+  .countdown-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.14);
+    z-index: 2;
+  }
+  .countdown-fill {
+    height: 100%;
+    width: 100%;
+    background: #FFFFFF;
+    transform-origin: left center;
+  }
+
+  .memorize-note {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 0 0;
+  }
+
+  /* SLIDER UI */
+  .sliders { display: flex; flex-direction: column; gap: 11px; }
+  .slider-group { display: flex; flex-direction: column; gap: 5px; }
+  .slider-meta { display: flex; align-items: center; justify-content: space-between; }
+  .slider-name { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+  .slider-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 5px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  }
+  .slider-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .slider-row { display: flex; align-items: center; gap: 8px; }
+  .nudge-btn {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-mono); font-size: 18px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .nudge-btn:active { transform: scale(0.93); }
+  .range-wrap { flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; }
+
+  input[type="range"].hsb-range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 28px; border-radius: 8px;
+    border: 1px solid var(--line-strong); outline: none; margin: 0;
+    cursor: pointer; background: transparent;
+  }
+  input[type="range"].hsb-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 36px; border-radius: 5px;
+    background: #FFFFFF; border: 2px solid #121214;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: grab;
+  }
+  input[type="range"].hsb-range::-moz-range-thumb {
+    width: 14px; height: 36px; border-radius: 5px;
+    background: #FFFFFF; border: 2px solid #121214;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: grab;
+  }
+
+  /* PAINT MIXING UI */
+  .mix-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .dish-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dish-box {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: #FAF9F6;
+    overflow: hidden;
+    touch-action: none;
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+  .dish-box canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  .dish-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #88888E;
+    text-align: center;
+    pointer-events: none;
+    padding: 12px;
+  }
+  .mix-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mix-recipe {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.45;
+    min-height: 36px;
+  }
+  .mix-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .mini-tool-btn {
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-tool-btn:active { transform: scale(0.95); }
+
+  .paint-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .paint-btn {
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 9px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    position: relative;
+  }
+  .paint-btn:active { transform: scale(0.95); }
+  .paint-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+  }
+  .paint-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .paint-cnt {
+    position: absolute;
+    right: 6px;
+    top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+
+  /* COLOR WHEEL UI */
+  .wheel-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .wheel-readout {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .wheel-stage {
+    position: relative;
+    width: 228px;
+    height: 228px;
+    touch-action: none;
+    user-select: none;
+  }
+  .wheel-stage canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: block;
+    cursor: crosshair;
+  }
+  .wheel-knob {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 1.5px #121214, 0 2px 8px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+  }
+
+  /* Reveal readout */
+  .reveal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .reveal-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .reveal-score {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .reveal-score small { font-size: 14px; font-weight: 600; color: var(--ink-3); margin-left: 2px; }
+  .reveal-de { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .delta-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .delta-pill {
+    padding: 8px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    text-align: center; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  }
+  .delta-pill span {
+    display: block; font-family: var(--font-ui); font-size: 11px;
+    font-weight: 600; color: var(--ink-3); margin-bottom: 2px;
+  }
+
+  .primary-btn {
+    width: 100%; height: 48px; border: 0; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: var(--font-ui); font-size: 15px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .primary-btn:active { transform: scale(0.98); }
+
+  .secondary-btn {
+    width: 100%; height: 44px; border: 1px solid var(--line-strong);
+    border-radius: 12px; background: var(--surface); color: var(--ink);
+    font-family: var(--font-ui); font-size: 14px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .secondary-btn:active { transform: scale(0.98); }
+
+  .btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .result-poster {
+    background: #0E0F12;
+    color: #F6F6F8;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .poster-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .poster-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #9CA3AF; letter-spacing: 0.05em; }
+  .poster-tier { margin-top: 4px; font-size: 20px; font-weight: 800; color: #FFFFFF; }
+  .poster-score { text-align: right; font-family: var(--font-mono); font-size: 32px; font-weight: 800; line-height: 1; color: #B8FF3C; }
+  .poster-score small { display: block; font-size: 11px; font-weight: 700; color: #9CA3AF; margin-top: 4px; }
+  .result-swatches { display: flex; flex-direction: column; gap: 8px; }
+  .res-row { display: grid; grid-template-columns: 28px 1fr 58px; align-items: center; gap: 10px; }
+  .res-idx { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #9CA3AF; }
+  .res-split {
+    height: 36px; border-radius: 8px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .res-pts { text-align: right; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+
+  .share-box {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.5; resize: none;
+  }
+  .note-small { font-size: 12px; color: var(--ink-3); text-align: center; margin: 0; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(10, 10, 12, 0.54);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; }
+  .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .help-step {
+    padding: 11px 12px; border-radius: 10px; background: var(--bg);
+    border: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--ink-2);
+  }
+  .help-step strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 14px; }
+
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: var(--ink); color: var(--surface);
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (min-width: 720px) {
+    body { padding-top: 24px; }
+    .swatch-frame { height: 240px; }
+    .wheel-stage { width: 256px; height: 256px; }
+  }
+
+  /* ---- FaithPip shared chrome (lang switch, theme btn, ad buffer, footer, editorial) ---- */
+  .fp-home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:12px; font-weight:700; text-decoration:none; line-height:1.2; white-space:nowrap; }
+  .fp-home:hover { border-color:var(--accent, var(--primary, #2563EB)); color:var(--ink, var(--text, #111827)); }
+  .lang-switch { display:inline-flex; align-items:center; padding:3px; border-radius:10px; gap:2px; background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border:0; background:transparent; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); font-family:inherit; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer; line-height:1.2; }
+  .lang-btn.active { background:var(--surface); color:var(--ink, var(--text, #111827)); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .theme-btn { appearance:none; width:34px; height:34px; border-radius:10px; border:1px solid var(--border, var(--line, var(--tile-up-border, rgba(127,127,127,.28)))); background:var(--surface); color:var(--ink, var(--text, #111827)); display:inline-grid; place-items:center; font-size:15px; cursor:pointer; font-family:inherit; line-height:1; flex-shrink:0; }
+  .theme-btn:hover { background:var(--surface-alt, var(--surface-2, var(--tray, rgba(127,127,127,.14)))); }
+  .ad-buffer { width:100%; margin:22px 0 0; padding:10px; min-height:110px; border:1px dashed var(--border, var(--line, rgba(127,127,127,.3))); border-radius:14px; text-align:center; background:var(--surface); }
+  .ad-buffer .ad-label { display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .ad-buffer.ad-inactive { display:none; }
+  .site-footer { width:100%; margin-top:26px; padding-top:16px; border-top:1px solid var(--border, var(--line, rgba(127,127,127,.2))); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:13px; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); }
+  .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+  .footer-links a { color:inherit; text-decoration:none; }
+  .footer-links a:hover { color:var(--ink, var(--text, #111827)); text-decoration:underline; }
+  .fp-article { width:100%; margin-top:22px; padding:20px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border, var(--line, rgba(127,127,127,.2))); font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size:14px; line-height:1.7; color:var(--muted, var(--ink-muted, var(--ink-2, var(--ink-3, #64748b)))); text-align:left; user-select:text; -webkit-user-select:text; }
+  .fp-article h2 { margin:0 0 10px; font-family:'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size:21px; letter-spacing:-.02em; color:var(--ink, var(--text, #111827)); }
+  .fp-article h3 { margin:20px 0 8px; font-size:15px; font-weight:800; color:var(--ink, var(--text, #111827)); }
+  .fp-article p { margin:0 0 10px; }
+  .fp-article ol, .fp-article ul { margin:0 0 10px; padding-left:20px; }
+  .fp-article li { margin:0 0 6px; }
+  .fp-article strong { color:var(--ink, var(--text, #111827)); }
+  .fp-article *, .site-footer * { user-select:text; -webkit-user-select:text; }
+  .fp-article .faq-item { margin:0 0 10px; }
+  .fp-article .faq-q { margin:0; font-weight:700; color:var(--ink, var(--text, #111827)); }
+  .fp-article .faq-a { margin:2px 0 0; }
+  @media (max-width: 480px) {
+    .fp-article { padding:16px; font-size:13.5px; }
+    .lang-btn { padding:5px 7px; font-size:11.5px; }
+  }
+
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .brand { align-items: center; gap: 8px; }
+  .fp-below { display: flex; flex-direction: column; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">HueIt</h1>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+      <button type="button" class="chip-btn icon-only" id="soundBtn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
+      <button type="button" class="chip-btn" id="helpBtn" data-i18n="helpBtn">How to Play</button>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <div class="segmented" role="tablist">
+      <button type="button" class="seg-btn active" id="modeDailyBtn" data-i18n="modeDaily">Daily 5 Colors</button>
+      <button type="button" class="seg-btn" id="modePracticeBtn" data-i18n="modePractice">Practice</button>
+    </div>
+    <div class="pips" id="roundPips" data-i18n-aria="roundAria" aria-label="Round progress">
+      <span class="pip"></span>
+      <span class="pip"></span>
+      <span class="pip"></span>
+      <span class="pip"></span>
+      <span class="pip"></span>
+    </div>
+  </div>
+
+  <!-- START VIEW -->
+  <section class="panel" id="viewStart">
+    <div class="hero-swatches">
+      <div class="sealed-chip"><span>01</span></div>
+      <div class="sealed-chip"><span>02</span></div>
+      <div class="sealed-chip"><span>03</span></div>
+      <div class="sealed-chip"><span>04</span></div>
+      <div class="sealed-chip"><span>05</span></div>
+    </div>
+
+    <div class="intro-copy">
+      <h2 id="startTitle">Today's 5-Color Memory Test</h2>
+      <p id="startDesc">Memorize the color shown for 4 seconds, then recreate it with your favorite mixing tool. 5 rounds, 50 points total.</p>
+    </div>
+
+    <span class="tool-picker-label" data-i18n="toolPickerLabel">Mixing Tool</span>
+    <div class="segmented full" role="tablist" id="toolBar">
+      <button type="button" class="seg-btn active" data-tool="slider">Sliders</button>
+      <button type="button" class="seg-btn" data-tool="mix">Paint Mix</button>
+      <button type="button" class="seg-btn" data-tool="wheel">Color Wheel</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="statStreakLabel">Streak</span>
+        <span class="stat-val" id="statStreak">0 days</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="statBestLabel">Daily Best</span>
+        <span class="stat-val" id="statBestDaily">-</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="statPlayedLabel">Played</span>
+        <span class="stat-val" id="statPlayed">0 plays</span>
+      </div>
+    </div>
+
+    <div class="diff-row hidden" id="diffRow">
+      <button type="button" class="diff-btn" data-diff="easy" data-i18n="diffEasy">Easy</button>
+      <button type="button" class="diff-btn active" data-diff="normal" data-i18n="diffNormal">Normal</button>
+      <button type="button" class="diff-btn" data-diff="hard" data-i18n="diffHard">Hard</button>
+    </div>
+
+    <div class="seed-bar hidden" id="seedBar">
+      <input type="text" class="seed-input" id="seedInput" maxlength="8" placeholder="Friend code (e.g. A7K3M9)" data-i18n-placeholder="seedPlaceholder">
+      <button type="button" class="chip-btn" id="seedStartBtn" style="height:42px;border-radius:10px;padding:0 14px;" data-i18n="seedStartBtn">Play Code</button>
+    </div>
+
+    <button type="button" class="primary-btn" id="startBtn">Start Today's 5 Colors</button>
+    <p class="note-small" id="startFootnote">Everyone gets the same 5 colors today.</p>
+  </section>
+
+  <!-- PLAY VIEW -->
+  <section class="panel hidden" id="viewPlay">
+    <div class="stage-head">
+      <strong id="roundLabel">Color 1 / 5</strong>
+      <span class="mono-badge" id="seedBadge">#DAILY</span>
+    </div>
+
+    <div class="swatch-frame">
+      <div class="countdown-track hidden" id="countdownTrack">
+        <div class="countdown-fill" id="countdownFill"></div>
+      </div>
+      <div class="swatch-half" id="swatchTarget">
+        <span class="swatch-label hidden" id="labelTarget" data-i18n="labelTarget">Target</span>
+      </div>
+      <div class="swatch-half hidden" id="swatchGuess">
+        <span class="swatch-label right hidden" id="labelGuess" data-i18n="labelGuess">My Color</span>
+      </div>
+    </div>
+
+    <div id="phaseMemorize">
+      <p class="memorize-note" id="memorizeNote">Memorize this color (4.0s)</p>
+      <button type="button" class="secondary-btn" id="skipMemorizeBtn" style="margin-top:10px;" data-i18n="skipBtn">Mix Now</button>
+    </div>
+
+    <div id="phaseDial" class="hidden">
+      <!-- TOOL 1: SLIDER -->
+      <div id="toolSlider" class="sliders">
+        <div class="slider-group">
+          <div class="slider-meta">
+            <span class="slider-name"><span class="slider-key">H</span><span data-i18n="sliderH">Hue</span></span>
+            <span class="slider-val" id="valH">180°</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="nudge-btn" data-target="h" data-step="-2" data-i18n-aria="ariaHueDec">−</button>
+            <div class="range-wrap"><input type="range" class="hsb-range" id="rangeH" min="0" max="360" step="1" value="180"></div>
+            <button type="button" class="nudge-btn" data-target="h" data-step="2" data-i18n-aria="ariaHueInc">+</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-meta">
+            <span class="slider-name"><span class="slider-key">S</span><span data-i18n="sliderS">Saturation</span></span>
+            <span class="slider-val" id="valS">50%</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="nudge-btn" data-target="s" data-step="-2" data-i18n-aria="ariaSatDec">−</button>
+            <div class="range-wrap"><input type="range" class="hsb-range" id="rangeS" min="0" max="100" step="1" value="50"></div>
+            <button type="button" class="nudge-btn" data-target="s" data-step="2" data-i18n-aria="ariaSatInc">+</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-meta">
+            <span class="slider-name"><span class="slider-key">B</span><span data-i18n="sliderB">Brightness</span></span>
+            <span class="slider-val" id="valB">60%</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="nudge-btn" data-target="b" data-step="-2" data-i18n-aria="ariaBrightDec">−</button>
+            <div class="range-wrap"><input type="range" class="hsb-range" id="rangeB" min="0" max="100" step="1" value="60"></div>
+            <button type="button" class="nudge-btn" data-target="b" data-step="2" data-i18n-aria="ariaBrightInc">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL 2: SUBTRACTIVE PAINT MIXING -->
+      <div id="toolMix" class="mix-wrap hidden">
+        <div class="dish-row">
+          <div class="dish-box" id="dishBox">
+            <canvas id="dishCanvas" width="264" height="264"></canvas>
+            <div class="dish-hint" id="dishHint" data-i18n-html="dishHint">Drop paint drops<br>and swirl to mix</div>
+          </div>
+          <div class="mix-info">
+            <div class="mix-recipe" id="mixRecipe">No paint yet. Tap a tube below to add a drop.</div>
+            <div class="mix-tools">
+              <button type="button" class="mini-tool-btn" id="mixHalfBtn" data-i18n="mixHalfBtn">½ Halve</button>
+              <button type="button" class="mini-tool-btn" id="mixUndoBtn" data-i18n="mixUndoBtn">Undo</button>
+              <button type="button" class="mini-tool-btn" id="mixClearBtn" data-i18n="mixClearBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="paint-grid" id="paintGrid"></div>
+      </div>
+
+      <!-- TOOL 3: 360° COLOR WHEEL -->
+      <div id="toolWheel" class="wheel-wrap hidden">
+        <div class="wheel-readout">
+          <span id="wheelH">H 180°</span>
+          <span id="wheelS">S 50%</span>
+          <span id="wheelB">B 80%</span>
+        </div>
+        <div class="wheel-stage" id="wheelStage">
+          <canvas id="wheelCanvas" width="460" height="460"></canvas>
+          <div class="wheel-knob" id="wheelKnob"></div>
+        </div>
+        <div class="slider-group" style="width:100%;">
+          <div class="slider-meta">
+            <span class="slider-name"><span class="slider-key">B</span><span data-i18n="sliderB">Brightness</span></span>
+            <span class="slider-val" id="wheelValB">80%</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="nudge-btn" data-target="b" data-step="-2" data-i18n-aria="ariaBrightDec">−</button>
+            <div class="range-wrap"><input type="range" class="hsb-range" id="wheelRangeB" min="0" max="100" step="1" value="80"></div>
+            <button type="button" class="nudge-btn" data-target="b" data-step="2" data-i18n-aria="ariaBrightInc">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="submitGuessBtn" style="margin-top:12px;" data-i18n="submitBtn">Lock In This Color</button>
+    </div>
+
+    <div id="phaseReveal" class="hidden">
+      <div class="reveal-card">
+        <div class="reveal-top">
+          <div class="reveal-score" id="revealScore">0.00<small>/ 10</small></div>
+          <div class="reveal-de" id="revealDE">ΔE 0.0</div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-pill"><span data-i18n="deltaH">Hue (H)</span><b id="deltaH">0°</b></div>
+          <div class="delta-pill"><span data-i18n="deltaS">Saturation (S)</span><b id="deltaS">0</b></div>
+          <div class="delta-pill"><span data-i18n="deltaB">Brightness (B)</span><b id="deltaB">0</b></div>
+        </div>
+      </div>
+      <button type="button" class="primary-btn" id="nextRoundBtn" style="margin-top:12px;">Next Color →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section class="panel hidden" id="viewResult">
+    <div class="result-poster">
+      <div class="poster-top">
+        <div>
+          <div class="poster-kicker" id="posterKicker">HueIt · DAILY</div>
+          <div class="poster-tier" id="posterTier">Designer's Eye</div>
+        </div>
+        <div class="poster-score">
+          <span id="posterTotal">0.00</span>
+          <small>/ 50.00</small>
+        </div>
+      </div>
+      <div class="result-swatches" id="resultSwatches"></div>
+    </div>
+
+    <div class="btn-pair">
+      <a class="primary-btn" id="downloadPosterBtn" href="#" download="hueit-card.png" data-i18n="downloadPoster">Save Result Card</a>
+      <button type="button" class="secondary-btn" id="practiceAgainBtn" data-i18n="practiceAgain">Practice Again</button>
+    </div>
+
+    <div class="btn-pair">
+      <button type="button" class="secondary-btn" id="replaySeedBtn" data-i18n="replaySeed">Retry Same Code</button>
+      <button type="button" class="secondary-btn" id="backHomeBtn" data-i18n="backHome">Start Over</button>
+    </div>
+
+    <textarea class="share-box" id="shareText" rows="3" readonly data-i18n-aria="shareAria" aria-label="Share text"></textarea>
+    <p class="note-small" data-i18n="shareHint">Long-press the box above to copy your result and send it to a friend.</p>
+  </section>
+
+  <!-- Safe Ad Placement Slot (150px below play area; remove ad-inactive once AdSense is active) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play HueIt</h2>
+    <p id="guideIntro">HueIt is a daily color memory and matching game. In each of the 5 rounds, a target color is shown for 4 seconds — memorize it carefully, then recreate it as accurately as you can using one of three mixing tools: HSB sliders, real subtractive paint mixing, or a 360° color wheel. Each color is scored up to 10 points using the CIELAB ΔE color-difference formula, for a maximum total of 50 points.</p>
+    <h3 id="rulesHeading">Rules &amp; How to Play</h3>
+    <ol id="rulesList">
+      <li><strong>Memorize the color:</strong> Each round displays a target swatch for 4 seconds with a countdown bar. Press Mix Now if you want to skip the countdown and start matching early.</li>
+      <li><strong>Pick a mixing tool:</strong> Sliders give precise control over Hue (H), Saturation (S), and Brightness (B). Paint Mix lets you drop 9 real pigments into a dish and swirl them. The 360° Color Wheel lets you drag directly on the hue ring and adjust brightness below.</li>
+      <li><strong>Lock in your guess:</strong> When you are satisfied with your color, press Lock In This Color. Your guess appears next to the target, and the game shows your score, ΔE, and hue, saturation, and brightness differences.</li>
+      <li><strong>Scoring with ΔE:</strong> Scores are based on CIELAB ΔE, which models how different two colors look to the human eye: identical colors score 10, and larger differences score progressively lower. Five rounds add up to a 50-point total.</li>
+      <li><strong>Daily and Practice modes:</strong> Daily 5 Colors gives every player the same five colors each UTC day and tracks your streak and best daily score. Practice mode offers Easy, Normal, and Hard difficulties, plus friend codes so you can challenge someone on the exact same colors.</li>
+    </ol>
+    <h3 id="tipsHeading">Tips for Higher Color Scores</h3>
+    <ul id="tipsList">
+      <li><strong>Read the brushstrokes in the color:</strong> In Paint Mix mode, every target is generated from a real pigment recipe, so it is always possible to recreate. Start with the dominant hue, then add white (lighter) or black (darker) in small drops.</li>
+      <li><strong>Use ½ Halve to fine-tune:</strong> The ½ Halve button removes half of the paint while keeping the exact proportions, letting you make small corrections without starting over. Undo and Reset are always available.</li>
+      <li><strong>Trust the wheel for vivid colors:</strong> The color wheel is fastest for saturated, bright colors. Pick the hue on the ring, tune saturation by distance from the center, then adjust the brightness slider below.</li>
+      <li><strong>Compare before locking in:</strong> In Paint Mix and Wheel modes, the swatch preview shows your current color. Take a few seconds after the target disappears to judge how much lighter or darker it looks before submitting.</li>
+    </ul>
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is HueIt free to play?</p>
+        <p class="faq-a">Yes. HueIt runs entirely in your browser with no downloads or sign-up, and all three mixing tools are included free.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are the daily colors really the same for everyone?</p>
+        <p class="faq-a">Yes. Daily 5 Colors is generated from the UTC date, so every player receives the same five target colors that day. Your results, streak, and best score are stored locally in your browser.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What does ΔE mean in my score?</p>
+        <p class="faq-a">ΔE (Delta E) is the measured distance between your color and the target in the CIELAB color space. A ΔE of 0 means a perfect match; larger values mean a greater visible difference and a lower score.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Why can I always recreate the Paint Mix targets?</p>
+        <p class="faq-a">Paint Mix targets are generated from real mixtures of the 9 pigments using a subtractive Kubelka-Munk model, so each target has a realizable recipe. Blue plus Yellow really mixes to Green, just like real paint.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I play with a friend?</p>
+        <p class="faq-a">Yes. In Practice mode, enter the same 4–8 character friend code to get the same five colors on both devices, compare scores, and share your result card.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+      <span>&copy; 2026 FaithPip Play</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </footer>
+</div>
+
+<!-- HELP MODAL -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="helpTitle">How to Play HueIt</h3>
+      <button type="button" class="chip-btn icon-only" id="helpCloseBtn" data-i18n-aria="closeAria" aria-label="Close">✕</button>
+    </div>
+    <div class="help-step" data-i18n-html="help1">
+      <strong>1. Sliders (H · S · B)</strong>
+      Fine-tune the color you memorized for 4 seconds with Hue (H), Saturation (S), and Brightness (B) sliders plus <b>− / +</b> buttons.
+    </div>
+    <div class="help-step" data-i18n-html="help2">
+      <strong>2. Paint Mix (real subtractive mixing)</strong>
+      Drop 9 paint pigments onto the dish and swirl them with your finger. Unlike digital RGB, <b>Blue + Yellow = Green</b>, and <b>½ Halve</b> lets you fine-tune while keeping the exact proportions.
+    </div>
+    <div class="help-step" data-i18n-html="help3">
+      <strong>3. 360° Color Wheel</strong>
+      Drag directly on the circular hue ring to choose hue and saturation, then use the brightness slider below to set lightness.
+    </div>
+    <div class="help-step" data-i18n-html="help4">
+      <strong>4. Scientific scoring (CIELAB ΔE)</strong>
+      Each color scores up to 10 points based on how different two colors look to the human eye, for a <b>50-point total</b>. Paint Mix targets are always colors you can really make!
+    </div>
+    <button type="button" class="primary-btn" id="helpOkBtn" data-i18n="helpOk">Got It</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn') || document.getElementById('btn-theme');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+const FP_I18N = {
+  en: {
+    backHub: '← Home',
+    brand: 'HueIt',
+    themeTitle: 'Toggle color theme',
+    soundTitle: 'Toggle sound effects',
+    helpBtn: 'How to Play',
+    roundAria: 'Round progress',
+    modeDaily: 'Daily 5 Colors',
+    modePractice: 'Practice',
+    toolPickerLabel: 'Mixing Tool',
+    tool_slider: 'Sliders',
+    tool_mix: 'Paint Mix',
+    tool_wheel: 'Color Wheel',
+    statStreakLabel: 'Streak',
+    statBestLabel: 'Daily Best',
+    statPlayedLabel: 'Played',
+    diffEasy: 'Easy',
+    diffNormal: 'Normal',
+    diffHard: 'Hard',
+    seedPlaceholder: 'Friend code (e.g. A7K3M9)',
+    seedStartBtn: 'Play Code',
+    labelTarget: 'Target',
+    labelGuess: 'My Color',
+    skipBtn: 'Mix Now',
+    sliderH: 'Hue',
+    sliderS: 'Saturation',
+    sliderB: 'Brightness',
+    ariaHueDec: 'Decrease hue',
+    ariaHueInc: 'Increase hue',
+    ariaSatDec: 'Decrease saturation',
+    ariaSatInc: 'Increase saturation',
+    ariaBrightDec: 'Decrease brightness',
+    ariaBrightInc: 'Increase brightness',
+    dishHint: 'Drop paint drops<br>and swirl to mix',
+    mixEmpty: 'No paint yet. Tap a tube below to add a drop.',
+    mixSwirlHint: 'Rub inside the dish to swirl and mix',
+    mixHalfBtn: '½ Halve',
+    mixUndoBtn: 'Undo',
+    mixClearBtn: 'Reset',
+    submitBtn: 'Lock In This Color',
+    deltaH: 'Hue (H)',
+    deltaS: 'Saturation (S)',
+    deltaB: 'Brightness (B)',
+    nextColor: 'Next Color →',
+    viewFinal: 'See Final Result',
+    downloadPoster: 'Save Result Card',
+    practiceAgain: 'Practice Again',
+    replaySeed: 'Retry Same Code',
+    backHome: 'Start Over',
+    shareAria: 'Share text',
+    shareHint: 'Long-press the box above to copy your result and send it to a friend.',
+    helpTitle: 'How to Play HueIt',
+    closeAria: 'Close',
+    helpOk: 'Got It',
+    help1: '<strong>1. Sliders (H · S · B)</strong> Fine-tune the color you memorized for 4 seconds with Hue (H), Saturation (S), and Brightness (B) sliders plus <b>− / +</b> buttons.',
+    help2: '<strong>2. Paint Mix (real subtractive mixing)</strong> Drop 9 paint pigments onto the dish and swirl them with your finger. Unlike digital RGB, <b>Blue + Yellow = Green</b>, and <b>½ Halve</b> lets you fine-tune while keeping the exact proportions.',
+    help3: '<strong>3. 360° Color Wheel</strong> Drag directly on the circular hue ring to choose hue and saturation, then use the brightness slider below to set lightness.',
+    help4: '<strong>4. Scientific scoring (CIELAB ΔE)</strong> Each color scores up to 10 points based on how different two colors look to the human eye, for a <b>50-point total</b>. Paint Mix targets are always colors you can really make!',
+    toastHalf: 'Halved — proportions stay the same',
+    toastSeed: 'Enter a 4–8 character code',
+    paintNames: { white: 'White', black: 'Black', yellow: 'Yellow', ochre: 'Ochre', red: 'Red', magenta: 'Magenta', blue: 'Blue', cyan: 'Cyan', green: 'Green' },
+    tierNames: ['Perfect Eye', 'Colorist', "Designer's Eye", 'Memory Drift', 'Free Spirit'],
+    streakVal: (n) => `${n} ${n === 1 ? 'day' : 'days'}`,
+    playedVal: (n) => `${n} ${n === 1 ? 'play' : 'plays'}`,
+    dailyTitle: (date, tool) => `${date} Today's 5 Colors (${tool})`,
+    desc_slider: 'Memorize the color shown for 4 seconds, then match it precisely with the Hue (H), Saturation (S), and Brightness (B) sliders.',
+    desc_mix: 'Memorize the color shown for 4 seconds, then recreate it with 9 paint drops and real subtractive mixing. Every target is a color you can really make!',
+    desc_wheel: 'Memorize the color shown for 4 seconds, then pick it directly on the 360° color wheel and adjust the brightness.',
+    viewTodayResult: "View Today's Result",
+    startDaily: "Start Today's 5 Colors",
+    footDone: "You finished today's daily with this tool. Try another mixing tool!",
+    footDaily: 'Everyone gets the same 5 colors today.',
+    practiceTitle: (tool) => `Free Practice · ${tool}`,
+    practiceDesc: 'Pick a difficulty and practice unlimited, or challenge a friend with the same #code for the same 5 colors.',
+    startPractice: 'Start New Random 5 Colors',
+    footPractice: 'Practice runs do not affect your daily streak.',
+    roundLabel: (i, n) => `Color ${i} / ${n}`,
+    memorizeNote: (s) => `Memorize this color (${s}s)`,
+    posterFooter: 'Can you match colors better than me? · HueIt',
+    shareText: (tool, seed, total, tier, emojis) => `HueIt (${tool}) ${seed} · ${total} / 50 (${tier})\n${emojis}\nCan you match colors better than me?`,
+      pageTitle: 'HueIt — Free Daily Color Memory & Matching Game | FaithPip Play',
+      pageDesc: 'Play HueIt, a free daily color memory game. Memorize a color for 4 seconds, then recreate it with HSB sliders, real subtractive paint mixing, or a 360° color wheel. Scored with CIELAB ΔE out of 50 points.',
+      ogTitle: 'HueIt — Daily Color Memory & Matching Game | FaithPip Play',
+      ogDesc: 'Memorize a color for 4 seconds, then recreate it with sliders, real paint mixing, or a color wheel. Scored with CIELAB ΔE.',
+      guideTitle: 'How to Play HueIt',
+      guideIntro: 'HueIt is a daily color memory and matching game. In each of the 5 rounds, a target color is shown for 4 seconds — memorize it carefully, then recreate it as accurately as you can using one of three mixing tools: HSB sliders, real subtractive paint mixing, or a 360° color wheel. Each color is scored up to 10 points using the CIELAB ΔE color-difference formula, for a maximum total of 50 points.',
+      rulesHeading: 'Rules & How to Play',
+      rules: [
+        ['Memorize the color:', 'Each round displays a target swatch for 4 seconds with a countdown bar. Press Mix Now if you want to skip the countdown and start matching early.'],
+        ['Pick a mixing tool:', 'Sliders give precise control over Hue (H), Saturation (S), and Brightness (B). Paint Mix lets you drop 9 real pigments into a dish and swirl them. The 360° Color Wheel lets you drag directly on the hue ring and adjust brightness below.'],
+        ['Lock in your guess:', 'When you are satisfied with your color, press Lock In This Color. Your guess appears next to the target, and the game shows your score, ΔE, and hue, saturation, and brightness differences.'],
+        ['Scoring with ΔE:', 'Scores are based on CIELAB ΔE, which models how different two colors look to the human eye: identical colors score 10, and larger differences score progressively lower. Five rounds add up to a 50-point total.'],
+        ['Daily and Practice modes:', 'Daily 5 Colors gives every player the same five colors each UTC day and tracks your streak and best daily score. Practice mode offers Easy, Normal, and Hard difficulties, plus friend codes so you can challenge someone on the exact same colors.'],
+      ],
+      tipsHeading: 'Tips for Higher Color Scores',
+      tips: [
+        ['Read the brushstrokes in the color:', 'In Paint Mix mode, every target is generated from a real pigment recipe, so it is always possible to recreate. Start with the dominant hue, then add white (lighter) or black (darker) in small drops.'],
+        ['Use ½ Halve to fine-tune:', 'The ½ Halve button removes half of the paint while keeping the exact proportions, letting you make small corrections without starting over. Undo and Reset are always available.'],
+        ['Trust the wheel for vivid colors:', 'The color wheel is fastest for saturated, bright colors. Pick the hue on the ring, tune saturation by distance from the center, then adjust the brightness slider below.'],
+        ['Compare before locking in:', 'In Paint Mix and Wheel modes, the swatch preview shows your current color. Take a few seconds after the target disappears to judge how much lighter or darker it looks before submitting.'],
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        ['Is HueIt free to play?', 'Yes. HueIt runs entirely in your browser with no downloads or sign-up, and all three mixing tools are included free.'],
+        ['Are the daily colors really the same for everyone?', 'Yes. Daily 5 Colors is generated from the UTC date, so every player receives the same five target colors that day. Your results, streak, and best score are stored locally in your browser.'],
+        ['What does ΔE mean in my score?', 'ΔE (Delta E) is the measured distance between your color and the target in the CIELAB color space. A ΔE of 0 means a perfect match; larger values mean a greater visible difference and a lower score.'],
+        ['Why can I always recreate the Paint Mix targets?', 'Paint Mix targets are generated from real mixtures of the 9 pigments using a subtractive Kubelka-Munk model, so each target has a realizable recipe. Blue plus Yellow really mixes to Green, just like real paint.'],
+        ['Can I play with a friend?', 'Yes. In Practice mode, enter the same 4–8 character friend code to get the same five colors on both devices, compare scores, and share your result card.'],
+      ],
+  },
+  ko: {
+    backHub: '← 홈',
+    brand: '휴잇',
+    themeTitle: '테마 전환',
+    soundTitle: '효과음 전환',
+    helpBtn: '게임방법',
+    roundAria: '라운드 진행',
+    modeDaily: '데일리 5색',
+    modePractice: '연습',
+    toolPickerLabel: '조색 방식',
+    tool_slider: '슬라이더',
+    tool_mix: '물감 섞기',
+    tool_wheel: '컬러 휠',
+    statStreakLabel: '연속 참여',
+    statBestLabel: '데일리 최고',
+    statPlayedLabel: '플레이',
+    diffEasy: '쉬움',
+    diffNormal: '보통',
+    diffHard: '하드',
+    seedPlaceholder: '친구 코드 입력 (예: A7K3M9)',
+    seedStartBtn: '코드 도전',
+    labelTarget: '원본',
+    labelGuess: '내 색',
+    skipBtn: '바로 맞추기',
+    sliderH: '색상',
+    sliderS: '채도',
+    sliderB: '명도',
+    ariaHueDec: '색상 감소',
+    ariaHueInc: '색상 증가',
+    ariaSatDec: '채도 감소',
+    ariaSatInc: '채도 증가',
+    ariaBrightDec: '명도 감소',
+    ariaBrightInc: '명도 증가',
+    dishHint: '물감을 떨어뜨려<br>섞어 보세요',
+    mixEmpty: '아직 넣은 물감이 없어요. 아래 튜브를 톡 눌러 방울을 넣어 주세요.',
+    mixSwirlHint: '손가락으로 원 안을 문질러 섞으세요',
+    mixHalfBtn: '½ 덜어내기',
+    mixUndoBtn: '되돌리기',
+    mixClearBtn: '초기화',
+    submitBtn: '이 색으로 확정',
+    deltaH: '색상(H)',
+    deltaS: '채도(S)',
+    deltaB: '명도(B)',
+    nextColor: '다음 색 →',
+    viewFinal: '최종 결과 보기',
+    downloadPoster: '인증 카드 저장',
+    practiceAgain: '연습 한 판 더',
+    replaySeed: '같은 코드 재도전',
+    backHome: '처음으로',
+    shareAria: '공유 텍스트',
+    shareHint: '위 칸을 길게 눌러 텍스트 결과를 복사해 친구에게 보내 보세요.',
+    helpTitle: '휴잇 게임방법',
+    closeAria: '닫기',
+    helpOk: '알겠어요',
+    help1: '<strong>1. 슬라이더 (H · S · B)</strong> 4초간 기억한 색을 색상(H)·채도(S)·명도(B) 슬라이더와 <b>− / +</b> 버튼으로 정밀 조색합니다.',
+    help2: '<strong>2. 물감 섞기 (진짜 감산혼합)</strong> 9가지 물감 방울을 팔레트에 떨어뜨리고 손가락으로 휘저어 섞어요. 디지털 RGB와 달리 <b>파랑 + 노랑 = 초록</b>이 나오고, <b>½ 덜어내기</b>로 비율을 유지한 채 미세 조절할 수 있어요.',
+    help3: '<strong>3. 360° 컬러 휠</strong> 원형 색상환 위를 손가락으로 직접 드래그해 색상·채도를 고르고, 아래 명도 바로 밝기를 맞춥니다.',
+    help4: '<strong>4. 과학적 채점 (CIELAB ΔE)</strong> 눈으로 느끼는 색 차이 기준으로 색당 10점, <b>총 50점 만점</b>입니다. 물감 섞기 모드는 항상 실제로 만들 수 있는 색만 출제돼요!',
+    toastHalf: '비율은 그대로 절반 덜어냈어요',
+    toastSeed: '4~8자리 코드를 입력해 주세요',
+    paintNames: { white: '흰색', black: '검정', yellow: '노랑', ochre: '황토', red: '빨강', magenta: '마젠타', blue: '파랑', cyan: '청록', green: '초록' },
+    tierNames: ['절대색감', '컬러리스트', '디자이너의 눈', '기억 왜곡러', '색채 자유영혼'],
+    streakVal: (n) => `${n}일`,
+    playedVal: (n) => `${n}회`,
+    dailyTitle: (date, tool) => `${date} 오늘의 5색 (${tool})`,
+    desc_slider: '4초간 기억한 색을 색상(H)·채도(S)·명도(B) 슬라이더로 정밀하게 맞춰 보세요.',
+    desc_mix: '4초간 기억한 색을 9가지 물감 방울과 감산혼합으로 직접 조색하세요. 항상 만들 수 있는 색만 나와요!',
+    desc_wheel: '4초간 기억한 색을 360° 원형 컬러 휠에서 직접 찍고 명도를 맞춰 보세요.',
+    viewTodayResult: '오늘의 결과 보기',
+    startDaily: '오늘의 5색 시작',
+    footDone: '이 모드의 오늘 데일리를 마쳤어요. 다른 조색 방식도 도전해 보세요!',
+    footDaily: '모든 플레이어에게 오늘 같은 5가지 색이 출제됩니다.',
+    practiceTitle: (tool) => `자유 연습 · ${tool}`,
+    practiceDesc: '난이도를 골라 무제한으로 연습하거나, 친구와 같은 #보드코드로 똑같은 5색을 대결해 보세요.',
+    startPractice: '새 랜덤 5색 시작',
+    footPractice: '연습 기록은 연속 참여 일수에 영향을 주지 않습니다.',
+    roundLabel: (i, n) => `색상 ${i} / ${n}`,
+    memorizeNote: (s) => `이 색을 눈으로 기억하세요 (${s}초)`,
+    posterFooter: '나보다 색감 정확하면 인정.  ·  휴잇 (HueIt)',
+    shareText: (tool, seed, total, tier, emojis) => `휴잇(${tool}) ${seed} · ${total} / 50 (${tier})\n${emojis}\n나보다 색감 정확하면 인정!`,
+      pageTitle: '휴잇 — 매일 즐기는 색 기억·조색 테스트 | FaithPip Play',
+      pageDesc: '4초 동안 보여 주는 색을 기억한 뒤 슬라이더·감산혼합 물감·360° 컬러 휠로 똑같이 맞히는 무료 색 기억 게임. CIELAB ΔE 기준으로 색당 10점, 총 50점 만점입니다.',
+      ogTitle: '휴잇 — 데일리 색 기억·조색 테스트 | FaithPip Play',
+      ogDesc: '4초간 기억한 색을 슬라이더, 실제 물감 섞기, 컬러 휠로 재현해 보세요. CIELAB ΔE로 채점합니다.',
+      guideTitle: '휴잇 플레이 방법',
+      guideIntro: '휴잇은 색을 기억하고 재현하는 데일리 색감 테스트 게임입니다. 5라운드마다 4초 동안 목표 색이 보이고, 그 색을 기억한 뒤 슬라이더(H·S·B), 실제 감산혼합 물감 섞기, 360° 컬러 휠 중 원하는 방식으로 최대한 똑같이 만들어 냅니다. 색마다 CIELAB ΔE 색차 공식으로 10점 만점씩 채점해 총 50점 만점입니다.',
+      rulesHeading: '규칙 및 진행 방식',
+      rules: [
+        ['색 기억하기:', '각 라운드마다 목표 색이 카운트다운 바와 함께 4초간 표시됩니다. 건너뛰고 바로 맞추고 싶다면 바로 맞추기 버튼을 누르세요.'],
+        ['조색 방식 선택:', '슬라이더는 색상(H)·채도(S)·명도(B)를 정밀하게 조절합니다. 물감 섞기는 9가지 실제 물감 방울을 접시에 떨어뜨려 섞고, 컬러 휠은 원형 색상환을 직접 드래그한 뒤 아래 명도 바로 밝기를 맞춥니다.'],
+        ['색 확정하기:', '원하는 색이 되었으면 이 색으로 확정 버튼을 누릅니다. 내 색이 목표 색 옆에 나란히 표시되고 점수, ΔE, 색상·채도·명도 차이가 보입니다.'],
+        ['ΔE 채점:', '점수는 사람 눈에 보이는 두 색의 차이를 모델링한 CIELAB ΔE를 기준으로 계산합니다. 똑같으면 10점, 차이가 클수록 점수가 낮아지며 5라운드 합산 최대 50점입니다.'],
+        ['데일리와 연습 모드:', '데일리 5색은 UTC 날짜 기준으로 모든 플레이어에게 같은 5가지 색이 출제되며 연속 참여 일수와 최고 점수를 기록합니다. 연습 모드에서는 쉬움·보통·하드 난이도와 친구 코드로 같은 색을 가진 대결을 즐길 수 있습니다.'],
+      ],
+      tipsHeading: '높은 점수를 위한 팁',
+      tips: [
+        ['색 속에서 물감 조합을 읽어 보세요:', '물감 섞기 모드의 목표 색은 모두 실제 물감 배합으로 만들어지므로 언제나 재현이 가능합니다. 지배적인 색을 먼저 넣고, 흰색(밝게)이나 검정(어둡게)을 방울 단위로 조금씩 추가하세요.'],
+        ['½ 덜어내기로 미세 조정:', '½ 덜어내기 버튼은 비율을 그대로 유지한 채 양을 절반으로 줄여 처음부터 다시 하지 않고도 살짝 조정할 수 있게 합니다. 되돌리기와 초기화도 언제든 쓸 수 있습니다.'],
+        ['선명한 색은 컬러 휠이 빠릅니다:', '채도가 높고 밝은 색은 컬러 휠이 가장 빠릅니다. 원 위에서 색상을 고르고 중심에서의 거리로 채도를 맞춘 뒤 아래 명도 바로 밝기를 조절하세요.'],
+        ['확정 전에 한 번 더 비교하세요:', '물감 섞기와 컬러 휠 모드에서는 미리보기 스와치에 현재 색이 보입니다. 목표 색이 사라진 뒤 몇 초 동안 더 밝은지 어두운지 판단한 다음 확정하세요.'],
+      ],
+      faqHeading: '자주 묻는 질문',
+      faqs: [
+        ['휴잇은 무료인가요?', '네. 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있으며 세 가지 조색 방식을 모두 무료로 쓸 수 있습니다.'],
+        ['데일리 색은 정말 모든 사람에게 같나요?', '네. 데일리 5색은 UTC 날짜로 생성되어 그날 모든 플레이어가 같은 5가지 목표 색을 받습니다. 결과, 연속 참여, 최고 점수는 내 브라우저에 저장됩니다.'],
+        ['점수의 ΔE는 무슨 뜻인가요?', 'ΔE는 CIELAB 색공간에서 내 색과 목표 색 사이의 거리를 나타내는 값입니다. ΔE가 0이면 완벽한 일치이고, 클수록 눈에 보이는 차이가 커서 점수가 낮아집니다.'],
+        ['물감 섞기 목표는 왜 항상 재현할 수 있나요?', '물감 섞기 목표 색은 9가지 물감의 실제 배합을 감산혼합(Kubelka-Munk) 모델로 계산해 만들기 때문에 언제나 실현 가능한 배합이 존재합니다. 실제 물감처럼 파랑과 노랑을 섞으면 초록이 나옵니다.'],
+        ['친구와 함께 할 수 있나요?', '네. 연습 모드에서 같은 4~8자리 친구 코드를 입력하면 두 기기에서 같은 5가지 색이 출제되어 점수를 비교하고 인증 카드를 공유할 수 있습니다.'],
+      ],
+  },
+  ja: {
+    backHub: '← ホーム',
+    brand: 'HueIt',
+    themeTitle: 'テーマ切替',
+    soundTitle: '効果音切替',
+    helpBtn: '遊び方',
+    roundAria: 'ラウンドの進行',
+    modeDaily: 'デイリー5色',
+    modePractice: '練習',
+    toolPickerLabel: '調色方法',
+    tool_slider: 'スライダー',
+    tool_mix: '絵の具混ぜ',
+    tool_wheel: 'カラーホイール',
+    statStreakLabel: '連続参加',
+    statBestLabel: 'デイリー最高',
+    statPlayedLabel: 'プレイ回数',
+    diffEasy: 'やさしい',
+    diffNormal: 'ふつう',
+    diffHard: 'むずかしい',
+    seedPlaceholder: '友達コード入力（例: A7K3M9）',
+    seedStartBtn: 'コードで挑戦',
+    labelTarget: 'お手本',
+    labelGuess: '自分の色',
+    skipBtn: 'すぐに合わせる',
+    sliderH: '色相',
+    sliderS: '彩度',
+    sliderB: '明度',
+    ariaHueDec: '色相を下げる',
+    ariaHueInc: '色相を上げる',
+    ariaSatDec: '彩度を下げる',
+    ariaSatInc: '彩度を上げる',
+    ariaBrightDec: '明度を下げる',
+    ariaBrightInc: '明度を上げる',
+    dishHint: '絵の具を落として<br>混ぜてみましょう',
+    mixEmpty: 'まだ絵の具が入っていません。下のチューブを押してしずくを入れてください。',
+    mixSwirlHint: '指で円の中をこすって混ぜてください',
+    mixHalfBtn: '½ 取り分け',
+    mixUndoBtn: '元に戻す',
+    mixClearBtn: 'リセット',
+    submitBtn: 'この色で確定',
+    deltaH: '色相(H)',
+    deltaS: '彩度(S)',
+    deltaB: '明度(B)',
+    nextColor: '次の色 →',
+    viewFinal: '最終結果を見る',
+    downloadPoster: '結果カードを保存',
+    practiceAgain: 'もう一回練習',
+    replaySeed: '同じコードで再挑戦',
+    backHome: '最初に戻る',
+    shareAria: '共有テキスト',
+    shareHint: '上の欄を長押しすると結果テキストをコピーして友達に送れます。',
+    helpTitle: 'HueIt の遊び方',
+    closeAria: '閉じる',
+    helpOk: 'わかりました',
+    help1: '<strong>1. スライダー（H・S・B）</strong> 4秒間覚えた色を色相(H)・彩度(S)・明度(B)のスライダーと <b>− / +</b> ボタンで細かく調色します。',
+    help2: '<strong>2. 絵の具混ぜ（本物の減法混色）</strong> 9種類の絵の具のしずくをパレットに落とし、指でかき混ぜます。デジタルRGBと違い <b>青＋黄＝緑</b> になり、<b>½ 取り分け</b>で比率を保ったまま微調整できます。',
+    help3: '<strong>3. 360° カラーホイール</strong> 円形の色相環を指で直接ドラッグして色相と彩度を選び、下の明度スライダーで明るさを合わせます。',
+    help4: '<strong>4. 科学的な採点（CIELAB ΔE）</strong> 人の目に感じる色の差を基準に1色10点、<b>合計50点満点</b>です。絵の具混ぜモードでは実際に作れる色だけが出題されます！',
+    toastHalf: '比率はそのまま半分に取り分けました',
+    toastSeed: '4〜8文字のコードを入力してください',
+    paintNames: { white: '白', black: '黒', yellow: '黄', ochre: '黄土', red: '赤', magenta: 'マゼンタ', blue: '青', cyan: 'シアン', green: '緑' },
+    tierNames: ['絶対色感', 'カラリスト', 'デザイナーの目', '記憶の歪み', '色彩の自由人'],
+    streakVal: (n) => `${n}日`,
+    playedVal: (n) => `${n}回`,
+    dailyTitle: (date, tool) => `${date} 今日の5色（${tool}）`,
+    desc_slider: '4秒間覚えた色を、色相(H)・彩度(S)・明度(B)のスライダーで正確に合わせましょう。',
+    desc_mix: '4秒間覚えた色を、9種類の絵の具のしずくと減法混色で再現しましょう。いつでも作れる色だけが出題されます！',
+    desc_wheel: '4秒間覚えた色を、360°カラーホイールで直接選んで明度を合わせましょう。',
+    viewTodayResult: '今日の結果を見る',
+    startDaily: '今日の5色を始める',
+    footDone: 'このツールの今日のデイリーは完了です。別の調色方法にも挑戦してみましょう！',
+    footDaily: 'すべてのプレイヤーに今日と同じ5色が出題されます。',
+    practiceTitle: (tool) => `自由練習 · ${tool}`,
+    practiceDesc: '難易度を選んで無制限に練習するか、友達と同じ #コード で同じ5色に挑戦しましょう。',
+    startPractice: '新しいランダム5色を始める',
+    footPractice: '練習の記録は連続参加日数に影響しません。',
+    roundLabel: (i, n) => `色 ${i} / ${n}`,
+    memorizeNote: (s) => `この色を目で覚えてください（${s}秒）`,
+    posterFooter: '私より色を正確に当てられたら認める。 · HueIt',
+    shareText: (tool, seed, total, tier, emojis) => `HueIt（${tool}） ${seed} · ${total} / 50 (${tier})\n${emojis}\n私より色を正確に当てられたら認める！`,
+      pageTitle: 'HueIt — 毎日楽しめる色記憶・調色テスト | FaithPip Play',
+      pageDesc: '4秒間見せる色を覚えて、スライダー・減法混色の絵の具・360°カラーホイールで再現する無料の色記憶ゲーム。CIELAB ΔEで1色10点、合計50点満点。',
+      ogTitle: 'HueIt — デイリー色記憶・調色テスト | FaithPip Play',
+      ogDesc: '4秒間で覚えた色を、スライダー・実際の絵の具混ぜ・カラーホイールで再現。CIELAB ΔEで採点します。',
+      guideTitle: 'HueIt の遊び方',
+      guideIntro: 'HueIt は、色を覚えて再現するデイリー色感テストゲームです。全5ラウンドで、4秒間ターゲットの色が表示されます。その色を覚えたら、スライダー（H・S・B）、実際の減法混色の絵の具混ぜ、360°カラーホイールのいずれかでできるだけ正確に再現しましょう。1色ごとに CIELAB ΔE の色差式で10点満点、合計50点満点で採点されます。',
+      rulesHeading: 'ルールと遊び方',
+      rules: [
+        ['色を覚える:', '各ラウンドでターゲットの色がカウントダウンバーとともに4秒間表示されます。すぐに答えたいときは「すぐに合わせる」を押してください。'],
+        ['調色ツールを選ぶ:', 'スライダーは色相(H)・彩度(S)・明度(B)を細かく調整します。絵の具混ぜは9種類の絵の具を皿に落として混ぜ、カラーホイールは円形の色相環を直接ドラッグしてから下の明度スライダーで明るさを合わせます。'],
+        ['色を確定する:', '満足できる色ができたら「この色で確定」を押します。自分の色がターゲットの隣に表示され、スコア・ΔE・色相・彩度・明度の差が確認できます。'],
+        ['ΔEによる採点:', 'スコアは、人の目に見える2色の差をモデル化した CIELAB ΔE を基準に計算します。同じ色なら10点、差が大きいほど点数は下がり、5ラウンド合計で最大50点です。'],
+        ['デイリーと練習モード:', 'デイリー5色はUTCの日付を基準にすべてのプレイヤーへ同じ5色が出題され、連続参加日数とベストスコアを記録します。練習モードではやさしい・ふつう・むずかしいの難易度と、友達コードで同じ色の対決を楽しめます。'],
+      ],
+      tipsHeading: '高得点のためのヒント',
+      tips: [
+        ['色の中から絵の具の配合を読み取る:', '絵の具混ぜモードのターゲットはすべて実際の絵の具の配合から作られているので、必ず再現できます。まず主体の色を入れ、白（明るく）や黒（暗く）をしずく単位で少しずつ足しましょう。'],
+        ['½ 取り分けで微調整:', '「½ 取り分け」ボタンは比率を保ったまま量を半分にするので、最初からやり直さずに少しだけ調整できます。元に戻す・リセットもいつでも使えます。'],
+        ['鮮やかな色はホイールが速い:', '彩度が高く明るい色はカラーホイールが一番速いです。輪の上で色相を選び、中心からの距離で彩度を合わせ、下の明度スライダーで明るさを調整しましょう。'],
+        ['確定前にもう一度見比べる:', '絵の具混ぜとカラーホイールでは、プレビューのスウォッチに今の色が表示されます。ターゲットが消えてから数秒、明るいか暗いかを判断してから確定しましょう。'],
+      ],
+      faqHeading: 'よくある質問',
+      faqs: [
+        ['HueIt は無料ですか？', 'はい。ダウンロードや登録なしでブラウザから無料で遊べ、3つの調色ツールもすべて無料です。'],
+        ['デイリーの色は本当にみんな同じですか？', 'はい。デイリー5色はUTCの日付から生成されるため、その日の全プレイヤーに同じ5色が出題されます。結果・連続日数・ベストスコアはブラウザ内に保存されます。'],
+        ['スコアの ΔE とは何ですか？', 'ΔE は CIELAB 色空間における自分の色とターゲットの色の距離です。ΔE が0なら完全一致、大きいほど見た目の差が大きく点数は下がります。'],
+        ['絵の具混ぜのターゲットはなぜ必ず再現できるのですか？', '絵の具混ぜのターゲットは9種類の絵の具の実際の配合を減法混色（Kubelka-Munk）モデルで計算して作られているため、必ず実現可能な配合が存在します。実際の絵の具と同じく、青と黄色を混ぜると緑になります。'],
+        ['友達と一緒に遊べますか？', 'はい。練習モードで同じ4〜8文字の友達コードを入力すると、2台の端末で同じ5色が出題され、スコア比較や結果カードの共有ができます。'],
+      ],
+  }
+};
+</script>
+<script>
+(function() {
+  const ROUNDS = 5;
+  const MEMORIZE_MS = 4000;
+  let lang = FP.detect(FP_I18N);
+  function t(k) { return FP_I18N[lang][k]; }
+  function toolName(k) { return t('tool_' + k); }
+  function paintName(id) { return t('paintNames')[id] || id; }
+  const TOOL_KEYS = ['slider', 'mix', 'wheel'];
+
+  // 9 calibrated subtractive studio pigments (7-band reflectance R: 400..700nm)
+  // Using Kubelka-Munk K/S = (1-R)^2/(2R) so Blue + Yellow => genuine green!
+  const PAINTS = [
+    { id: 'white',   name: 'white',   rgb: [248, 246, 240], refl: [0.92, 0.94, 0.94, 0.94, 0.94, 0.93, 0.92] },
+    { id: 'black',   name: 'black',   rgb: [30, 31, 34],    refl: [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04] },
+    { id: 'yellow',  name: 'yellow',   rgb: [244, 210, 38],  refl: [0.05, 0.08, 0.36, 0.86, 0.92, 0.92, 0.90] },
+    { id: 'ochre',   name: 'ochre',   rgb: [198, 138, 46],  refl: [0.05, 0.09, 0.22, 0.48, 0.68, 0.72, 0.70] },
+    { id: 'red',     name: 'red',   rgb: [214, 52, 46],   refl: [0.08, 0.06, 0.07, 0.14, 0.62, 0.84, 0.86] },
+    { id: 'magenta', name: 'magenta', rgb: [196, 48, 126],  refl: [0.46, 0.18, 0.07, 0.09, 0.46, 0.78, 0.82] },
+    { id: 'blue',    name: 'blue',   rgb: [34, 72, 186],   refl: [0.58, 0.66, 0.26, 0.09, 0.05, 0.05, 0.08] },
+    { id: 'cyan',    name: 'cyan',   rgb: [22, 146, 178],  refl: [0.42, 0.68, 0.72, 0.34, 0.07, 0.05, 0.05] },
+    { id: 'green',   name: 'green',   rgb: [36, 142, 78],   refl: [0.08, 0.18, 0.56, 0.58, 0.14, 0.06, 0.05] }
+  ];
+
+  // 7-band reflectance -> approximate linear RGB projection
+  function reflToRgb(refl) {
+    // Smooth perceptual weights for bands [400, 450, 500, 550, 600, 650, 700]
+    const wR = [0.04, 0.00, 0.00, 0.14, 0.42, 0.30, 0.10];
+    const wG = [0.00, 0.06, 0.32, 0.46, 0.16, 0.00, 0.00];
+    const wB = [0.22, 0.52, 0.24, 0.02, 0.00, 0.00, 0.00];
+    const dot = (w) => refl.reduce((s, r, i) => s + r * w[i], 0);
+    const gamma = (v) => {
+      const c = Math.max(0, Math.min(1, v));
+      return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+    };
+    return [
+      Math.round(gamma(dot(wR)) * 255),
+      Math.round(gamma(dot(wG)) * 255),
+      Math.round(gamma(dot(wB)) * 255)
+    ];
+  }
+
+  function mixReflectance(amounts) {
+    let total = 0;
+    for (const k in amounts) total += amounts[k];
+    if (total <= 0) return [248, 246, 240];
+    const refl = new Array(7).fill(0);
+    for (let i = 0; i < 7; i++) {
+      let ks = 0;
+      for (const p of PAINTS) {
+        const w = (amounts[p.id] || 0) / total;
+        if (w <= 0) continue;
+        const r = Math.max(0.015, Math.min(0.985, p.refl[i]));
+        ks += w * ((1 - r) * (1 - r)) / (2 * r);
+      }
+      refl[i] = 1 + ks - Math.sqrt(ks * ks + 2 * ks);
+    }
+    return reflToRgb(refl);
+  }
+
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+
+  function utcDateKey() {
+    const d = new Date();
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  }
+  function prevDateKey(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d - 1));
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  }
+  function randomCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hsbToRgb(h, s, b) {
+    const H = ((h % 360) + 360) % 360;
+    const S = Math.max(0, Math.min(100, s)) / 100;
+    const V = Math.max(0, Math.min(100, b)) / 100;
+    const c = V * S;
+    const x = c * (1 - Math.abs(((H / 60) % 2) - 1));
+    const m = V - c;
+    let r = 0, g = 0, bl = 0;
+    if (H < 60) { r = c; g = x; }
+    else if (H < 120) { r = x; g = c; }
+    else if (H < 180) { g = c; bl = x; }
+    else if (H < 240) { g = x; bl = c; }
+    else if (H < 300) { r = x; bl = c; }
+    else { r = c; bl = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((bl + m) * 255)];
+  }
+  function rgbToHsb(rgb) {
+    const r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    let h = 0;
+    if (d !== 0) {
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+    }
+    const s = max === 0 ? 0 : (d / max) * 100;
+    const v = max * 100;
+    return { h: Math.round(h), s: Math.round(s), b: Math.round(v) };
+  }
+  function rgbCss(rgb) { return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`; }
+  function hsbCss(c) { return rgbCss(hsbToRgb(c.h, c.s, c.b)); }
+
+  function rgbToLab(rgb) {
+    let [r, g, b] = rgb.map(v => {
+      v /= 255;
+      return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92;
+    });
+    let x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
+    let y = (r * 0.2126729 + g * 0.7151522 + b * 0.0721750) / 1.00000;
+    let z = (r * 0.0193339 + g * 0.1191920 + b * 0.9503041) / 1.08883;
+    const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+    x = f(x); y = f(y); z = f(z);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+  function deltaE76(rgb1, rgb2) {
+    const l1 = rgbToLab(rgb1), l2 = rgbToLab(rgb2);
+    return Math.hypot(l1[0] - l2[0], l1[1] - l2[1], l1[2] - l2[2]);
+  }
+  function scoreFromDeltaE(de) {
+    return Math.max(0, Math.min(10, Math.round(10 * Math.exp(-de / 28) * 100) / 100));
+  }
+  function signedHueDiff(gH, tH) { return Math.round(((gH - tH + 540) % 360) - 180); }
+
+  function generateTargets(seedStr, diff, toolKey) {
+    const rng = mulberry32(hashSeed(`hueit:${toolKey}:${diff}:${seedStr}`));
+    const list = [];
+    if (toolKey === 'mix') {
+      // Guaranteed solvable subtractive recipes!
+      const colorIds = PAINTS.slice(2).map(p => p.id);
+      for (let i = 0; i < ROUNDS; i++) {
+        const recipe = {};
+        const c1 = colorIds[Math.floor(rng() * colorIds.length)];
+        recipe[c1] = 1 + Math.floor(rng() * 2);
+        if (rng() > 0.2) {
+          const c2 = colorIds[Math.floor(rng() * colorIds.length)];
+          recipe[c2] = (recipe[c2] || 0) + 1;
+        }
+        if (diff !== 'easy' && rng() > 0.45) {
+          recipe.white = (recipe.white || 0) + (rng() > 0.5 ? 2 : 1);
+        } else if (diff === 'easy' && rng() > 0.55) {
+          recipe.white = 1;
+        }
+        if (diff === 'hard' && rng() > 0.55) {
+          recipe.black = 1;
+        }
+        const rgb = mixReflectance(recipe);
+        list.push({ rgb, hsb: rgbToHsb(rgb) });
+      }
+      return list;
+    }
+
+    const usedHues = [];
+    for (let i = 0; i < ROUNDS; i++) {
+      let h = 0;
+      for (let t = 0; t < 20; t++) {
+        h = Math.floor(rng() * 360);
+        if (usedHues.every(u => Math.abs(((h - u + 540) % 360) - 180) > 34)) break;
+      }
+      usedHues.push(h);
+      let s, b;
+      if (diff === 'easy') { s = Math.round(52 + rng() * 38); b = Math.round(56 + rng() * 34); }
+      else if (diff === 'hard') { s = Math.round(14 + rng() * 58); b = Math.round(28 + rng() * 64); }
+      else { s = Math.round(28 + rng() * 56); b = Math.round(38 + rng() * 52); }
+      const hsb = { h, s, b };
+      list.push({ hsb, rgb: hsbToRgb(h, s, b) });
+    }
+    return list;
+  }
+
+  function tierForTotal(total) {
+    const names = t('tierNames');
+    if (total >= 45) return { name: names[0], tag: 'PERFECT EYE // S+' };
+    if (total >= 39) return { name: names[1], tag: 'COLORIST // S' };
+    if (total >= 32) return { name: names[2], tag: 'DESIGNER EYE // A' };
+    if (total >= 24) return { name: names[3], tag: 'MEMORY DRIFT // B' };
+    return { name: names[4], tag: 'FREE SPIRIT // C' };
+  }
+  function scoreEmoji(s) { return s >= 8.5 ? '🟩' : s >= 6.5 ? '🟨' : s >= 4.0 ? '🟧' : '🟥'; }
+
+  // Audio
+  let soundOn = lsGet('hi_sound', '1') === '1';
+  let audioCtx = null;
+  function playTone(kind) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const now = audioCtx.currentTime;
+      if (kind === 'reveal') {
+        [523.25, 659.25].forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.06, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
+        });
+      } else {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = kind === 'drop' ? 520 : kind === 'start' ? 440 : 320;
+        g.gain.setValueAtTime(0.035, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now); o.stop(now + 0.08);
+      }
+    } catch (e) {}
+  }
+
+  const $ = id => document.getElementById(id);
+  const soundBtn = $('soundBtn'), helpBtn = $('helpBtn'), helpModal = $('helpModal');
+  const modeDailyBtn = $('modeDailyBtn'), modePracticeBtn = $('modePracticeBtn');
+  const toolBtns = Array.from(document.querySelectorAll('#toolBar .seg-btn'));
+  const roundPips = Array.from($('roundPips').children);
+
+  const viewStart = $('viewStart'), viewPlay = $('viewPlay'), viewResult = $('viewResult');
+  const startTitle = $('startTitle'), startDesc = $('startDesc'), startBtn = $('startBtn'), startFootnote = $('startFootnote');
+  const diffRow = $('diffRow'), diffBtns = Array.from(document.querySelectorAll('.diff-btn'));
+  const seedBar = $('seedBar'), seedInput = $('seedInput'), seedStartBtn = $('seedStartBtn');
+
+  const roundLabel = $('roundLabel'), seedBadge = $('seedBadge');
+  const countdownTrack = $('countdownTrack'), countdownFill = $('countdownFill');
+  const swatchTarget = $('swatchTarget'), swatchGuess = $('swatchGuess');
+  const labelTarget = $('labelTarget'), labelGuess = $('labelGuess');
+  const phaseMemorize = $('phaseMemorize'), memorizeNote = $('memorizeNote');
+  const phaseDial = $('phaseDial'), phaseReveal = $('phaseReveal');
+
+  const toolSliderEl = $('toolSlider'), toolMixEl = $('toolMix'), toolWheelEl = $('toolWheel');
+  const rangeH = $('rangeH'), rangeS = $('rangeS'), rangeB = $('rangeB');
+  const valH = $('valH'), valS = $('valS'), valB = $('valB');
+
+  const wheelCanvas = $('wheelCanvas'), wheelStage = $('wheelStage'), wheelKnob = $('wheelKnob');
+  const wheelRangeB = $('wheelRangeB'), wheelValB = $('wheelValB');
+
+  const dishCanvas = $('dishCanvas'), dishHint = $('dishHint'), mixRecipe = $('mixRecipe'), paintGrid = $('paintGrid');
+
+  const toastEl = $('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // State
+  let mode = 'daily';
+  let tool = lsGet('hi_tool', 'slider');
+  if (!TOOL_KEYS.includes(tool)) tool = 'slider';
+  let diff = 'normal';
+  let currentSeed = '';
+  let targets = [];
+  let results = [];
+  let roundIdx = 0;
+  let guessHsb = { h: 180, s: 50, b: 60 };
+  let mixAmounts = {};
+  let mixHistory = [];
+  let swirlBlobs = [];
+  let memTimer = null, memRaf = null, memStartTs = 0;
+
+  // Build paint palette buttons
+  PAINTS.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'paint-btn';
+    btn.dataset.paint = p.id;
+    btn.innerHTML = `<span class="paint-dot" style="background:${rgbCss(p.rgb)}"></span><span class="paint-name">${paintName(p.id)}</span><span class="paint-cnt" id="cnt_${p.id}"></span>`;
+    btn.addEventListener('click', () => addPaintDrop(p.id));
+    paintGrid.appendChild(btn);
+  });
+
+  function snapshotMix() {
+    mixHistory.push({ ...mixAmounts });
+    if (mixHistory.length > 30) mixHistory.shift();
+  }
+
+  function addPaintDrop(id) {
+    snapshotMix();
+    mixAmounts[id] = (mixAmounts[id] || 0) + 1;
+    const p = PAINTS.find(x => x.id === id);
+    const angle = Math.random() * Math.PI * 2;
+    const rad = 20 + Math.random() * 58;
+    swirlBlobs.push({
+      x: 132 + Math.cos(angle) * rad,
+      y: 132 + Math.sin(angle) * rad,
+      r: 22 + Math.random() * 12,
+      rgb: p.rgb,
+      alpha: 0.92
+    });
+    if (swirlBlobs.length > 26) swirlBlobs.shift();
+    playTone('drop');
+    updateMixUI();
+  }
+
+  function drawDish(mixedRgb, swirlAmt) {
+    const ctx = dishCanvas.getContext('2d');
+    const w = dishCanvas.width, h = dishCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = rgbCss(mixedRgb);
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw marbled unmixed blobs that soften as user swirls
+    swirlBlobs.forEach(bl => {
+      if (swirlAmt > 0) bl.alpha = Math.max(0, bl.alpha - swirlAmt);
+      if (bl.alpha <= 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = bl.alpha;
+      ctx.fillStyle = rgbCss(bl.rgb);
+      ctx.beginPath();
+      ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Subtle glossy porcelain rim highlight
+    const grad = ctx.createRadialGradient(w * 0.34, h * 0.28, 10, w * 0.5, h * 0.5, w * 0.52);
+    grad.addColorStop(0, 'rgba(255,255,255,0.22)');
+    grad.addColorStop(0.6, 'rgba(255,255,255,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.12)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function updateMixUI(swirlAmt = 0) {
+    const mixedRgb = mixReflectance(mixAmounts);
+    const total = Object.values(mixAmounts).reduce((a, b) => a + b, 0);
+    dishHint.classList.toggle('hidden', total > 0);
+    drawDish(mixedRgb, swirlAmt);
+    swatchTarget.style.backgroundColor = rgbCss(mixedRgb);
+
+    const parts = [];
+    PAINTS.forEach(p => {
+      const cnt = mixAmounts[p.id] || 0;
+      const el = $(`cnt_${p.id}`);
+      if (el) el.textContent = cnt > 0 ? (Number.isInteger(cnt) ? cnt : cnt.toFixed(1)) : '';
+      if (cnt > 0) parts.push(`${paintName(p.id)} ${Number.isInteger(cnt) ? cnt : cnt.toFixed(1)}`);
+    });
+    mixRecipe.textContent = parts.length ? `${parts.join(' · ')}\n${t('mixSwirlHint')}` : t('mixEmpty');
+  }
+
+  // Swirl drag interaction inside dish
+  let dishDragging = false;
+  dishCanvas.addEventListener('pointerdown', e => { dishDragging = true; dishCanvas.setPointerCapture(e.pointerId); });
+  dishCanvas.addEventListener('pointermove', e => {
+    if (!dishDragging) return;
+    const rect = dishCanvas.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * dishCanvas.width;
+    const py = ((e.clientY - rect.top) / rect.height) * dishCanvas.height;
+    swirlBlobs.forEach(bl => {
+      const dx = px - bl.x, dy = py - bl.y;
+      bl.x += dx * 0.14 + (Math.random() - 0.5) * 3;
+      bl.y += dy * 0.14 + (Math.random() - 0.5) * 3;
+    });
+    updateMixUI(0.08);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => dishCanvas.addEventListener(ev, () => { dishDragging = false; }));
+
+  $('mixHalfBtn').addEventListener('click', () => {
+    const total = Object.values(mixAmounts).reduce((a, b) => a + b, 0);
+    if (total <= 0) return;
+    snapshotMix();
+    for (const k in mixAmounts) {
+      mixAmounts[k] = Math.round(mixAmounts[k] * 50) / 100;
+      if (mixAmounts[k] < 0.05) delete mixAmounts[k];
+    }
+    showToast(t('toastHalf'));
+    updateMixUI(0.2);
+  });
+  $('mixUndoBtn').addEventListener('click', () => {
+    if (!mixHistory.length) return;
+    mixAmounts = mixHistory.pop();
+    swirlBlobs.pop();
+    updateMixUI(0);
+  });
+  $('mixClearBtn').addEventListener('click', () => {
+    if (!Object.keys(mixAmounts).length) return;
+    snapshotMix();
+    mixAmounts = {};
+    swirlBlobs = [];
+    updateMixUI(0);
+  });
+
+  // COLOR WHEEL drawing & interaction
+  function drawWheel() {
+    const ctx = wheelCanvas.getContext('2d');
+    const size = wheelCanvas.width;
+    const r = size / 2;
+    ctx.clearRect(0, 0, size, size);
+    const valFactor = guessHsb.b / 100;
+
+    // Draw smooth HSV wheel via conic + radial gradients
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = (x - r) / r;
+        const dy = (y - r) / r;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1) continue;
+        const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+        const rgb = hsbToRgb(angle, dist * 100, valFactor * 100);
+        const idx = (y * size + x) * 4;
+        data[idx] = rgb[0];
+        data[idx + 1] = rgb[1];
+        data[idx + 2] = rgb[2];
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function updateWheelUI(redraw) {
+    if (redraw) drawWheel();
+    const rad = guessHsb.h * Math.PI / 180;
+    const dist = guessHsb.s / 100;
+    const stageW = wheelStage.clientWidth || 228;
+    const cx = stageW / 2;
+    const cy = stageW / 2;
+    wheelKnob.style.left = `${cx + Math.cos(rad) * dist * cx}px`;
+    wheelKnob.style.top = `${cy + Math.sin(rad) * dist * cy}px`;
+    wheelKnob.style.background = hsbCss(guessHsb);
+    $('wheelH').textContent = `H ${guessHsb.h}°`;
+    $('wheelS').textContent = `S ${guessHsb.s}%`;
+    $('wheelB').textContent = `B ${guessHsb.b}%`;
+    wheelValB.textContent = `${guessHsb.b}%`;
+    wheelRangeB.value = guessHsb.b;
+    wheelRangeB.style.background = `linear-gradient(90deg, #000000, ${rgbCss(hsbToRgb(guessHsb.h, guessHsb.s, 100))})`;
+    swatchTarget.style.backgroundColor = hsbCss(guessHsb);
+  }
+
+  let wheelDragging = false;
+  function pickFromWheel(e) {
+    const rect = wheelCanvas.getBoundingClientRect();
+    const r = rect.width / 2;
+    const dx = (e.clientX - rect.left - r) / r;
+    const dy = (e.clientY - rect.top - r) / r;
+    const dist = Math.min(1, Math.hypot(dx, dy));
+    const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+    guessHsb.h = Math.round(angle);
+    guessHsb.s = Math.round(dist * 100);
+    updateWheelUI(false);
+  }
+  wheelCanvas.addEventListener('pointerdown', e => {
+    wheelDragging = true;
+    wheelCanvas.setPointerCapture(e.pointerId);
+    pickFromWheel(e);
+  });
+  wheelCanvas.addEventListener('pointermove', e => { if (wheelDragging) pickFromWheel(e); });
+  ['pointerup', 'pointercancel'].forEach(ev => wheelCanvas.addEventListener(ev, () => { wheelDragging = false; }));
+  wheelRangeB.addEventListener('input', () => {
+    guessHsb.b = parseInt(wheelRangeB.value, 10);
+    updateWheelUI(true);
+  });
+
+  function updateSlidersUI() {
+    const { h, s, b } = guessHsb;
+    valH.textContent = `${h}°`; valS.textContent = `${s}%`; valB.textContent = `${b}%`;
+    rangeH.value = h; rangeS.value = s; rangeB.value = b;
+    rangeH.style.background = 'linear-gradient(90deg, #ff3b30 0%, #ff9500 17%, #ffcc00 28%, #34c759 42%, #00c7be 55%, #007aff 68%, #af52de 83%, #ff2d55 100%)';
+    rangeS.style.background = `linear-gradient(90deg, ${rgbCss(hsbToRgb(h, 0, b))}, ${rgbCss(hsbToRgb(h, 100, b))})`;
+    rangeB.style.background = `linear-gradient(90deg, #000000, ${rgbCss(hsbToRgb(h, s, 100))})`;
+    swatchTarget.style.backgroundColor = hsbCss(guessHsb);
+  }
+
+  function updateSoundUI() {
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('active', !soundOn);
+  }
+  function updateStatsUI() {
+    $('statStreak').textContent = t('streakVal')(parseInt(lsGet('hi_streak', '0'), 10) || 0);
+    const bestDaily = parseFloat(lsGet('hi_best_daily', '0')) || 0;
+    $('statBestDaily').textContent = bestDaily > 0 ? bestDaily.toFixed(1) : '-';
+    $('statPlayed').textContent = t('playedVal')(parseInt(lsGet('hi_played', '0'), 10) || 0);
+  }
+  function updatePips(activeIdx, isResult) {
+    roundPips.forEach((pip, i) => {
+      pip.className = 'pip';
+      pip.style.background = '';
+      if (results[i]) { pip.classList.add('done'); pip.style.background = rgbCss(results[i].targetRgb); }
+      else if (!isResult && i === activeIdx) pip.classList.add('active');
+    });
+  }
+
+  function showStartScreen() {
+    stopMemorize();
+    viewStart.classList.remove('hidden');
+    viewPlay.classList.add('hidden');
+    viewResult.classList.add('hidden');
+    modeDailyBtn.classList.toggle('active', mode === 'daily');
+    modePracticeBtn.classList.toggle('active', mode === 'practice');
+    toolBtns.forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+    updateStatsUI();
+
+    const todayKey = utcDateKey();
+    const saved = lsGet(`hi_res_${tool}_${todayKey}`, '');
+    if (mode === 'daily') {
+      diffRow.classList.add('hidden');
+      seedBar.classList.add('hidden');
+      startTitle.textContent = t('dailyTitle')(todayKey, toolName(tool));
+      startDesc.textContent = tool === 'mix' ? t('desc_mix') : tool === 'wheel' ? t('desc_wheel') : t('desc_slider');
+      startBtn.textContent = saved ? t('viewTodayResult') : t('startDaily');
+      startFootnote.textContent = saved ? t('footDone') : t('footDaily');
+    } else {
+      diffRow.classList.remove('hidden');
+      seedBar.classList.remove('hidden');
+      startTitle.textContent = t('practiceTitle')(toolName(tool));
+      startDesc.textContent = t('practiceDesc');
+      startBtn.textContent = t('startPractice');
+      startFootnote.textContent = t('footPractice');
+    }
+    updatePips(-1, false);
+  }
+
+  function stopMemorize() {
+    if (memTimer) { clearTimeout(memTimer); memTimer = null; }
+    if (memRaf) { cancelAnimationFrame(memRaf); memRaf = null; }
+  }
+
+  function startSession(forcedMode, forcedSeed) {
+    mode = forcedMode;
+    if (mode === 'daily') {
+      const todayKey = utcDateKey();
+      const saved = lsGet(`hi_res_${tool}_${todayKey}`, '');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          currentSeed = todayKey;
+          results = parsed.results || [];
+          renderResultScreen(true);
+          return;
+        } catch (e) {}
+      }
+      currentSeed = todayKey;
+      targets = generateTargets(currentSeed, 'normal', tool);
+    } else {
+      currentSeed = (forcedSeed && /^[A-Z0-9]{4,8}$/.test(forcedSeed)) ? forcedSeed : randomCode();
+      targets = generateTargets(currentSeed, diff, tool);
+    }
+    results = [];
+    roundIdx = 0;
+    viewStart.classList.add('hidden');
+    viewResult.classList.add('hidden');
+    viewPlay.classList.remove('hidden');
+    playTone('start');
+    enterMemorize();
+  }
+
+  function enterMemorize() {
+    stopMemorize();
+    const target = targets[roundIdx];
+    roundLabel.textContent = t('roundLabel')(roundIdx + 1, ROUNDS);
+    seedBadge.textContent = mode === 'daily' ? `${toolName(tool)} · ${currentSeed}` : `${toolName(tool)} · #${currentSeed}`;
+    updatePips(roundIdx, false);
+
+    swatchGuess.classList.add('hidden');
+    labelTarget.classList.add('hidden');
+    labelGuess.classList.add('hidden');
+    swatchTarget.style.backgroundColor = rgbCss(target.rgb);
+
+    countdownTrack.classList.remove('hidden');
+    countdownFill.style.transform = 'scaleX(1)';
+    phaseMemorize.classList.remove('hidden');
+    phaseDial.classList.add('hidden');
+    phaseReveal.classList.add('hidden');
+
+    memStartTs = performance.now();
+    function frame(now) {
+      const elapsed = now - memStartTs;
+      const left = Math.max(0, 1 - elapsed / MEMORIZE_MS);
+      countdownFill.style.transform = `scaleX(${left})`;
+      memorizeNote.textContent = t('memorizeNote')((left * 4).toFixed(1));
+      if (elapsed < MEMORIZE_MS) memRaf = requestAnimationFrame(frame);
+    }
+    memRaf = requestAnimationFrame(frame);
+    memTimer = setTimeout(enterDial, MEMORIZE_MS);
+  }
+
+  function enterDial() {
+    stopMemorize();
+    countdownTrack.classList.add('hidden');
+    phaseMemorize.classList.add('hidden');
+    phaseDial.classList.remove('hidden');
+    phaseReveal.classList.add('hidden');
+
+    toolSliderEl.classList.toggle('hidden', tool !== 'slider');
+    toolMixEl.classList.toggle('hidden', tool !== 'mix');
+    toolWheelEl.classList.toggle('hidden', tool !== 'wheel');
+
+    if (tool === 'mix') {
+      mixAmounts = {};
+      mixHistory = [];
+      swirlBlobs = [];
+      updateMixUI(0);
+    } else if (tool === 'wheel') {
+      guessHsb = { h: 180, s: 50, b: 80 };
+      updateWheelUI(true);
+    } else {
+      guessHsb = { h: 180, s: 50, b: 60 };
+      updateSlidersUI();
+    }
+    playTone('tick');
+  }
+
+  function submitGuess() {
+    const target = targets[roundIdx];
+    const guessRgb = tool === 'mix' ? mixReflectance(mixAmounts) : hsbToRgb(guessHsb.h, guessHsb.s, guessHsb.b);
+    const guessHsbFinal = tool === 'mix' ? rgbToHsb(guessRgb) : { ...guessHsb };
+    const de = deltaE76(target.rgb, guessRgb);
+    const sc = scoreFromDeltaE(de);
+
+    results.push({
+      targetRgb: target.rgb,
+      guessRgb,
+      targetHsb: target.hsb,
+      guessHsb: guessHsbFinal,
+      de: Math.round(de * 10) / 10,
+      score: sc
+    });
+
+    swatchGuess.classList.remove('hidden');
+    swatchTarget.style.backgroundColor = rgbCss(target.rgb);
+    swatchGuess.style.backgroundColor = rgbCss(guessRgb);
+    labelTarget.classList.remove('hidden');
+    labelGuess.classList.remove('hidden');
+
+    phaseDial.classList.add('hidden');
+    phaseReveal.classList.remove('hidden');
+    updatePips(roundIdx, false);
+
+    $('revealScore').innerHTML = `${sc.toFixed(2)}<small>/ 10</small>`;
+    $('revealDE').textContent = `ΔE ${de.toFixed(1)}`;
+    const dH = signedHueDiff(guessHsbFinal.h, target.hsb.h);
+    const dS = guessHsbFinal.s - target.hsb.s;
+    const dB = guessHsbFinal.b - target.hsb.b;
+    $('deltaH').textContent = `${dH > 0 ? '+' : ''}${dH}°`;
+    $('deltaS').textContent = `${dS > 0 ? '+' : ''}${dS}`;
+    $('deltaB').textContent = `${dB > 0 ? '+' : ''}${dB}`;
+
+    $('nextRoundBtn').textContent = (roundIdx < ROUNDS - 1) ? t('nextColor') : t('viewFinal');
+    playTone('reveal');
+  }
+
+  function buildPosterDataUrl(total, tier) {
+    const c = document.createElement('canvas');
+    c.width = 800; c.height = 980;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0E0F12'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1;
+    for (let x = 60; x < 800; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 980); ctx.stroke(); }
+
+    ctx.fillStyle = '#9CA3AF'; ctx.font = '700 21px "JetBrains Mono", monospace';
+    ctx.fillText(`HueIt // ${toolName(tool)} · ${mode === 'daily' ? currentSeed : '#' + currentSeed}`, 56, 78);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 58px Pretendard, -apple-system, sans-serif';
+    ctx.fillText(tier.name, 56, 152);
+    ctx.fillStyle = '#B8FF3C'; ctx.font = '800 84px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(total.toFixed(2), 744, 156);
+    ctx.fillStyle = '#9CA3AF'; ctx.font = '700 22px "JetBrains Mono", monospace';
+    ctx.fillText('/ 50.00', 744, 192); ctx.textAlign = 'left';
+    ctx.fillStyle = '#6B7280'; ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText(tier.tag, 56, 194);
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.moveTo(56, 224); ctx.lineTo(744, 224); ctx.stroke();
+
+    results.forEach((r, i) => {
+      const y = 260 + i * 116;
+      ctx.fillStyle = '#9CA3AF'; ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText(`0${i + 1}`, 56, y + 52);
+      ctx.fillStyle = rgbCss(r.targetRgb); ctx.fillRect(114, y, 252, 84);
+      ctx.fillStyle = rgbCss(r.guessRgb); ctx.fillRect(366, y, 252, 84);
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2; ctx.strokeRect(114, y, 504, 84);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 30px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right'; ctx.fillText(r.score.toFixed(2), 744, y + 52); ctx.textAlign = 'left';
+    });
+    ctx.fillStyle = '#6B7280'; ctx.font = '600 20px Pretendard, sans-serif';
+    ctx.fillText(t('posterFooter'), 56, 916);
+    return c.toDataURL('image/png');
+  }
+
+  function renderResultScreen(fromSaved) {
+    stopMemorize();
+    viewStart.classList.add('hidden');
+    viewPlay.classList.add('hidden');
+    viewResult.classList.remove('hidden');
+
+    const total = Math.round(results.reduce((acc, r) => acc + r.score, 0) * 100) / 100;
+    const tier = tierForTotal(total);
+
+    if (!fromSaved) {
+      lsSet('hi_played', (parseInt(lsGet('hi_played', '0'), 10) || 0) + 1);
+      if (mode === 'daily') {
+        const todayKey = utcDateKey();
+        lsSet(`hi_res_${tool}_${todayKey}`, JSON.stringify({ total, results }));
+        const prevBest = parseFloat(lsGet('hi_best_daily', '0')) || 0;
+        if (total > prevBest) lsSet('hi_best_daily', total.toFixed(2));
+        const lastDaily = lsGet('hi_daily_last', '');
+        if (lastDaily !== todayKey) {
+          const prevStreak = parseInt(lsGet('hi_streak', '0'), 10) || 0;
+          lsSet('hi_streak', lastDaily === prevDateKey(todayKey) ? prevStreak + 1 : 1);
+          lsSet('hi_daily_last', todayKey);
+        }
+      }
+    }
+
+    $('posterKicker').textContent = `HueIt · ${toolName(tool)} · ${mode === 'daily' ? currentSeed : '#' + currentSeed}`;
+    $('posterTier').textContent = tier.name;
+    $('posterTotal').textContent = total.toFixed(2);
+
+    const wrap = $('resultSwatches');
+    wrap.innerHTML = '';
+    results.forEach((r, i) => {
+      const row = document.createElement('div');
+      row.className = 'res-row';
+      row.innerHTML = `
+        <span class="res-idx">0${i + 1}</span>
+        <div class="res-split">
+          <div style="background:${rgbCss(r.targetRgb)}"></div>
+          <div style="background:${rgbCss(r.guessRgb)}"></div>
+        </div>
+        <span class="res-pts">${r.score.toFixed(2)}</span>
+      `;
+      wrap.appendChild(row);
+    });
+
+    const emojis = results.map(r => scoreEmoji(r.score)).join('');
+    $('shareText').value = t('shareText')(toolName(tool), mode === 'daily' ? currentSeed : '#' + currentSeed, total.toFixed(2), tier.name, emojis);
+
+    try {
+      const url = buildPosterDataUrl(total, tier);
+      const dl = $('downloadPosterBtn');
+      dl.href = url;
+      dl.setAttribute('download', `hueit-${tool}-${currentSeed}.png`);
+    } catch (e) {}
+
+    $('replaySeedBtn').classList.toggle('hidden', mode === 'daily');
+    updatePips(ROUNDS, true);
+  }
+
+  // Event bindings
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn; lsSet('hi_sound', soundOn ? '1' : '0'); updateSoundUI();
+    if (soundOn) playTone('tick');
+  });
+  helpBtn.addEventListener('click', () => helpModal.classList.add('show'));
+  $('helpCloseBtn').addEventListener('click', () => helpModal.classList.remove('show'));
+  $('helpOkBtn').addEventListener('click', () => helpModal.classList.remove('show'));
+  helpModal.addEventListener('click', e => { if (e.target === helpModal) helpModal.classList.remove('show'); });
+
+  modeDailyBtn.addEventListener('click', () => { mode = 'daily'; showStartScreen(); });
+  modePracticeBtn.addEventListener('click', () => { mode = 'practice'; showStartScreen(); });
+  toolBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tool = btn.dataset.tool;
+      lsSet('hi_tool', tool);
+      showStartScreen();
+    });
+  });
+  diffBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      diff = btn.dataset.diff;
+      diffBtns.forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  startBtn.addEventListener('click', () => startSession(mode));
+  seedStartBtn.addEventListener('click', () => {
+    const val = (seedInput.value || '').replace('#', '').trim().toUpperCase();
+    if (/^[A-Z0-9]{4,8}$/.test(val)) startSession('practice', val);
+    else showToast(t('toastSeed'));
+  });
+  $('skipMemorizeBtn').addEventListener('click', enterDial);
+
+  [rangeH, rangeS, rangeB].forEach(el => {
+    el.addEventListener('input', () => {
+      guessHsb.h = parseInt(rangeH.value, 10);
+      guessHsb.s = parseInt(rangeS.value, 10);
+      guessHsb.b = parseInt(rangeB.value, 10);
+      updateSlidersUI();
+    });
+  });
+  document.querySelectorAll('.nudge-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.target;
+      const step = parseInt(btn.dataset.step, 10);
+      if (k === 'h') guessHsb.h = ((guessHsb.h + step) % 360 + 360) % 360;
+      if (k === 's') guessHsb.s = Math.max(0, Math.min(100, guessHsb.s + step));
+      if (k === 'b') guessHsb.b = Math.max(0, Math.min(100, guessHsb.b + step));
+      if (tool === 'wheel') updateWheelUI(true);
+      else updateSlidersUI();
+    });
+  });
+
+  $('submitGuessBtn').addEventListener('click', submitGuess);
+  $('nextRoundBtn').addEventListener('click', () => {
+    if (roundIdx < ROUNDS - 1) { roundIdx += 1; enterMemorize(); }
+    else renderResultScreen(false);
+  });
+  $('practiceAgainBtn').addEventListener('click', () => startSession('practice'));
+  $('replaySeedBtn').addEventListener('click', () => startSession('practice', currentSeed));
+  $('backHomeBtn').addEventListener('click', showStartScreen);
+
+  function refreshPlayTexts() {
+    roundLabel.textContent = t('roundLabel')(roundIdx + 1, ROUNDS);
+    seedBadge.textContent = mode === 'daily' ? `${toolName(tool)} · ${currentSeed}` : `${toolName(tool)} · #${currentSeed}`;
+    if (!phaseMemorize.classList.contains('hidden')) memorizeNote.textContent = t('memorizeNote')('4.0');
+    $('nextRoundBtn').textContent = (roundIdx < ROUNDS - 1) ? t('nextColor') : t('viewFinal');
+    if (tool === 'mix') updateMixUI(0);
+  }
+
+  function applyLang() {
+    FP.applyStatic(FP_I18N, lang);
+    updateSoundUI();
+    toolBtns.forEach(b => { b.textContent = toolName(b.dataset.tool); });
+    PAINTS.forEach(p => {
+      const el = paintGrid.querySelector(`[data-paint="${p.id}"] .paint-name`);
+      if (el) el.textContent = paintName(p.id);
+    });
+    if (!viewResult.classList.contains('hidden')) {
+      renderResultScreen(true);
+    } else if (!viewPlay.classList.contains('hidden')) {
+      refreshPlayTexts();
+    } else {
+      showStartScreen();
+    }
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', () => { FP.toggleTheme(); });
+  FP.bindLangSwitch(FP_I18N, (l) => { lang = l; applyLang(); });
+  FP.syncTheme();
+  applyLang();
+})();
+</script>
+</body>
+</html>

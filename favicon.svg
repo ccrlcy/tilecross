@@ -1,7 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#FFFDF9" stroke="#E5DDD0" stroke-width="4"/>
-  <rect x="11" y="11" width="19" height="19" rx="5" fill="#E63946"/>
-  <rect x="34" y="11" width="19" height="19" rx="5" fill="#F59E0B"/>
-  <rect x="11" y="34" width="19" height="19" rx="5" fill="#2563EB"/>
-  <rect x="34" y="34" width="19" height="19" rx="5" fill="#10B981"/>
+  <defs>
+    <linearGradient id="bgSky" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19D3FF"/>
+      <stop offset="52%" stop-color="#0095FF"/>
+      <stop offset="100%" stop-color="#0066F5"/>
+    </linearGradient>
+    <linearGradient id="padBody" x1="32" y1="16" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF3FF"/>
+    </linearGradient>
+    <linearGradient id="padShadow" x1="32" y1="18" x2="32" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004BB8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#003E9C" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="dpad" x1="22" y1="25" x2="22" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0088FF"/>
+      <stop offset="100%" stop-color="#005AD6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded sky-blue tile -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#bgSky)"/>
+  <!-- Subtle inner rim highlight -->
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Shoulder bumpers (L / R) -->
+  <rect x="15" y="15.5" width="11" height="5" rx="2.5" fill="#DFF5FF"/>
+  <rect x="38" y="15.5" width="11" height="5" rx="2.5" fill="#DFF5FF"/>
+
+  <!-- Grounded soft shadow under pad -->
+  <rect x="8.5" y="20.5" width="47" height="29" rx="14.5" fill="url(#padShadow)"/>
+
+  <!-- Main pill controller body -->
+  <rect x="8.5" y="18" width="47" height="29" rx="14.5" fill="url(#padBody)"/>
+
+  <!-- D-pad socket recess -->
+  <circle cx="22.5" cy="32.5" r="8.2" fill="#E3EEFC"/>
+
+  <!-- Crisp geometric D-pad -->
+  <rect x="20.3" y="25.6" width="4.4" height="13.8" rx="1.6" fill="url(#dpad)"/>
+  <rect x="15.6" y="30.3" width="13.8" height="4.4" rx="1.6" fill="url(#dpad)"/>
+  <circle cx="22.5" cy="32.5" r="1.45" fill="#63B8FF" fill-opacity="0.55"/>
+
+  <!-- Subtle center select/start pill notches -->
+  <rect x="30.2" y="39.2" width="3.6" height="1.8" rx="0.9" fill="#C4D7F0"/>
+
+  <!-- Action buttons: crisp diamond-pair balance -->
+  <circle cx="44.2" cy="28.3" r="3.4" fill="#FFCA28"/>
+  <circle cx="43.3" cy="27.3" r="1.05" fill="#FFF4B8"/>
+
+  <circle cx="38.2" cy="35.3" r="3.4" fill="#18C9B0"/>
+  <circle cx="37.3" cy="34.3" r="1.05" fill="#AEF5EA"/>
+
+  <circle cx="47.2" cy="35.8" r="2.1" fill="#FF6B81"/>
 </svg>

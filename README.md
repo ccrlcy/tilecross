@@ -66,6 +66,7 @@
 - 한국어·영어·일본어(EN / KO / JA) 즉시 전환 (`fp_lang` 키 전 페이지 동기화)
 - 라이트/다크 테마 전환 (`fp_theme` 키 허브·게임·안내 페이지 전체 동기화, 기본값 `prefers-color-scheme`)
 - **리텐션 플레이 스트립**: 허브 상단에 `오늘 N판 · 연속 N일` 스트릭, `방금 플레이한 게임` 이어가기 칩, `추천 다음 게임` 칩 표시(카드 클릭 시 `fp_play_log` 로컬 기록). 5개 신규 게임의 종료/승리 화면에는 `다른 게임 바로 하기` 링크 3개 포함
+  - `fp_play_log` 스키마: `{ last: 게임 slug, lastDay: "YYYY-MM-DD", count: 오늘 판 수, streak: 연속 일수, recent: 최근 플레이 slug[] }` — 하루 이상 건너뛰면 연속 기록은 다시 1부터 시작합니다.
 - `Bricolage Grotesque` + `Plus Jakarta Sans` 타이포그래피, `favicon.svg`, `og-image.png`, canonical·OpenGraph/Twitter 메타태그
 
 ### 1. TileCross (`/tilecross/`)

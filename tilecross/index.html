@@ -1139,6 +1139,33 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
   }
   .near-miss-fill, .tile { transition-duration: 0.01ms !important; }
 }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -1154,6 +1181,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
     </a>
     <div class="header-actions">
       <a class="hub-link" href="/" data-i18n="backHub">← Hub</a>
+      <button type="button" class="theme-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play" title="How to play" style="font-weight:800">?</button>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -1258,13 +1286,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       </p>
 
       <h3 id="rulesHeading">Rules &amp; Scoring</h3>
-      <ol id="rulesList">
-        <li><strong>Tap an empty square:</strong> Tiles cannot be clicked directly. Choose an open grout cell between tiles.</li>
-        <li><strong>Match nearest colors:</strong> If two, three, or four of the nearest visible tiles share the same color, they all clear immediately.</li>
-        <li><strong>Earn 1 point per tile:</strong> Clearing one pair awards +2 points. Matching three identical tiles gives +3, and matching all four directions (or two pairs at once) awards +4.</li>
-        <li><strong>120-second timer:</strong> Start with 120 seconds on the clock. Every miss that clears zero tiles subtracts 10 seconds as a penalty.</li>
-        <li><strong>Clear the board:</strong> Remove every tile before time runs out to record your official clear time.</li>
-      </ol>
+      <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="25" y="8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="27" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="8" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="40.2" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="8" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="8" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="8" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="66.6" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="79.8" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="25" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="38.2" y="21.2" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="40.2" y="22.8" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="64.6" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="77.8" y="21.2" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="79.8" y="22.8" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="34.4" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="27" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="34.4" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="40.2" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="34.4" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="34.4" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="34.4" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="66.6" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="34.4" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="79.8" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="47.6" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="27" y="49.2" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="38.2" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="51.4" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="47.6" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="66.6" y="49.2" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="77.8" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="25" y="60.8" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="27" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="60.8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="40.2" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="60.8" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="53.4" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="64.6" y="60.8" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="66.6" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="60.8" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="79.8" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><circle cx="56.9" cy="39.9" r="9" fill="#FFD166" opacity="0.30"/><circle cx="56.9" cy="39.9" r="6" fill="none" stroke="#FFD166" stroke-opacity="0.95" stroke-width="1.8"/><circle cx="56.9" cy="39.9" r="2.4" fill="#fff"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Tap an empty gap between tiles</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="25" y="8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="27" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="23.6" y="6.6" width="13.8" height="13.8" rx="3.4" fill="none" stroke="#FFD166" stroke-width="2.0"/><rect x="38.2" y="8" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="40.2" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="8" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="8" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="8" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="66.6" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="79.8" y="9.6" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="25" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="38.2" y="21.2" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="40.2" y="22.8" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="36.8" y="19.8" width="13.8" height="13.8" rx="3.4" fill="none" stroke="#FFD166" stroke-width="2.0"/><rect x="51.4" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="21.2" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="64.6" y="21.2" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="77.8" y="21.2" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="79.8" y="22.8" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="34.4" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="27" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="34.4" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="40.2" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="34.4" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="34.4" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="34.4" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="66.6" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="34.4" width="11" height="11" rx="2.6" fill="#5B8DEF"/><rect x="79.8" y="36" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="25" y="47.6" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="27" y="49.2" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="38.2" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="51.4" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="51.4" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="64.6" y="47.6" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="66.6" y="49.2" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="47.6" width="11" height="11" rx="2.6" fill="currentColor" opacity="0.10"/><rect x="77.8" y="47.6" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="25" y="60.8" width="11" height="11" rx="2.6" fill="#FF6B6B"/><rect x="27" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="38.2" y="60.8" width="11" height="11" rx="2.6" fill="#2EC4B6"/><rect x="40.2" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="51.4" y="60.8" width="11" height="11" rx="2.6" fill="#FFB020"/><rect x="53.4" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="64.6" y="60.8" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="66.6" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><rect x="77.8" y="60.8" width="11" height="11" rx="2.6" fill="#8B7CFF"/><rect x="79.8" y="62.4" width="7" height="2.6" rx="1.3" fill="#fff" opacity="0.32"/><circle cx="56.9" cy="39.9" r="2.6" fill="#FFD166"/><line x1="56.9" y1="39.9" x2="30.5" y2="13.5" stroke="#FFD166" stroke-width="1.8" stroke-dasharray="2.6 2.2"/><line x1="56.9" y1="39.9" x2="43.7" y2="26.7" stroke="#FFD166" stroke-width="1.8" stroke-dasharray="2.6 2.2"/><path d="M53.7,22.2 L50.5,23 L49.7,26.2 L48.9,23 L45.7,22.2 L48.9,21.4 L49.7,18.2 L50.5,21.4 Z" fill="#FFD166" opacity="1"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Clear the nearest same-color tiles</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><circle cx="42" cy="47" r="27" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="6"/><path d="M42,20 A27,27 0 1 1 18.6,33.5" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/><rect x="37" y="8" width="10" height="5" rx="2" fill="#FFD166"/><line x1="42" y1="47" x2="42" y2="33" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><text x="42" y="58" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">120</text><path d="M42.1,47 L42,47 L42,47.1 L42,47 L41.9,47 L42,47 L42,46.9 L42,47 Z" fill="#FFD166" opacity="1"/><rect x="77" y="22" width="34" height="20" rx="7" fill="#F0455A"/><text x="94" y="36.5" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">−10s</text><rect x="77" y="48" width="34" height="20" rx="7" fill="#2EC4B6"/><text x="94" y="62.5" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">✓</text><path d="M111.4,76 L108.7,76.7 L108,79.4 L107.3,76.7 L104.6,76 L107.3,75.3 L108,72.6 L108.7,75.3 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Clear all in 120s · miss −10s</span></span></div></div></div>
 
       <h3 id="tipsHeading">Strategy Tips for Higher Scores</h3>
       <ul id="tipsList">
@@ -1364,6 +1386,44 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
   </div>
 </div>
 
+<div class="vrc-modal" id="vrcHelpModal" role="dialog" aria-modal="true" aria-labelledby="vrcHelpTitle">
+  <div class="vrc-sheet">
+    <div class="vrc-head">
+      <h2 id="vrcHelpTitle" data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="vrc-x" id="vrcHelpClose" data-i18n-aria="helpTitle" aria-label="Close">✕</button>
+    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
+    <button type="button" class="vrc-ok" id="vrcHelpOk" data-i18n="helpClose">Got it</button>
+  </div>
+</div>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('vrcHelpModal'), b = document.getElementById('btnHelp');
+  if (!m || !b) return;
+  function open() { m.classList.add('show'); }
+  function close() { m.classList.remove('show'); }
+  b.addEventListener('click', open);
+  document.getElementById('vrcHelpClose').addEventListener('click', close);
+  document.getElementById('vrcHelpOk').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 <script>
 (function() {
   const GAME_TIME = 120;
@@ -1377,6 +1437,13 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
 
   const I18N = {
     en: {
+      vRule1: "Tap an empty gap between tiles",
+      vRule2: "Clear the nearest same-color tiles",
+      vRule3: "Clear all in 120s · miss −10s",
+      helpTitle: "How to play",
+      helpHeading: "How to Play",
+      helpClose: "Got it",
+
       backHub: '← Hub',
       modeDaily: 'Daily', modeQuick: 'Quick 10×14', modeClassic: 'Classic 16×12',
       score: 'Score', left: 'Tiles Left', time: 'Time',
@@ -1427,15 +1494,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       challengeLose: (d) => `So close! (${d}) — try again?`,
       guideTitle: 'How to Play TileCross',
       guideIntro: 'TileCross is a fast, browser-based color matching puzzle designed for quick breaks on desktop and mobile. Unlike traditional match-three games, you never swap or drag tiles. Instead, tap any empty square and look straight up, down, left, and right to clear matching nearest tiles.',
-      rulesHeading: 'Rules & Scoring',
-      rules: [
-        ['Tap an empty square:', 'Tiles cannot be clicked directly. Choose an open cell between tiles.'],
-        ['Match nearest colors:', 'If two, three, or four of the nearest visible tiles share the same color, they all clear immediately.'],
-        ['Earn 1 point per tile:', 'Clearing a pair awards +2 points, three matching tiles give +3, and four (or two pairs at once) award +4.'],
-        ['120-second timer:', 'Start with 120 seconds on the clock. Every miss that clears zero tiles subtracts 10 seconds as a penalty.'],
-        ['Clear the board:', 'Remove every tile before time runs out to record your official clear time.']
-      ],
-      tipsHeading: 'Strategy Tips for Higher Scores',
+      rulesHeading: 'Rules & Scoring',      tipsHeading: 'Strategy Tips for Higher Scores',
       tips: [
         ['Clear corridors first:', 'Early 3-way and 4-way matches open long sightlines across the board, making later pairs much easier to spot.'],
         ['Avoid rushed taps:', 'A single mistake costs 10 full seconds. Scanning carefully for two seconds beats guessing quickly.'],
@@ -1452,6 +1511,13 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       bonusAdded: '+15s added!'
     },
     ko: {
+      vRule1: "타일 사이 빈 칸 누르기",
+      vRule2: "가장 가까운 같은 색 맞히기",
+      vRule3: "120초 안에 모두 지우기 · 미스 −10초",
+      helpTitle: "게임 방법",
+      helpHeading: "게임 방법",
+      helpClose: "확인",
+
       backHub: '← 허브',
       modeDaily: '오늘의 도전', modeQuick: '빠름 10×14', modeClassic: '클래식 16×12',
       score: '점수', left: '남은 타일', time: '남은 시간',
@@ -1502,15 +1568,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       challengeLose: (d) => `아까워요! (${d}) — 한 판 더?`,
       guideTitle: 'TileCross 플레이 방법',
       guideIntro: 'TileCross는 빈 칸을 눌러 상하좌우 가장 가까운 같은 색 타일을 맞히는 초간단 브라우저 퍼즐입니다. PC·모바일 모두 설치와 로그인 없이 바로 즐길 수 있어요.',
-      rulesHeading: '규칙 및 점수 계산',
-      rules: [
-        ['빈 칸 클릭:', '타일은 직접 누를 수 없으며, 타일 사이의 비어 있는 칸을 눌러야 합니다.'],
-        ['가장 가까운 같은 색 매칭:', '상하좌우 시선상 가장 먼저 닿는 타일 중 같은 색이 2~4개 있으면 즉시 제거됩니다.'],
-        ['타일 1개 = 1점:', '한 쌍 제거 시 +2점, 3개 동시 제거 시 +3점, 4방향(또는 두 쌍 동시) 제거 시 +4점을 얻습니다.'],
-        ['120초 제한 시간:', '제한 시간 120초로 시작하며, 아무 타일도 지우지 못한 미스마다 -10초 패널티가 적용됩니다.'],
-        ['올 클리어 도전:', '시간 안에 모든 타일을 지우면 공식 클리어 타임이 기록됩니다.']
-      ],
-      tipsHeading: '고득점 공략 팁',
+      rulesHeading: '규칙 및 점수 계산',      tipsHeading: '고득점 공략 팁',
       tips: [
         ['시야 통로부터 열기:', '초반에 3~4타일 동시 제거를 노리면 긴 시선이 열려 후반 짝 찾기가 훨씬 쉬워집니다.'],
         ['성급한 클릭 금지:', '미스 한 번에 10초가 사라지므로 2초 더 확인하고 정확하게 누르는 편이 유리합니다.'],
@@ -1527,6 +1585,13 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       bonusAdded: '+15초 추가됐어요!'
     },
     ja: {
+      vRule1: "タイルの間の空きマスをタップ",
+      vRule2: "一番近い同じ色を消す",
+      vRule3: "120秒で全部消す・ミス−10秒",
+      helpTitle: "遊び方",
+      helpHeading: "遊び方",
+      helpClose: "わかった",
+
       backHub: '← ハブ',
       modeDaily: 'デイリー', modeQuick: 'クイック 10×14', modeClassic: 'クラシック 16×12',
       score: 'スコア', left: '残り', time: '時間',
@@ -1577,15 +1642,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       challengeLose: (d) => `おしい！ (${d}) — もう一度？`,
       guideTitle: 'TileCross の遊び方',
       guideIntro: 'TileCrossは、空いているマスをタップして上下左右で一番近い同じ色のタイルを消していくシンプルなブラウザパズルです。登録・インストール不要ですぐ遊べます。',
-      rulesHeading: 'ルールとスコア',
-      rules: [
-        ['空きマスをタップ:', 'タイル自体は押せません。タイルの間にある空いたマスを選びます。'],
-        ['最も近い同色を消去:', '上下左右で最初に見えるタイルのうち、同じ色が2〜4枚あれば一気に消えます。'],
-        ['1タイル = 1点:', '2枚消しで+2点、3枚消しで+3点、4方向同時（または2組同時）で+4点獲得します。'],
-        ['制限時間120秒:', '120秒からスタートし、1枚も消せないミスごとに-10秒のペナルティとなります。'],
-        ['全消しクリア:', '時間内にすべてのタイルを消すと公式クリアタイムが記録されます。']
-      ],
-      tipsHeading: 'ハイスコアのコツ',
+      rulesHeading: 'ルールとスコア',      tipsHeading: 'ハイスコアのコツ',
       tips: [
         ['見通しを広げる:', '序盤に3〜4枚消しを狙うと直線が開け、後半のペアが見つけやすくなります。'],
         ['焦らず確実に:', '1回のミスで10秒失うため、2秒確認してからタップする方が高記録につながります。'],
@@ -1757,7 +1814,6 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
   const lbList = document.getElementById('lbList');
   const lbTabGlobal = document.getElementById('lbTabGlobal');
   const lbTabLocal = document.getElementById('lbTabLocal');
-  const rulesListEl = document.getElementById('rulesList');
   const tipsListEl = document.getElementById('tipsList');
   const faqListEl = document.getElementById('faqList');
 
@@ -1771,15 +1827,6 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
     document.getElementById('tipsHeading').textContent = dict.tipsHeading;
     document.getElementById('faqHeading').textContent = dict.faqHeading;
 
-    rulesListEl.innerHTML = '';
-    dict.rules.forEach(([lead, body]) => {
-      const li = document.createElement('li');
-      const strong = document.createElement('strong');
-      strong.textContent = lead + ' ';
-      li.appendChild(strong);
-      li.appendChild(document.createTextNode(body));
-      rulesListEl.appendChild(li);
-    });
 
     tipsListEl.innerHTML = '';
     dict.tips.forEach(([lead, body]) => {
@@ -1814,6 +1861,8 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       const k = el.dataset.i18n;
       if (typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
     });
+    const helpBtnEl = document.getElementById('btnHelp');
+    if (helpBtnEl) { helpBtnEl.title = t('helpTitle'); helpBtnEl.setAttribute('aria-label', t('helpTitle')); }
     renderGuideContent();
     lbTabGlobal.textContent = t('lbTabGlobal');
     lbTabLocal.textContent = t('lbTabLocal');

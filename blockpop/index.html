@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BlockPop — Free 8×8 Block Puzzle Game | FaithPip Play</title>
+<meta name="description" content="Play BlockPop free in your browser: an 8×8 block puzzle with 3 clay blocks per wave, drag or tap to place, full-row and full-column clears, combo multipliers, and a saved best score. No download or sign-up.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://faithpip.com/blockpop/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlockPop — Free 8×8 Block Puzzle | FaithPip Play">
+<meta property="og:description" content="Place 3 clay blocks per wave on an 8×8 board. Clear full rows and columns for combo multipliers. Free in your browser on mobile and desktop.">
+<meta property="og:url" content="https://faithpip.com/blockpop/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BlockPop — Free 8×8 Block Puzzle | FaithPip Play">
+<meta name="twitter:description" content="Place 3 clay blocks per wave on an 8×8 board. Clear full rows and columns for combo multipliers. Free in your browser.">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Jua&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "BlockPop",
+  "url": "https://faithpip.com/blockpop/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "BlockPop is a free 8×8 block puzzle game: place 3 clay blocks per wave, clear full rows and columns for combo multipliers, and chase your best score with no downloads or sign-ups.",
+  "genre": "Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F4F2FB;
+    --surface: #FFFFFF;
+    --surface-alt: #E9E5F6;
+    --ink: #17182B;
+    --muted: #686B82;
+    --line: rgba(23, 24, 43, 0.09);
+    --accent: #6C5CE7;
+    --accent-2: #FF5C7A;
+    --board-bg: #191D38;
+    --board-rim: #2A2F55;
+    --cell-bg: rgba(255, 255, 255, 0.065);
+    --shadow: 0 12px 32px rgba(30, 27, 75, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0C18;
+      --surface: #161829;
+      --surface-alt: #232644;
+      --ink: #F3F4FA;
+      --muted: #9A9DB8;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #8F84FF;
+      --accent-2: #FF6F8B;
+      --board-bg: #10132A;
+      --board-rim: #2C3260;
+      --cell-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0C18;
+    --surface: #161829;
+    --surface-alt: #232644;
+    --ink: #F3F4FA;
+    --muted: #9A9DB8;
+    --line: rgba(255, 255, 255, 0.09);
+    --accent: #8F84FF;
+    --accent-2: #FF6F8B;
+    --board-bg: #10132A;
+    --board-rim: #2C3260;
+    --cell-bg: rgba(255, 255, 255, 0.06);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body {
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .app {
+    width: 100%; max-width: 460px;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 8px; min-height: 0; flex-shrink: 0;
+  }
+  .fp-below { width: 100%; max-width: 620px; display: flex; flex-direction: column; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 6px; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand h1 { margin: 0; font-family: Jua, "Bricolage Grotesque", Pretendard, sans-serif; font-size: 23px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit;
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .mode-tabs { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; min-height: 30px; }
+  .mode-btn.active { background: var(--ink); color: var(--surface); }
+
+  /* Score strip */
+  .stats { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; flex-shrink: 0; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  }
+  .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stat-val { font-family: "Bricolage Grotesque", "Barlow Condensed", Pretendard, sans-serif; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .combo-pill {
+    min-width: 68px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 10px;
+    transition: transform 0.15s, background 0.15s, color 0.15s;
+  }
+  .combo-pill.hot { background: linear-gradient(135deg, #FF8A3D, #FF4D7D); color: #fff; border-color: transparent; transform: scale(1.06); }
+  .combo-pill .c-lbl { font-size: 10px; font-weight: 700; opacity: 0.85; line-height: 1; }
+  .combo-pill .c-val { font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 800; line-height: 1.05; }
+
+  /* Board stage */
+  .board-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .board-frame {
+    position: relative; width: 340px; height: 340px; flex-shrink: 0;
+    border-radius: 24px; background: var(--board-bg); border: 3px solid var(--board-rim);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    padding: 7px; touch-action: none; overflow: hidden;
+  }
+  .board { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 4px; }
+  .cell {
+    position: relative; border-radius: 8px; background: var(--cell-bg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: background 0.1s;
+  }
+  .cell.filled, .cell.ghost {
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 2px 5px rgba(0, 0, 0, 0.28);
+  }
+  .cell.filled.pop { animation: tilePop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .cell.ghost { opacity: 0.42; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
+  .cell.ghost.ghost-clear {
+    opacity: 0.9; filter: brightness(1.35);
+    animation: ghostPulse 0.45s ease-in-out infinite alternate;
+  }
+  .cell.clearing { animation: clearBurst 0.28s ease-in forwards; }
+  .cell.clearing::after {
+    content: ""; position: absolute; inset: -10%; border-radius: 12px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: clearFlash 0.28s ease-out forwards;
+  }
+  .cell.shake { animation: cellShake 0.24s ease; }
+
+  .c-coral { --c1: #FF7D92; --c2: #E63F5F; }
+  .c-amber { --c1: #FFC54A; --c2: #EF8A00; }
+  .c-teal  { --c1: #34DAB8; --c2: #0DA88B; }
+  .c-sky   { --c1: #62B0FF; --c2: #2B76E8; }
+  .c-violet{ --c1: #AF8CFF; --c2: #7648F0; }
+  .c-lime  { --c1: #A6E664; --c2: #5FB52C; }
+
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 21px; }
+  .spark {
+    position: absolute; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--sc, #fff); pointer-events: none;
+    animation: sparkFly 0.62s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+  }
+  .float-score {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 30px; color: #fff;
+    text-shadow: 0 2px 0 rgba(20, 20, 60, 0.55), 0 0 18px rgba(143, 132, 255, 0.9);
+    pointer-events: none; white-space: nowrap;
+    animation: floatUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .floating-toast {
+    position: absolute; left: 50%; top: 14%; transform: translate(-50%, -50%) scale(0.85);
+    padding: 6px 14px; border-radius: 999px; background: rgba(16, 18, 40, 0.86); color: #fff;
+    font-family: Jua, Pretendard, sans-serif; font-size: 17px; pointer-events: none; opacity: 0;
+    white-space: nowrap; transition: opacity 0.2s, transform 0.2s; z-index: 5;
+    backdrop-filter: blur(6px);
+  }
+  .floating-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* Tray */
+  .tray {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 8px; flex-shrink: 0; min-height: 96px; align-items: stretch;
+  }
+  .slot {
+    position: relative; border-radius: 14px; border: 2px solid transparent;
+    background: rgba(128, 128, 150, 0.07); display: flex; align-items: center; justify-content: center;
+    cursor: grab; touch-action: none; min-height: 78px; transition: border-color 0.12s, background 0.12s, transform 0.12s;
+  }
+  .slot:active { cursor: grabbing; }
+  .slot.selected { border-color: var(--accent); background: rgba(108, 92, 231, 0.12); transform: translateY(-2px); }
+  .slot.used { opacity: 0.28; pointer-events: none; }
+  .mini-piece { display: grid; gap: 2px; pointer-events: none; }
+  .mini-cell { border-radius: 4px; background: transparent; }
+  .mini-cell.on {
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  /* Floating drag piece */
+  .drag-piece {
+    position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; display: none;
+    transform: translate(-50%, -50%);
+  }
+  .drag-piece.show { display: grid; }
+  .drag-piece .mini-cell { border-radius: 7px; }
+  .drag-piece .mini-cell.on {
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Overlays */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(8, 10, 24, 0.82); backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; text-align: center; color: #fff; gap: 10px; z-index: 10;
+  }
+  .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 26px; }
+  .overlay p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); max-width: 290px; }
+  .overlay p b { color: #fff; }
+  .ov-score { font-family: "Bricolage Grotesque", sans-serif; font-size: 50px; font-weight: 800; line-height: 1; color: #FFD166; }
+  .ov-best { font-size: 12.5px; color: rgba(255, 255, 255, 0.78); }
+  .ov-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
+  .ov-newbest {
+    display: none; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A);
+    color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .ov-newbest.show { display: inline-block; animation: tilePop 0.4s ease; }
+  .overlay-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; margin-top: 4px; }
+  .primary-btn {
+    border: 0; border-radius: 14px; padding: 13px 26px; min-height: 46px;
+    background: linear-gradient(135deg, #7C5CFF, #FF5C7A); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(124, 92, 255, 0.4);
+  }
+  .primary-btn:active { transform: scale(0.96); }
+  .secondary-btn {
+    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 14px; padding: 11px 22px; min-height: 44px;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .secondary-btn:active { transform: scale(0.96); }
+  .overlay.next-games { gap: 12px; }
+  .next-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .next-link { text-decoration: none; color: #fff; font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); }
+  .next-link:hover { background: rgba(255, 255, 255, 0.24); }
+
+  .hint-line { text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+  /* ---- FaithPip shared chrome ---- */
+  .fp-home { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; }
+  .fp-home:hover { border-color: var(--accent); color: var(--ink); }
+  .lang-switch { display: inline-flex; align-items: center; padding: 3px; border-radius: 10px; gap: 2px; background: var(--surface-alt); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 12px; padding: 5px 9px; border-radius: 7px; cursor: pointer; line-height: 1.2; }
+  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .theme-btn { appearance: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; flex-shrink: 0; }
+  .theme-btn:hover { background: var(--surface-alt); }
+  .ad-buffer { width: 100%; margin: 22px 0 0; padding: 10px; min-height: 110px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; background: var(--surface); }
+  .ad-buffer .ad-label { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .ad-buffer.ad-inactive { display: none; }
+  .site-footer { width: 100%; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: inherit; text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+  .fp-article { width: 100%; margin-top: 22px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 14px; line-height: 1.7; color: var(--muted); text-align: left; user-select: text; -webkit-user-select: text; }
+  .fp-article h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -0.02em; color: var(--ink); }
+  .fp-article h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .fp-article p { margin: 0 0 10px; }
+  .fp-article ol, .fp-article ul { margin: 0 0 10px; padding-left: 20px; }
+  .fp-article li { margin: 0 0 6px; }
+  .fp-article strong { color: var(--ink); }
+  .fp-article *, .site-footer * { user-select: text; -webkit-user-select: text; }
+  .fp-article .faq-item { margin: 0 0 10px; }
+  .fp-article .faq-q { margin: 0; font-weight: 700; color: var(--ink); }
+  .fp-article .faq-a { margin: 2px 0 0; }
+
+  @keyframes tilePop { 0% { transform: scale(0.55); } 100% { transform: scale(1); } }
+  @keyframes clearBurst { 0% { transform: scale(1); opacity: 1; } 60% { transform: scale(1.14); filter: brightness(1.7); } 100% { transform: scale(0.15); opacity: 0; } }
+  @keyframes clearFlash { 0% { opacity: 0.95; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.6); } }
+  @keyframes ghostPulse { from { opacity: 0.55; } to { opacity: 0.95; } }
+  @keyframes cellShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @keyframes sparkFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; } }
+  @keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); } 25% { opacity: 1; transform: translate(-50%, -60%) scale(1.08); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 420px) {
+    .brand h1 { font-size: 20px; }
+    .lang-btn { padding: 5px 7px; font-size: 11.5px; }
+    .icon-btn, .theme-btn { width: 32px; height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">BlockPop</h1>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" aria-label="Toggle color theme">🌙</button>
+      <button type="button" class="icon-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play">?</button>
+      <button type="button" class="icon-btn" id="btnMute" data-i18n-title="soundTitle" data-i18n-aria="soundTitle" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="icon-btn" id="btnRestart" data-i18n-title="restartTitle" data-i18n-aria="restartTitle" aria-label="New game">↻</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-label" data-i18n="scoreLabel">Score</span>
+      <span class="stat-val" id="scoreVal">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="bestLabel">Best</span>
+      <span class="stat-val" id="bestVal">0</span>
+    </div>
+    <div class="combo-pill" id="comboPill">
+      <span class="c-lbl" data-i18n="comboLabel">Combo</span>
+      <span class="c-val" id="comboVal">×1</span>
+    </div>
+  </section>
+
+  <main class="board-wrap" id="boardWrap">
+    <div class="board-frame" id="boardFrame">
+      <div class="board" id="board" aria-label="8 by 8 game board"></div>
+      <div class="fx-layer" id="fxLayer"></div>
+      <div class="floating-toast" id="toast"></div>
+
+      <div class="overlay" id="gameOver">
+        <h2 data-i18n="gameOverTitle">No moves left!</h2>
+        <div class="ov-score" id="ovScore">0</div>
+        <span class="ov-newbest" id="ovNewBest" data-i18n="newBest">New best!</span>
+        <span class="ov-best" id="ovBest">Best 0</span>
+        <span class="ov-sub" id="ovLines">0 lines cleared</span>
+        <p data-i18n="gameOverSub">None of your blocks fit on the board anymore.</p>
+        <div class="overlay-actions">
+          <button type="button" class="primary-btn" id="btnRetry" data-i18n="retry">Play Again</button>
+          <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="helpModal">
+        <h2 data-i18n="helpHeading">How to Play</h2>
+        <p data-i18n-html="helpBody"></p>
+        <button type="button" class="primary-btn" id="btnHelpClose" data-i18n="helpClose">Got it</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="tray" id="tray" aria-label="Available blocks">
+    <div class="slot" data-idx="0"></div>
+    <div class="slot" data-idx="1"></div>
+    <div class="slot" data-idx="2"></div>
+  </section>
+  <div class="hint-line" data-i18n="hintLine">Drag a block onto the board — or tap a block and tap a square.</div>
+</div>
+
+<div class="drag-piece" id="dragPiece"></div>
+
+<div class="fp-below">
+  <!-- Safe Ad Placement Slot (keep ad-inactive until AdSense approval) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play BlockPop</h2>
+    <p id="guideIntro">BlockPop is a free 8×8 block puzzle that is easy to pick up and hard to put down. Each wave hands you three chunky clay blocks in different shapes, from single squares and straight lines to L, T, S and 3×3 squares. Place all three on the board if you can — every block must fit inside the grid without overlapping a filled square. Whenever you complete a full row or a full column, that line bursts and clears, freeing space for the next wave. The twist is the combo multiplier: clear lines on consecutive placements and your points grow faster and faster. The game ends when none of your three blocks can fit anywhere on the board, so every placement is a small puzzle about keeping space open.</p>
+
+    <h3 id="rulesHeading">Rules &amp; Controls</h3>
+    <ol id="rulesList">
+      <li><strong>Pick up a block:</strong> Press and drag any of the three blocks from the tray onto the board. On touch screens you can also tap a block to select it, then tap a square on the board to place it.</li>
+      <li><strong>Watch the ghost preview:</strong> While you hover or drag, a translucent preview shows exactly which squares the block will cover. You can only drop a block where it fits completely inside the 8×8 grid and touches only empty squares.</li>
+      <li><strong>Place three per wave:</strong> A wave contains three blocks. Use them in any order. When the tray is empty, a fresh wave of three appears — and at least one of the new blocks will always fit if the board allows it.</li>
+      <li><strong>Clear full rows and columns:</strong> A row or column that is completely filled disappears and scores points. Clearing rows and columns at the same time with a single block scores a multi-line bonus.</li>
+      <li><strong>Build combos:</strong> Clear at least one line on consecutive placements and the multiplier climbs ×2, ×3, ×4 and beyond. A placement that clears nothing resets the multiplier back to ×1.</li>
+      <li><strong>No undo, no timer:</strong> There is no time limit and no undo — take a moment to plan before you commit, because a hole you cannot fill is hard to repair.</li>
+      <li><strong>Game over:</strong> If none of the remaining blocks in your tray can be placed anywhere on the board, the game ends and your score is recorded as your best if it is higher.</li>
+      <li><strong>Scoring:</strong> You earn 1 point for every square of a placed block, and 100 × the line bonus × your combo for each clear. Two lines at once are worth far more than two separate clears.</li>
+    </ol>
+
+    <h3 id="tipsHeading">Tips &amp; Strategy</h3>
+    <ul id="tipsList">
+      <li><strong>Keep the center open:</strong> Big 3×3 and 2×3 blocks need a generous empty pocket. Build outward from the edges and avoid creating isolated single holes in the middle.</li>
+      <li><strong>Plan two waves ahead:</strong> Before using a big block, ask whether the remaining two blocks can still fit. Place the awkward, hard-to-fit piece first while the board is roomy.</li>
+      <li><strong>Bank rows for combos:</strong> Instead of clearing a row the moment it fills, leave one square open if you can, then complete it on the next placement to start a combo chain.</li>
+      <li><strong>Clear rows and columns together:</strong> Dropping a block that finishes a row and a column at the same time multiplies your score and opens up the board quickly.</li>
+      <li><strong>Avoid 1-wide corridors:</strong> Long straight 1×5 blocks are the most common game-ending culprit. Keep one clean, open row and column pair available for them.</li>
+      <li><strong>Use color as a memory aid:</strong> Colors are decorative and each block is a different hue, but shapes are what matter for placement. Look at the silhouette before you drag.</li>
+    </ul>
+
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is BlockPop free to play?</p>
+        <p class="faq-a">Yes. BlockPop is completely free and runs entirely in your browser. There are no downloads, no accounts and no sign-ups, and it works on both phones and desktop computers.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does BlockPop work offline?</p>
+        <p class="faq-a">Once the page has loaded in your browser, the game runs locally, so a stable connection is only needed for the initial load. Your best score is stored on this device, not on a server.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">How are points calculated?</p>
+        <p class="faq-a">Every square you place earns 1 point. Clearing one line earns 100 points × your combo multiplier; clearing two lines at once earns 300 × the multiplier, and three lines at once earns 600 × the multiplier. Consecutive placements with a clear raise the multiplier.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Why did I get a block that does not fit?</p>
+        <p class="faq-a">Each new wave of three is chosen so that at least one block fits the current board. The other two may not fit, which is part of the challenge: you decide where to place the usable piece to make room for the rest.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Is my best score saved?</p>
+        <p class="faq-a">Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I share my result?</p>
+        <p class="faq-a">Yes. When the game ends, press Share result to send your score and lines cleared with your phone's share sheet, or copy the summary to your clipboard with one tap.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 FaithPip Play</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html" data-i18n="footerAbout">About</a>
+      <a href="/privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="/terms.html" data-i18n="footerTerms">Terms of Use</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+var FP_I18N = {
+  en: {
+    pageTitle: "BlockPop — Free 8×8 Block Puzzle Game | FaithPip Play",
+    pageDesc: "Play BlockPop free in your browser: an 8×8 block puzzle with 3 clay blocks per wave, drag or tap to place, full-row and full-column clears, combo multipliers, and a saved best score. No download or sign-up.",
+    ogTitle: "BlockPop — Free 8×8 Block Puzzle | FaithPip Play",
+    ogDesc: "Place 3 clay blocks per wave on an 8×8 board. Clear full rows and columns for combo multipliers. Free in your browser on mobile and desktop.",
+    backHub: "← Home",
+    brand: "BlockPop",
+    themeTitle: "Toggle color theme",
+    helpTitle: "How to play",
+    soundTitle: "Toggle sound",
+    restartTitle: "New game",
+    scoreLabel: "Score",
+    bestLabel: "Best",
+    comboLabel: "Combo",
+    hintLine: "Drag a block onto the board — or tap a block and tap a square.",
+    gameOverTitle: "No moves left!",
+    gameOverSub: "None of your blocks fit on the board anymore.",
+    linesLabel: "{n} lines cleared",
+    bestLine: "Best {n}",
+    newBest: "New best!",
+    retry: "Play Again",
+    shareBtn: "Share result",
+    shareCopied: "Copied to clipboard!",
+    shareText: "BlockPop — {score} pts · {lines} lines · Best {best}",
+    comboToast: "Combo ×{n}!",
+    scoreToast: "+{n}",
+    helpHeading: "How to Play",
+    helpBody: "1. Each wave gives you <b>3 clay blocks</b>. Drag a block onto the 8×8 board, or tap a block and then tap a square.<br><br>2. A block fits only if every square it covers is empty. A ghost preview shows where it will land.<br><br>3. Fill a complete <b>row or column</b> to clear it and score.<br><br>4. Clear lines on back-to-back placements to build a <b>combo multiplier</b>. Clear two or more lines at once for bonus points.<br><br>5. When none of your 3 blocks fits anywhere, the game ends. Beat your best score!",
+    helpClose: "Got it",
+    guideTitle: "How to Play BlockPop",
+    guideIntro: "BlockPop is a free 8×8 block puzzle that is easy to pick up and hard to put down. Each wave hands you three chunky clay blocks in different shapes, from single squares and straight lines to L, T, S and 3×3 squares. Place all three on the board if you can — every block must fit inside the grid without overlapping a filled square. Whenever you complete a full row or a full column, that line bursts and clears, freeing space for the next wave. The twist is the combo multiplier: clear lines on consecutive placements and your points grow faster and faster. The game ends when none of your three blocks can fit anywhere on the board, so every placement is a small puzzle about keeping space open.",
+    rulesHeading: "Rules & Controls",
+    rules: [
+      ["Pick up a block:", "Press and drag any of the three blocks from the tray onto the board. On touch screens you can also tap a block to select it, then tap a square on the board to place it."],
+      ["Watch the ghost preview:", "While you hover or drag, a translucent preview shows exactly which squares the block will cover. You can only drop a block where it fits completely inside the 8×8 grid and touches only empty squares."],
+      ["Place three per wave:", "A wave contains three blocks. Use them in any order. When the tray is empty, a fresh wave of three appears — and at least one of the new blocks will always fit if the board allows it."],
+      ["Clear full rows and columns:", "A row or column that is completely filled disappears and scores points. Clearing rows and columns at the same time with a single block scores a multi-line bonus."],
+      ["Build combos:", "Clear at least one line on consecutive placements and the multiplier climbs ×2, ×3, ×4 and beyond. A placement that clears nothing resets the multiplier back to ×1."],
+      ["No undo, no timer:", "There is no time limit and no undo — take a moment to plan before you commit, because a hole you cannot fill is hard to repair."],
+      ["Game over:", "If none of the remaining blocks in your tray can be placed anywhere on the board, the game ends and your score is recorded as your best if it is higher."],
+      ["Scoring:", "You earn 1 point for every square of a placed block, and 100 × the line bonus × your combo for each clear. Two lines at once are worth far more than two separate clears."]
+    ],
+    tipsHeading: "Tips & Strategy",
+    tips: [
+      ["Keep the center open:", "Big 3×3 and 2×3 blocks need a generous empty pocket. Build outward from the edges and avoid creating isolated single holes in the middle."],
+      ["Plan two waves ahead:", "Before using a big block, ask whether the remaining two blocks can still fit. Place the awkward, hard-to-fit piece first while the board is roomy."],
+      ["Bank rows for combos:", "Instead of clearing a row the moment it fills, leave one square open if you can, then complete it on the next placement to start a combo chain."],
+      ["Clear rows and columns together:", "Dropping a block that finishes a row and a column at the same time multiplies your score and opens up the board quickly."],
+      ["Avoid 1-wide corridors:", "Long straight 1×5 blocks are the most common game-ending culprit. Keep one clean, open row and column pair available for them."],
+      ["Use color as a memory aid:", "Colors are decorative and each block is a different hue, but shapes are what matter for placement. Look at the silhouette before you drag."]
+    ],
+    faqHeading: "Frequently Asked Questions",
+    faqs: [
+      ["Is BlockPop free to play?", "Yes. BlockPop is completely free and runs entirely in your browser. There are no downloads, no accounts and no sign-ups, and it works on both phones and desktop computers."],
+      ["Does BlockPop work offline?", "Once the page has loaded in your browser, the game runs locally, so a stable connection is only needed for the initial load. Your best score is stored on this device, not on a server."],
+      ["How are points calculated?", "Every square you place earns 1 point. Clearing one line earns 100 points × your combo multiplier; clearing two lines at once earns 300 × the multiplier, and three lines at once earns 600 × the multiplier. Consecutive placements with a clear raise the multiplier."],
+      ["Why did I get a block that does not fit?", "Each new wave of three is chosen so that at least one block fits the current board. The other two may not fit, which is part of the challenge: you decide where to place the usable piece to make room for the rest."],
+      ["Is my best score saved?", "Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server."],
+      ["Can I share my result?", "Yes. When the game ends, press Share result to send your score and lines cleared with your phone's share sheet, or copy the summary to your clipboard with one tap."]
+    ],
+    adLabel: "Advertisement",
+    footerAbout: "About",
+    footerPrivacy: "Privacy Policy",
+    footerTerms: "Terms of Use"
+  },
+  ko: {
+    pageTitle: "블록팝 (BlockPop) — 무료 8×8 블록 퍼즐 게임 | FaithPip Play",
+    pageDesc: "브라우저에서 무료로 즐기는 8×8 블록 퍼즐 블록팝. 한 번에 3개씩 나오는 점토 블록을 드래그하거나 탭해서 배치하고, 가로·세로 줄을 가득 채워 터트리며 콤보 배수로 최고 점수에 도전하세요. 설치·회원가입 없음.",
+    ogTitle: "블록팝 (BlockPop) — 무료 8×8 블록 퍼즐 | FaithPip Play",
+    ogDesc: "8×8 보드에 점토 블록 3개씩 배치하고 가로·세로 줄을 가득 채워 터트리세요. 콤보 배수로 점수가 쌓이는 무료 웹게임.",
+    backHub: "← 홈",
+    brand: "블록팝",
+    themeTitle: "색 테마 바꾸기",
+    helpTitle: "게임 방법",
+    soundTitle: "소리 켜기/끄기",
+    restartTitle: "새 게임",
+    scoreLabel: "점수",
+    bestLabel: "최고",
+    comboLabel: "콤보",
+    hintLine: "블록을 보드로 드래그하거나, 블록을 탭한 뒤 칸을 탭하세요.",
+    gameOverTitle: "더 놓을 곳이 없어요!",
+    gameOverSub: "남은 블록을 보드 어디에도 놓을 수 없습니다.",
+    linesLabel: "줄 {n}개 클리어",
+    bestLine: "최고 {n}",
+    newBest: "신기록!",
+    retry: "다시 하기",
+    shareBtn: "결과 공유",
+    shareCopied: "클립보드에 복사했어요!",
+    shareText: "블록팝 — {score}점 · 줄 {lines}개 · 최고 {best}",
+    comboToast: "콤보 ×{n}!",
+    scoreToast: "+{n}",
+    helpHeading: "게임 방법",
+    helpBody: "1. 매 웨이브마다 점토 블록 <b>3개</b>가 주어집니다. 블록을 8×8 보드로 드래그하거나, 블록을 탭한 뒤 칸을 탭해 놓으세요.<br><br>2. 블록이 차지하는 모든 칸이 비어 있어야 놓을 수 있으며, 반투명 미리보기로 위치를 확인할 수 있습니다.<br><br>3. <b>가로 줄이나 세로 줄</b>을 가득 채우면 그 줄이 터지며 점수를 얻습니다.<br><br>4. 연속으로 줄을 터트리면 <b>콤보 배수</b>가 올라갑니다. 한 번에 두 줄 이상을 터트리면 추가 점수가 붙습니다.<br><br>5. 남은 블록 3개를 어디에도 놓을 수 없으면 게임이 끝납니다. 최고 점수에 도전해 보세요!",
+    helpClose: "확인",
+    guideTitle: "블록팝 게임 방법",
+    guideIntro: "블록팝은 한 판만 해도 손이 익는 무료 8×8 블록 퍼즐입니다. 매 웨이브마다 1칸 사각형부터 직선, L·T·S 모양, 3×3 정사각형까지 서로 다른 모양의 점토 블록 3개가 주어집니다. 이미 채워진 칸과 겹치지 않으면서 보드 안에 들어가야 놓을 수 있어요. 가로 한 줄이나 세로 한 줄을 가득 채우면 그 줄이 와르르 터지며 점수를 얻고 다음 블록을 놓을 자리가 생깁니다. 핵심은 콤보 배수입니다. 연달아 줄을 터트릴수록 배수가 ×2, ×3, ×4로 올라가 점수가 빠르게 불어납니다. 남은 블록 3개를 보드 어디에도 놓을 수 없게 되면 게임이 끝나므로, 매번 빈 공간을 어떻게 남길지가 작은 퍼즐입니다.",
+    rulesHeading: "규칙과 조작법",
+    rules: [
+      ["블록 집기:", "하단 트레이의 블록 3개 중 하나를 누른 채 보드로 드래그하세요. 터치 화면에서는 블록을 탭해 선택한 다음 보드의 칸을 탭해 놓을 수도 있습니다."],
+      ["미리보기 확인:", "드래그하거나 손가락을 움직이면 블록이 덮을 칸이 반투명하게 표시됩니다. 8×8 격자 안에 완전히 들어가고 빈 칸만 덮어야 놓을 수 있습니다."],
+      ["한 웨이브에 3개:", "웨이브마다 블록이 3개씩 주어지며 순서는 자유입니다. 트레이가 비면 새로운 블록 3개가 나오고, 보드에 자리가 있다면 이 중 최소 하나는 반드시 놓을 수 있게 나옵니다."],
+      ["가로·세로 줄 터트리기:", "한 줄이 꽉 차면 사라지며 점수를 얻습니다. 블록 하나로 가로줄과 세로줄을 동시에 완성하면 멀티라인 보너스가 붙습니다."],
+      ["콤보 쌓기:", "연속으로 줄을 터트리면 배수가 ×2, ×3, ×4 이상으로 올라갑니다. 아무 줄도 터트리지 않은 배치에서는 배수가 ×1로 돌아갑니다."],
+      ["무르기·시간 제한 없음:", "시간 제한도 되돌리기도 없습니다. 한 번 놓으면 되돌릴 수 없으므로 메우기 어려운 구멍이 생기지 않도록 잠시 생각하고 놓으세요."],
+      ["게임 종료:", "트레이에 남은 블록을 보드 어디에도 놓을 수 없으면 게임이 끝나며, 현재 점수가 최고 점수보다 높으면 새 기록으로 저장됩니다."],
+      ["점수 계산:", "놓은 블록의 칸 수만큼 1점씩 얻고, 줄을 터트릴 때마다 100 × 줄 보너스 × 콤보 배수를 받습니다. 두 줄을 한 번에 터트리는 것이 따로따로 터트리는 것보다 훨씬 높은 점수입니다."]
+    ],
+    tipsHeading: "공략과 팁",
+    tips: [
+      ["가운데를 비워 두기:", "3×3, 2×3처럼 큰 블록은 넉넉한 빈 공간이 필요합니다. 가장자리부터 채워 나가고 가운데에 외딴 1칸 구멍이 생기지 않게 하세요."],
+      ["두 웨이브 앞을 예상하기:", "큰 블록을 쓰기 전에 남은 블록 2개가 들어갈 자리가 있는지 확인하세요. 놓기 까다로운 모양부터 보드가 넉넉할 때 처리하는 편이 좋습니다."],
+      ["줄을 아껴 두기:", "줄이 차자마자 터트리기보다 한 칸을 남겨 두었다가 다음 배치에서 완성하면 콤보 연쇄를 시작할 수 있습니다."],
+      ["가로와 세로를 동시에:", "한 블록으로 가로줄과 세로줄을 함께 완성하면 점수가 배로 늘고 보드도 한 번에 넓어집니다."],
+      ["1칸 폭 통로는 피하기:", "긴 1×5 직선 블록은 게임을 끝내는 가장 흔한 원인입니다. 길게 비어 있는 가로·세로 줄을 하나쯤 남겨 두세요."],
+      ["모양을 먼저 보기:", "색은 구분을 돕는 장식이고 배치에는 모양이 중요합니다. 드래그하기 전에 실루엣을 먼저 확인하세요."]
+    ],
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      ["블록팝은 무료인가요?", "네. 블록팝은 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 계정, 회원가입이 필요 없고 휴대폰과 컴퓨터 모두에서 즐길 수 있습니다."],
+      ["오프라인에서도 되나요?", "페이지가 한 번 로드된 뒤에는 게임이 기기에서 실행되므로 처음 불러올 때만 연결이 필요합니다. 최고 점수는 서버가 아닌 이 기기의 브라우저에 저장됩니다."],
+      ["점수는 어떻게 계산되나요?", "놓은 칸 하나당 1점을 받습니다. 1줄 클리어는 100점 × 콤보 배수, 2줄 동시 클리어는 300 × 배수, 3줄 동시 클리어는 600 × 배수입니다. 줄을 터트린 배치가 이어지면 배수가 올라갑니다."],
+      ["놓을 수 없는 블록이 나오는 이유는?", "새 웨이브의 3개 중 최소 1개는 현재 보드에 놓을 수 있도록 뽑습니다. 나머지 2개는 안 맞을 수 있고, 놓을 수 있는 블록으로 자리를 만들어 나가는 것이 게임의 묘미입니다."],
+      ["최고 점수가 저장되나요?", "네. 최고 점수는 브라우저의 localStorage에 저장되어 다음 방문에도 이 기기에 남아 있습니다. 서버로 전송되는 내용은 없습니다."],
+      ["결과를 공유할 수 있나요?", "네. 게임이 끝나면 결과 공유 버튼을 눌러 점수와 클리어한 줄 수를 휴대폰 공유 시트로 보내거나 클립보드에 복사할 수 있습니다."]
+    ],
+    adLabel: "광고",
+    footerAbout: "소개",
+    footerPrivacy: "개인정보처리방침",
+    footerTerms: "이용약관"
+  },
+  ja: {
+    pageTitle: "ブロックポップ (BlockPop) — 無料 8×8 ブロックパズル | FaithPip Play",
+    pageDesc: "ブラウザで無料で遊べる8×8ブロックパズル「ブロックポップ」。1ウェーブ3個の粘土ブロックをドラッグまたはタップで置き、行や列を埋めて消すとコンボ倍率でスコアが伸びます。インストール・登録不要。",
+    ogTitle: "ブロックポップ (BlockPop) — 無料 8×8 ブロックパズル | FaithPip Play",
+    ogDesc: "8×8の盤に粘土ブロックを3個ずつ置き、行や列を埋めて消そう。コンボ倍率でスコアアップの無料ブラウザゲーム。",
+    backHub: "← ホーム",
+    brand: "ブロックポップ",
+    themeTitle: "テーマ切替",
+    helpTitle: "遊び方",
+    soundTitle: "サウンド切替",
+    restartTitle: "新しいゲーム",
+    scoreLabel: "スコア",
+    bestLabel: "ベスト",
+    comboLabel: "コンボ",
+    hintLine: "ブロックを盤へドラッグ、またはブロックをタップしてマスをタップ。",
+    gameOverTitle: "置ける場所がない！",
+    gameOverSub: "残ったブロックはもう盤のどこにも置けません。",
+    linesLabel: "{n} ライン消去",
+    bestLine: "ベスト {n}",
+    newBest: "新記録！",
+    retry: "もう一度",
+    shareBtn: "結果をシェア",
+    shareCopied: "クリップボードにコピーしました！",
+    shareText: "ブロックポップ — {score}点 · {lines}ライン · ベスト {best}",
+    comboToast: "コンボ ×{n}！",
+    scoreToast: "+{n}",
+    helpHeading: "遊び方",
+    helpBody: "1. 各ウェーブで粘土ブロックが<b>3個</b>出ます。ブロックを8×8の盤へドラッグするか、ブロックをタップしてからマスをタップして置きましょう。<br><br>2. ブロックが覆うすべてのマスが空いているときだけ置けます。半透明のプレビューで位置を確認できます。<br><br>3. <b>行または列</b>をすべて埋めると、そのラインが消えて得点になります。<br><br>4. 続けてラインを消すと<b>コンボ倍率</b>が上がります。1回で2ライン以上消すとボーナス点。<br><br>5. 残った3個がどこにも置けなくなるとゲーム終了。自己ベストを目指そう！",
+    helpClose: "わかった",
+    guideTitle: "ブロックポップの遊び方",
+    guideIntro: "ブロックポップは気軽に始められてやみつきになる無料の8×8ブロックパズルです。各ウェーブでは1マスの四角から直線、L・T・S字、3×3の四角まで、形の違う粘土ブロックが3個ずつ配られます。すでに埋まったマスと重ならず盤の中に収まるときだけ置けます。行か列を1本すべて埋めるとそのラインが弾けて消え、次のブロックを置く場所ができます。ポイントはコンボ倍率。続けてラインを消すと倍率が×2、×3、×4と上がっていきます。残った3個が盤のどこにも置けなくなるとゲーム終了なので、空きスペースをどう残すかが小さなパズルになります。",
+    rulesHeading: "ルールと操作",
+    rules: [
+      ["ブロックを持つ:", "下のトレイにある3個のブロックのどれかを押したまま盤へドラッグします。タッチ画面ではブロックをタップして選び、盤のマスをタップして置くこともできます。"],
+      ["プレビューを見る:", "ドラッグ中や指を動かすと、ブロックが覆うマスが半透明で表示されます。8×8の枠に完全に収まり、空きマスだけを覆う位置にだけ置けます。"],
+      ["1ウェーブ3個:", "ウェーブごとにブロックが3個配られ、順番は自由です。トレイが空になると新しい3個が登場し、盤に余地があれば少なくとも1個は必ず置けるようになっています。"],
+      ["行と列を消す:", "行か列がすべて埋まると消えて得点になります。1個のブロックで行と列を同時に完成させるとマルチラインボーナスが付きます。"],
+      ["コンボを重ねる:", "続けてラインを消すと倍率が×2、×3、×4以上に上がります。何も消せなかった配置では×1に戻ります。"],
+      ["待ったなし・時間制限なし:", "時間制限も待ったもありません。一度置くと戻せないので、埋めにくい穴ができないよう少し考えてから置きましょう。"],
+      ["ゲーム終了:", "トレイに残ったブロックが盤のどこにも置けなくなるとゲーム終了。現在のスコアがベストより高ければ新記録として保存されます。"],
+      ["得点計算:", "置いたブロックのマス1つにつき1点、ラインを消すたびに100 × ラインボーナス × コンボ倍率を獲得します。2ラインを一度に消すほうが、別々に消すよりずっと高得点です。"]
+    ],
+    tipsHeading: "攻略のヒント",
+    tips: [
+      ["中央を空けておく:", "3×3や2×3の大きなブロックには広い空きが必要です。端から埋めていき、中央に孤立した1マスの穴を作らないようにしましょう。"],
+      ["2ウェーブ先を読む:", "大きなブロックを使う前に、残り2個が入る場所があるか確認しましょう。置きにくい形から余裕のあるうちに処理するのがおすすめです。"],
+      ["ラインをためる:", "行が埋まったらすぐ消すのではなく、1マス空けておき、次の配置で完成させるとコンボ連鎖を始められます。"],
+      ["行と列を同時に:", "1個で行と列を同時に完成させるとスコアが倍増し、盤も一気に広がります。"],
+      ["幅1マスの通路を避ける:", "長い1×5の直線ブロックはゲーム終了の最大の原因です。長く空いた行と列を1組は残しておきましょう。"],
+      ["形を先に見る:", "色は見分けのための装飾で、配置に大事なのは形です。ドラッグする前にシルエットを確認しましょう。"]
+    ],
+    faqHeading: "よくある質問",
+    faqs: [
+      ["ブロックポップは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードやアカウント、登録は不要で、スマホでもパソコンでも遊べます。"],
+      ["オフラインでも遊べますか？", "ページを一度読み込めばゲームは端末内で動くため、通信が必要なのは最初の読み込みだけです。ベストスコアはサーバーではなくこの端末に保存されます。"],
+      ["スコアはどう計算されますか？", "置いたマス1つにつき1点。1ライン消去で100点 × コンボ倍率、2ライン同時消去で300 × 倍率、3ライン同時で600 × 倍率です。ライン消去が続くと倍率が上がります。"],
+      ["置けないブロックが出るのはなぜ？", "新しい3個のうち少なくとも1個は現在の盤に置けるように選ばれています。残り2個は入らないこともあり、置けるブロックで場所を作るのがゲームの面白さです。"],
+      ["ベストスコアは保存されますか？", "はい。最高スコアはブラウザのlocalStorageに保存され、次に訪れてもこの端末に残ります。サーバーへ送信されるものはありません。"],
+      ["結果をシェアできますか？", "はい。ゲーム終了後に結果をシェアを押すと、スコアと消したライン数をスマホの共有シートで送信したり、クリップボードにコピーしたりできます。"]
+    ],
+    adLabel: "広告",
+    footerAbout: "このサイトについて",
+    footerPrivacy: "プライバシーポリシー",
+    footerTerms: "利用規約"
+  }
+};
+
+(function () {
+  'use strict';
+  var SIZE = 8;
+  var COLORS = ['coral', 'amber', 'teal', 'sky', 'violet', 'lime'];
+  var STORAGE_BEST = 'bp_best';
+  var STORAGE_MUTED = 'bp_muted';
+
+  var currentLang = 'en';
+  function d() { return FP_I18N[currentLang] || FP_I18N.en; }
+
+  /* ---------- Sound (Web Audio) ---------- */
+  var Sound = (function () {
+    var ctx = null;
+    var muted = false;
+    try { muted = localStorage.getItem(STORAGE_MUTED) === '1'; } catch (e) {}
+    function ensure() {
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function tone(freq, dur, type, vol, delay, slideTo) {
+      if (muted) return;
+      var c = ensure();
+      if (!c) return;
+      try {
+        if (c.state === 'suspended' && c.resume) c.resume();
+        var t0 = c.currentTime + (delay || 0);
+        var o = c.createOscillator();
+        var g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + dur + 0.02);
+      } catch (e) {}
+    }
+    return {
+      isMuted: function () { return muted; },
+      toggle: function () { muted = !muted; try { localStorage.setItem(STORAGE_MUTED, muted ? '1' : '0'); } catch (e) {} return muted; },
+      pickup: function () { tone(420, 0.05, 'triangle', 0.05); },
+      place: function (pitch) { tone(190 + (pitch || 0) * 14, 0.07, 'sine', 0.09, 0, 140); tone(520, 0.04, 'triangle', 0.035); },
+      clear: function (lines, combo) {
+        var base = 440 + Math.min(6, combo || 1) * 55;
+        var notes = [0, 4, 7, 12, 16];
+        for (var i = 0; i < Math.min(notes.length, 3 + lines); i++) {
+          tone(base * Math.pow(2, notes[i] / 12), 0.16, 'triangle', 0.085, i * 0.055);
+        }
+      },
+      combo: function (n) {
+        var base = 660 + Math.min(8, n) * 70;
+        tone(base, 0.12, 'sine', 0.07);
+        tone(base * 1.5, 0.16, 'triangle', 0.06, 0.07);
+      },
+      invalid: function () { tone(130, 0.12, 'sawtooth', 0.05, 0, 90); },
+      gameover: function () { [523, 392, 311, 233].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.08, i * 0.13); }); }
+    };
+  })();
+
+  /* ---------- Shape catalogue (generated variants) ---------- */
+  function normalize(cells) {
+    var minR = 99, minC = 99, i;
+    for (i = 0; i < cells.length; i++) { if (cells[i][0] < minR) minR = cells[i][0]; if (cells[i][1] < minC) minC = cells[i][1]; }
+    var out = cells.map(function (c) { return [c[0] - minR, c[1] - minC]; });
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return out;
+  }
+  function rotate(cells) { return normalize(cells.map(function (c) { return [c[1], -c[0]]; })); }
+  function mirror(cells) { return normalize(cells.map(function (c) { return [c[0], -c[1]]; })); }
+  function keyOf(cells) { return cells.map(function (c) { return c[0] + ',' + c[1]; }).join(' '); }
+  function variants(base) {
+    var seen = {}, out = [], bases = [normalize(base), mirror(base)];
+    for (var b = 0; b < bases.length; b++) {
+      var cur = bases[b];
+      for (var k = 0; k < 4; k++) {
+        var kk = keyOf(cur);
+        if (!seen[kk]) { seen[kk] = true; out.push(cur); }
+        cur = rotate(cur);
+      }
+    }
+    return out;
+  }
+  var BASE_SHAPES = [
+    { cells: [[0, 0]], wgt: 5.5 },
+    { cells: [[0, 0], [0, 1]], wgt: 5 },
+    { cells: [[0, 0], [0, 1], [0, 2]], wgt: 5 },
+    { cells: [[0, 0], [0, 1], [0, 2], [0, 3]], wgt: 3.2 },
+    { cells: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]], wgt: 1.3 },
+    { cells: [[0, 0], [0, 1], [1, 0], [1, 1]], wgt: 5 },
+    { cells: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]], wgt: 1.0 },
+    { cells: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]], wgt: 2.6 },
+    { cells: [[0, 0], [1, 0], [1, 1]], wgt: 3.4 },
+    { cells: [[0, 0], [1, 0], [2, 0], [2, 1]], wgt: 2.4 },
+    { cells: [[0, 0], [0, 1], [0, 2], [1, 1]], wgt: 2.4 },
+    { cells: [[0, 0], [0, 1], [1, 1], [1, 2]], wgt: 2.0 },
+    { cells: [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]], wgt: 1.1 }
+  ];
+  var PIECES = [];
+  BASE_SHAPES.forEach(function (bs) {
+    variants(bs.cells).forEach(function (cells) {
+      var maxR = 0, maxC = 0;
+      cells.forEach(function (c) { if (c[0] > maxR) maxR = c[0]; if (c[1] > maxC) maxC = c[1]; });
+      PIECES.push({ cells: cells, w: maxC + 1, h: maxR + 1, wgt: bs.wgt });
+    });
+  });
+  var TOTAL_WGT = PIECES.reduce(function (s, p) { return s + p.wgt; }, 0);
+  function randomPiece() {
+    var r = Math.random() * TOTAL_WGT;
+    for (var i = 0; i < PIECES.length; i++) {
+      r -= PIECES[i].wgt;
+      if (r <= 0) return PIECES[i];
+    }
+    return PIECES[0];
+  }
+
+  /* ---------- DOM refs ---------- */
+  var boardEl = document.getElementById('board');
+  var boardFrame = document.getElementById('boardFrame');
+  var boardWrap = document.getElementById('boardWrap');
+  var fxLayer = document.getElementById('fxLayer');
+  var trayEl = document.getElementById('tray');
+  var slots = Array.prototype.slice.call(trayEl.querySelectorAll('.slot'));
+  var dragPieceEl = document.getElementById('dragPiece');
+  var scoreVal = document.getElementById('scoreVal');
+  var bestVal = document.getElementById('bestVal');
+  var comboPill = document.getElementById('comboPill');
+  var comboVal = document.getElementById('comboVal');
+  var toastEl = document.getElementById('toast');
+  var gameOverEl = document.getElementById('gameOver');
+  var ovScore = document.getElementById('ovScore');
+  var ovBest = document.getElementById('ovBest');
+  var ovLines = document.getElementById('ovLines');
+  var ovNewBest = document.getElementById('ovNewBest');
+  var helpModal = document.getElementById('helpModal');
+  var btnRetry = document.getElementById('btnRetry');
+  var btnShare = document.getElementById('btnShare');
+  var btnHelpClose = document.getElementById('btnHelpClose');
+  var btnHelp = document.getElementById('btnHelp');
+  var btnMute = document.getElementById('btnMute');
+  var btnRestart = document.getElementById('btnRestart');
+  var themeBtn = document.getElementById('themeBtn');
+
+  /* ---------- Board cells ---------- */
+  var cells = [];
+  for (var i = 0; i < SIZE * SIZE; i++) {
+    var c = document.createElement('div');
+    c.className = 'cell';
+    c.dataset.r = String(Math.floor(i / SIZE));
+    c.dataset.c = String(i % SIZE);
+    boardEl.appendChild(c);
+    cells.push(c);
+  }
+  function cellAt(r, c) { return cells[r * SIZE + c]; }
+
+  /* ---------- Game state ---------- */
+  var grid = [];
+  var tray = [null, null, null];
+  var selectedIdx = -1;
+  var score = 0;
+  var best = 0;
+  try { best = parseInt(localStorage.getItem(STORAGE_BEST) || '0', 10) || 0; } catch (e) {}
+  var combo = 0;
+  var totalLines = 0;
+  var over = false;
+  var busy = false;
+  var toastTimer = null;
+
+  function emptyGrid() {
+    var g = [];
+    for (var r = 0; r < SIZE; r++) { g.push([0, 0, 0, 0, 0, 0, 0, 0]); }
+    return g;
+  }
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function updateHud() {
+    scoreVal.textContent = fmt(score);
+    bestVal.textContent = fmt(best);
+    comboVal.textContent = '×' + Math.max(1, combo);
+    comboPill.classList.toggle('hot', combo >= 2);
+  }
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 900);
+  }
+
+  /* ---------- Placement helpers ---------- */
+  function canPlaceAt(piece, r0, c0) {
+    if (r0 < 0 || c0 < 0 || r0 + piece.h > SIZE || c0 + piece.w > SIZE) return false;
+    for (var i = 0; i < piece.cells.length; i++) {
+      var rr = r0 + piece.cells[i][0], cc = c0 + piece.cells[i][1];
+      if (grid[rr][cc]) return false;
+    }
+    return true;
+  }
+  function canPlaceAnywhere(piece) {
+    for (var r = 0; r <= SIZE - piece.h; r++) {
+      for (var c = 0; c <= SIZE - piece.w; c++) {
+        if (canPlaceAt(piece, r, c)) return true;
+      }
+    }
+    return false;
+  }
+  function linesFor(piece, r0, c0) {
+    var sim = grid.map(function (row) { return row.slice(); });
+    piece.cells.forEach(function (cc) { sim[r0 + cc[0]][c0 + cc[1]] = 1; });
+    var rows = [], cols = [], r, c, full;
+    for (r = 0; r < SIZE; r++) {
+      full = true;
+      for (c = 0; c < SIZE; c++) { if (!sim[r][c]) { full = false; break; } }
+      if (full) rows.push(r);
+    }
+    for (c = 0; c < SIZE; c++) {
+      full = true;
+      for (r = 0; r < SIZE; r++) { if (!sim[r][c]) { full = false; break; } }
+      if (full) cols.push(c);
+    }
+    return { rows: rows, cols: cols };
+  }
+
+  /* ---------- Render tray ---------- */
+  function renderTray() {
+    slots.forEach(function (slot, idx) {
+      var piece = tray[idx];
+      slot.innerHTML = '';
+      slot.classList.toggle('used', !piece);
+      slot.classList.toggle('selected', !!piece && idx === selectedIdx);
+      if (!piece) return;
+      var mini = document.createElement('div');
+      mini.className = 'mini-piece';
+      var cs = Math.max(8, Math.min(17, Math.floor(62 / Math.max(piece.w, piece.h))));
+      mini.style.gridTemplateColumns = 'repeat(' + piece.w + ', ' + cs + 'px)';
+      mini.style.gridTemplateRows = 'repeat(' + piece.h + ', ' + cs + 'px)';
+      var map = {};
+      piece.cells.forEach(function (cc) { map[cc[0] + ',' + cc[1]] = 1; });
+      for (var r = 0; r < piece.h; r++) {
+        for (var c = 0; c < piece.w; c++) {
+          var m = document.createElement('div');
+          m.className = 'mini-cell' + (map[r + ',' + c] ? ' on c-' + piece.color : '');
+          mini.appendChild(m);
+        }
+      }
+      slot.appendChild(mini);
+    });
+  }
+
+  /* ---------- Ghost preview ---------- */
+  var ghostCells = [];
+  function clearGhost() {
+    for (var i = 0; i < ghostCells.length; i++) {
+      ghostCells[i].classList.remove('ghost', 'ghost-clear', 'c-coral', 'c-amber', 'c-teal', 'c-sky', 'c-violet', 'c-lime');
+    }
+    ghostCells = [];
+  }
+  function showGhost(piece, r0, c0) {
+    clearGhost();
+    if (!piece || !canPlaceAt(piece, r0, c0)) return false;
+    var lines = linesFor(piece, r0, c0);
+    var clearSet = {};
+    lines.rows.forEach(function (r) { for (var c = 0; c < SIZE; c++) clearSet[r + ',' + c] = 1; });
+    lines.cols.forEach(function (c) { for (var r = 0; r < SIZE; r++) clearSet[r + ',' + c] = 1; });
+    piece.cells.forEach(function (cc) {
+      var el = cellAt(r0 + cc[0], c0 + cc[1]);
+      el.classList.add('ghost', 'c-' + piece.color);
+      if (clearSet[(r0 + cc[0]) + ',' + (c0 + cc[1])]) el.classList.add('ghost-clear');
+      ghostCells.push(el);
+    });
+    Object.keys(clearSet).forEach(function (key) {
+      if (ghostCells.length > 80) return;
+      var parts = key.split(',');
+      var el = cellAt(parseInt(parts[0], 10), parseInt(parts[1], 10));
+      if (el.classList.contains('ghost')) return;
+      el.classList.add('ghost', 'ghost-clear', 'c-' + piece.color);
+      ghostCells.push(el);
+    });
+    return true;
+  }
+
+  /* ---------- Pointer mapping ---------- */
+  function pointerAnchor(piece, x, y) {
+    var r0 = cells[0].getBoundingClientRect();
+    var r1 = cells[1].getBoundingClientRect();
+    var pitch = (r1.left - r0.left) || r0.width;
+    var gap = pitch - r0.width;
+    var cx0 = r0.left + r0.width / 2, cy0 = r0.top + r0.height / 2;
+    var c = Math.round((x - cx0) / pitch);
+    var r = Math.round((y - cy0) / pitch);
+    var ar = r - Math.floor((piece.h - 1) / 2);
+    var ac = c - Math.floor((piece.w - 1) / 2);
+    ar = Math.max(0, Math.min(SIZE - piece.h, ar));
+    ac = Math.max(0, Math.min(SIZE - piece.w, ac));
+    return { r: ar, c: ac, pitch: pitch, gap: gap, over: isOverBoard(x, y) };
+  }
+  function isOverBoard(x, y) {
+    var b = boardFrame.getBoundingClientRect();
+    return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+  }
+  function cellSizePx() {
+    var r0 = cells[0].getBoundingClientRect();
+    var r1 = cells[1].getBoundingClientRect();
+    return { size: r0.width, gap: (r1.left - r0.left) - r0.width, pitch: r1.left - r0.left };
+  }
+  function buildDragPiece(piece, anchor) {
+    var m = cellSizePx();
+    dragPieceEl.innerHTML = '';
+    dragPieceEl.className = 'drag-piece show';
+    dragPieceEl.style.gridTemplateColumns = 'repeat(' + piece.w + ', ' + m.size + 'px)';
+    dragPieceEl.style.gridTemplateRows = 'repeat(' + piece.h + ', ' + m.size + 'px)';
+    dragPieceEl.style.gap = m.gap + 'px';
+    var map = {};
+    piece.cells.forEach(function (cc) { map[cc[0] + ',' + cc[1]] = 1; });
+    for (var r = 0; r < piece.h; r++) {
+      for (var c = 0; c < piece.w; c++) {
+        var el = document.createElement('div');
+        el.className = 'mini-cell' + (map[r + ',' + c] ? ' on c-' + piece.color : '');
+        dragPieceEl.appendChild(el);
+      }
+    }
+  }
+  function moveDragPiece(x, y) {
+    dragPieceEl.style.left = x + 'px';
+    dragPieceEl.style.top = y + 'px';
+  }
+  function hideDragPiece() {
+    dragPieceEl.className = 'drag-piece';
+    dragPieceEl.innerHTML = '';
+  }
+
+  /* ---------- Fit board ---------- */
+  function fitBoard() {
+    var w = boardWrap.clientWidth || 340;
+    var h = boardWrap.clientHeight || 340;
+    var size = Math.max(220, Math.min(w, h, 460));
+    boardFrame.style.width = size + 'px';
+    boardFrame.style.height = size + 'px';
+  }
+
+  /* ---------- Particles ---------- */
+  function burst(cellEls, colorPair) {
+    var frameRect = boardFrame.getBoundingClientRect();
+    var count = 0;
+    for (var i = 0; i < cellEls.length && count < 64; i++) {
+      var cr = cellEls[i].getBoundingClientRect();
+      for (var k = 0; k < 3 && count < 64; k++) {
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.style.left = (cr.left - frameRect.left + cr.width / 2 - 3.5) + 'px';
+        s.style.top = (cr.top - frameRect.top + cr.height / 2 - 3.5) + 'px';
+        var ang = Math.random() * Math.PI * 2, dist = 22 + Math.random() * 46;
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist - 14).toFixed(1) + 'px');
+        s.style.setProperty('--sc', k % 2 ? (colorPair && colorPair[0]) || '#fff' : (colorPair && colorPair[1]) || '#FFD166');
+        fxLayer.appendChild(s);
+        count++;
+        (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 680); })(s);
+      }
+    }
+  }
+  function floatScore(text) {
+    var el = document.createElement('div');
+    el.className = 'float-score';
+    el.textContent = text;
+    fxLayer.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 880);
+  }
+
+  /* ---------- Waves ---------- */
+  function rollWave() {
+    var pieces;
+    var ok = false;
+    for (var attempt = 0; attempt < 80 && !ok; attempt++) {
+      pieces = [makePiece(), makePiece(), makePiece()];
+      ok = pieces.some(function (p) { return canPlaceAnywhere(p); });
+    }
+    return pieces;
+  }
+  function makePiece() {
+    var base = randomPiece();
+    return { cells: base.cells, w: base.w, h: base.h, color: COLORS[Math.floor(Math.random() * COLORS.length)] };
+  }
+  function dealWave() {
+    tray = rollWave();
+    selectedIdx = -1;
+    renderTray();
+  }
+
+  /* ---------- Placement ---------- */
+  function placePiece(idx, r0, c0) {
+    if (over || busy) return false;
+    var piece = tray[idx];
+    if (!piece) return false;
+    if (!canPlaceAt(piece, r0, c0)) {
+      Sound.invalid();
+      shakeCell(cellAt(Math.max(0, Math.min(SIZE - 1, r0 + piece.cells[0][0])), Math.max(0, Math.min(SIZE - 1, c0 + piece.cells[0][1]))));
+      return false;
+    }
+    clearGhost();
+    selectedIdx = -1;
+    tray[idx] = null;
+    renderTray();
+
+    // mark cells
+    var placedEls = [];
+    var firstCellPitch = r0 + c0;
+    piece.cells.forEach(function (cc) {
+      var rr = r0 + cc[0], cc2 = c0 + cc[1];
+      grid[rr][cc2] = 1;
+      var el = cellAt(rr, cc2);
+      el.classList.add('filled', 'c-' + piece.color, 'pop');
+      (function (node) { setTimeout(function () { node.classList.remove('pop'); }, 240); })(el);
+      placedEls.push(el);
+    });
+    Sound.place(r0);
+
+    // find full lines
+    var rows = [], cols = [], r, c, full;
+    for (r = 0; r < SIZE; r++) {
+      full = true;
+      for (c = 0; c < SIZE; c++) { if (!grid[r][c]) { full = false; break; } }
+      if (full) rows.push(r);
+    }
+    for (c = 0; c < SIZE; c++) {
+      full = true;
+      for (r = 0; r < SIZE; r++) { if (!grid[r][c]) { full = false; break; } }
+      if (full) cols.push(c);
+    }
+
+    var lines = rows.length + cols.length;
+    var gained = piece.cells.length;
+    score += piece.cells.length;
+
+    if (lines > 0) {
+      combo += 1;
+      var lineBonus = 100 * lines * (lines + 1) / 2;
+      var clearPts = lineBonus * combo;
+      score += clearPts;
+      gained += clearPts;
+      totalLines += lines;
+
+      var clearEls = [];
+      var seen = {};
+      rows.forEach(function (rr) {
+        for (var cc = 0; cc < SIZE; cc++) { if (!seen[rr + ',' + cc]) { seen[rr + ',' + cc] = 1; clearEls.push(cellAt(rr, cc)); } }
+      });
+      cols.forEach(function (cc) {
+        for (var rr = 0; rr < SIZE; rr++) { if (!seen[rr + ',' + cc]) { seen[rr + ',' + cc] = 1; clearEls.push(cellAt(rr, cc)); } }
+      });
+      busy = true;
+      clearEls.forEach(function (el) { el.classList.add('clearing'); });
+      var colorPair = null;
+      burst(clearEls, colorPair);
+      floatScore('+' + fmt(clearPts));
+      if (combo >= 2) showToast(d().comboToast.replace('{n}', String(combo)));
+      Sound.clear(lines, combo);
+      if (combo >= 2) Sound.combo(combo);
+
+      setTimeout(function () {
+        clearEls.forEach(function (el) {
+          el.classList.remove('filled', 'clearing', 'c-coral', 'c-amber', 'c-teal', 'c-sky', 'c-violet', 'c-lime');
+        });
+        for (var k = 0; k < SIZE; k++) {
+          rows.forEach(function (rr) { grid[rr][k] = 0; });
+          cols.forEach(function (cc) { grid[k][cc] = 0; });
+        }
+        busy = false;
+        updateHud();
+        afterPlace();
+      }, 280);
+    } else {
+      combo = 0;
+      updateHud();
+      afterPlace();
+    }
+
+    if (score > best) { best = score; try { localStorage.setItem(STORAGE_BEST, String(best)); } catch (e) {} }
+    updateHud();
+    return true;
+  }
+
+  function afterPlace() {
+    if (over) return;
+    var remaining = tray.filter(function (p) { return !!p; });
+    if (remaining.length === 0) {
+      dealWave();
+      remaining = tray.filter(function (p) { return !!p; });
+    }
+    var placeable = remaining.some(function (p) { return canPlaceAnywhere(p); });
+    if (!placeable) gameOver();
+  }
+
+  function gameOver() {
+    over = true;
+    selectedIdx = -1;
+    clearGhost();
+    hideDragPiece();
+    renderTray();
+    Sound.gameover();
+    var isNew = score > 0 && score >= best;
+    ovScore.textContent = fmt(score);
+    ovBest.textContent = d().bestLine.replace('{n}', fmt(best));
+    ovLines.textContent = d().linesLabel.replace('{n}', String(totalLines));
+    ovNewBest.classList.toggle('show', isNew && score > 0);
+    gameOverEl.classList.add('show');
+  }
+
+  function shakeCell(el) {
+    if (!el) return;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    setTimeout(function () { el.classList.remove('shake'); }, 260);
+  }
+
+  /* ---------- Drag & tap interaction ---------- */
+  var drag = null; // {idx, pointerId, startX, startY, moved}
+  var hoverAnchor = null;
+
+  function onSlotPointerDown(e) {
+    if (over || busy) return;
+    var slot = e.currentTarget;
+    var idx = parseInt(slot.dataset.idx, 10);
+    if (!tray[idx]) return;
+    e.preventDefault();
+    selectedIdx = idx;
+    renderTray();
+    drag = { idx: idx, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
+    try { slot.setPointerCapture(e.pointerId); } catch (err) {}
+    var piece = tray[idx];
+    buildDragPiece(piece, null);
+    moveDragPiece(e.clientX, e.clientY);
+    hoverAnchor = pointerAnchor(piece, e.clientX, e.clientY);
+    if (hoverAnchor.over) showGhost(piece, hoverAnchor.r, hoverAnchor.c); else clearGhost();
+    Sound.pickup();
+  }
+  function onSlotPointerMove(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    var piece = tray[drag.idx];
+    if (!piece) return;
+    if (Math.abs(e.clientX - drag.startX) + Math.abs(e.clientY - drag.startY) > 6) drag.moved = true;
+    moveDragPiece(e.clientX, e.clientY);
+    hoverAnchor = pointerAnchor(piece, e.clientX, e.clientY);
+    if (hoverAnchor.over) showGhost(piece, hoverAnchor.r, hoverAnchor.c); else clearGhost();
+  }
+  function onSlotPointerUp(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    var piece = tray[drag.idx];
+    var info = drag;
+    drag = null;
+    hideDragPiece();
+    if (!piece) { clearGhost(); return; }
+    var a = pointerAnchor(piece, e.clientX, e.clientY);
+    if (a.over) {
+      if (canPlaceAt(piece, a.r, a.c)) {
+        placePiece(info.idx, a.r, a.c);
+        hoverAnchor = null;
+        return;
+      }
+      Sound.invalid();
+      clearGhost();
+      return;
+    }
+    // Pointer left the board: if barely moved (a tap), keep piece selected for tap-to-place.
+    if (!info.moved) {
+      selectedIdx = info.idx;
+      renderTray();
+      clearGhost();
+    } else {
+      selectedIdx = -1;
+      renderTray();
+      clearGhost();
+    }
+  }
+  function onSlotPointerCancel(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    drag = null;
+    hideDragPiece();
+    clearGhost();
+  }
+
+  slots.forEach(function (slot) {
+    slot.addEventListener('pointerdown', onSlotPointerDown);
+    slot.addEventListener('pointermove', onSlotPointerMove);
+    slot.addEventListener('pointerup', onSlotPointerUp);
+    slot.addEventListener('pointercancel', onSlotPointerCancel);
+  });
+
+  boardFrame.addEventListener('pointermove', function (e) {
+    if (over || busy || drag) return;
+    if (selectedIdx < 0) return;
+    var piece = tray[selectedIdx];
+    if (!piece) return;
+    var a = pointerAnchor(piece, e.clientX, e.clientY);
+    if (a.over) showGhost(piece, a.r, a.c);
+    else clearGhost();
+  });
+  boardFrame.addEventListener('pointerleave', function () {
+    if (drag) return;
+    clearGhost();
+  });
+  boardFrame.addEventListener('pointerdown', function (e) {
+    if (over || busy) return;
+    if (drag) return; // drag-from-tray pointerup handles placement
+    if (selectedIdx < 0) return;
+    var piece = tray[selectedIdx];
+    if (!piece) return;
+    e.preventDefault();
+    var a = pointerAnchor(piece, e.clientX, e.clientY);
+    if (canPlaceAt(piece, a.r, a.c)) {
+      placePiece(selectedIdx, a.r, a.c);
+    } else {
+      Sound.invalid();
+      shakeCell(cellAt(a.r, a.c));
+    }
+  });
+
+  /* ---------- Buttons ---------- */
+  btnRetry.addEventListener('click', function () { startGame(); });
+  btnRestart.addEventListener('click', function () { startGame(); });
+  btnHelp.addEventListener('click', function () { helpModal.classList.add('show'); });
+  btnHelpClose.addEventListener('click', function () { helpModal.classList.remove('show'); });
+  helpModal.addEventListener('click', function (e) { if (e.target === helpModal) helpModal.classList.remove('show'); });
+  themeBtn.addEventListener('click', function () { FP.toggleTheme(); });
+  btnMute.addEventListener('click', function () {
+    var m = Sound.toggle();
+    btnMute.textContent = m ? '🔇' : '🔊';
+  });
+
+  function shareResult() {
+    var txt = d().shareText.replace('{score}', fmt(score)).replace('{lines}', String(totalLines)).replace('{best}', fmt(best)) + '\nhttps://faithpip.com/blockpop/';
+    if (navigator.share) {
+      navigator.share({ title: 'BlockPop', text: txt }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast(d().shareCopied); }).catch(function () { fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(d().shareCopied);
+    } catch (e) {}
+  }
+  btnShare.addEventListener('click', shareResult);
+
+  /* ---------- Game lifecycle ---------- */
+  function startGame() {
+    grid = emptyGrid();
+    cells.forEach(function (el) { el.className = 'cell'; });
+    fxLayer.innerHTML = '';
+    score = 0; combo = 0; totalLines = 0; over = false; busy = false; selectedIdx = -1;
+    gameOverEl.classList.remove('show');
+    helpModal.classList.remove('show');
+    clearGhost();
+    hideDragPiece();
+    drag = null;
+    dealWave();
+    updateHud();
+    fitBoard();
+  }
+
+  function applyLang(lang) {
+    currentLang = FP_I18N[lang] ? lang : 'en';
+    FP.applyStatic(FP_I18N, currentLang);
+    if (over) {
+      ovBest.textContent = d().bestLine.replace('{n}', fmt(best));
+      ovLines.textContent = d().linesLabel.replace('{n}', String(totalLines));
+    }
+  }
+  FP.bindLangSwitch(FP_I18N, applyLang);
+  currentLang = FP.detect(FP_I18N);
+  applyLang(currentLang);
+  FP.syncTheme();
+  btnMute.textContent = Sound.isMuted() ? '🔇' : '🔊';
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { fitBoard(); });
+    ro.observe(boardWrap);
+  }
+  window.addEventListener('resize', fitBoard);
+  window.addEventListener('orientationchange', function () { setTimeout(fitBoard, 120); });
+
+  startGame();
+  // Expose for smoke tests
+  window.__blockpop = { state: function () { return { score: score, best: best, combo: combo, over: over, tray: tray, grid: grid }; }, startGame: startGame, place: placePiece, canPlace: canPlaceAt };
+})();
+</script>
+</body>
+</html>

@@ -2145,6 +2145,15 @@ cards.forEach(card => {
   });
 });
 
+// Browsers restore the hub from the back-forward cache when a player returns
+// from a game, so refresh the play strip (streak / last played / next up) on restore.
+window.addEventListener('pageshow', e => {
+  if (e.persisted) renderPlayStrip();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') renderPlayStrip();
+});
+
 /* ---------- Retention: play log, streak, last played, next-up ---------- */
 const PLAY_GAMES = {
   tilecross: { href: '/tilecross/', name: 'TileCross' },

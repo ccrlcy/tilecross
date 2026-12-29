@@ -922,6 +922,33 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   }
   .near-miss-fill, .tile { transition-duration: 0.01ms !important; }
 }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -938,6 +965,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
     </a>
     <div class="header-actions">
       <a class="hub-link" href="/" data-i18n="backHub">← Hub</a>
+      <button type="button" class="theme-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play" title="How to play" style="font-weight:800">?</button>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -1043,7 +1071,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       </p>
 
       <h3 id="rulesHeading">Rules &amp; Scoring</h3>
-      <ol id="rulesList"></ol>
+      <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="9" y="15" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="11" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">7</text><rect x="23" y="15" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="25" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="37" y="15" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="39" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="51" y="15" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="53" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="65" y="15" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="67" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="9" y="29" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="11" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="23" y="29" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="25" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="37" y="29" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="39" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="51" y="29" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="53" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">6</text><rect x="65" y="29" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="67" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="43" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="11" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="23" y="43" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="25" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="37" y="43" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="39" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="51" y="43" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="53" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">7</text><rect x="65" y="43" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="67" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="57" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="11" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="23" y="57" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="25" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="37" y="57" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="39" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="51" y="57" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="53" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="65" y="57" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="67" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="7.5" y="13.5" width="43.2" height="15.2" rx="4" fill="#FFD166" stroke="#FFD166" stroke-width="2.0" fill-opacity="0.14" stroke-dasharray="4 2.4"/><circle cx="50.7" cy="28.7" r="5.4" fill="#FFD166"/><circle cx="50.7" cy="28.7" r="2.2" fill="#fff"/><path d="M104,66 Q92,60 87.3,47.6" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/><path d="M85,49.2 L86,44 L90.2,47.2 Z" fill="#FFD166"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Drag a box over the numbers</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="9" y="15" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="11" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">7</text><rect x="23" y="15" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="25" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="37" y="15" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="39" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="51" y="15" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="53" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="65" y="15" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="67" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="9" y="29" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="11" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="23" y="29" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="25" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="37" y="29" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="39" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="51" y="29" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="53" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">6</text><rect x="65" y="29" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="67" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="43" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="11" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="23" y="43" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="25" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="37" y="43" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="39" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="51" y="43" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="53" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">7</text><rect x="65" y="43" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="67" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="57" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="11" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="23" y="57" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="25" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="37" y="57" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="39" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="51" y="57" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="53" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="65" y="57" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="67" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="7.5" y="13.5" width="43.2" height="15.2" rx="4" fill="none" stroke="#2FBF71" stroke-width="2.4" fill-opacity="0.10" fill="#2FBF71"/><rect x="80" y="16" width="32" height="20" rx="7" fill="#2FBF71"/><text x="96" y="30.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">=10</text><path d="M114.4,48 L110.9,48.9 L110,52.4 L109.1,48.9 L105.6,48 L109.1,47.1 L110,43.6 L110.9,47.1 Z" fill="#FFD166" opacity="1"/><path d="M91.2,58 L88.7,58.7 L88,61.2 L87.3,58.7 L84.8,58 L87.3,57.3 L88,54.8 L88.7,57.3 Z" fill="#FFD166" opacity="0.9"/><text x="22.2" y="25.1" font-size="7" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">+</text><text x="36.2" y="25.1" font-size="7" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">+</text></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Sum must be exactly 10</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="9" y="15" width="12.2" height="12.2" rx="3" fill="currentColor" opacity="0.10"/><rect x="9" y="15" width="12.2" height="12.2" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="23" y="15" width="12.2" height="12.2" rx="3" fill="currentColor" opacity="0.10"/><rect x="23" y="15" width="12.2" height="12.2" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="37" y="15" width="12.2" height="12.2" rx="3" fill="currentColor" opacity="0.10"/><rect x="37" y="15" width="12.2" height="12.2" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" stroke-dasharray="2.4 2"/><rect x="51" y="15" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="53" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="65" y="15" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="67" y="16.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="25.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="9" y="29" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="11" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="23" y="29" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="25" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="37" y="29" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="39" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="51" y="29" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="53" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">6</text><rect x="65" y="29" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="67" y="30.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="39.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="43" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="11" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">9</text><rect x="23" y="43" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="25" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><rect x="37" y="43" width="12.2" height="12.2" rx="3" fill="#8B7CFF"/><rect x="39" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">4</text><rect x="51" y="43" width="12.2" height="12.2" rx="3" fill="#8BD450"/><rect x="53" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">7</text><rect x="65" y="43" width="12.2" height="12.2" rx="3" fill="#FF7EB6"/><rect x="67" y="44.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="53.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="9" y="57" width="12.2" height="12.2" rx="3" fill="#4CC9F0"/><rect x="11" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="15.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">2</text><rect x="23" y="57" width="12.2" height="12.2" rx="3" fill="#FFB020"/><rect x="25" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="29.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">5</text><rect x="37" y="57" width="12.2" height="12.2" rx="3" fill="#2EC4B6"/><rect x="39" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="43.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">3</text><rect x="51" y="57" width="12.2" height="12.2" rx="3" fill="#5B8DEF"/><rect x="53" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="57.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">8</text><rect x="65" y="57" width="12.2" height="12.2" rx="3" fill="#FF6B6B"/><rect x="67" y="58.6" width="8.2" height="2.8" rx="1.4" fill="#fff" opacity="0.28"/><text x="71.1" y="67.1" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">1</text><line x1="39.1" y1="21.1" x2="47.1" y2="21.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="36.2" y1="28.2" x2="41.8" y2="33.8" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="29.1" y1="31.1" x2="29.1" y2="39.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="22" y1="28.2" x2="16.4" y2="33.8" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="19.1" y1="21.1" x2="11.1" y2="21.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="22" y1="14" x2="16.4" y2="8.4" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="29.1" y1="11.1" x2="29.1" y2="3.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><line x1="36.2" y1="14" x2="41.8" y2="8.4" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.9"/><path d="M34.1,21.1 L30.2,22.2 L29.1,26.1 L28,22.2 L24.1,21.1 L28,20 L29.1,16.1 L30.2,20 Z" fill="#FFD166" opacity="1"/><rect x="80" y="16" width="32" height="20" rx="7" fill="#FFD166"/><text x="96" y="30.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">+3</text><circle cx="96" cy="56" r="12" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"/><circle cx="96" cy="56" r="12" fill="none" stroke="#FFD166" stroke-opacity="0.95" stroke-width="3" stroke-dasharray="52 24"/><rect x="93" y="39" width="6" height="3.6" rx="1.4" fill="#FFD166"/><line x1="96" y1="56" x2="96" y2="49" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><text x="96" y="60.6" font-size="8.4" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">120</text></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Clear more in 120 seconds</span></span></div></div></div>
 
       <h3 id="tipsHeading">Strategy Tips for Higher Scores</h3>
       <ul id="tipsList"></ul>
@@ -1123,6 +1151,44 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   </div>
 </div>
 
+<div class="vrc-modal" id="vrcHelpModal" role="dialog" aria-modal="true" aria-labelledby="vrcHelpTitle">
+  <div class="vrc-sheet">
+    <div class="vrc-head">
+      <h2 id="vrcHelpTitle" data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="vrc-x" id="vrcHelpClose" data-i18n-aria="helpTitle" aria-label="Close">✕</button>
+    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
+    <button type="button" class="vrc-ok" id="vrcHelpOk" data-i18n="helpClose">Got it</button>
+  </div>
+</div>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('vrcHelpModal'), b = document.getElementById('btnHelp');
+  if (!m || !b) return;
+  function open() { m.classList.add('show'); }
+  function close() { m.classList.remove('show'); }
+  b.addEventListener('click', open);
+  document.getElementById('vrcHelpClose').addEventListener('click', close);
+  document.getElementById('vrcHelpOk').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 <script>
 (function() {
   const GAME_TIME = 120;
@@ -1135,6 +1201,13 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
 
   const I18N = {
     en: {
+      vRule1: "Drag a box over the numbers",
+      vRule2: "Sum must be exactly 10",
+      vRule3: "Clear more in 120 seconds",
+      helpTitle: "How to play",
+      helpHeading: "How to Play",
+      helpClose: "Got it",
+
       backHub: '← Hub',
       modeDaily: 'Daily 10×10', modeQuick: 'Quick 10×10', modeClassic: 'Classic 17×10',
       score: 'Score', left: 'Tiles Left', time: 'Time',
@@ -1184,15 +1257,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       bonusAdded: '+15s added!',
       guideTitle: 'How to Play SumTen',
       guideIntro: 'SumTen is a fast, crisp Make-10 number puzzle inspired by classic sum-to-ten box games. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.',
-      rulesHeading: 'Rules & Scoring',
-      rules: [
-        ['Drag to select:', 'Press and drag diagonally or straight across adjacent tiles to form a rectangle.'],
-        ['Make exactly 10:', 'When the live sum badge turns green at 10, release to clear every number tile inside the box.'],
-        ['1 tile = 1 point:', 'Clearing a 2-tile pair (like 7+3) gives +2 points; clearing 4 tiles (like 1+2+3+4) awards +4 points!'],
-        ['Empty spaces help:', 'Cleared cells count as 0, allowing you to bridge across empty gaps to combine distant numbers.'],
-        ['No drag penalty:', 'Releasing a box that does not equal 10 simply cancels without losing time, so you can scan freely.']
-      ],
-      tipsHeading: 'Strategy Tips for Higher Scores',
+      rulesHeading: 'Rules & Scoring',      tipsHeading: 'Strategy Tips for Higher Scores',
       tips: [
         ['Hunt 1s, 2s, and 9s early:', '9 can only pair with 1, and 8 pairs best with 2 or 1+1. Clearing high digits early prevents late-game deadlocks.'],
         ['Use 3+ tile rectangles:', 'Combining three or four small numbers (e.g. 2+3+5 or 1+2+3+4) clears more tiles per second and keeps combos alive.'],
@@ -1208,6 +1273,13 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       ]
     },
     ko: {
+      vRule1: "숫자를 사각형으로 드래그",
+      vRule2: "합이 정확히 10이어야!",
+      vRule3: "120초 안에 최대한 많이",
+      helpTitle: "게임 방법",
+      helpHeading: "게임 방법",
+      helpClose: "확인",
+
       backHub: '← 허브',
       modeDaily: '오늘의 도전', modeQuick: '빠름 10×10', modeClassic: '클래식 17×10',
       score: '점수', left: '남은 타일', time: '남은 시간',
@@ -1257,15 +1329,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       bonusAdded: '+15초 추가됐어요!',
       guideTitle: 'SumTen 플레이 방법',
       guideIntro: 'SumTen은 숫자 합이 정확히 10이 되도록 사각형으로 묶어 지우는 초간단 숫자 퍼즐(사과게임 스타일)입니다. 120초 안에 최대한 많은 타일을 지우고 실시간 Top 10에 도전해 보세요.',
-      rulesHeading: '규칙 및 점수 계산',
-      rules: [
-        ['사각형 드래그:', '마우스나 손가락으로 인접한 숫자 타일들을 사각형 영역으로 드래그하세요.'],
-        ['합이 정확히 10:', '영역 우측 상단의 합계 배지가 초록색 10이 됐을 때 손을 떼면 모든 타일이 사라집니다.'],
-        ['타일 1개 = 1점:', '2개(예: 7+3)를 지우면 +2점, 4개(예: 1+2+3+4)를 한 번에 지우면 +4점을 얻습니다.'],
-        ['빈 칸 넘어가기:', '이미 지워진 빈 칸은 0으로 계산되므로 빈 공간을 가로질러 멀리 있는 숫자를 묶을 수 있어요.'],
-        ['실수 패널티 없음:', '합이 10이 아닌 상태로 손을 떼도 시간 차감 없이 깔끔하게 취소됩니다.']
-      ],
-      tipsHeading: '고득점 공략 팁',
+      rulesHeading: '규칙 및 점수 계산',      tipsHeading: '고득점 공략 팁',
       tips: [
         ['9와 1, 8과 2부터 정리:', '9는 오직 1과만 짝지을 수 있으므로 큰 숫자가 고립되지 않게 초반에 우선 제거하세요.'],
         ['3~4타일 조합 노리기:', '작은 숫자를 3~4개씩 묶어 지우면 같은 시간에 훨씬 높은 점수와 콤보를 쌓을 수 있어요.'],
@@ -1281,6 +1345,13 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       ]
     },
     ja: {
+      vRule1: "数字を四角く囲む",
+      vRule2: "合計がちょうど10",
+      vRule3: "120秒でできるだけ多く",
+      helpTitle: "遊び方",
+      helpHeading: "遊び方",
+      helpClose: "わかった",
+
       backHub: '← ハブ',
       modeDaily: 'デイリー 10×10', modeQuick: 'クイック 10×10', modeClassic: 'クラシック 17×10',
       score: 'スコア', left: '残り', time: '時間',
@@ -1330,15 +1401,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       bonusAdded: '+15秒追加しました！',
       guideTitle: 'SumTen の遊び方',
       guideIntro: 'SumTenは、数字の合計がちょうど10になるように長方形で囲んで消す爽快ナンバーパズル（フルーツボックス系）です。120秒以内にハイスコアを目指しましょう。',
-      rulesHeading: 'ルールとスコア',
-      rules: [
-        ['ドラッグで囲む:', 'マウスや指で隣り合う数字タイルを長方形に囲みます。'],
-        ['合計ちょうど10:', '右上の合計バッジが緑の「10」になったら指を離すと、囲んだタイルがすべて消えます。'],
-        ['1タイル = 1点:', '2枚（例：7+3）で+2点、4枚（例：1+2+3+4）をまとめて消すと+4点獲得！'],
-        ['空きマスは0扱い:', '消えたマスをまたいで離れた数字同士を組み合わせることもできます。'],
-        ['ペナルティなし:', '合計が10以外のまま離しても減点されずキャンセルされるため安心です。']
-      ],
-      tipsHeading: 'ハイスコアのコツ',
+      rulesHeading: 'ルールとスコア',      tipsHeading: 'ハイスコアのコツ',
       tips: [
         ['9と1、8と2を優先:', '9は1としか10を作れないため、序盤に大きな数字を優先して消すと手詰まりを防げます。'],
         ['3枚以上の同時消し:', '小さい数字を3〜4枚まとめて消すと効率よくスコアとコンボが伸びます。'],
@@ -1495,7 +1558,6 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   const lbList = document.getElementById('lbList');
   const lbTabGlobal = document.getElementById('lbTabGlobal');
   const lbTabLocal = document.getElementById('lbTabLocal');
-  const rulesListEl = document.getElementById('rulesList');
   const tipsListEl = document.getElementById('tipsList');
   const faqListEl = document.getElementById('faqList');
 
@@ -2358,14 +2420,6 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
     document.getElementById('tipsHeading').textContent = dict.tipsHeading;
     document.getElementById('faqHeading').textContent = dict.faqHeading;
 
-    rulesListEl.textContent = '';
-    dict.rules.forEach(([lead, body]) => {
-      const li = document.createElement('li');
-      const strong = document.createElement('strong');
-      strong.textContent = lead + ' ';
-      li.appendChild(strong); li.appendChild(document.createTextNode(body));
-      rulesListEl.appendChild(li);
-    });
     tipsListEl.textContent = '';
     dict.tips.forEach(([lead, body]) => {
       const li = document.createElement('li');
@@ -2392,6 +2446,8 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       const k = el.dataset.i18n;
       if (typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
     });
+    const helpBtnEl = document.getElementById('btnHelp');
+    if (helpBtnEl) { helpBtnEl.title = t('helpTitle'); helpBtnEl.setAttribute('aria-label', t('helpTitle')); }
     renderGuideContent();
     lbTabGlobal.textContent = t('lbTabGlobal');
     lbTabLocal.textContent = t('lbTabLocal');

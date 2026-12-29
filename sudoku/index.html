@@ -429,6 +429,33 @@
     .lang-btn { padding:5px 7px; font-size:11.5px; }
   }
 
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -447,6 +474,7 @@
       <div class="header-controls">
         <button id="btn-prev" class="btn" data-i18n-title="prevLevel" data-i18n-aria="prevLevel">◀</button>
         <button id="btn-next" class="btn" data-i18n-title="nextLevel" data-i18n-aria="nextLevel">▶</button>
+        <button type="button" class="theme-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play" title="How to play" style="font-weight:800">?</button>
         <button id="btn-theme" class="theme-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
         <button id="btn-sound" class="theme-btn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -506,13 +534,7 @@
       <h2 id="guideTitle">How to Play Sudoku 50</h2>
       <p id="guideIntro">Sudoku 50 is a classic logic puzzle with 50 levels. Fill a 9×9 grid so that every row, every column, and each 3×3 box contains the digits 1 through 9 exactly once. Every puzzle is verified to have exactly one unique solution, so you never need to guess — pure logic is always enough.</p>
       <h3 id="rulesHeading">Rules &amp; How to Play</h3>
-      <ol id="rulesList">
-        <li><strong>Fill the grid:</strong> Place the digits 1–9 into the empty cells so that no digit repeats in any row, column, or 3×3 box.</li>
-        <li><strong>Given numbers are fixed:</strong> Dark digits are clues from the puzzle and cannot be changed. Blue digits are your own entries.</li>
-        <li><strong>Mistakes are counted:</strong> If you enter a digit that conflicts with the unique solution, it is marked in red and your mistake counter goes up. You can erase it or use Undo.</li>
-        <li><strong>50 progressive levels:</strong> Levels are grouped into five tiers — Beginner (1–10), Easy (11–20), Intermediate (21–30), Advanced (31–40), and Master (41–50) — with more empty cells at each step.</li>
-        <li><strong>Notes mode:</strong> Turn on Notes to pencil in candidate digits. When you place a correct digit, matching notes in the same row, column, and box are cleaned up automatically.</li>
-      </ol>
+      <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="10" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><rect x="26" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">2</text><rect x="42" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="49" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><rect x="10" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">4</text><rect x="26" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">5</text><rect x="42" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.28" stroke-opacity="0.18"/><rect x="10" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">7</text><rect x="26" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">8</text><rect x="42" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.28" stroke-opacity="0.18"/><rect x="42" y="30" width="14" height="14" rx="3.4" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-dasharray="3.4 2.2"/><rect x="82" y="22" width="26" height="22" rx="7" fill="#FFD166"/><text x="95" y="38.4" font-size="15" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">9</text><path d="M88,46 Q86,58 73.8,56.5" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/><path d="M74.1,59.3 L70,56 L74.8,53.8 Z" fill="#FFD166"/><path d="M109.4,62 L106.7,62.7 L106,65.4 L105.3,62.7 L102.6,62 L105.3,61.3 L106,58.6 L106.7,61.3 Z" fill="#FFD166" opacity="0.85"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Fill empty cells with 1–9</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="24" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="31" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">5</text><rect x="40" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="47" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><rect x="56" y="14" width="14" height="14" rx="3.4" fill="#F0455A" stroke="#F0455A" stroke-width="1.6" fill-opacity="0.16"/><text x="63" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="#F0455A" letter-spacing="0" font-family="inherit">5</text><rect x="24" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="31" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">6</text><rect x="40" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="47" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><rect x="56" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="63" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">4</text><rect x="24" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="31" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">2</text><rect x="40" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="47" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">8</text><rect x="56" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="63" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">9</text><rect x="22" y="12" width="50" height="18" rx="5" fill="none" stroke="#FFD166" stroke-width="1.8" opacity="0.9"/><path d="M47,17 Q51,6 35,10" fill="none" stroke="#F0455A" stroke-width="1.8" stroke-linecap="round"/><circle cx="92" cy="30" r="11" fill="#F0455A"/><text x="92" y="35" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">✕</text><path d="M107.2,60 L104.7,60.7 L104,63.2 L103.3,60.7 L100.8,60 L103.3,59.3 L104,56.8 L104.7,59.3 Z" fill="#FFD166" opacity="0.8"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">No repeats in row, column or box</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="10" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">4</text><rect x="26" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">6</text><rect x="42" y="14" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="49" y="26" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">2</text><rect x="10" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">7</text><rect x="26" y="30" width="14" height="14" rx="3.4" fill="#F0455A" stroke="#F0455A" stroke-width="1.6" fill-opacity="0.16"/><rect x="42" y="30" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="49" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">9</text><rect x="10" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="17" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">5</text><rect x="26" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="58" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><rect x="42" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="33" y="42" font-size="12.5" font-weight="800" text-anchor="middle" fill="#F0455A" letter-spacing="0" font-family="inherit">7</text><rect x="42" y="46" width="14" height="14" rx="3.4" fill="currentColor" stroke="currentColor" stroke-width="0.8" fill-opacity="0.07" stroke-opacity="0.18"/><text x="45.2" y="52.4" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit" opacity="0.6">1</text><text x="52.2" y="52.4" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit" opacity="0.6">2</text><text x="45.2" y="60.6" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit" opacity="0.6">3</text><text x="52.2" y="60.6" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit" opacity="0.6">4</text><g transform="rotate(38 93 46)"><rect x="89" y="26" width="8" height="30" rx="2" fill="#FFD166"/><rect x="89" y="26" width="8" height="8" rx="2" fill="#FF7EB6"/><path d="M89,56 L93,68 L97,56 Z" fill="#F2D3B3"/></g><path d="M107.4,16 L104.7,16.7 L104,19.4 L103.3,16.7 L100.6,16 L103.3,15.3 L104,12.6 L104.7,15.3 Z" fill="#FFD166" opacity="0.85"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Wrong = red · use notes</span></span></div></div></div>
       <h3 id="tipsHeading">Tips for Solving Faster</h3>
       <ul id="tipsList">
         <li><strong>Start with the most common digits:</strong> Scan for digits that already appear many times. A digit missing from only one row, column, or box is often the easiest next placement.</li>
@@ -600,16 +622,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -683,6 +695,13 @@ var FP = (function () {
 
 const FP_I18N = {
   en: {
+    vRule1: "Fill empty cells with 1–9",
+    vRule2: "No repeats in row, column or box",
+    vRule3: "Wrong = red · use notes",
+    helpTitle: "How to play",
+    helpHeading: "How to Play",
+    helpClose: "Got it",
+
     backHub: '← Home',
     brand: 'Sudoku 50',
     prevLevel: 'Previous level',
@@ -721,15 +740,7 @@ const FP_I18N = {
       ogDesc: 'Challenge yourself across 50 progressive Sudoku levels from Beginner to Master with notes mode, hints, and personal best tracking.',
       guideTitle: 'How to Play Sudoku 50',
       guideIntro: 'Sudoku 50 is a classic logic puzzle with 50 levels. Fill a 9×9 grid so that every row, every column, and each 3×3 box contains the digits 1 through 9 exactly once. Every puzzle is verified to have exactly one unique solution, so you never need to guess — pure logic is always enough.',
-      rulesHeading: 'Rules & How to Play',
-      rules: [
-        ['Fill the grid:', 'Place the digits 1–9 into the empty cells so that no digit repeats in any row, column, or 3×3 box.'],
-        ['Given numbers are fixed:', 'Dark digits are clues from the puzzle and cannot be changed. Blue digits are your own entries.'],
-        ['Mistakes are counted:', 'If you enter a digit that conflicts with the unique solution, it is marked in red and your mistake counter goes up. You can erase it or use Undo.'],
-        ['50 progressive levels:', 'Levels are grouped into five tiers — Beginner (1–10), Easy (11–20), Intermediate (21–30), Advanced (31–40), and Master (41–50) — with more empty cells at each step.'],
-        ['Notes mode:', 'Turn on Notes to pencil in candidate digits. When you place a correct digit, matching notes in the same row, column, and box are cleaned up automatically.'],
-      ],
-      tipsHeading: 'Tips for Solving Faster',
+      rulesHeading: 'Rules & How to Play',      tipsHeading: 'Tips for Solving Faster',
       tips: [
         ['Start with the most common digits:', 'Scan for digits that already appear many times. A digit missing from only one row, column, or box is often the easiest next placement.'],
         ['Use Notes for harder tiers:', 'From Intermediate onward, pencil marks help you track candidates and spot naked singles and hidden pairs without guessing.'],
@@ -746,6 +757,13 @@ const FP_I18N = {
       ],
   },
   ko: {
+    vRule1: "빈 칸에 1~9 채우기",
+    vRule2: "행·열·3×3 박스 중복 금지",
+    vRule3: "틀리면 빨강 · 메모 활용",
+    helpTitle: "게임 방법",
+    helpHeading: "게임 방법",
+    helpClose: "확인",
+
     backHub: '← 홈',
     brand: '스도쿠 50',
     prevLevel: '이전 단계',
@@ -784,15 +802,7 @@ const FP_I18N = {
       ogDesc: '입문부터 마스터까지 50단계 스도쿠에 도전하세요. 메모 모드, 힌트, 개인 최고 기록 저장을 지원합니다.',
       guideTitle: '스도쿠 50 플레이 방법',
       guideIntro: '스도쿠 50은 50개의 단계로 구성된 클래식 논리 퍼즐입니다. 가로 9줄, 세로 9줄, 그리고 3×3 박스마다 1부터 9까지의 숫자가 겹치지 않도록 9×9 격자를 채우세요. 모든 퍼즐은 정답이 단 하나만 존재하도록 검증되어 생성되므로, 추측 없이 순수한 논리만으로 풀 수 있습니다.',
-      rulesHeading: '규칙 및 진행 방식',
-      rules: [
-        ['격자 채우기:', '빈 칸에 1~9 숫자를 넣어 어느 행·열·3×3 박스에도 같은 숫자가 두 번 들어가지 않게 합니다.'],
-        ['주어진 숫자는 고정:', '진한 색 숫자는 문제의 힌트로 바꿀 수 없고, 파란 숫자는 내가 입력한 숫자입니다.'],
-        ['실수 횟수:', '유일한 정답과 다른 숫자를 입력하면 빨간색으로 표시되고 실수 횟수가 올라갑니다. 지우기나 실행취소로 되돌릴 수 있습니다.'],
-        ['50단계 난이도:', '입문(1~10), 초급(11~20), 중급(21~30), 고급(31~40), 마스터(41~50) 다섯 구간으로 나뉘며 단계가 올라갈수록 빈 칸이 늘어납니다.'],
-        ['메모 모드:', '메모를 켜면 후보 숫자를 작게 적어 둘 수 있습니다. 정답을 입력하면 같은 행·열·박스에 있던 같은 후보 메모가 자동으로 지워집니다.'],
-      ],
-      tipsHeading: '더 빨리 푸는 팁',
+      rulesHeading: '규칙 및 진행 방식',      tipsHeading: '더 빨리 푸는 팁',
       tips: [
         ['자주 나온 숫자부터 보세요:', '이미 여러 번 나온 숫자를 찾아보세요. 한 행이나 박스에 한 번만 빠진 숫자는 다음에 채우기 가장 쉬운 칸입니다.'],
         ['고급 단계에서는 메모를 활용하세요:', '중급 이후부터는 메모로 후보를 표시하면 확정 칸과 숨은 짝을 추측 없이 찾기 쉬워집니다.'],
@@ -809,6 +819,13 @@ const FP_I18N = {
       ],
   },
   ja: {
+    vRule1: "空きマスに1〜9を入れる",
+    vRule2: "行・列・3×3枠で重複禁止",
+    vRule3: "間違いは赤・メモを活用",
+    helpTitle: "遊び方",
+    helpHeading: "遊び方",
+    helpClose: "わかった",
+
     backHub: '← ホーム',
     brand: '数独 50',
     prevLevel: '前のレベル',
@@ -847,15 +864,7 @@ const FP_I18N = {
       ogDesc: '入門からマスターまで50レベルの数独に挑戦。メモモード、ヒント、個人ベスト記録に対応しています。',
       guideTitle: '数独 50 の遊び方',
       guideIntro: '数独 50 は、50レベルで構成された定番の論理パズルです。9×9のマスに1〜9の数字を、すべての行・列・3×3ブロックで重複しないように埋めていきます。すべてのパズルは答えが1つだけになるよう検証して生成されているので、当てずっぽうなしの純粋な論理だけで解くことができます。',
-      rulesHeading: 'ルールと遊び方',
-      rules: [
-        ['マスを埋める:', '空きマスに1〜9の数字を入れ、どの行・列・3×3ブロックにも同じ数字が2回入らないようにします。'],
-        ['最初からある数字は固定:', '濃い色の数字は問題のヒントで変更できません。青い数字があなたの入力です。'],
-        ['ミス回数:', '唯一の答えと違う数字を入力すると赤く表示され、ミス回数が増えます。消すか「元に戻す」で取り消せます。'],
-        ['50段階の難易度:', '入門（1〜10）、初級（11〜20）、中級（21〜30）、上級（31〜40）、マスター（41〜50）の5段階に分かれ、進むほど空きマスが増えます。'],
-        ['メモモード:', 'メモをONにすると候補の数字を小さく書き込めます。正しい数字を入れると、同じ行・列・ブロックの同じ候補メモが自動で消えます。'],
-      ],
-      tipsHeading: '早く解くためのヒント',
+      rulesHeading: 'ルールと遊び方',      tipsHeading: '早く解くためのヒント',
       tips: [
         ['多く出ている数字から見る:', 'すでに何度も出ている数字を探しましょう。行やブロックで1か所だけ足りない数字は、次に埋めやすいマスです。'],
         ['上の難易度ではメモを使う:', '中級以降はメモで候補を書き込むと、確定マスや隠れたペアを当てずっぽうなしで見つけやすくなります。'],
@@ -873,7 +882,45 @@ const FP_I18N = {
   }
 };
 </script>
-  <script>
+  <div class="vrc-modal" id="vrcHelpModal" role="dialog" aria-modal="true" aria-labelledby="vrcHelpTitle">
+  <div class="vrc-sheet">
+    <div class="vrc-head">
+      <h2 id="vrcHelpTitle" data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="vrc-x" id="vrcHelpClose" data-i18n-aria="helpTitle" aria-label="Close">✕</button>
+    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
+    <button type="button" class="vrc-ok" id="vrcHelpOk" data-i18n="helpClose">Got it</button>
+  </div>
+</div>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('vrcHelpModal'), b = document.getElementById('btnHelp');
+  if (!m || !b) return;
+  function open() { m.classList.add('show'); }
+  function close() { m.classList.remove('show'); }
+  b.addEventListener('click', open);
+  document.getElementById('vrcHelpClose').addEventListener('click', close);
+  document.getElementById('vrcHelpOk').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<script>
     const TIERS = [
       { min: 1, max: 10 },
       { min: 11, max: 20 },

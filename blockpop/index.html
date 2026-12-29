@@ -318,6 +318,33 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -383,7 +410,7 @@
 
       <div class="overlay" id="helpModal">
         <h2 data-i18n="helpHeading">How to Play</h2>
-        <p data-i18n-html="helpBody"></p>
+        <div class="vrc-slot" data-vrc-clone="dark"></div>
         <button type="button" class="primary-btn" id="btnHelpClose" data-i18n="helpClose">Got it</button>
       </div>
     </div>
@@ -412,16 +439,7 @@
     <p id="guideIntro">BlockPop is a free 8×8 block puzzle that is easy to pick up and hard to put down. Each wave hands you three chunky clay blocks in different shapes, from single squares and straight lines to L, T, S and 3×3 squares. Place all three on the board if you can — every block must fit inside the grid without overlapping a filled square. Whenever you complete a full row or a full column, that line bursts and clears, freeing space for the next wave. The twist is the combo multiplier: clear lines on consecutive placements and your points grow faster and faster. The game ends when none of your three blocks can fit anywhere on the board, so every placement is a small puzzle about keeping space open.</p>
 
     <h3 id="rulesHeading">Rules &amp; Controls</h3>
-    <ol id="rulesList">
-      <li><strong>Pick up a block:</strong> Press and drag any of the three blocks from the tray onto the board. On touch screens you can also tap a block to select it, then tap a square on the board to place it.</li>
-      <li><strong>Watch the ghost preview:</strong> While you hover or drag, a translucent preview shows exactly which squares the block will cover. You can only drop a block where it fits completely inside the 8×8 grid and touches only empty squares.</li>
-      <li><strong>Place three per wave:</strong> A wave contains three blocks. Use them in any order. When the tray is empty, a fresh wave of three appears — and at least one of the new blocks will always fit if the board allows it.</li>
-      <li><strong>Clear full rows and columns:</strong> A row or column that is completely filled disappears and scores points. Clearing rows and columns at the same time with a single block scores a multi-line bonus.</li>
-      <li><strong>Build combos:</strong> Clear at least one line on consecutive placements and the multiplier climbs ×2, ×3, ×4 and beyond. A placement that clears nothing resets the multiplier back to ×1.</li>
-      <li><strong>No undo, no timer:</strong> There is no time limit and no undo — take a moment to plan before you commit, because a hole you cannot fill is hard to repair.</li>
-      <li><strong>Game over:</strong> If none of the remaining blocks in your tray can be placed anywhere on the board, the game ends and your score is recorded as your best if it is higher.</li>
-      <li><strong>Scoring:</strong> You earn 1 point for every square of a placed block, and 100 × the line bonus × your combo for each clear. Two lines at once are worth far more than two separate clears.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.6"><rect x="10" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="56.8" width="6.4" height="6.4" rx="1.4"/></g><rect x="53.8" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="61.1" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="39.2" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="46.5" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="53.8" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="61.1" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="10" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="17.3" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="24.6" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="31.9" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="39.2" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="46.5" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="53.8" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="61.1" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="46.5" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B" stroke="#FF6B6B" stroke-width="1.1" fill-opacity="0.28" stroke-dasharray="2 1.6"/><rect x="39.2" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B" stroke="#FF6B6B" stroke-width="1.1" fill-opacity="0.28" stroke-dasharray="2 1.6"/><rect x="46.5" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B" stroke="#FF6B6B" stroke-width="1.1" fill-opacity="0.28" stroke-dasharray="2 1.6"/><g transform="rotate(-8 94 32)"><rect x="95.6" y="22" width="10" height="10" rx="2.6" fill="#FF6B6B"/><rect x="97.2" y="23" width="6.8" height="2.2" rx="1" fill="#fff" opacity="0.26"/><rect x="84" y="33.6" width="10" height="10" rx="2.6" fill="#FF6B6B"/><rect x="85.6" y="34.6" width="6.8" height="2.2" rx="1" fill="#fff" opacity="0.26"/><rect x="95.6" y="33.6" width="10" height="10" rx="2.6" fill="#FF6B6B"/><rect x="97.2" y="34.6" width="6.8" height="2.2" rx="1" fill="#fff" opacity="0.26"/></g><path d="M82,46 Q72,60 58.7,41.8" fill="none" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><path d="M56.5,44.5 L56,38 L62,40.4 Z" fill="#FFD166"/><path d="M76,10 L72.8,10.8 L72,14 L71.2,10.8 L68,10 L71.2,9.2 L72,6 L72.8,9.2 Z" fill="#FFD166" opacity="0.9"/><path d="M113,52 L110.6,52.6 L110,55 L109.4,52.6 L107,52 L109.4,51.4 L110,49 L110.6,51.4 Z" fill="#fff" opacity="0.55"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Drag 3 blocks onto the grid</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g opacity="0.30"><g fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.6"><rect x="24.6" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="13" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="20.3" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="27.6" width="6.4" height="6.4" rx="1.4"/><rect x="10" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="53.8" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="61.1" y="34.9" width="6.4" height="6.4" rx="1.4"/><rect x="31.9" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="42.2" width="6.4" height="6.4" rx="1.4"/><rect x="24.6" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="49.5" width="6.4" height="6.4" rx="1.4"/><rect x="17.3" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="39.2" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="56.8" width="6.4" height="6.4" rx="1.4"/><rect x="46.5" y="64.1" width="6.4" height="6.4" rx="1.4"/></g><rect x="10" y="13" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="17.3" y="13" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="31.9" y="13" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="39.2" y="13" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="61.1" y="13" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="17.3" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="24.6" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="31.9" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="39.2" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="61.1" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="10" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="24.6" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="31.9" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="39.2" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="53.8" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="10" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="17.3" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="24.6" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#FF7EB6"/><rect x="39.2" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="53.8" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="61.1" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="10" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="17.3" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="31.9" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="39.2" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="53.8" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="61.1" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#FF6B6B"/><rect x="10" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="24.6" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="31.9" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#FF7EB6"/><rect x="53.8" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="61.1" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#FFD166"/><rect x="10" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="17.3" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#8B7CFF"/><rect x="24.6" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="31.9" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#5B8DEF"/><rect x="39.2" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="53.8" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/><rect x="61.1" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#8BD450"/></g><rect x="6.5" y="31.4" width="64.5" height="13.4" rx="3.2" fill="#FFD166" opacity="0.42"/><rect x="43" y="9.5" width="13.4" height="64.5" rx="3.2" fill="#FFD166" opacity="0.42"/><rect x="10" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="11" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="17.3" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="18.3" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="24.6" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="25.6" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="31.9" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="32.9" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="39.2" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="40.2" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFD166"/><rect x="47.5" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="53.8" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="54.8" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="61.1" y="34.9" width="6.4" height="6.4" rx="1.4" fill="#FFB020"/><rect x="62.1" y="35.5" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="13" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="13.6" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="20.3" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="20.9" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="27.6" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="28.2" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="42.2" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="42.8" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="49.5" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="50.1" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="56.8" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="57.4" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="46.5" y="64.1" width="6.4" height="6.4" rx="1.4" fill="#2EC4B6"/><rect x="47.5" y="64.7" width="4.4" height="1.4" rx="0.6" fill="#fff" opacity="0.26"/><rect x="8.4" y="33.3" width="60.7" height="9.6" rx="2.2" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.9"/><rect x="44.9" y="11.4" width="9.6" height="60.7" rx="2.2" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.9"/><path d="M67.9,37.9 L63.2,39.2 L61.9,43.9 L60.6,39.2 L55.9,37.9 L60.6,36.6 L61.9,31.9 L63.2,36.6 Z" fill="#FFD166" opacity="1"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Fill a full row or column</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.6"><rect x="21.4" y="13" width="5.9" height="5.9" rx="1.3"/><rect x="41.5" y="13" width="5.9" height="5.9" rx="1.3"/><rect x="48.2" y="13" width="5.9" height="5.9" rx="1.3"/><rect x="8" y="19.7" width="5.9" height="5.9" rx="1.3"/><rect x="28.1" y="19.7" width="5.9" height="5.9" rx="1.3"/><rect x="34.8" y="19.7" width="5.9" height="5.9" rx="1.3"/><rect x="14.7" y="26.4" width="5.9" height="5.9" rx="1.3"/><rect x="34.8" y="26.4" width="5.9" height="5.9" rx="1.3"/><rect x="41.5" y="26.4" width="5.9" height="5.9" rx="1.3"/><rect x="8" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="14.7" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="21.4" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="28.1" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="34.8" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="41.5" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="48.2" y="33.1" width="5.9" height="5.9" rx="1.3"/><rect x="21.4" y="39.8" width="5.9" height="5.9" rx="1.3"/><rect x="34.8" y="39.8" width="5.9" height="5.9" rx="1.3"/><rect x="8" y="46.5" width="5.9" height="5.9" rx="1.3"/><rect x="28.1" y="46.5" width="5.9" height="5.9" rx="1.3"/><rect x="48.2" y="46.5" width="5.9" height="5.9" rx="1.3"/><rect x="14.7" y="53.2" width="5.9" height="5.9" rx="1.3"/><rect x="34.8" y="53.2" width="5.9" height="5.9" rx="1.3"/><rect x="41.5" y="53.2" width="5.9" height="5.9" rx="1.3"/><rect x="21.4" y="59.9" width="5.9" height="5.9" rx="1.3"/></g><rect x="8" y="13" width="5.9" height="5.9" rx="1.3" fill="#2EC4B6"/><rect x="14.7" y="13" width="5.9" height="5.9" rx="1.3" fill="#2EC4B6"/><rect x="28.1" y="13" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="34.8" y="13" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="14.7" y="19.7" width="5.9" height="5.9" rx="1.3" fill="#8B7CFF"/><rect x="21.4" y="19.7" width="5.9" height="5.9" rx="1.3" fill="#8B7CFF"/><rect x="41.5" y="19.7" width="5.9" height="5.9" rx="1.3" fill="#8BD450"/><rect x="48.2" y="19.7" width="5.9" height="5.9" rx="1.3" fill="#8BD450"/><rect x="8" y="26.4" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="21.4" y="26.4" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="28.1" y="26.4" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="48.2" y="26.4" width="5.9" height="5.9" rx="1.3" fill="#FFB020"/><rect x="8" y="39.8" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="14.7" y="39.8" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="28.1" y="39.8" width="5.9" height="5.9" rx="1.3" fill="#FF7EB6"/><rect x="41.5" y="39.8" width="5.9" height="5.9" rx="1.3" fill="#2EC4B6"/><rect x="48.2" y="39.8" width="5.9" height="5.9" rx="1.3" fill="#2EC4B6"/><rect x="14.7" y="46.5" width="5.9" height="5.9" rx="1.3" fill="#FFB020"/><rect x="21.4" y="46.5" width="5.9" height="5.9" rx="1.3" fill="#FFB020"/><rect x="34.8" y="46.5" width="5.9" height="5.9" rx="1.3" fill="#8B7CFF"/><rect x="41.5" y="46.5" width="5.9" height="5.9" rx="1.3" fill="#8B7CFF"/><rect x="8" y="53.2" width="5.9" height="5.9" rx="1.3" fill="#2EC4B6"/><rect x="21.4" y="53.2" width="5.9" height="5.9" rx="1.3" fill="#8BD450"/><rect x="28.1" y="53.2" width="5.9" height="5.9" rx="1.3" fill="#8BD450"/><rect x="48.2" y="53.2" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="8" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="14.7" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#5B8DEF"/><rect x="28.1" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#FFB020"/><rect x="34.8" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#FFB020"/><rect x="41.5" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="48.2" y="59.9" width="5.9" height="5.9" rx="1.3" fill="#FF6B6B"/><rect x="6" y="31.5" width="50.1" height="8.9" rx="3.4" fill="#FFD166" opacity="0.36"/><rect x="8" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="14.7" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="21.4" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="28.1" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="34.8" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="41.5" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><rect x="48.2" y="33.1" width="5.9" height="5.9" rx="1.3" fill="#fff" stroke="#fff" stroke-width="0.8" fill-opacity="0.16" stroke-opacity="0.55"/><path d="M14.5,35.8 L11.7,36.5 L10.9,39.4 L10.2,36.5 L7.3,35.8 L10.2,35 L10.9,32.1 L11.7,35 Z" fill="#FFD166" opacity="0.98"/><path d="M22.6,37.1 L18.4,37.1 L16.3,40.7 L16.3,36.5 L12.7,34.4 L16.9,34.4 L19,30.8 L19,35 Z" fill="#fff" opacity="0.98"/><path d="M27.5,37.5 L24.6,36.8 L22.5,38.9 L23.3,36 L21.2,34 L24.1,34.7 L26.1,32.6 L25.4,35.5 Z" fill="#FFD166" opacity="0.98"/><path d="M34.7,39.4 L31.1,37.3 L27.4,39.4 L29.5,35.8 L27.4,32.1 L31.1,34.2 L34.7,32.1 L32.6,35.8 Z" fill="#fff" opacity="0.98"/><path d="M39.5,38.9 L37.5,36.8 L34.6,37.5 L36.7,35.5 L35.9,32.6 L38,34.7 L40.9,33.9 L38.8,36 Z" fill="#FFD166" opacity="0.98"/><path d="M45.8,40.7 L43.7,37.1 L39.5,37.1 L43.1,35 L43.1,30.8 L45.2,34.4 L49.4,34.4 L45.8,36.5 Z" fill="#fff" opacity="0.98"/><path d="M51.2,39.4 L50.4,36.5 L47.6,35.8 L50.4,35 L51.2,32.1 L51.9,35 L54.8,35.8 L51.9,36.5 Z" fill="#FFD166" opacity="0.98"/><rect x="79" y="15" width="34" height="22" rx="8" fill="#FFB020"/><text x="96" y="31.4" font-size="15" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">×2</text><rect x="79" y="44" width="34" height="22" rx="8" fill="#FF6B6B"/><text x="96" y="60.4" font-size="15" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">×3</text><path d="M118.2,30 L115.7,30.7 L115,33.2 L114.3,30.7 L111.8,30 L114.3,29.3 L115,26.8 L115.7,29.3 Z" fill="#FFD166" opacity="0.9"/><path d="M76.6,55 L74.6,55.6 L74,57.6 L73.4,55.6 L71.4,55 L73.4,54.4 L74,52.4 L74.6,54.4 Z" fill="#FFD166" opacity="0.7"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Clear → combo ×2 ×3</span><span class="vrc-sub" data-i18n="vRule3b">No space = game over</span></span></div></div></div>
 
     <h3 id="tipsHeading">Tips &amp; Strategy</h3>
     <ul id="tipsList">
@@ -473,6 +491,21 @@
 </div>
 
 <script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
   function detect(I18N) {
@@ -493,16 +526,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -576,6 +599,11 @@ var FP = (function () {
 
 var FP_I18N = {
   en: {
+    vRule1: "Drag 3 blocks onto the grid",
+    vRule2: "Fill a full row or column",
+    vRule3: "Clear → combo ×2 ×3",
+    vRule3b: "No space = game over",
+
     pageTitle: "BlockPop — Free 8×8 Block Puzzle Game | FaithPip Play",
     pageDesc: "Play BlockPop free in your browser: an 8×8 block puzzle with 3 clay blocks per wave, drag or tap to place, full-row and full-column clears, combo multipliers, and a saved best score. No download or sign-up.",
     ogTitle: "BlockPop — Free 8×8 Block Puzzle | FaithPip Play",
@@ -605,22 +633,10 @@ var FP_I18N = {
     shareText: "BlockPop — {score} pts · {lines} lines · Best {best}",
     comboToast: "Combo ×{n}!",
     helpHeading: "How to Play",
-    helpBody: "1. Each wave gives you <b>3 clay blocks</b>. Drag a block onto the 8×8 board, or tap a block and then tap a square.<br><br>2. A block fits only if every square it covers is empty. A ghost preview shows where it will land.<br><br>3. Fill a complete <b>row or column</b> to clear it and score.<br><br>4. Clear lines on back-to-back placements to build a <b>combo multiplier</b>. Clear two or more lines at once for bonus points.<br><br>5. When none of your 3 blocks fits anywhere, the game ends. Beat your best score!",
     helpClose: "Got it",
     guideTitle: "How to Play BlockPop",
     guideIntro: "BlockPop is a free 8×8 block puzzle that is easy to pick up and hard to put down. Each wave hands you three chunky clay blocks in different shapes, from single squares and straight lines to L, T, S and 3×3 squares. Place all three on the board if you can — every block must fit inside the grid without overlapping a filled square. Whenever you complete a full row or a full column, that line bursts and clears, freeing space for the next wave. The twist is the combo multiplier: clear lines on consecutive placements and your points grow faster and faster. The game ends when none of your three blocks can fit anywhere on the board, so every placement is a small puzzle about keeping space open.",
-    rulesHeading: "Rules & Controls",
-    rules: [
-      ["Pick up a block:", "Press and drag any of the three blocks from the tray onto the board. On touch screens you can also tap a block to select it, then tap a square on the board to place it."],
-      ["Watch the ghost preview:", "While you hover or drag, a translucent preview shows exactly which squares the block will cover. You can only drop a block where it fits completely inside the 8×8 grid and touches only empty squares."],
-      ["Place three per wave:", "A wave contains three blocks. Use them in any order. When the tray is empty, a fresh wave of three appears — and at least one of the new blocks will always fit if the board allows it."],
-      ["Clear full rows and columns:", "A row or column that is completely filled disappears and scores points. Clearing rows and columns at the same time with a single block scores a multi-line bonus."],
-      ["Build combos:", "Clear at least one line on consecutive placements and the multiplier climbs ×2, ×3, ×4 and beyond. A placement that clears nothing resets the multiplier back to ×1."],
-      ["No undo, no timer:", "There is no time limit and no undo — take a moment to plan before you commit, because a hole you cannot fill is hard to repair."],
-      ["Game over:", "If none of the remaining blocks in your tray can be placed anywhere on the board, the game ends and your score is recorded as your best if it is higher."],
-      ["Scoring:", "You earn 1 point for every square of a placed block, and 100 × the line bonus × your combo for each clear. Two lines at once are worth far more than two separate clears."]
-    ],
-    tipsHeading: "Tips & Strategy",
+    rulesHeading: "Rules & Controls",    tipsHeading: "Tips & Strategy",
     tips: [
       ["Keep the center open:", "Big 3×3 and 2×3 blocks need a generous empty pocket. Build outward from the edges and avoid creating isolated single holes in the middle."],
       ["Plan two waves ahead:", "Before using a big block, ask whether the remaining two blocks can still fit. Place the awkward, hard-to-fit piece first while the board is roomy."],
@@ -644,6 +660,11 @@ var FP_I18N = {
     footerTerms: "Terms of Use"
   },
   ko: {
+    vRule1: "블록 3개를 끌어다 놓기",
+    vRule2: "가로·세로 한 줄 채우기",
+    vRule3: "터뜨리면 콤보 ×2 ×3",
+    vRule3b: "자리 없으면 끝",
+
     pageTitle: "블록팝 (BlockPop) — 무료 8×8 블록 퍼즐 게임 | FaithPip Play",
     pageDesc: "브라우저에서 무료로 즐기는 8×8 블록 퍼즐 블록팝. 한 번에 3개씩 나오는 점토 블록을 드래그하거나 탭해서 배치하고, 가로·세로 줄을 가득 채워 터트리며 콤보 배수로 최고 점수에 도전하세요. 설치·회원가입 없음.",
     ogTitle: "블록팝 (BlockPop) — 무료 8×8 블록 퍼즐 | FaithPip Play",
@@ -673,22 +694,10 @@ var FP_I18N = {
     shareText: "블록팝 — {score}점 · 줄 {lines}개 · 최고 {best}",
     comboToast: "콤보 ×{n}!",
     helpHeading: "게임 방법",
-    helpBody: "1. 매 웨이브마다 점토 블록 <b>3개</b>가 주어집니다. 블록을 8×8 보드로 드래그하거나, 블록을 탭한 뒤 칸을 탭해 놓으세요.<br><br>2. 블록이 차지하는 모든 칸이 비어 있어야 놓을 수 있으며, 반투명 미리보기로 위치를 확인할 수 있습니다.<br><br>3. <b>가로 줄이나 세로 줄</b>을 가득 채우면 그 줄이 터지며 점수를 얻습니다.<br><br>4. 연속으로 줄을 터트리면 <b>콤보 배수</b>가 올라갑니다. 한 번에 두 줄 이상을 터트리면 추가 점수가 붙습니다.<br><br>5. 남은 블록 3개를 어디에도 놓을 수 없으면 게임이 끝납니다. 최고 점수에 도전해 보세요!",
     helpClose: "확인",
     guideTitle: "블록팝 게임 방법",
     guideIntro: "블록팝은 한 판만 해도 손이 익는 무료 8×8 블록 퍼즐입니다. 매 웨이브마다 1칸 사각형부터 직선, L·T·S 모양, 3×3 정사각형까지 서로 다른 모양의 점토 블록 3개가 주어집니다. 이미 채워진 칸과 겹치지 않으면서 보드 안에 들어가야 놓을 수 있어요. 가로 한 줄이나 세로 한 줄을 가득 채우면 그 줄이 와르르 터지며 점수를 얻고 다음 블록을 놓을 자리가 생깁니다. 핵심은 콤보 배수입니다. 연달아 줄을 터트릴수록 배수가 ×2, ×3, ×4로 올라가 점수가 빠르게 불어납니다. 남은 블록 3개를 보드 어디에도 놓을 수 없게 되면 게임이 끝나므로, 매번 빈 공간을 어떻게 남길지가 작은 퍼즐입니다.",
-    rulesHeading: "규칙과 조작법",
-    rules: [
-      ["블록 집기:", "하단 트레이의 블록 3개 중 하나를 누른 채 보드로 드래그하세요. 터치 화면에서는 블록을 탭해 선택한 다음 보드의 칸을 탭해 놓을 수도 있습니다."],
-      ["미리보기 확인:", "드래그하거나 손가락을 움직이면 블록이 덮을 칸이 반투명하게 표시됩니다. 8×8 격자 안에 완전히 들어가고 빈 칸만 덮어야 놓을 수 있습니다."],
-      ["한 웨이브에 3개:", "웨이브마다 블록이 3개씩 주어지며 순서는 자유입니다. 트레이가 비면 새로운 블록 3개가 나오고, 보드에 자리가 있다면 이 중 최소 하나는 반드시 놓을 수 있게 나옵니다."],
-      ["가로·세로 줄 터트리기:", "한 줄이 꽉 차면 사라지며 점수를 얻습니다. 블록 하나로 가로줄과 세로줄을 동시에 완성하면 멀티라인 보너스가 붙습니다."],
-      ["콤보 쌓기:", "연속으로 줄을 터트리면 배수가 ×2, ×3, ×4 이상으로 올라갑니다. 아무 줄도 터트리지 않은 배치에서는 배수가 ×1로 돌아갑니다."],
-      ["무르기·시간 제한 없음:", "시간 제한도 되돌리기도 없습니다. 한 번 놓으면 되돌릴 수 없으므로 메우기 어려운 구멍이 생기지 않도록 잠시 생각하고 놓으세요."],
-      ["게임 종료:", "트레이에 남은 블록을 보드 어디에도 놓을 수 없으면 게임이 끝나며, 현재 점수가 최고 점수보다 높으면 새 기록으로 저장됩니다."],
-      ["점수 계산:", "놓은 블록의 칸 수만큼 1점씩 얻고, 줄을 터트릴 때마다 100 × 줄 보너스 × 콤보 배수를 받습니다. 두 줄을 한 번에 터트리는 것이 따로따로 터트리는 것보다 훨씬 높은 점수입니다."]
-    ],
-    tipsHeading: "공략과 팁",
+    rulesHeading: "규칙과 조작법",    tipsHeading: "공략과 팁",
     tips: [
       ["가운데를 비워 두기:", "3×3, 2×3처럼 큰 블록은 넉넉한 빈 공간이 필요합니다. 가장자리부터 채워 나가고 가운데에 외딴 1칸 구멍이 생기지 않게 하세요."],
       ["두 웨이브 앞을 예상하기:", "큰 블록을 쓰기 전에 남은 블록 2개가 들어갈 자리가 있는지 확인하세요. 놓기 까다로운 모양부터 보드가 넉넉할 때 처리하는 편이 좋습니다."],
@@ -712,6 +721,11 @@ var FP_I18N = {
     footerTerms: "이용약관"
   },
   ja: {
+    vRule1: "3つのブロックをドラッグ",
+    vRule2: "行か列をいっぱいに",
+    vRule3: "消すとコンボ ×2 ×3",
+    vRule3b: "置けなければ終了",
+
     pageTitle: "ブロックポップ (BlockPop) — 無料 8×8 ブロックパズル | FaithPip Play",
     pageDesc: "ブラウザで無料で遊べる8×8ブロックパズル「ブロックポップ」。1ウェーブ3個の粘土ブロックをドラッグまたはタップで置き、行や列を埋めて消すとコンボ倍率でスコアが伸びます。インストール・登録不要。",
     ogTitle: "ブロックポップ (BlockPop) — 無料 8×8 ブロックパズル | FaithPip Play",
@@ -741,22 +755,10 @@ var FP_I18N = {
     shareText: "ブロックポップ — {score}点 · {lines}ライン · ベスト {best}",
     comboToast: "コンボ ×{n}！",
     helpHeading: "遊び方",
-    helpBody: "1. 各ウェーブで粘土ブロックが<b>3個</b>出ます。ブロックを8×8の盤へドラッグするか、ブロックをタップしてからマスをタップして置きましょう。<br><br>2. ブロックが覆うすべてのマスが空いているときだけ置けます。半透明のプレビューで位置を確認できます。<br><br>3. <b>行または列</b>をすべて埋めると、そのラインが消えて得点になります。<br><br>4. 続けてラインを消すと<b>コンボ倍率</b>が上がります。1回で2ライン以上消すとボーナス点。<br><br>5. 残った3個がどこにも置けなくなるとゲーム終了。自己ベストを目指そう！",
     helpClose: "わかった",
     guideTitle: "ブロックポップの遊び方",
     guideIntro: "ブロックポップは気軽に始められてやみつきになる無料の8×8ブロックパズルです。各ウェーブでは1マスの四角から直線、L・T・S字、3×3の四角まで、形の違う粘土ブロックが3個ずつ配られます。すでに埋まったマスと重ならず盤の中に収まるときだけ置けます。行か列を1本すべて埋めるとそのラインが弾けて消え、次のブロックを置く場所ができます。ポイントはコンボ倍率。続けてラインを消すと倍率が×2、×3、×4と上がっていきます。残った3個が盤のどこにも置けなくなるとゲーム終了なので、空きスペースをどう残すかが小さなパズルになります。",
-    rulesHeading: "ルールと操作",
-    rules: [
-      ["ブロックを持つ:", "下のトレイにある3個のブロックのどれかを押したまま盤へドラッグします。タッチ画面ではブロックをタップして選び、盤のマスをタップして置くこともできます。"],
-      ["プレビューを見る:", "ドラッグ中や指を動かすと、ブロックが覆うマスが半透明で表示されます。8×8の枠に完全に収まり、空きマスだけを覆う位置にだけ置けます。"],
-      ["1ウェーブ3個:", "ウェーブごとにブロックが3個配られ、順番は自由です。トレイが空になると新しい3個が登場し、盤に余地があれば少なくとも1個は必ず置けるようになっています。"],
-      ["行と列を消す:", "行か列がすべて埋まると消えて得点になります。1個のブロックで行と列を同時に完成させるとマルチラインボーナスが付きます。"],
-      ["コンボを重ねる:", "続けてラインを消すと倍率が×2、×3、×4以上に上がります。何も消せなかった配置では×1に戻ります。"],
-      ["待ったなし・時間制限なし:", "時間制限も待ったもありません。一度置くと戻せないので、埋めにくい穴ができないよう少し考えてから置きましょう。"],
-      ["ゲーム終了:", "トレイに残ったブロックが盤のどこにも置けなくなるとゲーム終了。現在のスコアがベストより高ければ新記録として保存されます。"],
-      ["得点計算:", "置いたブロックのマス1つにつき1点、ラインを消すたびに100 × ラインボーナス × コンボ倍率を獲得します。2ラインを一度に消すほうが、別々に消すよりずっと高得点です。"]
-    ],
-    tipsHeading: "攻略のヒント",
+    rulesHeading: "ルールと操作",    tipsHeading: "攻略のヒント",
     tips: [
       ["中央を空けておく:", "3×3や2×3の大きなブロックには広い空きが必要です。端から埋めていき、中央に孤立した1マスの穴を作らないようにしましょう。"],
       ["2ウェーブ先を読む:", "大きなブロックを使う前に、残り2個が入る場所があるか確認しましょう。置きにくい形から余裕のあるうちに処理するのがおすすめです。"],

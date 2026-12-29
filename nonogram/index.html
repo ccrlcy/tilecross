@@ -311,6 +311,33 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -421,7 +448,7 @@
       <h2 data-i18n="helpHeading">How to Play</h2>
       <button type="button" class="sheet-close" id="btnHelpClose" aria-label="Close">✕</button>
     </div>
-    <p data-i18n-html="helpBody" style="margin:0 0 4px;font-size:14px;line-height:1.7;color:var(--muted);"></p>
+    <div class="vrc-slot" data-vrc-clone=""></div>
   </div>
 </div>
 
@@ -440,16 +467,7 @@
     <p id="guideIntro">NonoGrid is a free nonogram puzzle, also known as Picross or Paint by Numbers. Every puzzle is a hidden pixel-art picture, and the only clues are the numbers on the left of each row and above each column. A number tells you how many squares in a row are filled in and in what order. For example, a clue of "3 1" means there is a run of three filled squares, then at least one empty square, then a single filled square. Squares may only be filled when every clue fits; the rest are left blank or marked with an X. Each of the 25 puzzles in NonoGrid is hand-drawn and verified to have exactly one solution, so you can solve every board with pure logic — no guessing required. The picture is revealed in color as you fill the grid: a heart at 5×5, a cat or a coffee cup at 8×8, a crescent moon or a sailboat at 10×10. Play in Chill mode for unlimited mistakes or switch to 3 Lives mode for a sharper challenge.</p>
 
     <h3 id="rulesHeading">Rules &amp; Controls</h3>
-    <ol id="rulesList">
-      <li><strong>Read the clues:</strong> Each row's numbers describe the runs of filled squares from left to right; each column's numbers describe the runs from top to bottom. "2 1" means two filled, a gap, then one filled.</li>
-      <li><strong>Fill a square:</strong> Tap or drag across squares with the Fill tool (the square button) to paint them. Drag again on a filled square to erase it. Right-click marks an X on desktop.</li>
-      <li><strong>Mark X:</strong> Switch to Mark X and tap or drag to place an ✕ on squares you have proven empty. X marks never count as filled and do not affect completion.</li>
-      <li><strong>Watch the clue colors:</strong> A clue number dims when it is satisfied and turns red when the line has more or longer runs than the clue allows — a hint that something is wrong.</li>
-      <li><strong>Chill vs 3 Lives:</strong> In Chill mode you can fill and erase freely with no penalty. In 3 Lives mode, filling a square that belongs to the background costs one heart; lose all three hearts and the puzzle fails.</li>
-      <li><strong>Complete the picture:</strong> The puzzle is solved when every filled square matches the unique solution and no extra squares are filled. The finished pixel art gets a short celebration and your time is recorded.</li>
-      <li><strong>Puzzle pack:</strong> Press Puzzles to open the pack: seven 5×5 boards, eight 8×8 boards and ten 10×10 boards. Each shows your best time once you have solved it.</li>
-      <li><strong>Time and best:</strong> The timer starts on your first fill. Your best time for each puzzle is saved on this device, so you can come back and beat it.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="51.5" y="6" width="46" height="20" rx="3" fill="currentColor" opacity="0.07"/><rect x="12" y="29.5" width="34" height="46" rx="3" fill="currentColor" opacity="0.07"/><g fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.6"><rect x="52" y="30" width="8.2" height="8.2" rx="1.8"/><rect x="61.2" y="30" width="8.2" height="8.2" rx="1.8"/><rect x="79.6" y="30" width="8.2" height="8.2" rx="1.8"/><rect x="88.8" y="30" width="8.2" height="8.2" rx="1.8"/><rect x="52" y="39.2" width="8.2" height="8.2" rx="1.8"/><rect x="88.8" y="39.2" width="8.2" height="8.2" rx="1.8"/><rect x="52" y="57.6" width="8.2" height="8.2" rx="1.8"/><rect x="88.8" y="57.6" width="8.2" height="8.2" rx="1.8"/><rect x="52" y="66.8" width="8.2" height="8.2" rx="1.8"/><rect x="61.2" y="66.8" width="8.2" height="8.2" rx="1.8"/><rect x="79.6" y="66.8" width="8.2" height="8.2" rx="1.8"/><rect x="88.8" y="66.8" width="8.2" height="8.2" rx="1.8"/></g><rect x="70.4" y="30" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="61.2" y="39.2" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="70.4" y="39.2" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="79.6" y="39.2" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="52" y="48.4" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="61.2" y="48.4" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="70.4" y="48.4" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="79.6" y="48.4" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="88.8" y="48.4" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="61.2" y="57.6" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="70.4" y="57.6" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="79.6" y="57.6" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><rect x="70.4" y="66.8" width="8.2" height="8.2" rx="1.8" fill="#FF7EB6"/><text x="56.1" y="18.5" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><text x="65.3" y="18.5" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><text x="74.5" y="18.5" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">5</text><text x="83.7" y="18.5" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><text x="92.9" y="18.5" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><text x="43" y="37.2" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><text x="43" y="46.4" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><text x="43" y="55.6" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">5</text><text x="43" y="64.8" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">3</text><text x="43" y="74" font-size="8.6" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">1</text><path d="M107.6,16 L104.8,16.8 L104,19.6 L103.2,16.8 L100.4,16 L103.2,15.2 L104,12.4 L104.8,15.2 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Numbers = run of filled cells</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.6"><rect x="22.4" y="24" width="9.2" height="9.2" rx="2"/><rect x="32.8" y="24" width="9.2" height="9.2" rx="2"/><rect x="12" y="34.4" width="9.2" height="9.2" rx="2"/><rect x="32.8" y="34.4" width="9.2" height="9.2" rx="2"/><rect x="43.2" y="34.4" width="9.2" height="9.2" rx="2"/><rect x="12" y="44.8" width="9.2" height="9.2" rx="2"/><rect x="22.4" y="44.8" width="9.2" height="9.2" rx="2"/><rect x="32.8" y="44.8" width="9.2" height="9.2" rx="2"/><rect x="22.4" y="55.2" width="9.2" height="9.2" rx="2"/><rect x="32.8" y="55.2" width="9.2" height="9.2" rx="2"/><rect x="43.2" y="55.2" width="9.2" height="9.2" rx="2"/></g><rect x="12" y="24" width="9.2" height="9.2" rx="2" fill="#FFB020"/><rect x="43.2" y="24" width="9.2" height="9.2" rx="2" fill="#FFB020"/><rect x="22.4" y="34.4" width="9.2" height="9.2" rx="2" fill="#FFB020"/><rect x="43.2" y="44.8" width="9.2" height="9.2" rx="2" fill="#FFB020"/><rect x="12" y="55.2" width="9.2" height="9.2" rx="2" fill="#FFB020"/><path d="M24.4,26 L29.6,31.2 M29.6,26 L24.4,31.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/><path d="M45.2,36.4 L50.4,41.6 M50.4,36.4 L45.2,41.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/><path d="M14,46.8 L19.2,52 M19.2,46.8 L14,52" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/><path d="M34.8,57.2 L40,62.4 M40,57.2 L34.8,62.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/><rect x="76" y="20" width="32" height="24" rx="6" fill="#FFB020"/><rect x="81" y="23" width="22" height="5" rx="2.5" fill="#fff" opacity="0.3"/><rect x="76" y="50" width="32" height="24" rx="6" fill="currentColor" opacity="0.10"/><path d="M87,56 L97,68 M97,56 L87,68" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line x1="65" y1="32" x2="69.2" y2="32" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/><path d="M68.5,29.2 L73,32 L68.5,34.8 Z" fill="#FFD166"/><line x1="65" y1="62" x2="69.2" y2="62" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/><path d="M68.5,59.2 L73,62 L68.5,64.8 Z" fill="#FFD166"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Fill ■ · mark ✕ for empty</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.6"><rect x="27.3" y="15" width="8.4" height="8.4" rx="1.8"/><rect x="55.8" y="15" width="8.4" height="8.4" rx="1.8"/><rect x="84.3" y="15" width="8.4" height="8.4" rx="1.8"/><rect x="27.3" y="43.5" width="8.4" height="8.4" rx="1.8"/><rect x="84.3" y="43.5" width="8.4" height="8.4" rx="1.8"/><rect x="27.3" y="53" width="8.4" height="8.4" rx="1.8"/><rect x="36.8" y="53" width="8.4" height="8.4" rx="1.8"/><rect x="74.8" y="53" width="8.4" height="8.4" rx="1.8"/><rect x="84.3" y="53" width="8.4" height="8.4" rx="1.8"/><rect x="27.3" y="62.5" width="8.4" height="8.4" rx="1.8"/><rect x="36.8" y="62.5" width="8.4" height="8.4" rx="1.8"/><rect x="46.3" y="62.5" width="8.4" height="8.4" rx="1.8"/><rect x="65.3" y="62.5" width="8.4" height="8.4" rx="1.8"/><rect x="74.8" y="62.5" width="8.4" height="8.4" rx="1.8"/><rect x="84.3" y="62.5" width="8.4" height="8.4" rx="1.8"/></g><rect x="36.8" y="15" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="46.3" y="15" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="65.3" y="15" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="74.8" y="15" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="27.3" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="36.8" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="46.3" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="55.8" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="65.3" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="74.8" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="84.3" y="24.5" width="8.4" height="8.4" rx="1.8" fill="#FF6B6B"/><rect x="27.3" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="36.8" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="46.3" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="55.8" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="65.3" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="74.8" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="84.3" y="34" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="36.8" y="43.5" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="46.3" y="43.5" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="55.8" y="43.5" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="65.3" y="43.5" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="74.8" y="43.5" width="8.4" height="8.4" rx="1.8" fill="#FF7EB6"/><rect x="46.3" y="53" width="8.4" height="8.4" rx="1.8" fill="#FF8FA8"/><rect x="55.8" y="53" width="8.4" height="8.4" rx="1.8" fill="#FF8FA8"/><rect x="65.3" y="53" width="8.4" height="8.4" rx="1.8" fill="#FF8FA8"/><rect x="55.8" y="62.5" width="8.4" height="8.4" rx="1.8" fill="#FF8FA8"/><path d="M21.5,18 L17.2,19.2 L16,23.5 L14.8,19.2 L10.5,18 L14.8,16.8 L16,12.5 L17.2,16.8 Z" fill="#FFD166" opacity="1"/><path d="M108.2,20 L104.9,20.9 L104,24.2 L103.1,20.9 L99.8,20 L103.1,19.1 L104,15.8 L104.9,19.1 Z" fill="#FFD166" opacity="0.95"/><path d="M106.4,68 L103.7,68.7 L103,71.4 L102.3,68.7 L99.6,68 L102.3,67.3 L103,64.6 L103.7,67.3 Z" fill="#FFD166" opacity="0.85"/><path d="M21,66 L18.6,66.6 L18,69 L17.4,66.6 L15,66 L17.4,65.4 L18,63 L18.6,65.4 Z" fill="#FFD166" opacity="0.8"/><line x1="91.5" y1="55.7" x2="97.1" y2="58" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="73.3" y1="74.3" x2="75.6" y2="79.8" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="47.3" y1="74.5" x2="45" y2="80.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="28.7" y1="56.3" x2="23.2" y2="58.6" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="28.5" y1="30.3" x2="22.9" y2="28" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="46.7" y1="11.7" x2="44.4" y2="6.2" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="72.7" y1="11.5" x2="75" y2="5.9" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/><line x1="91.3" y1="29.7" x2="96.8" y2="27.4" stroke="#FFD166" stroke-width="2" stroke-linecap="round" opacity="0.75"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Finish to reveal the picture</span></span></div></div></div>
 
     <h3 id="tipsHeading">Tips &amp; Strategy</h3>
     <ul id="tipsList">
@@ -501,6 +519,21 @@
 </div>
 
 <script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
   function detect(I18N) {
@@ -521,16 +554,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -604,6 +627,10 @@ var FP = (function () {
 
 var FP_I18N = {
   en: {
+    vRule1: "Numbers = run of filled cells",
+    vRule2: "Fill ■ · mark ✕ for empty",
+    vRule3: "Finish to reveal the picture",
+
     pageTitle: "NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play",
     pageDesc: "Play NonoGrid free in your browser: a hand-crafted nonogram (picross) puzzle with 25 pixel-art grids from 5×5 to 10×10, row and column clues, drag painting, Chill or 3-Lives mode, and best-time tracking.",
     ogTitle: "NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play",
@@ -646,21 +673,9 @@ var FP_I18N = {
     mistakeToast: "Oops! One life lost",
     livesLeft: "{n} lives left",
     helpHeading: "How to Play",
-    helpBody: "Each number on the side of a row or column tells you how many squares are filled in that line, and in what order. For example, <b>3 1</b> means a run of three filled squares, a gap of at least one, then a single filled square.<br><br>1. Use <b>Fill</b> to paint squares. Drag to paint several at once; drag over a filled square to erase it.<br><br>2. Use <b>Mark X</b> (or right-click) to cross out squares you know are empty. X marks do not count as filled.<br><br>3. A clue number dims when it is satisfied and turns red when the line is overfilled.<br><br>4. Solve the whole picture with logic — every puzzle has exactly one solution.<br><br>5. In <b>Chill</b> mode mistakes are free; in <b>3 Lives</b> mode a wrong fill costs a heart.",
     guideTitle: "How to Play NonoGrid",
     guideIntro: "NonoGrid is a free nonogram puzzle, also known as Picross or Paint by Numbers. Every puzzle is a hidden pixel-art picture, and the only clues are the numbers on the left of each row and above each column. A number tells you how many squares in a row are filled in and in what order. For example, a clue of \"3 1\" means there is a run of three filled squares, then at least one empty square, then a single filled square. Squares may only be filled when every clue fits; the rest are left blank or marked with an X. Each of the 25 puzzles in NonoGrid is hand-drawn and verified to have exactly one solution, so you can solve every board with pure logic — no guessing required. The picture is revealed in color as you fill the grid: a heart at 5×5, a cat or a coffee cup at 8×8, a crescent moon or a sailboat at 10×10. Play in Chill mode for unlimited mistakes or switch to 3 Lives mode for a sharper challenge.",
-    rulesHeading: "Rules & Controls",
-    rules: [
-      ["Read the clues:", "Each row's numbers describe the runs of filled squares from left to right; each column's numbers describe the runs from top to bottom. \"2 1\" means two filled, a gap, then one filled."],
-      ["Fill a square:", "Tap or drag across squares with the Fill tool (the square button) to paint them. Drag again on a filled square to erase it. Right-click marks an X on desktop."],
-      ["Mark X:", "Switch to Mark X and tap or drag to place an ✕ on squares you have proven empty. X marks never count as filled and do not affect completion."],
-      ["Watch the clue colors:", "A clue number dims when it is satisfied and turns red when the line has more or longer runs than the clue allows — a hint that something is wrong."],
-      ["Chill vs 3 Lives:", "In Chill mode you can fill and erase freely with no penalty. In 3 Lives mode, filling a square that belongs to the background costs one heart; lose all three hearts and the puzzle fails."],
-      ["Complete the picture:", "The puzzle is solved when every filled square matches the unique solution and no extra squares are filled. The finished pixel art gets a short celebration and your time is recorded."],
-      ["Puzzle pack:", "Press Puzzles to open the pack: seven 5×5 boards, eight 8×8 boards and ten 10×10 boards. Each shows your best time once you have solved it."],
-      ["Time and best:", "The timer starts on your first fill. Your best time for each puzzle is saved on this device, so you can come back and beat it."]
-    ],
-    tipsHeading: "Tips & Strategy",
+    rulesHeading: "Rules & Controls",    tipsHeading: "Tips & Strategy",
     tips: [
       ["Start with the biggest clue:", "If a row of 10 is all filled or a column of 10 is full, mark them first. Large runs have the fewest possible positions."],
       ["Use the overlap trick:", "In a 5-wide line with a clue of 4, the middle three squares must be filled no matter where the gap sits. Apply this to every row and column."],
@@ -684,6 +699,10 @@ var FP_I18N = {
     footerTerms: "Terms of Use"
   },
   ko: {
+    vRule1: "숫자 = 칠할 칸 수",
+    vRule2: "■ 칠하기 · ✕ 표시하기",
+    vRule3: "완성하면 그림이 짠!",
+
     pageTitle: "네모로직 (NonoGrid) — 무료 노노그램·피크로스 퍼즐 | FaithPip Play",
     pageDesc: "브라우저에서 무료로 즐기는 네모로직(노노그램). 5×5부터 10×10까지 25개의 픽셀 아트 퍼즐, 행·열 숫자 단서, 드래그 칠하기, 편안한 모드와 하트 3개 모드, 최고 기록 저장을 지원합니다.",
     ogTitle: "네모로직 — 무료 노노그램·피크로스 퍼즐 | FaithPip Play",
@@ -726,21 +745,9 @@ var FP_I18N = {
     mistakeToast: "앗! 하트 하나를 잃었어요",
     livesLeft: "하트 {n}개 남음",
     helpHeading: "게임 방법",
-    helpBody: "행 왼쪽과 열 위에 있는 숫자는 그 줄에서 칠해진 칸이 몇 개씩, 어떤 순서로 이어져 있는지 알려줍니다. 예를 들어 <b>3 1</b>은 칠한 칸 3개, 최소 1칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다.<br><br>1. <b>칠하기</b> 도구로 칸을 칠하세요. 드래그하면 여러 칸을 한 번에 칠하고, 칠해진 칸 위를 드래그하면 지워집니다.<br><br>2. <b>X 표시</b>(또는 우클릭)로 비어 있는 칸을 지워 표시하세요. X는 칠한 칸으로 세지 않습니다.<br><br>3. 단서 숫자는 맞게 채워지면 흐려지고, 줄이 넘치면 빨갛게 바뀝니다.<br><br>4. 모든 퍼즐은 정답이 하나뿐이므로 추측 없이 논리만으로 풀 수 있습니다.<br><br>5. <b>편안히</b> 모드는 실수해도 벌점이 없고, <b>하트 3개</b> 모드는 잘못 칠할 때마다 하트가 하나씩 줄어듭니다.",
     guideTitle: "네모로직 게임 방법",
     guideIntro: "네모로직은 피크로스, 노노그램으로도 불리는 무료 논리 퍼즐입니다. 모든 퍼즐은 숨겨진 픽셀 아트 그림이고, 단서는 각 행 왼쪽과 각 열 위의 숫자뿐입니다. 숫자는 그 줄에서 칠해진 칸이 몇 개 이어져 있는지 순서대로 알려줍니다. 예를 들어 \"3 1\"이라는 단서는 칠한 칸 3개, 최소 한 칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다. 모든 단서가 들어맞을 때만 칠할 수 있고, 나머지 칸은 비워 두거나 X로 표시합니다. 네모로직의 25개 퍼즐은 모두 직접 그렸고 정답이 정확히 하나뿐임을 검증했으므로 추측 없이 순수한 논리로 풀 수 있습니다. 칠하는 대로 색이 입혀지며 그림이 드러납니다. 5×5의 하트, 8×8의 고양이나 커피잔, 10×10의 초승달이나 범선이 기다립니다. 실수가 자유로운 편안히 모드와 더 긴장감 있는 하트 3개 모드 중에서 골라 보세요.",
-    rulesHeading: "규칙과 조작법",
-    rules: [
-      ["단서 읽기:", "각 행의 숫자는 왼쪽에서 오른쪽으로, 각 열의 숫자는 위에서 아래로 이어진 칸의 묶음을 뜻합니다. \"2 1\"은 두 칸, 빈칸, 한 칸입니다."],
-      ["칸 칠하기:", "칠하기 도구로 칸을 탭하거나 드래그해 칠하세요. 칠해진 칸 위를 다시 드래그하면 지워집니다. 컴퓨터에서는 우클릭으로 X를 표시합니다."],
-      ["X 표시:", "X 표시 도구를 골라 비어 있다고 밝혀낸 칸에 ✕를 탭하거나 드래그해 놓으세요. X는 칠한 칸으로 세지 않으며 완성 판정에 영향을 주지 않습니다."],
-      ["단서 색 보기:", "단서 숫자는 맞게 채워지면 흐려지고, 줄에 단서보다 많은 묶음이나 더 긴 묶음이 생기면 빨갛게 변해 틀렸다는 힌트를 줍니다."],
-      ["편안히 vs 하트 3개:", "편안히 모드는 벌점 없이 자유롭게 칠하고 지울 수 있습니다. 하트 3개 모드에서는 배경 칸을 칠할 때마다 하트가 하나씩 줄고, 세 개를 잃으면 실패합니다."],
-      ["그림 완성:", "칠해진 칸이 유일한 정답과 정확히 일치하고 여분의 칸이 없으면 퍼즐이 완성됩니다. 완성된 픽셀 아트에 짧은 축하 효과가 나오고 기록이 저장됩니다."],
-      ["퍼즐 팩:", "퍼즐 버튼을 눌러 팩을 여세요. 5×5 7개, 8×8 8개, 10×10 10개가 들어 있고, 푼 퍼즐에는 최고 기록이 표시됩니다."],
-      ["시간과 최고 기록:", "처음 칠하는 순간 타이머가 시작됩니다. 퍼즐별 최고 시간은 이 기기에 저장되어 다음에 다시 도전할 수 있습니다."]
-    ],
-    tipsHeading: "공략과 팁",
+    rulesHeading: "규칙과 조작법",    tipsHeading: "공략과 팁",
     tips: [
       ["가장 큰 단서부터:", "10칸 줄이 전부 칠해지거나 10칸 열이 가득 찬 경우 먼저 칠하세요. 긴 묶음은 위치의 가짓수가 가장 적습니다."],
       ["겹침 법칙 활용:", "5칸 줄에 단서 4가 있으면 빈칸이 어디에 있든 가운데 세 칸은 반드시 칠해집니다. 모든 행과 열에 적용해 보세요."],
@@ -764,6 +771,10 @@ var FP_I18N = {
     footerTerms: "이용약관"
   },
   ja: {
+    vRule1: "数字は塗るマスの数",
+    vRule2: "■ 塗る・✕ 空きマーク",
+    vRule3: "完成で絵が浮かぶ",
+
     pageTitle: "ノノグラム (NonoGrid) — 無料ノノグラム・ピクロスパズル | FaithPip Play",
     pageDesc: "ブラウザで無料で遊べるノノグラム（ピクロス）。5×5から10×10まで25問のピクセルアートパズル、行と列の数字ヒント、ドラッグ塗り、チルモードとライフ3モード、ベストタイム記録に対応。",
     ogTitle: "ノノグラム — 無料ノノグラム・ピクロスパズル | FaithPip Play",
@@ -806,21 +817,9 @@ var FP_I18N = {
     mistakeToast: "おっと！ライフを1つ失いました",
     livesLeft: "残りライフ {n}",
     helpHeading: "遊び方",
-    helpBody: "行の左と列の上の数字は、その列で塗られたマスがいくつ、どの順番で続いているかを表します。たとえば <b>3 1</b> は、塗られた3マス、1マス以上の空き、そのあと1マスという意味です。<br><br>1. <b>塗る</b>ツールでマスを塗ります。ドラッグで複数まとめて塗れ、塗られたマスの上をドラッグすると消せます。<br><br>2. <b>Xを付ける</b>（または右クリック）で、空だとわかったマスに印を付けます。Xは塗ったマスとして数えません。<br><br>3. ヒントの数字は合うと薄くなり、列がオーバーすると赤くなります。<br><br>4. すべてのパズルの解は1つだけなので、推測なしで論理だけで解けます。<br><br>5. <b>チル</b>モードは失敗してもペナルティなし、<b>ライフ3</b>モードは間違って塗るたびにライフが1つ減ります。",
     guideTitle: "ノノグラムの遊び方",
     guideIntro: "ノノグラムはピクロスとも呼ばれる無料の論理パズルです。各パズルにはピクセルアートの絵が隠されていて、手がかりは各行の左と各列の上にある数字だけです。数字はその列に塗られたマスがいくつ、どの順番で並ぶかを示します。たとえば「3 1」は、塗られた3マス、1マス以上の空き、そして塗られた1マスという意味です。すべてのヒントに合うときだけマスを塗ることができ、残りは空けるかXで印を付けます。ノノグラムの25問はすべて手描きで、答えがちょうど1つしかないことを検証済みなので、当てずっぽうなしで純粋な論理だけで解けます。塗るにつれて色が付き、絵が現れます。5×5のハート、8×8のねこやコーヒーカップ、10×10の三日月やヨットが待っています。失敗が自由なチルモードか、緊張感のあるライフ3モードを選びましょう。",
-    rulesHeading: "ルールと操作",
-    rules: [
-      ["ヒントを読む:", "各行の数字は左から右へ、各列の数字は上から下へ、塗られたマスの連なりを表します。「2 1」は2マス、空き、1マスという意味です。"],
-      ["マスを塗る:", "塗るツールでマスをタップまたはドラッグして塗ります。塗られたマスの上をもう一度ドラッグすると消えます。パソコンでは右クリックでXを付けられます。"],
-      ["Xを付ける:", "Xを付けるツールを選び、空だとわかったマスにタップかドラッグで✕を置きます。Xは塗ったマスとして数えず、完成判定にも影響しません。"],
-      ["ヒントの色を見る:", "ヒントの数字は満たされると薄くなり、列がヒントより多くの連なりや長い連なりになると赤くなって、間違いのヒントになります。"],
-      ["チルとライフ3:", "チルモードではペナルティなく自由に塗ったり消したりできます。ライフ3モードでは背景のマスを塗るたびにライフが1つ減り、3つ失うと失敗です。"],
-      ["絵を完成させる:", "塗られたマスが唯一の解とぴったり一致し、余分なマスがなければクリアです。完成したピクセルアートに短い演出が入り、タイムが記録されます。"],
-      ["パズルパック:", "パズルボタンでパックを開きます。5×5が7問、8×8が8問、10×10が10問。クリアした問題にはベストタイムが表示されます。"],
-      ["タイムとベスト:", "最初に塗った瞬間からタイマーが動きます。問題ごとのベストタイムはこの端末に保存され、次回また挑戦できます。"]
-    ],
-    tipsHeading: "攻略のヒント",
+    rulesHeading: "ルールと操作",    tipsHeading: "攻略のヒント",
     tips: [
       ["一番大きいヒントから:", "10マスの行がすべて塗られる場合や、10マスの列が埋まる場合は先に塗りましょう。長い連なりは置ける位置が最も少ないです。"],
       ["重なりを利用する:", "幅5の列にヒント4があれば、空きがどこにあっても中央の3マスは必ず塗られます。すべての行と列に応用しましょう。"],

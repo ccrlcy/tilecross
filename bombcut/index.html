@@ -655,6 +655,33 @@
   .topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .brand { align-items: center; }
   .topbar .brand .fp-home { font-size: 11.5px; padding: 5px 8px; }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -679,6 +706,7 @@
         <button type="button" class="lang-btn" data-lang="ko">KO</button>
         <button type="button" class="lang-btn" data-lang="ja">JA</button>
       </div>
+      <button type="button" class="theme-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play" title="How to play" style="font-weight:800">?</button>
       <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
     </div>
   </div>
@@ -724,13 +752,7 @@
     <h2 id="guideTitle">How to Play BombCut</h2>
     <p id="guideIntro">BombCut is a "zero-luck" minesweeper puzzle. Every board is generated and verified by a logic solver so that it can be cleared completely by pure deduction — with no 50/50 guesses. Choose a difficulty, open your first cell to start the timer, and use the numbers to mark mines with flags and uncover every safe cell. Daily mode gives everyone the same board each UTC day.</p>
     <h3 id="rulesHeading">Rules &amp; How to Play</h3>
-    <ol id="rulesList">
-      <li><strong>Open a cell:</strong> With the Dig tool selected, tap a covered cell to open it. Your first tap is always safe — if a mine would be there, it is swapped with another cell before the timer starts.</li>
-      <li><strong>Read the numbers:</strong> A number shows how many mines sit in the eight neighboring cells. Use those counts to deduce which covered cells must be mines and which are safe.</li>
-      <li><strong>Flag mines:</strong> Switch to the Flag tool, right-click, or long-press a covered cell to place a flag. The counter at the top shows how many mines are still unflagged.</li>
-      <li><strong>Chord to clear faster:</strong> Tap an already-open number when the matching number of flags surrounds it to open all remaining neighbors at once. Tap carefully — a mistake ends the round.</li>
-      <li><strong>Modes and zero-luck boards:</strong> Daily is a 10×14 board with 26 mines shared by all players each UTC day. Easy (9×9, 10), Medium (12×16, 32), Hard (16×20, 56), and Hell (18×24, 90) scale the size and mine count. The badge shows whether the board was verified solvable without guessing.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="12" y="13" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="14" y="14.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="27" y="13" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="29" y="14.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="42" y="13" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="44" y="14.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="57" y="13" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="59" y="14.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="12" y="28" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="14" y="29.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="27" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="38.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><circle cx="33.5" cy="34.5" r="9" fill="none" stroke="#FFD166" stroke-opacity="0.9" stroke-width="1.8"/><circle cx="33.5" cy="34.5" r="2.2" fill="#FFD166"/><rect x="42" y="28" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="44" y="29.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="57" y="28" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="59" y="29.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="12" y="43" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="14" y="44.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="27" y="43" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="29" y="44.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="42" y="43" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="44" y="44.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="57" y="43" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="59" y="44.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="12" y="58" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="14" y="59.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="27" y="58" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="29" y="59.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="42" y="58" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="44" y="59.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="57" y="58" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="59" y="59.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><path d="M108.4,20 L104.9,20.9 L104,24.4 L103.1,20.9 L99.6,20 L103.1,19.1 L104,15.6 L104.9,19.1 Z" fill="#FFD166" opacity="0.9"/><path d="M105,68 L102.6,68.6 L102,71 L101.4,68.6 L99,68 L101.4,67.4 L102,65 L102.6,67.4 Z" fill="#FFD166" opacity="0.75"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Tap to open a safe tile</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="12" y="13" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="13" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="27" y="13" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.16"/><line x1="30.5" y1="16.2" x2="30.5" y2="26.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M30.5,16.2 L38.1,19.1 L30.5,21.9 Z" fill="#F0455A"/><rect x="42" y="13" width="13" height="13" rx="3.2" fill="#5B8DEF"/><rect x="44" y="14.8" width="9" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="57" y="13" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="13" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="12" y="28" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.16"/><line x1="15.5" y1="31.2" x2="15.5" y2="41.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.5,31.2 L23.1,34.1 L15.5,37.0 Z" fill="#F0455A"/><rect x="27" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="38.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">2</text><circle cx="33.5" cy="34.5" r="8.6" fill="none" stroke="#FFD166" stroke-opacity="0.9" stroke-width="1.8"/><rect x="42" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="57" y="28" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.16"/><line x1="60.5" y1="31.2" x2="60.5" y2="41.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M60.5,31.2 L68.1,34.1 L60.5,37.0 Z" fill="#F0455A"/><rect x="12" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="27" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="42" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="57" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="63.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="12" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="27" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="42" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="57" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><line x1="33.5" y1="30" x2="33.5" y2="25" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="2.4 2"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Number = mines around · plant flags</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="12" y="13" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="13" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="18.5" y="23.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="27" y="13" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="13" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="23.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="42" y="13" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.18"/><line x1="45.5" y1="16.2" x2="45.5" y2="26.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M45.5,16.2 L53.1,19.1 L45.5,21.9 Z" fill="#F0455A"/><rect x="57" y="13" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="13" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="63.5" y="23.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="12" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="18.5" y="38.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">2</text><rect x="27" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="42" y="28" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="28" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="48.5" y="38.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="57" y="28" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.18"/><line x1="60.5" y1="31.2" x2="60.5" y2="41.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M60.5,31.2 L68.1,34.1 L60.5,37.0 Z" fill="#F0455A"/><rect x="12" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="12" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="18.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">2</text><rect x="27" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="42" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="48.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="57" y="43" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="43" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="63.5" y="53.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="12" y="58" width="13" height="13" rx="3.2" fill="#F0455A" stroke="#F0455A" stroke-width="1.2" fill-opacity="0.18"/><line x1="15.5" y1="61.2" x2="15.5" y2="71.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.5,61.2 L23.1,64.1 L15.5,67.0 Z" fill="#F0455A"/><rect x="27" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="27" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="33.5" y="68.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">2</text><rect x="42" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="42" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><text x="48.5" y="68.9" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2EC4B6" letter-spacing="0" font-family="inherit">1</text><rect x="57" y="58" width="13" height="13" rx="3.2" fill="currentColor" opacity="0.10"/><rect x="57" y="58" width="13" height="13" rx="3.2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="78" y="16" width="34" height="19" rx="9" fill="#2FBF71"/><text x="95" y="29.8" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">✓</text><rect x="78" y="42" width="34" height="19" rx="9" fill="#FFD166"/><text x="95" y="55.8" font-size="12" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">0%</text><path d="M113.4,70 L110.7,70.7 L110,73.4 L109.3,70.7 L106.6,70 L109.3,69.3 L110,66.6 L110.7,69.3 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Open every safe tile · no luck</span></span></div></div></div>
     <h3 id="tipsHeading">Tips for Clearing Boards Faster</h3>
     <ul id="tipsList">
       <li><strong>Start on a zero:</strong> Your first tap never has a mine, and opening a cell with a 0 automatically reveals its whole surrounding area, giving you a big head start.</li>
@@ -847,16 +869,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -930,6 +942,13 @@ var FP = (function () {
 
 const FP_I18N = {
   en: {
+    vRule1: "Tap to open a safe tile",
+    vRule2: "Number = mines around · plant flags",
+    vRule3: "Open every safe tile · no luck",
+    helpTitle: "How to play",
+    helpHeading: "How to Play",
+    helpClose: "Got it",
+
     backHub: '← Home',
     brand: 'BombCut',
     themeTitle: 'Toggle color theme',
@@ -1006,15 +1025,7 @@ const FP_I18N = {
       ogDesc: 'Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.',
       guideTitle: 'How to Play BombCut',
       guideIntro: 'BombCut is a "zero-luck" minesweeper puzzle. Every board is generated and verified by a logic solver so that it can be cleared completely by pure deduction — with no 50/50 guesses. Choose a difficulty, open your first cell to start the timer, and use the numbers to mark mines with flags and uncover every safe cell. Daily mode gives everyone the same board each UTC day.',
-      rulesHeading: 'Rules & How to Play',
-      rules: [
-        ['Open a cell:', 'With the Dig tool selected, tap a covered cell to open it. Your first tap is always safe — if a mine would be there, it is swapped with another cell before the timer starts.'],
-        ['Read the numbers:', 'A number shows how many mines sit in the eight neighboring cells. Use those counts to deduce which covered cells must be mines and which are safe.'],
-        ['Flag mines:', 'Switch to the Flag tool, right-click, or long-press a covered cell to place a flag. The counter at the top shows how many mines are still unflagged.'],
-        ['Chord to clear faster:', 'Tap an already-open number when the matching number of flags surrounds it to open all remaining neighbors at once. Tap carefully — a mistake ends the round.'],
-        ['Modes and zero-luck boards:', 'Daily is a 10×14 board with 26 mines shared by all players each UTC day. Easy (9×9, 10), Medium (12×16, 32), Hard (16×20, 56), and Hell (18×24, 90) scale the size and mine count. The badge shows whether the board was verified solvable without guessing.'],
-      ],
-      tipsHeading: 'Tips for Clearing Boards Faster',
+      rulesHeading: 'Rules & How to Play',      tipsHeading: 'Tips for Clearing Boards Faster',
       tips: [
         ['Start on a zero:', 'Your first tap never has a mine, and opening a cell with a 0 automatically reveals its whole surrounding area, giving you a big head start.'],
         ['Use the hint when stuck:', 'The Hint button highlights one safe covered cell in green. It marks the record as "Hint used", so save it for when you are truly stuck.'],
@@ -1031,6 +1042,13 @@ const FP_I18N = {
       ],
   },
   ko: {
+    vRule1: "칸을 눌러 열기",
+    vRule2: "숫자=주변 지뢰 수 · 깃발 꽂기",
+    vRule3: "안전한 칸 모두 열기 · 운빨 0%",
+    helpTitle: "게임 방법",
+    helpHeading: "게임 방법",
+    helpClose: "확인",
+
     backHub: '← 홈',
     brand: '밤컷',
     themeTitle: '테마 전환',
@@ -1107,15 +1125,7 @@ const FP_I18N = {
       ogDesc: '찍기 없는 지뢰찾기: 모든 보드가 논리만으로 풀리도록 검증됩니다. 데일리 보드와 쉬움·보통·어려움·지옥 모드.',
       guideTitle: '밤컷 플레이 방법',
       guideIntro: '밤컷은 "운빨 0%"를 표방하는 논리 지뢰찾기 퍼즐입니다. 모든 보드는 논리 솔버로 검증되어 50 대 50 찍기 없이 순수한 추리만으로 끝까지 풀 수 있습니다. 난이도를 고르고 첫 칸을 열어 타이머를 시작한 뒤, 숫자를 단서로 지뢰에 깃발을 꽂고 안전한 칸을 모두 열어 보세요. 데일리 모드는 UTC 날짜 기준으로 모든 플레이어에게 같은 보드를 줍니다.',
-      rulesHeading: '규칙 및 진행 방식',
-      rules: [
-        ['칸 열기:', '열기 도구를 선택한 상태에서 가려진 칸을 누르면 열립니다. 첫 칸은 항상 안전하며, 그 자리에 지뢰가 있다면 타이머 시작 전에 다른 칸으로 옮겨집니다.'],
-        ['숫자 읽기:', '숫자는 주변 여덟 칸에 숨어 있는 지뢰 수를 뜻합니다. 이 숫자를 이용해 어느 가려진 칸이 지뢰이고 어느 칸이 안전한지 추리합니다.'],
-        ['깃발 꽂기:', '깃발 도구로 바꾸거나, 오른쪽 클릭 또는 길게 누르기로 가려진 칸에 깃발을 꽂습니다. 화면 위 카운터는 아직 깃발을 꽂지 않은 지뢰 수를 보여 줍니다.'],
-        ['코드(Chord)로 빠르게 열기:', '열린 숫자 주변에 그 숫자만큼 깃발이 꽂혀 있을 때 그 숫자를 누르면 남은 주변 칸이 한 번에 열립니다. 실수로 지뢰를 열면 판이 끝나니 조심하세요.'],
-        ['모드와 운빨 0% 보드:', '데일리는 10×14 크기에 지뢰 26개로, UTC 날짜마다 모든 플레이어가 같은 보드를 씁니다. 쉬움(9×9, 10개), 보통(12×16, 32개), 어려움(16×20, 56개), 지옥(18×24, 90개)은 크기와 지뢰 수가 커집니다. 상단 배지는 찍기 없이 풀리도록 검증된 보드인지 알려 줍니다.'],
-      ],
-      tipsHeading: '더 빨리 클리어하는 팁',
+      rulesHeading: '규칙 및 진행 방식',      tipsHeading: '더 빨리 클리어하는 팁',
       tips: [
         ['0이 있는 칸부터 시작하세요:', '첫 칸은 절대 지뢰가 아니며, 0인 칸을 열면 주변 지역이 자동으로 모두 열려 좋은 출발점이 됩니다.'],
         ['막혔을 때만 힌트를 쓰세요:', '힌트 버튼은 안전한 가려진 칸 하나를 초록색으로 비춰 줍니다. 사용하면 기록에 "힌트 사용"이 표시되니 정말 막혔을 때만 쓰세요.'],
@@ -1132,6 +1142,13 @@ const FP_I18N = {
       ],
   },
   ja: {
+    vRule1: "タップしてマスを開く",
+    vRule2: "数字は周りの地雷・旗を立てる",
+    vRule3: "安全マスを全部開く・運はいらない",
+    helpTitle: "遊び方",
+    helpHeading: "遊び方",
+    helpClose: "わかった",
+
     backHub: '← ホーム',
     brand: 'ボムカット',
     themeTitle: 'テーマ切替',
@@ -1208,15 +1225,7 @@ const FP_I18N = {
       ogDesc: '勘なしのマインスイーパー：すべてのボードが論理だけで解けるよう検証されます。デイリーと4つの難易度モード。',
       guideTitle: 'ボムカットの遊び方',
       guideIntro: 'ボムカットは「運頼みゼロ」を掲げた論理マインスイーパーです。すべてのボードは論理ソルバーで検証され、50対50の勘当てなしに純粋な推理だけで最後まで解けます。難易度を選び、最初のマスを開いてタイマーをスタートさせ、数字を手がかりに地雷へ旗を立てて安全なマスをすべて開きましょう。デイリーモードはUTCの日付を基準に全プレイヤーへ同じボードを出題します。',
-      rulesHeading: 'ルールと遊び方',
-      rules: [
-        ['マスを開く:', '「開く」ツールで覆われたマスをタップすると開きます。最初のタップは必ず安全で、そこに地雷がある場合はタイマー開始前に別のマスへ移されます。'],
-        ['数字を読む:', '数字は周囲8マスにある地雷の数を表します。その数を使って、どの覆われたマスが地雷でどれが安全かを推理します。'],
-        ['地雷に旗を立てる:', '「旗」ツールに切り替えるか、右クリックまたは長押しで覆われたマスに旗を立てます。上部のカウンターはまだ旗を立てていない地雷の数を表示します。'],
-        ['コード（同時開放）で速く開く:', '開いた数字の周りにその数字と同じ数の旗が立っているとき、その数字をタップすると残りの隣接マスがまとめて開きます。地雷を開いてしまうとラウンド終了なので注意しましょう。'],
-        ['モードと運頼みゼロのボード:', 'デイリーは10×14・地雷26個で、UTCの日付ごとに全プレイヤーが同じボードを使います。やさしい（9×9・10個）、ふつう（12×16・32個）、むずかしい（16×20・56個）、地獄（18×24・90個）と大きさと地雷数が増えます。上部のバッジは勘なしで解けると検証されたボードかどうかを示します。'],
-      ],
-      tipsHeading: '早くクリアするためのヒント',
+      rulesHeading: 'ルールと遊び方',      tipsHeading: '早くクリアするためのヒント',
       tips: [
         ['0のマスから始める:', '最初のタップは必ず地雷ではなく、0のマスを開くと周囲が自動で広く開くので、良いスタートになります。'],
         ['詰まったときだけヒントを使う:', 'ヒントボタンは安全な覆われたマスを1つ緑色に光らせます。使うと記録に「ヒント使用」と付くので、本当に詰まったときにとっておきましょう。'],
@@ -1233,6 +1242,44 @@ const FP_I18N = {
       ],
   }
 };
+</script>
+<div class="vrc-modal" id="vrcHelpModal" role="dialog" aria-modal="true" aria-labelledby="vrcHelpTitle">
+  <div class="vrc-sheet">
+    <div class="vrc-head">
+      <h2 id="vrcHelpTitle" data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="vrc-x" id="vrcHelpClose" data-i18n-aria="helpTitle" aria-label="Close">✕</button>
+    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
+    <button type="button" class="vrc-ok" id="vrcHelpOk" data-i18n="helpClose">Got it</button>
+  </div>
+</div>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('vrcHelpModal'), b = document.getElementById('btnHelp');
+  if (!m || !b) return;
+  function open() { m.classList.add('show'); }
+  function close() { m.classList.remove('show'); }
+  b.addEventListener('click', open);
+  document.getElementById('vrcHelpClose').addEventListener('click', close);
+  document.getElementById('vrcHelpOk').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
 </script>
 <script>
 (() => {

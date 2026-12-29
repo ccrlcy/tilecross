@@ -2138,10 +2138,12 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
 
-cards.forEach(card => {
-  card.addEventListener('click', () => {
-    const slug = (card.getAttribute('href') || '').replace(/\//g, '');
-    recordPlay(slug);
+// Record a play whenever a player opens a game from a bento card or a play-strip pill.
+document.querySelectorAll('.bento-card, .ps-pill').forEach(link => {
+  link.addEventListener('click', () => {
+    const href = link.getAttribute('href') || '';
+    if (!href || href === '/') return;
+    recordPlay(href.replace(/\//g, ''));
   });
 });
 

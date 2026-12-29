@@ -266,6 +266,33 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -357,16 +384,7 @@
     <p id="guideIntro">WordPop is a free 5-letter word puzzle in the classic six-tries format. Each round hides one secret five-letter English word. Type any valid five-letter word and press Enter; the board then colors every tile to show how close you were. A green tile means the letter is in the word and in exactly the right spot. A yellow tile means the letter is in the word but somewhere else. A grey tile means that letter does not appear again in the answer. After each guess the keyboard remembers the best color you have seen for every letter, so you can plan the next word without repeating dead letters. A fresh Daily word is shared by everyone on the same date, and Unlimited mode lets you keep playing new random words one after another. Stuck? Tap Hint to reveal the meaning of the answer, and the full answer with its meaning is always shown when the round ends.</p>
 
     <h3 id="rulesHeading">Rules &amp; Controls</h3>
-    <ol id="rulesList">
-      <li><strong>Guess a 5-letter word:</strong> Type with your keyboard or tap the on-screen QWERTY keys, then press Enter. You have six guesses to find the hidden word.</li>
-      <li><strong>Read the colors:</strong> Green means the letter is correct and in the right place. Yellow means the letter is in the word but in a different place. Grey means the letter is not in the word at all (or appears fewer times than you typed).</li>
-      <li><strong>Repeated letters matter:</strong> If the answer has one E and you guess two, only one of them will turn green or yellow; the extra one turns grey.</li>
-      <li><strong>Valid words only:</strong> Every guess must be a real 5-letter English word from the game's dictionary. Guesses that are not in the list are rejected and do not use up a try.</li>
-      <li><strong>Daily word:</strong> Daily mode gives everyone the same word on the same date and counts one result per day. Your Daily streak grows with each consecutive day you solve it and resets when you miss.</li>
-      <li><strong>Unlimited mode:</strong> Pick Unlimited to play as many random words as you like. Press the restart button or Play Again to jump to a new word at any time.</li>
-      <li><strong>Hints:</strong> Tap the Hint button to reveal the meaning of the answer: its Korean and Japanese translation, or in English its category and first letter. The answer and meaning are automatically shown when the game ends.</li>
-      <li><strong>Share your result:</strong> After a round, press Share to copy a spoiler-free emoji grid (green, yellow and grey squares) you can paste into a group chat.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="8.1" y="30" width="19" height="19" rx="4" fill="currentColor" stroke="none" stroke-width="0" fill-opacity="0.10"/><rect x="8.1" y="30" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35"/><text x="17.6" y="43.1" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">P</text><rect x="29.3" y="30" width="19" height="19" rx="4" fill="currentColor" stroke="none" stroke-width="0" fill-opacity="0.10"/><rect x="29.3" y="30" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35"/><text x="38.8" y="43.1" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">L</text><rect x="50.5" y="30" width="19" height="19" rx="4" fill="currentColor" stroke="none" stroke-width="0" fill-opacity="0.10"/><rect x="50.5" y="30" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35"/><text x="60" y="43.1" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">A</text><rect x="71.7" y="30" width="19" height="19" rx="4" fill="currentColor" stroke="none" stroke-width="0" fill-opacity="0.10"/><rect x="71.7" y="30" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35"/><text x="81.2" y="43.1" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">N</text><rect x="92.9" y="30" width="19" height="22" rx="4" fill="currentColor" stroke="#FFD166" stroke-width="1.8" fill-opacity="0.10"/><rect x="92.9" y="30" width="19" height="19" rx="3.4" fill="none" stroke="none" stroke-width="1.2"/><text x="102.4" y="43.1" font-size="9.9" font-weight="800" text-anchor="middle" fill="#FFD166" letter-spacing="0" font-family="inherit">T</text><rect x="101.6" y="55" width="1.6" height="8" rx="0.8" fill="#FFD166"/><rect x="11.1" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="20.6" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="30.1" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="39.6" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="49.1" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="58.6" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/><rect x="68.1" y="70" width="6" height="5" rx="1.5" fill="currentColor" opacity="0.22"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Type a 5-letter word</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="8.1" y="22" width="19" height="22" rx="4" fill="#2FBF71" stroke="none" stroke-width="0"/><rect x="10.1" y="24.5" width="15" height="3.5" rx="1.7" fill="#fff" opacity="0.28"/><text x="17.6" y="36.6" font-size="9.9" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">S</text><rect x="29.3" y="22" width="19" height="22" rx="4" fill="#FFB020" stroke="none" stroke-width="0"/><rect x="31.3" y="24.5" width="15" height="3.5" rx="1.7" fill="#fff" opacity="0.28"/><text x="38.8" y="36.6" font-size="9.9" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">T</text><rect x="50.5" y="22" width="19" height="22" rx="4" fill="currentColor" stroke="none" stroke-width="0" opacity="0.20"/><text x="60" y="36.6" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">O</text><rect x="71.7" y="22" width="19" height="22" rx="4" fill="currentColor" stroke="none" stroke-width="0" opacity="0.20"/><text x="81.2" y="36.6" font-size="9.9" font-weight="800" text-anchor="middle" fill="currentColor" letter-spacing="0" font-family="inherit">N</text><rect x="92.9" y="22" width="19" height="22" rx="4" fill="#2FBF71" stroke="none" stroke-width="0"/><rect x="94.9" y="24.5" width="15" height="3.5" rx="1.7" fill="#fff" opacity="0.28"/><text x="102.4" y="36.6" font-size="9.9" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">E</text><rect x="9.1" y="62" width="8" height="8" rx="2.5" fill="#2FBF71"/><text x="20.1" y="69.4" font-size="11" font-weight="800" text-anchor="start" fill="currentColor" letter-spacing="0" font-family="inherit">=</text><rect x="37.1" y="62" width="8" height="8" rx="2.5" fill="#FFB020"/><text x="50.1" y="69.4" font-size="11" font-weight="800" text-anchor="start" fill="currentColor" letter-spacing="0" font-family="inherit">≠</text><rect x="69.1" y="62" width="8" height="8" rx="2.5" fill="currentColor" opacity="0.25"/><text x="80.1" y="69" font-size="11" font-weight="800" text-anchor="start" fill="currentColor" letter-spacing="0" font-family="inherit">×</text></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Green exact · Yellow elsewhere</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="12" y="14" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="19.4" y="14" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="26.8" y="14" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="34.2" y="14" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="41.6" y="14" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="12" y="23.4" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="19.4" y="23.4" width="6" height="6" rx="1.6" fill="#FFB020" opacity="0.9"/><rect x="26.8" y="23.4" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.3"/><rect x="34.2" y="23.4" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.3"/><rect x="41.6" y="23.4" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="12" y="32.8" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="19.4" y="32.8" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="26.8" y="32.8" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="34.2" y="32.8" width="6" height="6" rx="1.6" fill="#2FBF71" opacity="0.9"/><rect x="41.6" y="32.8" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.3"/><rect x="12" y="42.2" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="19.4" y="42.2" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="26.8" y="42.2" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="34.2" y="42.2" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="41.6" y="42.2" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="12" y="51.6" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="19.4" y="51.6" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="26.8" y="51.6" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="34.2" y="51.6" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="41.6" y="51.6" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="12" y="61" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="19.4" y="61" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="26.8" y="61" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="34.2" y="61" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><rect x="41.6" y="61" width="6" height="6" rx="1.6" fill="currentColor" opacity="0.2"/><circle cx="82" cy="38" r="15" fill="#FFD166"/><rect x="76" y="50" width="12" height="6" rx="2" fill="#FFD166"/><rect x="78" y="56.5" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.6"/><line x1="63.6" y1="33.4" x2="58.7" y2="32.2" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><line x1="70.3" y1="23" x2="67.2" y2="19.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><line x1="82" y1="19" x2="82" y2="14" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><line x1="93.7" y1="23" x2="96.8" y2="19.1" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><line x1="100.4" y1="33.4" x2="105.3" y2="32.2" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><text x="82" y="43.5" font-size="17" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">?</text></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">6 tries · Hint shows meaning</span></span></div></div></div>
 
     <h3 id="tipsHeading">Tips &amp; Strategy</h3>
     <ul id="tipsList">
@@ -418,6 +436,21 @@
 </div>
 
 <script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
   function detect(I18N) {
@@ -438,16 +471,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -521,6 +544,10 @@ var FP = (function () {
 
 var FP_I18N = {
   en: {
+    vRule1: "Type a 5-letter word",
+    vRule2: "Green exact · Yellow elsewhere",
+    vRule3: "6 tries · Hint shows meaning",
+
     pageTitle: "WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play",
     pageDesc: "Play WordPop free in your browser: a Wordle-style 5-letter word puzzle with a Daily word, Unlimited mode, hint meanings in Korean and Japanese, streak tracking, on-screen keyboard, and emoji grid sharing.",
     ogTitle: "WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play",
@@ -561,22 +588,10 @@ var FP_I18N = {
     shareText: "WordPop #{n} {x}/6",
     shareTextFree: "WordPop Unlimited {x}/6",
     helpHeading: "How to Play",
-    helpBody: "1. Guess the hidden <b>5-letter word</b> in <b>6 tries</b>.<br><br>2. Type a word and press Enter. <b>Green</b> = right letter in the right spot. <b>Yellow</b> = right letter, wrong spot. <b>Grey</b> = not in the word.<br><br>3. The keyboard shows the best color you have seen for each letter.<br><br>4. <b>Daily</b> gives everyone the same word each day; <b>Unlimited</b> lets you play new random words endlessly.<br><br>5. Tap <b>Hint</b> to reveal the meaning of the answer. When the round ends you get the full answer and meaning.",
     helpClose: "Got it",
     guideTitle: "How to Play WordPop",
     guideIntro: "WordPop is a free 5-letter word puzzle in the classic six-tries format. Each round hides one secret five-letter English word. Type any valid five-letter word and press Enter; the board then colors every tile to show how close you were. A green tile means the letter is in the word and in exactly the right spot. A yellow tile means the letter is in the word but somewhere else. A grey tile means that letter does not appear again in the answer. After each guess the keyboard remembers the best color you have seen for every letter, so you can plan the next word without repeating dead letters. A fresh Daily word is shared by everyone on the same date, and Unlimited mode lets you keep playing new random words one after another. Stuck? Tap Hint to reveal the meaning of the answer, and the full answer with its meaning is always shown when the round ends.",
-    rulesHeading: "Rules & Controls",
-    rules: [
-      ["Guess a 5-letter word:", "Type with your keyboard or tap the on-screen QWERTY keys, then press Enter. You have six guesses to find the hidden word."],
-      ["Read the colors:", "Green means the letter is correct and in the right place. Yellow means the letter is in the word but in a different place. Grey means the letter is not in the word at all (or appears fewer times than you typed)."],
-      ["Repeated letters matter:", "If the answer has one E and you guess two, only one of them will turn green or yellow; the extra one turns grey."],
-      ["Valid words only:", "Every guess must be a real 5-letter English word from the game's dictionary. Guesses that are not in the list are rejected and do not use up a try."],
-      ["Daily word:", "Daily mode gives everyone the same word on the same date and counts one result per day. Your Daily streak grows with each consecutive day you solve it and resets when you miss."],
-      ["Unlimited mode:", "Pick Unlimited to play as many random words as you like. Press the restart button or Play Again to jump to a new word at any time."],
-      ["Hints:", "Tap the Hint button to reveal the meaning of the answer: its Korean and Japanese translation, or in English its category and first letter. The answer and meaning are automatically shown when the game ends."],
-      ["Share your result:", "After a round, press Share to copy a spoiler-free emoji grid (green, yellow and grey squares) you can paste into a group chat."]
-    ],
-    tipsHeading: "Tips & Strategy",
+    rulesHeading: "Rules & Controls",    tipsHeading: "Tips & Strategy",
     tips: [
       ["Start vowel-rich:", "A first guess with several vowels and common consonants narrows the answer fast. Words like STARE, CRANE or ADIEU test the most likely letters early."],
       ["Use the keyboard clues:", "The grey letters on the keyboard are out. Before guessing, check which common letters are still untried."],
@@ -600,6 +615,10 @@ var FP_I18N = {
     footerTerms: "Terms of Use"
   },
   ko: {
+    vRule1: "5글자 단어 입력",
+    vRule2: "초록=제자리 · 노랑=다른 자리",
+    vRule3: "6번 기회 · 힌트로 뜻 확인",
+
     pageTitle: "워드팝 (WordPop) — 무료 5글자 데일리 단어 퍼즐 | FaithPip Play",
     pageDesc: "브라우저에서 무료로 즐기는 워드팝. 5글자 영어 단어를 6번 안에 맞히는 단어 퍼즐로 매일 같은 데일리 단어, 무한 모드, 한국어·일본어 뜻 힌트, 연속 기록, 이모지 그리드 공유를 지원합니다.",
     ogTitle: "워드팝 — 무료 5글자 데일리 단어 퍼즐 | FaithPip Play",
@@ -640,22 +659,10 @@ var FP_I18N = {
     shareText: "워드팝 #{n} {x}/6",
     shareTextFree: "워드팝 무한 {x}/6",
     helpHeading: "게임 방법",
-    helpBody: "1. 숨겨진 <b>5글자 단어</b>를 <b>6번</b> 안에 맞히세요.<br><br>2. 단어를 입력하고 Enter를 누르면 <b>초록</b>은 알파벳·자리 모두 정답, <b>노랑</b>은 알파벳은 맞지만 자리가 다름, <b>회색</b>은 단어에 없는 글자입니다.<br><br>3. 키보드에 각 글자의 가장 좋은 결과가 표시됩니다.<br><br>4. <b>데일리</b>는 매일 모두에게 같은 단어가 나오고, <b>무한</b> 모드에서는 무작위 단어를 끝없이 즐길 수 있습니다.<br><br>5. <b>힌트</b>를 누르면 정답의 뜻을 볼 수 있고, 라운드가 끝나면 정답과 뜻이 함께 공개됩니다.",
     helpClose: "확인",
     guideTitle: "워드팝 게임 방법",
     guideIntro: "워드팝은 고전적인 6번의 기회 형식으로 즐기는 무료 5글자 단어 퍼즐입니다. 각 라운드마다 숨겨진 다섯 글자 영어 단어 하나가 정해집니다. 사전에 있는 5글자 단어를 입력하고 Enter를 누르면, 보드의 타일 색으로 얼마나 가까웠는지 알려 줍니다. 초록 타일은 글자가 단어에 있고 정확히 그 자리에 있다는 뜻이고, 노랑 타일은 글자는 있지만 다른 자리에 있다는 뜻, 회색 타일은 그 글자가 정답에 더 나오지 않는다는 뜻입니다. 추측할 때마다 키보드가 각 글자에서 본 가장 좋은 색을 기억하므로 이미 없는 글자를 다시 쓰지 않고 다음 단어를 계획할 수 있습니다. 데일리 단어는 같은 날짜에 모두가 같은 단어를 사용하고, 무한 모드에서는 새로운 무작위 단어를 계속 즐길 수 있습니다. 막히면 힌트 버튼으로 정답의 뜻을 확인해 보세요. 라운드가 끝나면 정답과 뜻이 항상 함께 공개됩니다.",
-    rulesHeading: "규칙과 조작법",
-    rules: [
-      ["5글자 단어 입력:", "키보드로 입력하거나 화면의 QWERTY 키를 누른 뒤 Enter를 누르세요. 숨겨진 단어를 맞힐 기회는 6번입니다."],
-      ["색깔 읽기:", "초록은 글자도 자리도 정답, 노랑은 글자는 단어에 있지만 다른 자리, 회색은 단어에 없는 글자(또는 입력한 횟수보다 적게 들어간 글자)입니다."],
-      ["중복 글자 주의:", "정답에 E가 하나인데 두 번 입력하면 둘 중 하나만 초록·노랑이 되고 나머지 하나는 회색이 됩니다."],
-      ["사전에 있는 단어만:", "모든 추측은 게임 사전에 있는 실제 5글자 영어 단어여야 합니다. 목록에 없는 단어는 거절되며 기회를 차감하지 않습니다."],
-      ["데일리 단어:", "데일리 모드는 같은 날짜에 모두에게 같은 단어를 주고 하루에 한 번의 결과만 인정합니다. 매일 연속으로 맞히면 연속 기록이 늘고, 틀리면 초기화됩니다."],
-      ["무한 모드:", "무한을 선택하면 무작위 단어로 원하는 만큼 플레이할 수 있습니다. 새로 시작 버튼이나 다시 하기로 언제든 새 단어를 받을 수 있습니다."],
-      ["힌트:", "힌트 버튼을 누르면 정답의 뜻(한국어·일본어 번역, 또는 영어로는 분류와 첫 글자)이 표시됩니다. 게임이 끝나면 정답과 뜻이 자동으로 공개됩니다."],
-      ["결과 공유:", "라운드가 끝나면 공유 버튼을 눌러 스포일러 없는 이모지 그리드(초록·노랑·회색 사각형)를 복사해 단체 채팅방에 붙여 넣을 수 있습니다."]
-    ],
-    tipsHeading: "공략과 팁",
+    rulesHeading: "규칙과 조작법",    tipsHeading: "공략과 팁",
     tips: [
       ["모음이 많은 첫 단어:", "모음과 자주 쓰는 자음이 섞인 첫 단어가 정답 범위를 빠르게 좁힙니다. STARE, CRANE, ADIEU 같은 단어로 가능성이 큰 글자부터 확인해 보세요."],
       ["키보드 단서 활용:", "키보드에서 회색이 된 글자는 이미 빠졌습니다. 추측하기 전에 아직 안 나온 흔한 글자를 확인하세요."],
@@ -679,6 +686,10 @@ var FP_I18N = {
     footerTerms: "이용약관"
   },
   ja: {
+    vRule1: "5文字の単語を入力",
+    vRule2: "緑＝正解・黄＝場所違い",
+    vRule3: "6回勝負・ヒントで意味",
+
     pageTitle: "ワードポップ (WordPop) — 無料 5文字デイリー単語パズル | FaithPip Play",
     pageDesc: "ブラウザで無料で遊べるワードポップ。5文字の英単語を6回以内に当てる単語パズルで、毎日同じデイリー単語、無制限モード、韓国語・日本語の意味ヒント、連続記録、絵文字グリッドのシェアに対応。",
     ogTitle: "ワードポップ — 無料 5文字デイリー単語パズル | FaithPip Play",
@@ -719,22 +730,10 @@ var FP_I18N = {
     shareText: "ワードポップ #{n} {x}/6",
     shareTextFree: "ワードポップ 無制限 {x}/6",
     helpHeading: "遊び方",
-    helpBody: "1. 隠された<b>5文字の単語</b>を<b>6回</b>以内に当てましょう。<br><br>2. 単語を入力してEnterを押すと、<b>緑</b>は文字も位置も正解、<b>黄</b>は文字はあるが位置が違う、<b>グレー</b>は単語にない文字です。<br><br>3. キーボードに各文字の最良の結果が表示されます。<br><br>4. <b>デイリー</b>は毎日みんな同じ単語、<b>無制限</b>はランダムな単語をいくつでも遊べます。<br><br>5. <b>ヒント</b>を押すと正解の意味が見られます。ラウンド終了時には正解と意味が必ず表示されます。",
     helpClose: "わかった",
     guideTitle: "ワードポップの遊び方",
     guideIntro: "ワードポップは定番の6回チャンス形式で遊ぶ無料の5文字単語パズルです。各ラウンドには5文字の英単語が1つ隠されています。辞書にある5文字の単語を入力してEnterを押すと、盤のタイルの色でどれだけ近いかがわかります。緑のタイルは文字も位置も正解、黄のタイルは文字は含まれるが別の位置、グレーのタイルはその文字がもう答えに現れないという意味です。推測のたびにキーボードが各文字で見た最も良い色を覚えるので、外れた文字を繰り返さずに次の単語を計画できます。デイリー単語は同じ日付なら誰でも同じ単語で、無制限モードでは新しいランダム単語を次々に遊べます。詰まったらヒントボタンで正解の意味を確認しましょう。ラウンド終了時には正解と意味が必ず表示されます。",
-    rulesHeading: "ルールと操作",
-    rules: [
-      ["5文字の単語を入力:", "キーボードで入力するか画面のQWERTYキーを押して、Enterを押します。隠された単語を当てるチャンスは6回です。"],
-      ["色の読み方:", "緑は文字も位置も正解、黄は文字は単語に含まれるが別の位置、グレーは単語にない文字（または入力した回数より少ない文字）です。"],
-      ["同じ文字の扱い:", "答えにEが1つしかなく、Eを2回入力した場合、緑か黄になるのは1つだけで、もう1つはグレーになります。"],
-      ["辞書にある単語だけ:", "推測はゲームの辞書にある実際の5文字英単語である必要があります。リストにない単語は拒否され、回数は減りません。"],
-      ["デイリー単語:", "デイリーモードは同じ日付なら誰でも同じ単語で、1日1回だけ結果が記録されます。毎日連続で正解すると連続記録が伸び、外れるとリセットされます。"],
-      ["無制限モード:", "無制限を選べばランダムな単語で何度でも遊べます。再スタートボタンやもう一度で、いつでも新しい単語に切り替えられます。"],
-      ["ヒント:", "ヒントボタンを押すと、正解の意味（韓国語・日本語の訳、英語では分類と最初の文字）が表示されます。ゲーム終了時には正解と意味が自動で表示されます。"],
-      ["結果をシェア:", "ラウンド終了後にシェアを押すと、ネタバレなしの絵文字グリッド（緑・黄・グレーの四角）をコピーしてグループチャットに貼り付けられます。"]
-    ],
-    tipsHeading: "攻略のヒント",
+    rulesHeading: "ルールと操作",    tipsHeading: "攻略のヒント",
     tips: [
       ["母音多めの初手:", "母音とよく使う子音が混ざった初手は答えを早く絞り込みます。STARE、CRANE、ADIEU などで可能性の高い文字から確認しましょう。"],
       ["キーボードの手がかり:", "キーボードでグレーになった文字はもうありません。推測の前に、まだ試していないよく使う文字を確認しましょう。"],
@@ -1392,14 +1391,15 @@ var FP_I18N = {
       modalEl = document.createElement('div');
       modalEl.className = 'help-modal';
       modalEl.setAttribute('style', 'position:fixed;inset:0;background:rgba(12,14,12,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80;');
-      modalEl.innerHTML = '<div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:340px;box-shadow:var(--shadow);text-align:center;color:var(--ink);"><h2 data-i18n="helpHeading" style="margin:0 0 10px;font-family:Jua,Pretendard,sans-serif;font-size:24px;">How to Play</h2><p data-i18n-html="helpBody" style="margin:0 0 14px;font-size:13.5px;line-height:1.65;color:var(--muted);text-align:left;"></p><button type="button" class="rc-btn primary" data-i18n="helpClose">Got it</button></div>';
+      modalEl.innerHTML = '<div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:360px;box-shadow:var(--shadow);text-align:center;color:var(--ink);"><h2 data-i18n="helpHeading" style="margin:0 0 10px;font-family:Jua,Pretendard,sans-serif;font-size:24px;">How to Play</h2><div class="vrc-slot" data-vrc-clone=""></div><button type="button" class="rc-btn primary" data-i18n="helpClose">Got it</button></div>';
       document.body.appendChild(modalEl);
       modalEl.addEventListener('click', function (e) { if (e.target === modalEl) modalEl.style.display = 'none'; });
       modalEl.querySelector('button').addEventListener('click', function () { modalEl.style.display = 'none'; });
     }
     var dd = d();
     modalEl.querySelector('h2').textContent = dd.helpHeading;
-    modalEl.querySelector('p').innerHTML = dd.helpBody;
+    if (window.__vrcFill) window.__vrcFill(modalEl);
+    modalEl.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof dd[k] === 'string') el.textContent = dd[k]; });
     modalEl.querySelector('button').textContent = dd.helpClose;
     modalEl.style.display = 'flex';
   }

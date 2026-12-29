@@ -813,6 +813,33 @@
   .top-actions { flex-wrap: wrap; justify-content: flex-end; }
   .brand { align-items: center; gap: 8px; }
   .fp-below { display: flex; flex-direction: column; }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -1066,13 +1093,7 @@
     <h2 id="guideTitle">How to Play HueIt</h2>
     <p id="guideIntro">HueIt is a daily color memory and matching game. In each of the 5 rounds, a target color is shown for 4 seconds — memorize it carefully, then recreate it as accurately as you can using one of three mixing tools: HSB sliders, real subtractive paint mixing, or a 360° color wheel. Each color is scored up to 10 points using the CIELAB ΔE color-difference formula, for a maximum total of 50 points.</p>
     <h3 id="rulesHeading">Rules &amp; How to Play</h3>
-    <ol id="rulesList">
-      <li><strong>Memorize the color:</strong> Each round displays a target swatch for 4 seconds with a countdown bar. Press Mix Now if you want to skip the countdown and start matching early.</li>
-      <li><strong>Pick a mixing tool:</strong> Sliders give precise control over Hue (H), Saturation (S), and Brightness (B). Paint Mix lets you drop 9 real pigments into a dish and swirl them. The 360° Color Wheel lets you drag directly on the hue ring and adjust brightness below.</li>
-      <li><strong>Lock in your guess:</strong> When you are satisfied with your color, press Lock In This Color. Your guess appears next to the target, and the game shows your score, ΔE, and hue, saturation, and brightness differences.</li>
-      <li><strong>Scoring with ΔE:</strong> Scores are based on CIELAB ΔE, which models how different two colors look to the human eye: identical colors score 10, and larger differences score progressively lower. Five rounds add up to a 50-point total.</li>
-      <li><strong>Daily and Practice modes:</strong> Daily 5 Colors gives every player the same five colors each UTC day and tracks your streak and best daily score. Practice mode offers Easy, Normal, and Hard difficulties, plus friend codes so you can challenge someone on the exact same colors.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><circle cx="43" cy="45" r="28" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="7"/><path d="M43,17 A28,28 0 1 1 16.7,54.6" fill="none" stroke="#FFD166" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="45" r="20" fill="#FF6B6B"/><circle cx="37" cy="38" r="5" fill="#fff" opacity="0.32"/><circle cx="43" cy="45" r="20" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="3 3"/><text x="94" y="52" font-size="24" font-weight="800" text-anchor="middle" fill="#FFD166" letter-spacing="0" font-family="inherit">4s</text><text x="94" y="66" font-size="0.1" font-weight="800" text-anchor="middle" fill="transparent" letter-spacing="0" font-family="inherit">⏱</text></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Memorize the color for 4s</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><line x1="8" y1="26" x2="38" y2="26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/><line x1="8" y1="26" x2="20" y2="26" stroke="#5B8DEF" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="26" r="5" fill="#5B8DEF"/><circle cx="20" cy="26" r="2" fill="#fff"/><line x1="8" y1="42" x2="38" y2="42" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/><line x1="8" y1="42" x2="28" y2="42" stroke="#5B8DEF" stroke-width="2.6" stroke-linecap="round"/><circle cx="28" cy="42" r="5" fill="#5B8DEF"/><circle cx="28" cy="42" r="2" fill="#fff"/><line x1="8" y1="58" x2="38" y2="58" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/><line x1="8" y1="58" x2="14" y2="58" stroke="#5B8DEF" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="58" r="5" fill="#5B8DEF"/><circle cx="14" cy="58" r="2" fill="#fff"/><path d="M64,24 Q50,44 60,54 Q70,60 78,50 Q86,40 64,24 Z" fill="#2EC4B6" transform="translate(-2 0)"/><circle cx="60" cy="46" r="3" fill="#fff" opacity="0.4"/><circle cx="74" cy="58" r="3.2" fill="#FFB020"/><circle cx="83" cy="43" r="2.6" fill="#FF6B6B"/><circle cx="56" cy="62" r="2.4" fill="#8B7CFF"/><path d="M103,31 L103,23 A21,21 0 0 1 117.8,29.2 L112.2,34.8 A13,13 0 0 0 103,31 Z" fill="#FF5C7A"/><path d="M112.2,34.8 L117.8,29.2 A21,21 0 0 1 124,44 L116,44 A13,13 0 0 0 112.2,34.8 Z" fill="#FFB020"/><path d="M116,44 L124,44 A21,21 0 0 1 117.8,58.8 L112.2,53.2 A13,13 0 0 0 116,44 Z" fill="#FFE066"/><path d="M112.2,53.2 L117.8,58.8 A21,21 0 0 1 103,65 L103,57 A13,13 0 0 0 112.2,53.2 Z" fill="#8BD450"/><path d="M103,57 L103,65 A21,21 0 0 1 88.2,58.8 L93.8,53.2 A13,13 0 0 0 103,57 Z" fill="#2EC4B6"/><path d="M93.8,53.2 L88.2,58.8 A21,21 0 0 1 82,44 L90,44 A13,13 0 0 0 93.8,53.2 Z" fill="#4CC9F0"/><path d="M90,44 L82,44 A21,21 0 0 1 88.2,29.2 L93.8,34.8 A13,13 0 0 0 90,44 Z" fill="#5B8DEF"/><path d="M93.8,34.8 L88.2,29.2 A21,21 0 0 1 103,23 L103,31 A13,13 0 0 0 93.8,34.8 Z" fill="#B07CFF"/><circle cx="103" cy="44" r="24" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.4"/><circle cx="103" cy="44" r="11" fill="currentColor" opacity="0.12"/><line x1="103" y1="44" x2="111" y2="39" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="111" cy="39" r="2.6" fill="#fff"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Match: sliders, paint or wheel</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><circle cx="35" cy="46" r="18" fill="#FFC53D"/><circle cx="29" cy="40" r="4.5" fill="#fff" opacity="0.32"/><text x="35" y="71" font-size="0.1" font-weight="800" text-anchor="middle" fill="transparent" letter-spacing="0" font-family="inherit">✓</text><circle cx="85" cy="46" r="18" fill="#FFB020"/><circle cx="79" cy="40" r="4.5" fill="#fff" opacity="0.32"/><path d="M55,38 Q60,30 63.5,34.6" fill="none" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M65.5,32.1 L66,38 L60.5,35.9 Z" fill="#FFD166"/><path d="M65,54 Q60,62 56.5,57.4" fill="none" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M54.5,59.9 L54,54 L59.5,56.1 Z" fill="#FFD166"/><rect x="46" y="6" width="28" height="18" rx="9" fill="#FFD166"/><text x="60" y="19.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">10</text><path d="M22.2,20 L18.9,20.9 L18,24.2 L17.1,20.9 L13.8,20 L17.1,19.1 L18,15.8 L18.9,19.1 Z" fill="#FFD166" opacity="0.95"/><path d="M108.2,22 L104.9,22.9 L104,26.2 L103.1,22.9 L99.8,22 L103.1,21.1 L104,17.8 L104.9,21.1 Z" fill="#FFD166" opacity="0.95"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Closer = higher score (10 max)</span></span></div></div></div>
     <h3 id="tipsHeading">Tips for Higher Color Scores</h3>
     <ul id="tipsList">
       <li><strong>Read the brushstrokes in the color:</strong> In Paint Mix mode, every target is generated from a real pigment recipe, so it is always possible to recreate. Start with the dominant hue, then add white (lighter) or black (darker) in small drops.</li>
@@ -1122,22 +1143,7 @@
       <h3 data-i18n="helpTitle">How to Play HueIt</h3>
       <button type="button" class="chip-btn icon-only" id="helpCloseBtn" data-i18n-aria="closeAria" aria-label="Close">✕</button>
     </div>
-    <div class="help-step" data-i18n-html="help1">
-      <strong>1. Sliders (H · S · B)</strong>
-      Fine-tune the color you memorized for 4 seconds with Hue (H), Saturation (S), and Brightness (B) sliders plus <b>− / +</b> buttons.
-    </div>
-    <div class="help-step" data-i18n-html="help2">
-      <strong>2. Paint Mix (real subtractive mixing)</strong>
-      Drop 9 paint pigments onto the dish and swirl them with your finger. Unlike digital RGB, <b>Blue + Yellow = Green</b>, and <b>½ Halve</b> lets you fine-tune while keeping the exact proportions.
-    </div>
-    <div class="help-step" data-i18n-html="help3">
-      <strong>3. 360° Color Wheel</strong>
-      Drag directly on the circular hue ring to choose hue and saturation, then use the brightness slider below to set lightness.
-    </div>
-    <div class="help-step" data-i18n-html="help4">
-      <strong>4. Scientific scoring (CIELAB ΔE)</strong>
-      Each color scores up to 10 points based on how different two colors look to the human eye, for a <b>50-point total</b>. Paint Mix targets are always colors you can really make!
-    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
     <button type="button" class="primary-btn" id="helpOkBtn" data-i18n="helpOk">Got It</button>
   </div>
 </div>
@@ -1167,16 +1173,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -1250,6 +1246,10 @@ var FP = (function () {
 
 const FP_I18N = {
   en: {
+    vRule1: "Memorize the color for 4s",
+    vRule2: "Match: sliders, paint or wheel",
+    vRule3: "Closer = higher score (10 max)",
+
     backHub: '← Home',
     brand: 'HueIt',
     themeTitle: 'Toggle color theme',
@@ -1303,10 +1303,6 @@ const FP_I18N = {
     helpTitle: 'How to Play HueIt',
     closeAria: 'Close',
     helpOk: 'Got It',
-    help1: '<strong>1. Sliders (H · S · B)</strong> Fine-tune the color you memorized for 4 seconds with Hue (H), Saturation (S), and Brightness (B) sliders plus <b>− / +</b> buttons.',
-    help2: '<strong>2. Paint Mix (real subtractive mixing)</strong> Drop 9 paint pigments onto the dish and swirl them with your finger. Unlike digital RGB, <b>Blue + Yellow = Green</b>, and <b>½ Halve</b> lets you fine-tune while keeping the exact proportions.',
-    help3: '<strong>3. 360° Color Wheel</strong> Drag directly on the circular hue ring to choose hue and saturation, then use the brightness slider below to set lightness.',
-    help4: '<strong>4. Scientific scoring (CIELAB ΔE)</strong> Each color scores up to 10 points based on how different two colors look to the human eye, for a <b>50-point total</b>. Paint Mix targets are always colors you can really make!',
     toastHalf: 'Halved — proportions stay the same',
     toastSeed: 'Enter a 4–8 character code',
     paintNames: { white: 'White', black: 'Black', yellow: 'Yellow', ochre: 'Ochre', red: 'Red', magenta: 'Magenta', blue: 'Blue', cyan: 'Cyan', green: 'Green' },
@@ -1335,15 +1331,7 @@ const FP_I18N = {
       ogDesc: 'Memorize a color for 4 seconds, then recreate it with sliders, real paint mixing, or a color wheel. Scored with CIELAB ΔE.',
       guideTitle: 'How to Play HueIt',
       guideIntro: 'HueIt is a daily color memory and matching game. In each of the 5 rounds, a target color is shown for 4 seconds — memorize it carefully, then recreate it as accurately as you can using one of three mixing tools: HSB sliders, real subtractive paint mixing, or a 360° color wheel. Each color is scored up to 10 points using the CIELAB ΔE color-difference formula, for a maximum total of 50 points.',
-      rulesHeading: 'Rules & How to Play',
-      rules: [
-        ['Memorize the color:', 'Each round displays a target swatch for 4 seconds with a countdown bar. Press Mix Now if you want to skip the countdown and start matching early.'],
-        ['Pick a mixing tool:', 'Sliders give precise control over Hue (H), Saturation (S), and Brightness (B). Paint Mix lets you drop 9 real pigments into a dish and swirl them. The 360° Color Wheel lets you drag directly on the hue ring and adjust brightness below.'],
-        ['Lock in your guess:', 'When you are satisfied with your color, press Lock In This Color. Your guess appears next to the target, and the game shows your score, ΔE, and hue, saturation, and brightness differences.'],
-        ['Scoring with ΔE:', 'Scores are based on CIELAB ΔE, which models how different two colors look to the human eye: identical colors score 10, and larger differences score progressively lower. Five rounds add up to a 50-point total.'],
-        ['Daily and Practice modes:', 'Daily 5 Colors gives every player the same five colors each UTC day and tracks your streak and best daily score. Practice mode offers Easy, Normal, and Hard difficulties, plus friend codes so you can challenge someone on the exact same colors.'],
-      ],
-      tipsHeading: 'Tips for Higher Color Scores',
+      rulesHeading: 'Rules & How to Play',      tipsHeading: 'Tips for Higher Color Scores',
       tips: [
         ['Read the brushstrokes in the color:', 'In Paint Mix mode, every target is generated from a real pigment recipe, so it is always possible to recreate. Start with the dominant hue, then add white (lighter) or black (darker) in small drops.'],
         ['Use ½ Halve to fine-tune:', 'The ½ Halve button removes half of the paint while keeping the exact proportions, letting you make small corrections without starting over. Undo and Reset are always available.'],
@@ -1360,6 +1348,10 @@ const FP_I18N = {
       ],
   },
   ko: {
+    vRule1: "4초 동안 색 기억하기",
+    vRule2: "슬라이더·물감·휠로 맞추기",
+    vRule3: "가까울수록 고득점 (10점 만점)",
+
     backHub: '← 홈',
     brand: '휴잇',
     themeTitle: '테마 전환',
@@ -1413,10 +1405,6 @@ const FP_I18N = {
     helpTitle: '휴잇 게임방법',
     closeAria: '닫기',
     helpOk: '알겠어요',
-    help1: '<strong>1. 슬라이더 (H · S · B)</strong> 4초간 기억한 색을 색상(H)·채도(S)·명도(B) 슬라이더와 <b>− / +</b> 버튼으로 정밀 조색합니다.',
-    help2: '<strong>2. 물감 섞기 (진짜 감산혼합)</strong> 9가지 물감 방울을 팔레트에 떨어뜨리고 손가락으로 휘저어 섞어요. 디지털 RGB와 달리 <b>파랑 + 노랑 = 초록</b>이 나오고, <b>½ 덜어내기</b>로 비율을 유지한 채 미세 조절할 수 있어요.',
-    help3: '<strong>3. 360° 컬러 휠</strong> 원형 색상환 위를 손가락으로 직접 드래그해 색상·채도를 고르고, 아래 명도 바로 밝기를 맞춥니다.',
-    help4: '<strong>4. 과학적 채점 (CIELAB ΔE)</strong> 눈으로 느끼는 색 차이 기준으로 색당 10점, <b>총 50점 만점</b>입니다. 물감 섞기 모드는 항상 실제로 만들 수 있는 색만 출제돼요!',
     toastHalf: '비율은 그대로 절반 덜어냈어요',
     toastSeed: '4~8자리 코드를 입력해 주세요',
     paintNames: { white: '흰색', black: '검정', yellow: '노랑', ochre: '황토', red: '빨강', magenta: '마젠타', blue: '파랑', cyan: '청록', green: '초록' },
@@ -1445,15 +1433,7 @@ const FP_I18N = {
       ogDesc: '4초간 기억한 색을 슬라이더, 실제 물감 섞기, 컬러 휠로 재현해 보세요. CIELAB ΔE로 채점합니다.',
       guideTitle: '휴잇 플레이 방법',
       guideIntro: '휴잇은 색을 기억하고 재현하는 데일리 색감 테스트 게임입니다. 5라운드마다 4초 동안 목표 색이 보이고, 그 색을 기억한 뒤 슬라이더(H·S·B), 실제 감산혼합 물감 섞기, 360° 컬러 휠 중 원하는 방식으로 최대한 똑같이 만들어 냅니다. 색마다 CIELAB ΔE 색차 공식으로 10점 만점씩 채점해 총 50점 만점입니다.',
-      rulesHeading: '규칙 및 진행 방식',
-      rules: [
-        ['색 기억하기:', '각 라운드마다 목표 색이 카운트다운 바와 함께 4초간 표시됩니다. 건너뛰고 바로 맞추고 싶다면 바로 맞추기 버튼을 누르세요.'],
-        ['조색 방식 선택:', '슬라이더는 색상(H)·채도(S)·명도(B)를 정밀하게 조절합니다. 물감 섞기는 9가지 실제 물감 방울을 접시에 떨어뜨려 섞고, 컬러 휠은 원형 색상환을 직접 드래그한 뒤 아래 명도 바로 밝기를 맞춥니다.'],
-        ['색 확정하기:', '원하는 색이 되었으면 이 색으로 확정 버튼을 누릅니다. 내 색이 목표 색 옆에 나란히 표시되고 점수, ΔE, 색상·채도·명도 차이가 보입니다.'],
-        ['ΔE 채점:', '점수는 사람 눈에 보이는 두 색의 차이를 모델링한 CIELAB ΔE를 기준으로 계산합니다. 똑같으면 10점, 차이가 클수록 점수가 낮아지며 5라운드 합산 최대 50점입니다.'],
-        ['데일리와 연습 모드:', '데일리 5색은 UTC 날짜 기준으로 모든 플레이어에게 같은 5가지 색이 출제되며 연속 참여 일수와 최고 점수를 기록합니다. 연습 모드에서는 쉬움·보통·하드 난이도와 친구 코드로 같은 색을 가진 대결을 즐길 수 있습니다.'],
-      ],
-      tipsHeading: '높은 점수를 위한 팁',
+      rulesHeading: '규칙 및 진행 방식',      tipsHeading: '높은 점수를 위한 팁',
       tips: [
         ['색 속에서 물감 조합을 읽어 보세요:', '물감 섞기 모드의 목표 색은 모두 실제 물감 배합으로 만들어지므로 언제나 재현이 가능합니다. 지배적인 색을 먼저 넣고, 흰색(밝게)이나 검정(어둡게)을 방울 단위로 조금씩 추가하세요.'],
         ['½ 덜어내기로 미세 조정:', '½ 덜어내기 버튼은 비율을 그대로 유지한 채 양을 절반으로 줄여 처음부터 다시 하지 않고도 살짝 조정할 수 있게 합니다. 되돌리기와 초기화도 언제든 쓸 수 있습니다.'],
@@ -1470,6 +1450,10 @@ const FP_I18N = {
       ],
   },
   ja: {
+    vRule1: "4秒で色を覚える",
+    vRule2: "スライダー・絵の具・ホイールで",
+    vRule3: "近いほど高得点（10点満点）",
+
     backHub: '← ホーム',
     brand: 'HueIt',
     themeTitle: 'テーマ切替',
@@ -1523,10 +1507,6 @@ const FP_I18N = {
     helpTitle: 'HueIt の遊び方',
     closeAria: '閉じる',
     helpOk: 'わかりました',
-    help1: '<strong>1. スライダー（H・S・B）</strong> 4秒間覚えた色を色相(H)・彩度(S)・明度(B)のスライダーと <b>− / +</b> ボタンで細かく調色します。',
-    help2: '<strong>2. 絵の具混ぜ（本物の減法混色）</strong> 9種類の絵の具のしずくをパレットに落とし、指でかき混ぜます。デジタルRGBと違い <b>青＋黄＝緑</b> になり、<b>½ 取り分け</b>で比率を保ったまま微調整できます。',
-    help3: '<strong>3. 360° カラーホイール</strong> 円形の色相環を指で直接ドラッグして色相と彩度を選び、下の明度スライダーで明るさを合わせます。',
-    help4: '<strong>4. 科学的な採点（CIELAB ΔE）</strong> 人の目に感じる色の差を基準に1色10点、<b>合計50点満点</b>です。絵の具混ぜモードでは実際に作れる色だけが出題されます！',
     toastHalf: '比率はそのまま半分に取り分けました',
     toastSeed: '4〜8文字のコードを入力してください',
     paintNames: { white: '白', black: '黒', yellow: '黄', ochre: '黄土', red: '赤', magenta: 'マゼンタ', blue: '青', cyan: 'シアン', green: '緑' },
@@ -1555,15 +1535,7 @@ const FP_I18N = {
       ogDesc: '4秒間で覚えた色を、スライダー・実際の絵の具混ぜ・カラーホイールで再現。CIELAB ΔEで採点します。',
       guideTitle: 'HueIt の遊び方',
       guideIntro: 'HueIt は、色を覚えて再現するデイリー色感テストゲームです。全5ラウンドで、4秒間ターゲットの色が表示されます。その色を覚えたら、スライダー（H・S・B）、実際の減法混色の絵の具混ぜ、360°カラーホイールのいずれかでできるだけ正確に再現しましょう。1色ごとに CIELAB ΔE の色差式で10点満点、合計50点満点で採点されます。',
-      rulesHeading: 'ルールと遊び方',
-      rules: [
-        ['色を覚える:', '各ラウンドでターゲットの色がカウントダウンバーとともに4秒間表示されます。すぐに答えたいときは「すぐに合わせる」を押してください。'],
-        ['調色ツールを選ぶ:', 'スライダーは色相(H)・彩度(S)・明度(B)を細かく調整します。絵の具混ぜは9種類の絵の具を皿に落として混ぜ、カラーホイールは円形の色相環を直接ドラッグしてから下の明度スライダーで明るさを合わせます。'],
-        ['色を確定する:', '満足できる色ができたら「この色で確定」を押します。自分の色がターゲットの隣に表示され、スコア・ΔE・色相・彩度・明度の差が確認できます。'],
-        ['ΔEによる採点:', 'スコアは、人の目に見える2色の差をモデル化した CIELAB ΔE を基準に計算します。同じ色なら10点、差が大きいほど点数は下がり、5ラウンド合計で最大50点です。'],
-        ['デイリーと練習モード:', 'デイリー5色はUTCの日付を基準にすべてのプレイヤーへ同じ5色が出題され、連続参加日数とベストスコアを記録します。練習モードではやさしい・ふつう・むずかしいの難易度と、友達コードで同じ色の対決を楽しめます。'],
-      ],
-      tipsHeading: '高得点のためのヒント',
+      rulesHeading: 'ルールと遊び方',      tipsHeading: '高得点のためのヒント',
       tips: [
         ['色の中から絵の具の配合を読み取る:', '絵の具混ぜモードのターゲットはすべて実際の絵の具の配合から作られているので、必ず再現できます。まず主体の色を入れ、白（明るく）や黒（暗く）をしずく単位で少しずつ足しましょう。'],
         ['½ 取り分けで微調整:', '「½ 取り分け」ボタンは比率を保ったまま量を半分にするので、最初からやり直さずに少しだけ調整できます。元に戻す・リセットもいつでも使えます。'],
@@ -1580,6 +1552,21 @@ const FP_I18N = {
       ],
   }
 };
+</script>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
 </script>
 <script>
 (function() {

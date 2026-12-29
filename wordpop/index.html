@@ -179,6 +179,10 @@
   .rc-btn.primary { background: linear-gradient(135deg, #2FBF71, #14915A); color: #fff; box-shadow: 0 6px 16px rgba(31, 157, 99, 0.35); }
   .rc-btn.secondary { background: var(--surface-alt); color: var(--ink); }
   .rc-btn:active { transform: scale(0.96); }
+  .next-games { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; margin-top: 10px; }
+  .next-games-label { width: 100%; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .rc-next-link { text-decoration: none; color: var(--ink); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--line); white-space: nowrap; }
+  .rc-next-link:hover { border-color: var(--accent); }
 
   /* Sub bar: hint + message */
   .subbar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 34px; }
@@ -247,7 +251,6 @@
   .fp-article .faq-q { margin: 0; font-weight: 700; color: var(--ink); }
   .fp-article .faq-a { margin: 2px 0 0; }
 
-  .hide-english-hint { display: inline; }
   @keyframes tilePop { 0% { transform: scale(0.92); } 100% { transform: scale(1); } }
   @keyframes tileFlip { 0% { transform: rotateX(0deg); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0deg); } }
   @keyframes tileBounce { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-18px); } 55% { transform: translateY(0); } 75% { transform: translateY(-9px); } }
@@ -316,6 +319,12 @@
         <div class="rc-actions">
           <button type="button" class="rc-btn primary" id="btnAgain" data-i18n="playAgain">Play Again</button>
           <button type="button" class="rc-btn secondary" id="btnShare" data-i18n="shareBtn">Share</button>
+        </div>
+        <div class="next-games" aria-label="More games">
+          <span class="next-games-label" data-i18n="moreGames">More games</span>
+          <a class="rc-next-link" href="/sudoku/" data-i18n="ngSudoku">Sudoku 50</a>
+          <a class="rc-next-link" href="/nonogram/" data-i18n="ngNono">NonoGrid</a>
+          <a class="rc-next-link" href="/2048/" data-i18n="ngMerge">2048</a>
         </div>
       </div>
     </div>
@@ -543,6 +552,10 @@ var FP_I18N = {
     playAgain: "Play Again",
     playUnlimited: "Play Unlimited",
     newWord: "New Word",
+    moreGames: "More games",
+    ngSudoku: "Sudoku 50",
+    ngNono: "NonoGrid",
+    ngMerge: "Merge 2048",
     shareBtn: "Share",
     shareCopied: "Copied to clipboard!",
     shareText: "WordPop #{n} {x}/6",
@@ -618,6 +631,10 @@ var FP_I18N = {
     playAgain: "다시 하기",
     playUnlimited: "무한 모드 시작",
     newWord: "새 단어",
+    moreGames: "다른 게임 바로 하기",
+    ngSudoku: "스도쿠 50",
+    ngNono: "네모로직",
+    ngMerge: "2048 머지",
     shareBtn: "공유",
     shareCopied: "클립보드에 복사했어요!",
     shareText: "워드팝 #{n} {x}/6",
@@ -693,6 +710,10 @@ var FP_I18N = {
     playAgain: "もう一度",
     playUnlimited: "無制限で遊ぶ",
     newWord: "新しい単語",
+    moreGames: "他のゲームも遊ぶ",
+    ngSudoku: "数独 50",
+    ngNono: "ノノグラム",
+    ngMerge: "2048マージ",
     shareBtn: "シェア",
     shareCopied: "クリップボードにコピーしました！",
     shareText: "ワードポップ #{n} {x}/6",

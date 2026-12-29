@@ -210,6 +210,33 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -273,7 +300,7 @@
 
       <div class="overlay" id="helpModal">
         <h2 data-i18n="helpHeading">How to Play</h2>
-        <p data-i18n-html="helpBody"></p>
+        <div class="vrc-slot" data-vrc-clone="dark"></div>
         <button type="button" class="primary-btn" id="btnHelpClose" data-i18n="helpClose">Got it</button>
       </div>
     </div>
@@ -295,16 +322,7 @@
     <p id="guideIntro">StackTower is a free one-tap precision arcade game about building the tallest tower you can, one slab at a time. A colored slab slides back and forth above your tower. Tap, click or press Space at the right moment and it drops straight down onto the top slab. The overlap between the two slabs becomes your new top: any part that hangs over the edge is sliced off and tumbles away, so every slightly-off drop makes the tower narrower and harder to land. Land the slab dead-center and you get a PERFECT snap — a bright chime, a sparkle burst and a perfect streak that keeps climbing. Every third consecutive PERFECT expands the slab back out, giving you breathing room again. The higher you climb, the faster the slab slides, and the sky slowly changes around you — from a starry twilight at the base, through a glowing dawn and bright morning clouds, all the way up to deep outer space. One clean miss and the tower is done; your height in meters is saved as your best so you always have a mark to beat.</p>
 
     <h3 id="rulesHeading">Rules &amp; Controls</h3>
-    <ol id="rulesList">
-      <li><strong>Drop the slab:</strong> The slab above your tower moves left and right on its own. Tap or click anywhere on the play area, or press Space or Enter, to drop it straight down.</li>
-      <li><strong>Overlap to build:</strong> When the slab lands, only the part that overlaps the slab below stays. The overlapping section becomes the new top of the tower and adds 1 meter to your height.</li>
-      <li><strong>Overhangs get sliced:</strong> Any part of the slab that sticks out past the tower breaks off and falls with physics. A sloppy drop leaves a narrower tower, making the next drop harder.</li>
-      <li><strong>PERFECT snap:</strong> Land the slab with its center almost exactly over the top slab and it snaps perfectly into place. You hear a bright chime, see a sparkle burst, and your PERFECT streak goes up by one.</li>
-      <li><strong>Slab expansion:</strong> Every third consecutive PERFECT expands the slab wider than the one below it (up to a limit), giving you extra margin for the next drops. Any non-perfect drop resets the streak to zero.</li>
-      <li><strong>Speed rises:</strong> The slab swings faster as your tower grows, and the background shifts from twilight to dawn, day and finally space as you climb higher.</li>
-      <li><strong>Game over:</strong> If a slab misses the tower completely, it falls off and the game ends. Your final height, best height and total PERFECT count are shown.</li>
-      <li><strong>Best height:</strong> Your tallest tower is saved on this device. Press Play Again or the restart button to start a fresh tower any time.</li>
-    </ol>
+    <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="21" y="72" width="78" height="8.6" rx="2.2" fill="#8B7CFF"/><rect x="23" y="73.2" width="74" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="25" y="61.5" width="70" height="8.6" rx="2.2" fill="#5B8DEF"/><rect x="27" y="62.7" width="66" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="28" y="51" width="64" height="8.6" rx="2.2" fill="#2EC4B6"/><rect x="30" y="52.2" width="60" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="31" y="40.5" width="58" height="8.6" rx="2.2" fill="#FFB020"/><rect x="33" y="41.7" width="54" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="36" y="16" width="48" height="8.6" rx="2.2" fill="#FF6B6B"/><rect x="38" y="17.2" width="44" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><line x1="30" y1="10" x2="49.8" y2="10" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M49,6.9 L54,10 L49,13.1 Z" fill="#FFD166"/><line x1="90" y1="10" x2="70.2" y2="10" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M71,13.1 L66,10 L71,6.9 Z" fill="#FFD166"/><line x1="60" y1="27.5" x2="60" y2="32.2" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M63.1,31.5 L60,36.5 L56.9,31.5 Z" fill="#FFD166"/><circle cx="60" cy="62" r="7" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.6"/><circle cx="60" cy="62" r="11" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="1.4"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Tap to drop the slab</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="24" y="58" width="60" height="10" rx="2.2" fill="#5B8DEF"/><rect x="26" y="59.2" width="56" height="2.8" rx="1.2" fill="#fff" opacity="0.3"/><rect x="34" y="40" width="66" height="10" rx="2.2" fill="#8B7CFF"/><rect x="36" y="41.2" width="62" height="2.8" rx="1.2" fill="#fff" opacity="0.3"/><rect x="34" y="40" width="50" height="10" rx="2.2" fill="none" stroke="#FFD166" stroke-width="1.6" opacity="0.95"/><g transform="rotate(16 96 62)" opacity="0.92"><rect x="86" y="57" width="18" height="10" rx="2.2" fill="#FF6B6B"/><rect x="88" y="58.2" width="14" height="2.8" rx="1.2" fill="#fff" opacity="0.3"/></g><line x1="92" y1="70" x2="92" y2="76" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/><line x1="104" y1="44" x2="108" y2="52" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/><line x1="100" y1="46" x2="103" y2="50" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/><path d="M28,26 L24.8,26.8 L24,30 L23.2,26.8 L20,26 L23.2,25.2 L24,22 L24.8,25.2 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Only the overlap stays</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="17" y="70" width="70" height="8.6" rx="2.2" fill="#5B8DEF"/><rect x="19" y="71.2" width="66" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="20" y="60" width="64" height="8.6" rx="2.2" fill="#2EC4B6"/><rect x="22" y="61.2" width="60" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="23" y="50" width="58" height="8.6" rx="2.2" fill="#8B7CFF"/><rect x="25" y="51.2" width="54" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="25" y="40" width="54" height="8.6" rx="2.2" fill="#FFB020"/><rect x="27" y="41.2" width="50" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="25" y="25" width="54" height="8.6" rx="2.2" fill="#FF6B6B"/><rect x="27" y="26.2" width="50" height="2.4" rx="1.2" fill="#fff" opacity="0.3"/><rect x="22" y="21.5" width="60" height="15" rx="4" fill="#FFD166" opacity="0.28"/><path d="M58.5,35 L53.4,36.4 L52,41.5 L50.6,36.4 L45.5,35 L50.6,33.6 L52,28.5 L53.4,33.6 Z" fill="#FFD166" opacity="1"/><path d="M35.4,30 L32.7,30.7 L32,33.4 L31.3,30.7 L28.6,30 L31.3,29.3 L32,26.6 L32.7,29.3 Z" fill="#fff" opacity="0.9"/><path d="M75.4,30 L72.7,30.7 L72,33.4 L71.3,30.7 L68.6,30 L71.3,29.3 L72,26.6 L72.7,29.3 Z" fill="#fff" opacity="0.9"/><circle cx="91" cy="22" r="3.2" fill="#FFD166"/><circle cx="100.5" cy="22" r="3.2" fill="#FFD166"/><circle cx="110" cy="22" r="3.2" fill="#FFD166"/><rect x="86" y="32" width="27" height="19" rx="6" fill="#FFD166"/><text x="99.5" y="46.2" font-size="13" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">×3</text><path d="M107.4,64 L104.7,64.7 L104,67.4 L103.3,64.7 L100.6,64 L103.3,63.3 L104,60.6 L104.7,63.3 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Center = PERFECT ×3 widens</span><span class="vrc-sub" data-i18n="vRule3b">Miss = game over</span></span></div></div></div>
 
     <h3 id="tipsHeading">Tips &amp; Strategy</h3>
     <ul id="tipsList">
@@ -356,6 +374,21 @@
 </div>
 
 <script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
   function detect(I18N) {
@@ -376,16 +409,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -459,6 +482,11 @@ var FP = (function () {
 
 var FP_I18N = {
   en: {
+    vRule1: "Tap to drop the slab",
+    vRule2: "Only the overlap stays",
+    vRule3: "Center = PERFECT ×3 widens",
+    vRule3b: "Miss = game over",
+
     pageTitle: "StackTower — Free One-Tap Tower Stacking Game | FaithPip Play",
     pageDesc: "Play StackTower free in your browser: a one-tap precision arcade game. Drop moving slabs onto a tower, slice off overhangs, chain PERFECT snaps for combo chimes and slab expansion, and climb from twilight to outer space.",
     ogTitle: "StackTower — Free One-Tap Tower Stacking Game | FaithPip Play",
@@ -489,22 +517,10 @@ var FP_I18N = {
     perfectText: "PERFECT!",
     expandText: "EXPAND!",
     helpHeading: "How to Play",
-    helpBody: "1. The slab above your tower slides left and right. <b>Tap</b> anywhere or press <b>Space</b> to drop it.<br><br>2. Only the part that overlaps the slab below stays — the overhang is sliced off and falls away.<br><br>3. Land it almost dead-center for a <b>PERFECT</b> snap: a bright chime and a sparkle burst.<br><br>4. Chain <b>3 PERFECTs in a row</b> to expand the slab wider for extra margin.<br><br>5. The slab speeds up as you climb and the sky changes from twilight to space. Miss the tower completely and it's game over. Beat your best height!",
     helpClose: "Got it",
     guideTitle: "How to Play StackTower",
     guideIntro: "StackTower is a free one-tap precision arcade game about building the tallest tower you can, one slab at a time. A colored slab slides back and forth above your tower. Tap, click or press Space at the right moment and it drops straight down onto the top slab. The overlap between the two slabs becomes your new top: any part that hangs over the edge is sliced off and tumbles away, so every slightly-off drop makes the tower narrower and harder to land. Land the slab dead-center and you get a PERFECT snap — a bright chime, a sparkle burst and a perfect streak that keeps climbing. Every third consecutive PERFECT expands the slab back out, giving you breathing room again. The higher you climb, the faster the slab slides, and the sky slowly changes around you — from a starry twilight at the base, through a glowing dawn and bright morning clouds, all the way up to deep outer space. One clean miss and the tower is done; your height in meters is saved as your best so you always have a mark to beat.",
-    rulesHeading: "Rules & Controls",
-    rules: [
-      ["Drop the slab:", "The slab above your tower moves left and right on its own. Tap or click anywhere on the play area, or press Space or Enter, to drop it straight down."],
-      ["Overlap to build:", "When the slab lands, only the part that overlaps the slab below stays. The overlapping section becomes the new top of the tower and adds 1 meter to your height."],
-      ["Overhangs get sliced:", "Any part of the slab that sticks out past the tower breaks off and falls with physics. A sloppy drop leaves a narrower tower, making the next drop harder."],
-      ["PERFECT snap:", "Land the slab with its center almost exactly over the top slab and it snaps perfectly into place. You hear a bright chime, see a sparkle burst, and your PERFECT streak goes up by one."],
-      ["Slab expansion:", "Every third consecutive PERFECT expands the slab wider than the one below it (up to a limit), giving you extra margin for the next drops. Any non-perfect drop resets the streak to zero."],
-      ["Speed rises:", "The slab swings faster as your tower grows, and the background shifts from twilight to dawn, day and finally space as you climb higher."],
-      ["Game over:", "If a slab misses the tower completely, it falls off and the game ends. Your final height, best height and total PERFECT count are shown."],
-      ["Best height:", "Your tallest tower is saved on this device. Press Play Again or the restart button to start a fresh tower any time."]
-    ],
-    tipsHeading: "Tips & Strategy",
+    rulesHeading: "Rules & Controls",    tipsHeading: "Tips & Strategy",
     tips: [
       ["Watch the edge, not the center:", "Focus your eyes on where the slab's edge lines up with the slab below so you drop at the moment they match."],
       ["Tap at the turn:", "When the slab reaches the end of its swing it slows down for an instant. A drop right after the bounce is easier to time."],
@@ -528,6 +544,11 @@ var FP_I18N = {
     footerTerms: "Terms of Use"
   },
   ko: {
+    vRule1: "탭해서 판 떨어뜨리기",
+    vRule2: "겹친 부분만 남아요",
+    vRule3: "정중앙 PERFECT · 3연속 확장",
+    vRule3b: "판이 벗어나면 끝",
+
     pageTitle: "스택타워 (StackTower) — 무료 한 손가락 타워 쌓기 게임 | FaithPip Play",
     pageDesc: "브라우저에서 무료로 즐기는 스택타워. 움직이는 판을 타이밍에 맞춰 떨어뜨려 타워를 쌓고, 튀어나온 부분은 잘라내며, PERFECT 연속으로 판을 넓히며 황혼에서 우주까지 올라가 보세요.",
     ogTitle: "스택타워 — 무료 한 손가락 타워 쌓기 게임 | FaithPip Play",
@@ -558,22 +579,10 @@ var FP_I18N = {
     perfectText: "PERFECT!",
     expandText: "확장!",
     helpHeading: "게임 방법",
-    helpBody: "1. 타워 위의 판이 좌우로 움직입니다. 화면을 <b>탭</b>하거나 <b>스페이스</b>를 누르면 판이 떨어집니다.<br><br>2. 아래 판과 겹치는 부분만 남고, 튀어나온 부분은 잘려서 떨어집니다.<br><br>3. 거의 정중앙에 떨어뜨리면 <b>PERFECT</b> 스냅! 맑은 소리와 반짝 효과가 터집니다.<br><br>4. <b>PERFECT를 3번 연속</b> 이으면 판이 더 넓어져 다음에 여유가 생깁니다.<br><br>5. 높이 올라갈수록 판이 빨라지고 하늘은 황혼에서 우주로 변합니다. 판이 타워를 완전히 벗어나면 게임 종료! 최고 높이에 도전하세요.",
     helpClose: "확인",
     guideTitle: "스택타워 게임 방법",
     guideIntro: "스택타워는 판을 하나씩 쌓아 가장 높은 타워를 만드는 무료 한 손가락 타이밍 게임입니다. 타워 위에서 색깔 판이 좌우로 움직입니다. 적절한 순간에 화면을 탭하거나 스페이스를 누르면 판이 아래로 똑바로 떨어집니다. 두 판이 겹치는 부분이 새 꼭대기가 되고, 가장자리 밖으로 튀어나온 부분은 잘려서 물리 법칙에 따라 떨어져 내립니다. 그래서 살짝 어긋나게 떨어뜨리면 타워가 좁아져 다음이 더 어려워집니다. 정중앙에 가깝게 떨어뜨리면 PERFECT 스냅이 터지며 맑은 소리, 반짝 효과, 연속 기록이 올라갑니다. PERFECT를 3번 연속으로 이으면 판이 다시 넓어져 숨 쉴 공간이 생깁니다. 높이 올라갈수록 판이 빨라지고 주변 하늘도 별이 빛나는 황혼에서 새벽, 밝은 낮 구름을 지나 깊은 우주로 변합니다. 한 번 완전히 놓치면 타워는 끝나고, 미터 단위 높이가 최고 기록으로 저장됩니다.",
-    rulesHeading: "규칙과 조작법",
-    rules: [
-      ["판 떨어뜨리기:", "타워 위의 판이 저절로 좌우로 움직입니다. 플레이 영역을 탭하거나 클릭, 또는 스페이스·Enter를 누르면 판이 아래로 떨어집니다."],
-      ["겹쳐서 쌓기:", "판이 착지하면 아래 판과 겹치는 부분만 남습니다. 그 부분이 타워의 새 꼭대기가 되고 높이가 1미터 늘어납니다."],
-      ["튀어나온 부분은 잘림:", "타워 밖으로 튀어나온 판 조각은 부러져 물리 효과와 함께 떨어집니다. 어긋나게 떨어뜨릴수록 타워가 좁아져 다음 판이 어려워집니다."],
-      ["PERFECT 스냅:", "판의 중심이 아래 판과 거의 정확히 겹치면 완벽하게 달라붙으며 PERFECT가 됩니다. 맑은 소리와 반짝 효과가 터지고 연속 기록이 1 올라갑니다."],
-      ["판 확장:", "PERFECT를 3번 연속으로 이으면 판이 아래 판보다 더 넓어집니다(한도 있음). 한 번이라도 PERFECT가 아니면 연속 기록은 0으로 돌아갑니다."],
-      ["속도 상승:", "타워가 높아질수록 판이 더 빨리 움직이고, 배경은 황혼에서 새벽, 낮, 마침내 우주로 바뀝니다."],
-      ["게임 종료:", "판이 타워를 완전히 벗어나면 떨어져 내리며 게임이 끝납니다. 최종 높이와 최고 높이, PERFECT 횟수가 표시됩니다."],
-      ["최고 높이:", "가장 높이 쌓은 기록은 이 기기에 저장됩니다. 다시 하기나 새로 시작 버튼으로 언제든 새 타워를 시작할 수 있습니다."]
-    ],
-    tipsHeading: "공략과 팁",
+    rulesHeading: "규칙과 조작법",    tipsHeading: "공략과 팁",
     tips: [
       ["중심보다 가장자리를 보기:", "판의 가장자리가 아래 판의 가장자리와 나란해지는 순간에 시선을 두고, 맞는 순간 떨어뜨리세요."],
       ["방향이 바뀌는 순간에 탭:", "판이 움직임의 끝에 닿는 순간 잠깐 느려집니다. 튕겨 나온 직후에 떨어뜨리면 타이밍을 잡기 쉽습니다."],
@@ -597,6 +606,11 @@ var FP_I18N = {
     footerTerms: "이용약관"
   },
   ja: {
+    vRule1: "タップで板を落とす",
+    vRule2: "重なった部分だけ残る",
+    vRule3: "中央でPERFECT・3連続で拡張",
+    vRule3b: "外れたら終了",
+
     pageTitle: "スタックタワー (StackTower) — 無料ワンタップ積み上げゲーム | FaithPip Play",
     pageDesc: "ブラウザで無料で遊べるスタックタワー。動くスラブをタイミングよく落として塔を積み、はみ出た部分はカット。PERFECT連鎖でスラブを広げ、夕闇から宇宙まで登ろう。",
     ogTitle: "スタックタワー — 無料ワンタップ積み上げゲーム | FaithPip Play",
@@ -627,22 +641,10 @@ var FP_I18N = {
     perfectText: "PERFECT!",
     expandText: "拡張！",
     helpHeading: "遊び方",
-    helpBody: "1. 塔の上のスラブが左右に動いています。<b>タップ</b>するか<b>スペース</b>を押すと落ちます。<br><br>2. 下のスラブと重なった部分だけが残り、はみ出た部分はカットされて落ちていきます。<br><br>3. ほぼど真ん中に落とすと<b>PERFECT</b>スナップ！澄んだ音とキラキラの演出が起きます。<br><br>4. <b>PERFECTを3回連続</b>でつなぐとスラブが広がり、次の余裕が生まれます。<br><br>5. 高くなるほどスラブは速くなり、空は夕闇から宇宙へ変わります。完全に外すとゲーム終了。ベストの高さを目指そう！",
     helpClose: "わかった",
     guideTitle: "スタックタワーの遊び方",
     guideIntro: "スタックタワーはスラブを1枚ずつ積んで最も高い塔を作る無料のワンタップタイミングゲームです。塔の上で色付きのスラブが左右に動きます。良い瞬間に画面をタップするかスペースを押すと、スラブがまっすぐ下に落ちます。2枚が重なった部分が新しい頂上になり、端からはみ出た部分は切り離されて物理演算で落ちていきます。だから少しずれただけでも塔は細くなり、次が難しくなります。ほぼど真ん中に落とせばPERFECTスナップとなり、澄んだ音、キラキラの演出、連続記録が伸びていきます。PERFECTを3回連続でつなぐとスラブが再び広がり、余裕が生まれます。高く登るほどスラブは速くなり、周りの空も星空の夕闇から夜明け、明るい昼の雲を経て深い宇宙へと変わっていきます。一度でも完全に外すと塔は終わり、メートル単位の高さがベスト記録として保存されます。",
-    rulesHeading: "ルールと操作",
-    rules: [
-      ["スラブを落とす:", "塔の上のスラブが自動で左右に動きます。プレイ領域をタップかクリック、またはスペースやEnterを押すと真下に落ちます。"],
-      ["重ねて積む:", "スラブが着地すると、下のスラブと重なった部分だけが残ります。その部分が新しい頂上になり、高さが1メートル増えます。"],
-      ["はみ出しはカット:", "塔からはみ出たスラブの部分は折れて物理演算で落ちていきます。ずれて落とすほど塔は細くなり、次の落下が難しくなります。"],
-      ["PERFECTスナップ:", "スラブの中心が下のスラブとほぼ正確に重なると完璧に吸い付きPERFECTになります。澄んだ音とキラキラの演出が起き、連続記録が1増えます。"],
-      ["スラブ拡張:", "PERFECTを3回連続でつなぐと、スラブが下のスラブより広くなります（上限あり）。1回でもPERFECTでないと連続記録は0に戻ります。"],
-      ["スピード上昇:", "塔が高くなるほどスラブは速く動き、背景は夕闇から夜明け、昼、やがて宇宙へと変わります。"],
-      ["ゲーム終了:", "スラブが塔を完全に外すと落ちてゲーム終了です。最終の高さ、ベストの高さ、PERFECTの回数が表示されます。"],
-      ["ベストの高さ:", "最も高く積んだ記録はこの端末に保存されます。もう一度や再スタートボタンでいつでも新しい塔を始められます。"]
-    ],
-    tipsHeading: "攻略のヒント",
+    rulesHeading: "ルールと操作",    tipsHeading: "攻略のヒント",
     tips: [
       ["中心より端を見る:", "スラブの端が下のスラブの端とそろう瞬間に目を向け、重なった瞬間に落としましょう。"],
       ["折り返しでタップ:", "スラブが動きの端に来た瞬間は一瞬遅くなります。跳ね返った直後に落とすとタイミングを取りやすいです。"],

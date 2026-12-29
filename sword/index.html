@@ -429,6 +429,33 @@
     .lang-btn { padding:5px 7px; font-size:11.5px; }
   }
 
+
+  /* ===== FaithPip 3-step visual rules card (inline SVG) ===== */
+  .vrc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0 0; text-align: center; }
+  .vrc-step { --vrc-ink: var(--ink, var(--text, #1c1c22)); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 7px; border-radius: 14px;
+    background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127, 127, 126, .08)))); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .22))); color: var(--vrc-ink); }
+  .vrc-art { width: 100%; aspect-ratio: 120 / 86; display: flex; align-items: center; justify-content: center; }
+  .vrc-art svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--vrc-ink); }
+  .vrc-cap { display: flex; align-items: flex-start; justify-content: center; gap: 4px; font-size: 11px; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; color: var(--vrc-ink); word-break: keep-all; }
+  .vrc-t { display: block; min-width: 0; }
+  .vrc-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; opacity: 0.72; }
+  .vrc-n { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; border-radius: 50%; background: #8B7CFF; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .vrc-dark .vrc-step { --vrc-ink: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; }
+  .vrc-dark .vrc-art svg { color: #fff; }
+  .vrc-dark .vrc-n { background: #FFD166; color: #3B2A12; }
+  .fp-article .vrc { margin: 2px 0 12px; }
+  .fp-article .vrc-cap { font-size: 12px; }
+  .fp-article .vrc-n { width: 16px; height: 16px; font-size: 10.5px; margin-top: 0; }
+  .vrc-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 11, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vrc-modal.show { display: flex; }
+  .vrc-sheet { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px;
+    background: var(--surface, #fff); color: var(--ink, var(--text, #1c1c22)); border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); box-shadow: var(--shadow, 0 18px 50px rgba(0, 0, 0, .35)); }
+  .vrc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vrc-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .vrc-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line, var(--border, rgba(127, 127, 127, .25))); background: var(--surface-alt, var(--surface-2, transparent)); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+  .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
+  .vrc-ok:active { transform: scale(0.97); }
+  @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -443,6 +470,7 @@
         <button id="btn-craft" class="btn" data-i18n="btnCraft">⚒️ Craft / Warp</button>
         <button id="btn-vault" class="btn" data-i18n="btnVault">🎒 Vault</button>
         <button id="btn-dex" class="btn" data-i18n="btnDex">📖 Collection</button>
+        <button type="button" class="theme-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play" title="How to play" style="font-weight:800">?</button>
         <button id="btn-theme" class="theme-btn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
         <button id="btn-sound" class="theme-btn" data-i18n-title="soundTitle" data-i18n-aria="soundTitle">🔊</button>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -520,13 +548,7 @@
       <h2 id="guideTitle">How to Play Sword Enhance</h2>
       <p id="guideIntro">Sword Enhance is a blacksmith simulation game where you forge a blade from +0 Rusty Iron Sword all the way to +30 God Blade of Genesis. Each enhancement costs gold and has a chance to succeed, stay the same, or break the sword. As the level rises, the sword's look and aura evolve through seven visual grades — and its resale value grows exponentially, so knowing when to sell and when to push your luck is the heart of the game.</p>
       <h3 id="rulesHeading">Rules &amp; How to Play</h3>
-      <ol id="rulesList">
-        <li><strong>Enhance:</strong> Press Enhance to pay the listed gold cost and roll the success, keep, and break chances shown above the buttons. Success raises the sword level by +1.</li>
-        <li><strong>Sell or store:</strong> Sell converts the current sword into gold and resets you to +0. Store keeps a finished sword in the vault (up to 6) so you can take it out again later.</li>
-        <li><strong>Destruction shields:</strong> If a roll would break the sword while Use Shield is checked, one shield is consumed and the sword is protected. Buy more shields with gold or craft them from Iron Shards.</li>
-        <li><strong>Shards &amp; Craft Shop:</strong> Even when a sword breaks, you earn shards based on its tier (Iron, Mana, Dragon, Divine). Exchange 3 shards at the Craft Shop for shields or ready-made +10, +15, and +20 swords.</li>
-        <li><strong>Warp tickets &amp; Collection:</strong> Warp tickets jump straight to +5, +10, or +15 for gold. Every level you reach is unlocked in the 31-sword collection, and part-time work always earns +250 G.</li>
-      </ol>
+      <div class="vrc" id="rulesCard"><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g transform="rotate(24 60 44)"><path d="M60,15 L63.8,24 L63.8,58 L56.2,58 L56.2,24 Z" fill="#C9D2E3"/><path d="M60,15 L63.8,24 L63.8,58 L60,58 Z" fill="#AAB6CC"/><line x1="57.6" y1="26" x2="57.6" y2="56" stroke="#fff" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/><rect x="47" y="58" width="26" height="4.6" rx="2" fill="#FFD166"/><rect x="57.8" y="62.6" width="4.4" height="10.5" rx="1.6" fill="#8A5A36"/><circle cx="60" cy="74.5" r="3.2" fill="#FFD166"/></g><circle cx="22" cy="58" r="12" fill="#FFD166"/><circle cx="22" cy="58" r="9" fill="none" stroke="#3B2A12" stroke-opacity="0.35" stroke-width="1.4"/><text x="22" y="63" font-size="14" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">G</text><line x1="40" y1="26" x2="50.8" y2="16.8" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><path d="M48.2,14.9 L54,14 L52.2,19.6 Z" fill="#FFD166"/><path d="M98.2,14 L94.9,14.9 L94,18.2 L93.1,14.9 L89.8,14 L93.1,13.1 L94,9.8 L94.9,13.1 Z" fill="#FFD166" opacity="1"/><path d="M103,34 L100.6,34.6 L100,37 L99.4,34.6 L97,34 L99.4,33.4 L100,31 L100.6,33.4 Z" fill="#FFD166" opacity="0.85"/><path d="M19,24 L16.6,24.6 L16,27 L15.4,24.6 L13,24 L15.4,23.4 L16,21 L16.6,23.4 Z" fill="#fff" opacity="0.55"/></svg></div><div class="vrc-cap"><span class="vrc-n">1</span><span class="vrc-t"><span data-i18n="vRule1">Spend gold to enhance</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><g transform="rotate(-18 20 44)"><path d="M20,11 L23.8,20 L23.8,62 L16.2,62 L16.2,20 Z" fill="#C9D2E3"/><path d="M20,11 L23.8,20 L23.8,62 L20,62 Z" fill="#AAB6CC"/><line x1="17.6" y1="22" x2="17.6" y2="60" stroke="#fff" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/><rect x="7" y="62" width="26" height="4.6" rx="2" fill="#FFD166"/><rect x="17.8" y="66.6" width="4.4" height="10.5" rx="1.6" fill="#8A5A36"/><circle cx="20" cy="78.5" r="3.2" fill="#FFD166"/></g><line x1="36" y1="44" x2="45.8" y2="44" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><path d="M45,40.9 L50,44 L45,47.1 Z" fill="#FFD166"/><rect x="56" y="11" width="56" height="18" rx="9" fill="#2FBF71"/><rect x="58.5" y="13" width="51" height="5" rx="2.5" fill="#fff" opacity="0.22"/><text x="84" y="24.4" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">✓</text><rect x="56" y="34" width="56" height="18" rx="9" fill="#FFB020"/><rect x="58.5" y="36" width="51" height="5" rx="2.5" fill="#fff" opacity="0.22"/><text x="84" y="47.4" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">−</text><rect x="56" y="57" width="56" height="18" rx="9" fill="#F0455A"/><rect x="58.5" y="59" width="51" height="5" rx="2.5" fill="#fff" opacity="0.22"/><text x="84" y="70.4" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="0" font-family="inherit">✕</text><path d="M115.6,16 L112.8,16.8 L112,19.6 L111.2,16.8 L108.4,16 L111.2,15.2 L112,12.4 L112.8,15.2 Z" fill="#FFD166" opacity="0.9"/><path d="M17,74 L14.6,74.6 L14,77 L13.4,74.6 L11,74 L13.4,73.4 L14,71 L14.6,73.4 Z" fill="#FFD166" opacity="0.8"/></svg></div><div class="vrc-cap"><span class="vrc-n">2</span><span class="vrc-t"><span data-i18n="vRule2">Success · Keep · Destroy</span></span></div></div><div class="vrc-step"><div class="vrc-art"><svg viewBox="0 0 120 86" aria-hidden="true"><path d="M60,8 L92,18 L92,42 Q92,64 60,78 Q28,64 28,42 L28,18 Z" fill="#5B8DEF" fill-opacity="0.22" stroke="#5B8DEF" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(0 60 42)"><path d="M60,20 L63.8,29 L63.8,49 L56.2,49 L56.2,29 Z" fill="#C9D2E3"/><path d="M60,20 L63.8,29 L63.8,49 L60,49 Z" fill="#AAB6CC"/><line x1="57.6" y1="31" x2="57.6" y2="47" stroke="#fff" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/><rect x="47" y="49" width="26" height="4.6" rx="2" fill="#FFD166"/><rect x="57.8" y="53.6" width="4.4" height="10.5" rx="1.6" fill="#8A5A36"/><circle cx="60" cy="65.5" r="3.2" fill="#FFD166"/></g><circle cx="100" cy="68" r="12" fill="#FFD166"/><text x="100" y="73" font-size="13" font-weight="800" text-anchor="middle" fill="#3B2A12" letter-spacing="0" font-family="inherit">G</text><line x1="40" y1="70" x2="80.2" y2="70" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/><path d="M79.5,67.2 L84,70 L79.5,72.8 Z" fill="#FFD166"/><path d="M24.2,16 L20.9,16.9 L20,20.2 L19.1,16.9 L15.8,16 L19.1,15.1 L20,11.8 L20.9,15.1 Z" fill="#FFD166" opacity="1"/><path d="M109.6,16 L106.8,16.8 L106,19.6 L105.2,16.8 L102.4,16 L105.2,15.2 L106,12.4 L106.8,15.2 Z" fill="#FFD166" opacity="0.9"/></svg></div><div class="vrc-cap"><span class="vrc-n">3</span><span class="vrc-t"><span data-i18n="vRule3">Sell or vault · protect with tickets</span></span></div></div></div>
       <h3 id="tipsHeading">Tips for Smart Forging</h3>
       <ul id="tipsList">
         <li><strong>Know when to cash out:</strong> Sword value grows faster than enhancement cost, but high levels break often. Selling around +10 to +14 and banking the gold is a reliable early strategy.</li>
@@ -634,16 +656,6 @@ var FP = (function () {
     var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
     setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
     setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
-    var rl = document.getElementById('rulesList');
-    if (rl && d.rules) {
-      rl.innerHTML = '';
-      d.rules.forEach(function (r) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong');
-        s.textContent = r[0] + ' ';
-        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
-      });
-    }
     var tl = document.getElementById('tipsList');
     if (tl && d.tips) {
       tl.innerHTML = '';
@@ -717,6 +729,13 @@ var FP = (function () {
 
 const FP_I18N = {
   en: {
+    vRule1: "Spend gold to enhance",
+    vRule2: "Success · Keep · Destroy",
+    vRule3: "Sell or vault · protect with tickets",
+    helpTitle: "How to play",
+    helpHeading: "How to Play",
+    helpClose: "Got it",
+
     backHub: '← Home',
     brand: 'Sword Enhance',
     btnCraft: '⚒️ Craft / Warp',
@@ -785,15 +804,7 @@ const FP_I18N = {
       ogDesc: 'Enhance your sword from +0 to +30! Collect shards on break, craft high-tier blades, use warp tickets, and complete the 31-sword collection.',
       guideTitle: 'How to Play Sword Enhance',
       guideIntro: 'Sword Enhance is a blacksmith simulation game where you forge a blade from +0 Rusty Iron Sword all the way to +30 God Blade of Genesis. Each enhancement costs gold and has a chance to succeed, stay the same, or break the sword. As the level rises, the sword\'s look and aura evolve through seven visual grades — and its resale value grows exponentially, so knowing when to sell and when to push your luck is the heart of the game.',
-      rulesHeading: 'Rules & How to Play',
-      rules: [
-        ['Enhance:', 'Press Enhance to pay the listed gold cost and roll the success, keep, and break chances shown above the buttons. Success raises the sword level by +1.'],
-        ['Sell or store:', 'Sell converts the current sword into gold and resets you to +0. Store keeps a finished sword in the vault (up to 6) so you can take it out again later.'],
-        ['Destruction shields:', 'If a roll would break the sword while Use Shield is checked, one shield is consumed and the sword is protected. Buy more shields with gold or craft them from Iron Shards.'],
-        ['Shards & Craft Shop:', 'Even when a sword breaks, you earn shards based on its tier (Iron, Mana, Dragon, Divine). Exchange 3 shards at the Craft Shop for shields or ready-made +10, +15, and +20 swords.'],
-        ['Warp tickets & Collection:', 'Warp tickets jump straight to +5, +10, or +15 for gold. Every level you reach is unlocked in the 31-sword collection, and part-time work always earns +250 G.'],
-      ],
-      tipsHeading: 'Tips for Smart Forging',
+      rulesHeading: 'Rules & How to Play',      tipsHeading: 'Tips for Smart Forging',
       tips: [
         ['Know when to cash out:', 'Sword value grows faster than enhancement cost, but high levels break often. Selling around +10 to +14 and banking the gold is a reliable early strategy.'],
         ['Save shields for high tiers:', 'At +15 and above the break chance climbs sharply. Only use a shield when you are prepared to lose gold on a break, not before.'],
@@ -810,6 +821,13 @@ const FP_I18N = {
       ],
   },
   ko: {
+    vRule1: "골드 내고 강화 도전",
+    vRule2: "성공 · 유지 · 파괴",
+    vRule3: "판매·보관 · 방지권 보호",
+    helpTitle: "게임 방법",
+    helpHeading: "게임 방법",
+    helpClose: "확인",
+
     backHub: '← 홈',
     brand: '검 강화하기',
     btnCraft: '⚒️ 조합/워프',
@@ -878,15 +896,7 @@ const FP_I18N = {
       ogDesc: '+0에서 +30까지 검을 강화하세요! 파괴 시 파편 획득, 고강화 검 조합, 워프권, 31종 검 도감을 완성해 보세요.',
       guideTitle: '검 강화하기 플레이 방법',
       guideIntro: '+0 녹슨 쇠검부터 +30 창세의 신검까지 강화에 도전하는 대장간 시뮬레이션 게임입니다. 강화를 시도할 때마다 골드가 필요하고 성공·유지·파괴 중 하나의 결과가 나옵니다. 강화 단계가 올라갈수록 검의 외형과 이펙트가 7단계 등급에 걸쳐 화려하게 진화하고 판매가도 기하급수적으로 오르기 때문에, 언제 팔고 언제 도전할지 판단하는 것이 핵심입니다.',
-      rulesHeading: '규칙 및 진행 방식',
-      rules: [
-        ['강화하기:', '강화하기 버튼을 누르면 표시된 골드를 내고 버튼 위에 보이는 성공·유지·파괴 확률로 추첨합니다. 성공하면 검 레벨이 +1 올라갑니다.'],
-        ['판매와 보관:', '판매하기는 현재 검을 골드로 바꾸고 +0으로 돌아갑니다. 보관하기는 완성한 검을 보관함(최대 6자루)에 저장해 두었다가 나중에 꺼낼 수 있게 합니다.'],
-        ['파괴 방지권:', '파괴 방지권 사용을 체크한 상태에서 파괴가 나오면 방지권 1개가 소모되고 검이 지켜집니다. 방지권은 골드로 사거나 철조각으로 조합할 수 있습니다.'],
-        ['파편과 조합소:', '검이 파괴되어도 등급에 맞는 파편(철조각·마력의 핵·용의 비늘·신성의 파편)을 얻습니다. 조합소에서 파편 3개로 방지권이나 +10·+15·+20 검으로 교환할 수 있습니다.'],
-        ['워프권과 도감:', '워프권을 사면 골드로 바로 +5·+10·+15로 점프할 수 있습니다. 도달한 단계는 31종 검 도감에 해금되며, 알바는 클릭할 때마다 250 G를 벌어 줍니다.'],
-      ],
-      tipsHeading: '똑똑하게 강화하는 팁',
+      rulesHeading: '규칙 및 진행 방식',      tipsHeading: '똑똑하게 강화하는 팁',
       tips: [
         ['팔 타이밍을 잡으세요:', '검의 판매가는 강화 비용보다 빠르게 오르지만 고단계에서는 자주 파괴됩니다. 초반에는 +10~+14 부근에서 팔아 골드를 쌓는 것이 안정적입니다.'],
         ['방지권은 고단계에서 아끼세요:', '+15 이상부터 파괴 확률이 크게 오릅니다. 방지권이 없을 때는 무리하지 말고, 파괴되어도 감당할 수 있을 때만 도전하세요.'],
@@ -903,6 +913,13 @@ const FP_I18N = {
       ],
   },
   ja: {
+    vRule1: "ゴールドを払って強化",
+    vRule2: "成功・維持・破壊",
+    vRule3: "売る・保管・破壊防止券で守る",
+    helpTitle: "遊び方",
+    helpHeading: "遊び方",
+    helpClose: "わかった",
+
     backHub: '← ホーム',
     brand: '剣強化',
     btnCraft: '⚒️ 合成・ワープ',
@@ -971,15 +988,7 @@ const FP_I18N = {
       ogDesc: '+0から+30まで剣を強化しよう！破壊時の破片集め、高レベル剣の作成、ワープ券、31種の剣図鑑をコンプリート。',
       guideTitle: '剣強化の遊び方',
       guideIntro: '「剣強化」は、+0の錆びた鉄剣から+30の創世の神剣まで鍛え上げる鍛冶シミュレーションゲームです。強化のたびにゴールドが必要で、成功・維持・破壊のいずれかの結果が出ます。レベルが上がるほど剣の見た目とオーラが7段階のグレードで進化し、売却価格も指数関数的に跳ね上がるので、いつ売ってどこまで挑むかを見極めるのがポイントです。',
-      rulesHeading: 'ルールと遊び方',
-      rules: [
-        ['強化する:', '「強化」ボタンを押すと表示されたゴールドを支払い、ボタン上の成功・維持・破壊の確率で抽選します。成功すると剣のレベルが+1上がります。'],
-        ['売却と保管:', '「売却」は今の剣をゴールドに変えて+0に戻ります。「保管」は完成した剣を保管庫（最大6本）に預け、後で取り出せます。'],
-        ['破壊防止券:', '「破壊防止券を使う」にチェックした状態で破壊が出ると、防止券を1枚消費して剣を守ります。防止券はゴールドで買うか、鉄くずから作れます。'],
-        ['破片と工房:', '剣が壊れてもグレードに応じた破片（鉄くず・魔力の核・竜のウロコ・神聖の破片）が手に入ります。工房で破片3個を防止券や+10・+15・+20の剣と交換できます。'],
-        ['ワープ券と図鑑:', 'ワープ券を買うとゴールドで一気に+5・+10・+15へ跳べます。到達したレベルは31種の剣図鑑に登録され、アルバイトは1回250 Gを稼げます。'],
-      ],
-      tipsHeading: '賢く鍛えるためのヒント',
+      rulesHeading: 'ルールと遊び方',      tipsHeading: '賢く鍛えるためのヒント',
       tips: [
         ['売るタイミングを見極める:', '剣の売却価格は強化コストより速く伸びますが、高レベルではよく壊れます。序盤は+10〜+14あたりで売ってゴールドを貯めるのが安定です。'],
         ['防止券は高レベルで使う:', '+15以上になると破壊率が大きく上がります。防止券がないときは無理をせず、壊れても平気なときだけ挑みましょう。'],
@@ -997,7 +1006,45 @@ const FP_I18N = {
   }
 };
 </script>
-  <script>
+  <div class="vrc-modal" id="vrcHelpModal" role="dialog" aria-modal="true" aria-labelledby="vrcHelpTitle">
+  <div class="vrc-sheet">
+    <div class="vrc-head">
+      <h2 id="vrcHelpTitle" data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="vrc-x" id="vrcHelpClose" data-i18n-aria="helpTitle" aria-label="Close">✕</button>
+    </div>
+    <div class="vrc-slot" data-vrc-clone=""></div>
+    <button type="button" class="vrc-ok" id="vrcHelpOk" data-i18n="helpClose">Got it</button>
+  </div>
+</div>
+<script>
+(function () {
+  function fillVrc(root) {
+    var src = document.getElementById('rulesCard');
+    if (!src) return;
+    root.querySelectorAll('[data-vrc-clone]').forEach(function (el) {
+      el.className = 'vrc' + (el.getAttribute('data-vrc-clone') === 'dark' ? ' vrc-dark' : '');
+      el.innerHTML = src.innerHTML;
+      el.removeAttribute('data-vrc-clone');
+    });
+  }
+  window.__vrcFill = fillVrc;
+  fillVrc(document);
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById('vrcHelpModal'), b = document.getElementById('btnHelp');
+  if (!m || !b) return;
+  function open() { m.classList.add('show'); }
+  function close() { m.classList.remove('show'); }
+  b.addEventListener('click', open);
+  document.getElementById('vrcHelpClose').addEventListener('click', close);
+  document.getElementById('vrcHelpOk').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<script>
     let lang = FP.detect(FP_I18N);
     function t(k) { return FP_I18N[lang][k]; }
     function swordName(lv) { const a = FP_I18N[lang].swordNames || FP_I18N.en.swordNames; return a[lv] || a[0]; }

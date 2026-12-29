@@ -185,32 +185,36 @@
 
   /* Overlays inside puzzle frame */
   .overlay {
-    position: absolute; inset: 0; background: rgba(14, 16, 24, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    position: absolute; inset: 0; background: rgba(14, 16, 24, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     display: none; flex-direction: column; align-items: center; justify-content: center;
-    padding: 18px; text-align: center; color: #fff; gap: 8px; z-index: 10;
+    padding: 12px; text-align: center; color: #fff; gap: 5px; z-index: 10; overflow-y: auto;
   }
   .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
-  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 25px; }
-  .overlay p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); max-width: 300px; }
-  .ov-art { display: grid; gap: 2px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); }
-  .ov-art i { width: 9px; height: 9px; border-radius: 2px; display: block; }
+  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 19px; line-height: 1.15; }
+  .overlay p { margin: 0; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.86); max-width: 280px; }
+  .ov-art { display: grid; gap: 1px; padding: 5px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); }
+  .ov-art i { width: 6px; height: 6px; border-radius: 1.5px; display: block; }
   .ov-art i.on { background: var(--pc, #fff); }
-  .ov-time { font-family: "Bricolage Grotesque", sans-serif; font-size: 42px; font-weight: 800; line-height: 1; color: #FFD166; }
-  .ov-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.76); }
-  .ov-newbest { display: none; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ov-time { font-family: "Bricolage Grotesque", sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: #FFD166; }
+  .ov-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.76); }
+  .ov-newbest { display: none; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
   .ov-newbest.show { display: inline-block; animation: cellPop 0.4s ease; }
-  .overlay-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; margin-top: 4px; }
+  .overlay-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 210px; margin-top: 2px; }
   .primary-btn {
-    border: 0; border-radius: 14px; padding: 13px 26px; min-height: 46px;
-    background: linear-gradient(135deg, #2F6FED, #1B4FD0); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    border: 0; border-radius: 12px; padding: 9px 20px; min-height: 38px;
+    background: linear-gradient(135deg, #2F6FED, #1B4FD0); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     box-shadow: 0 8px 20px rgba(47, 111, 237, 0.4);
   }
   .primary-btn:active { transform: scale(0.96); }
   .secondary-btn {
-    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 14px; padding: 11px 22px; min-height: 44px;
-    background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 12px; padding: 7px 16px; min-height: 34px;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .secondary-btn:active { transform: scale(0.96); }
+  .next-games { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; margin-top: 4px; }
+  .next-games-label { width: 100%; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; }
+  .next-game-link { text-decoration: none; color: #fff; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26); white-space: nowrap; }
+  .next-game-link:hover { background: rgba(255, 255, 255, 0.26); }
 
   /* Tool bar */
   .toolbar { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
@@ -369,6 +373,12 @@
           <button type="button" class="primary-btn" id="btnNext" data-i18n="nextPuzzle">Next Puzzle</button>
           <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
         </div>
+        <div class="next-games" aria-label="More games">
+          <span class="next-games-label" data-i18n="moreGames">More games</span>
+          <a class="next-game-link" href="/sudoku/" data-i18n="ngSudoku">Sudoku 50</a>
+          <a class="next-game-link" href="/blockpop/" data-i18n="ngBlock">BlockPop</a>
+          <a class="next-game-link" href="/2048/" data-i18n="ngMerge">Merge 2048</a>
+        </div>
       </div>
 
       <div class="overlay" id="failOver">
@@ -377,6 +387,12 @@
         <div class="overlay-actions">
           <button type="button" class="primary-btn" id="btnRetry" data-i18n="failRetry">Try again</button>
           <button type="button" class="secondary-btn" id="btnFailList" data-i18n="listTitle">Puzzles</button>
+        </div>
+        <div class="next-games" aria-label="More games">
+          <span class="next-games-label" data-i18n="moreGames">More games</span>
+          <a class="next-game-link" href="/sudoku/" data-i18n="ngSudoku">Sudoku 50</a>
+          <a class="next-game-link" href="/blockpop/" data-i18n="ngBlock">BlockPop</a>
+          <a class="next-game-link" href="/2048/" data-i18n="ngMerge">Merge 2048</a>
         </div>
       </div>
     </div>
@@ -603,7 +619,6 @@ var FP_I18N = {
     puzzleLabel: "Puzzle",
     timeLabel: "Time",
     livesLabel: "Lives",
-    chillVal: "∞",
     listTitle: "Puzzles",
     listHeading: "Puzzle Pack",
     listBest: "Best {t}",
@@ -615,11 +630,13 @@ var FP_I18N = {
     toolFill: "Fill",
     toolX: "Mark X",
     winTitle: "Puzzle solved!",
-    winSub: "The picture is complete.",
     newBest: "New best!",
     bestTime: "Best {t}",
     nextPuzzle: "Next Puzzle",
-    retry: "Play Again",
+    moreGames: "More games",
+    ngSudoku: "Sudoku 50",
+    ngBlock: "BlockPop",
+    ngMerge: "Merge 2048",
     failTitle: "Out of lives!",
     failSub: "You filled a square that belongs to the background. Switch to Chill mode or try again.",
     failRetry: "Try again",
@@ -630,7 +647,6 @@ var FP_I18N = {
     livesLeft: "{n} lives left",
     helpHeading: "How to Play",
     helpBody: "Each number on the side of a row or column tells you how many squares are filled in that line, and in what order. For example, <b>3 1</b> means a run of three filled squares, a gap of at least one, then a single filled square.<br><br>1. Use <b>Fill</b> to paint squares. Drag to paint several at once; drag over a filled square to erase it.<br><br>2. Use <b>Mark X</b> (or right-click) to cross out squares you know are empty. X marks do not count as filled.<br><br>3. A clue number dims when it is satisfied and turns red when the line is overfilled.<br><br>4. Solve the whole picture with logic — every puzzle has exactly one solution.<br><br>5. In <b>Chill</b> mode mistakes are free; in <b>3 Lives</b> mode a wrong fill costs a heart.",
-    helpClose: "Got it",
     guideTitle: "How to Play NonoGrid",
     guideIntro: "NonoGrid is a free nonogram puzzle, also known as Picross or Paint by Numbers. Every puzzle is a hidden pixel-art picture, and the only clues are the numbers on the left of each row and above each column. A number tells you how many squares in a row are filled in and in what order. For example, a clue of \"3 1\" means there is a run of three filled squares, then at least one empty square, then a single filled square. Squares may only be filled when every clue fits; the rest are left blank or marked with an X. Each of the 25 puzzles in NonoGrid is hand-drawn and verified to have exactly one solution, so you can solve every board with pure logic — no guessing required. The picture is revealed in color as you fill the grid: a heart at 5×5, a cat or a coffee cup at 8×8, a crescent moon or a sailboat at 10×10. Play in Chill mode for unlimited mistakes or switch to 3 Lives mode for a sharper challenge.",
     rulesHeading: "Rules & Controls",
@@ -683,7 +699,6 @@ var FP_I18N = {
     puzzleLabel: "퍼즐",
     timeLabel: "시간",
     livesLabel: "하트",
-    chillVal: "∞",
     listTitle: "퍼즐",
     listHeading: "퍼즐 팩",
     listBest: "최고 {t}",
@@ -695,11 +710,13 @@ var FP_I18N = {
     toolFill: "칠하기",
     toolX: "X 표시",
     winTitle: "퍼즐 완성!",
-    winSub: "그림이 완성됐어요.",
     newBest: "신기록!",
     bestTime: "최고 {t}",
     nextPuzzle: "다음 퍼즐",
-    retry: "다시 하기",
+    moreGames: "다른 게임 바로 하기",
+    ngSudoku: "스도쿠 50",
+    ngBlock: "블록팝",
+    ngMerge: "2048 머지",
     failTitle: "하트를 모두 잃었어요!",
     failSub: "배경이어야 할 칸을 칠했습니다. 편안히 모드로 바꾸거나 다시 도전해 보세요.",
     failRetry: "다시 도전",
@@ -710,7 +727,6 @@ var FP_I18N = {
     livesLeft: "하트 {n}개 남음",
     helpHeading: "게임 방법",
     helpBody: "행 왼쪽과 열 위에 있는 숫자는 그 줄에서 칠해진 칸이 몇 개씩, 어떤 순서로 이어져 있는지 알려줍니다. 예를 들어 <b>3 1</b>은 칠한 칸 3개, 최소 1칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다.<br><br>1. <b>칠하기</b> 도구로 칸을 칠하세요. 드래그하면 여러 칸을 한 번에 칠하고, 칠해진 칸 위를 드래그하면 지워집니다.<br><br>2. <b>X 표시</b>(또는 우클릭)로 비어 있는 칸을 지워 표시하세요. X는 칠한 칸으로 세지 않습니다.<br><br>3. 단서 숫자는 맞게 채워지면 흐려지고, 줄이 넘치면 빨갛게 바뀝니다.<br><br>4. 모든 퍼즐은 정답이 하나뿐이므로 추측 없이 논리만으로 풀 수 있습니다.<br><br>5. <b>편안히</b> 모드는 실수해도 벌점이 없고, <b>하트 3개</b> 모드는 잘못 칠할 때마다 하트가 하나씩 줄어듭니다.",
-    helpClose: "확인",
     guideTitle: "네모로직 게임 방법",
     guideIntro: "네모로직은 피크로스, 노노그램으로도 불리는 무료 논리 퍼즐입니다. 모든 퍼즐은 숨겨진 픽셀 아트 그림이고, 단서는 각 행 왼쪽과 각 열 위의 숫자뿐입니다. 숫자는 그 줄에서 칠해진 칸이 몇 개 이어져 있는지 순서대로 알려줍니다. 예를 들어 \"3 1\"이라는 단서는 칠한 칸 3개, 최소 한 칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다. 모든 단서가 들어맞을 때만 칠할 수 있고, 나머지 칸은 비워 두거나 X로 표시합니다. 네모로직의 25개 퍼즐은 모두 직접 그렸고 정답이 정확히 하나뿐임을 검증했으므로 추측 없이 순수한 논리로 풀 수 있습니다. 칠하는 대로 색이 입혀지며 그림이 드러납니다. 5×5의 하트, 8×8의 고양이나 커피잔, 10×10의 초승달이나 범선이 기다립니다. 실수가 자유로운 편안히 모드와 더 긴장감 있는 하트 3개 모드 중에서 골라 보세요.",
     rulesHeading: "규칙과 조작법",
@@ -763,7 +779,6 @@ var FP_I18N = {
     puzzleLabel: "パズル",
     timeLabel: "タイム",
     livesLabel: "ライフ",
-    chillVal: "∞",
     listTitle: "パズル",
     listHeading: "パズルパック",
     listBest: "ベスト {t}",
@@ -775,11 +790,13 @@ var FP_I18N = {
     toolFill: "塗る",
     toolX: "Xを付ける",
     winTitle: "パズル完成！",
-    winSub: "絵が完成しました。",
     newBest: "新記録！",
     bestTime: "ベスト {t}",
     nextPuzzle: "次のパズル",
-    retry: "もう一度",
+    moreGames: "他のゲームも遊ぶ",
+    ngSudoku: "数独 50",
+    ngBlock: "ブロックポップ",
+    ngMerge: "2048マージ",
     failTitle: "ライフがなくなりました！",
     failSub: "背景のマスを塗ってしまいました。チルモードに切り替えるか、もう一度挑戦しましょう。",
     failRetry: "もう一度挑戦",
@@ -790,7 +807,6 @@ var FP_I18N = {
     livesLeft: "残りライフ {n}",
     helpHeading: "遊び方",
     helpBody: "行の左と列の上の数字は、その列で塗られたマスがいくつ、どの順番で続いているかを表します。たとえば <b>3 1</b> は、塗られた3マス、1マス以上の空き、そのあと1マスという意味です。<br><br>1. <b>塗る</b>ツールでマスを塗ります。ドラッグで複数まとめて塗れ、塗られたマスの上をドラッグすると消せます。<br><br>2. <b>Xを付ける</b>（または右クリック）で、空だとわかったマスに印を付けます。Xは塗ったマスとして数えません。<br><br>3. ヒントの数字は合うと薄くなり、列がオーバーすると赤くなります。<br><br>4. すべてのパズルの解は1つだけなので、推測なしで論理だけで解けます。<br><br>5. <b>チル</b>モードは失敗してもペナルティなし、<b>ライフ3</b>モードは間違って塗るたびにライフが1つ減ります。",
-    helpClose: "わかった",
     guideTitle: "ノノグラムの遊び方",
     guideIntro: "ノノグラムはピクロスとも呼ばれる無料の論理パズルです。各パズルにはピクセルアートの絵が隠されていて、手がかりは各行の左と各列の上にある数字だけです。数字はその列に塗られたマスがいくつ、どの順番で並ぶかを示します。たとえば「3 1」は、塗られた3マス、1マス以上の空き、そして塗られた1マスという意味です。すべてのヒントに合うときだけマスを塗ることができ、残りは空けるかXで印を付けます。ノノグラムの25問はすべて手描きで、答えがちょうど1つしかないことを検証済みなので、当てずっぽうなしで純粋な論理だけで解けます。塗るにつれて色が付き、絵が現れます。5×5のハート、8×8のねこやコーヒーカップ、10×10の三日月やヨットが待っています。失敗が自由なチルモードか、緊張感のあるライフ3モードを選びましょう。",
     rulesHeading: "ルールと操作",
@@ -858,6 +874,7 @@ var FP_I18N = {
     {id:'mushroom10',n:10,c:'#EF4444',bg:'#FEE2E2',name:{en:'Mushroom',ko:'버섯',ja:'キノコ'},art:['0001111000','0011111100','0110110110','1111111111','1111111111','0001111000','0001111000','0001111000','0011111100','0000000000']},
     {id:'umbrella10',n:10,c:'#3B82F6',bg:'#DBEAFE',name:{en:'Umbrella',ko:'우산',ja:'傘'},art:['0001111000','0011111100','0111111110','1111111111','1111111111','0000110000','0000110000','0000110000','0000110000','0001100000']}
   ];
+  PUZZLES.forEach(function (p) { if (!p.color) p.color = p.c; });
   var STORAGE_MUTED = 'ng_muted';
   var STORAGE_MODE = 'ng_mode';
   var currentLang = 'en';
@@ -1081,25 +1098,18 @@ var FP_I18N = {
   function layoutGrid() {
     if (!cur) return;
     var n = cur.n;
-    var W = puzzleWrap.clientWidth || 360;
-    var H = puzzleWrap.clientHeight || 380;
+    var W = (puzzleWrap.clientWidth || 384) - 24; // subtract frame padding + border
+    var H = (puzzleWrap.clientHeight || 404) - 24;
     var gap = 2;
     var clueArea = n <= 5 ? 44 : n <= 8 ? 50 : 56;
-    var cell = Math.floor(Math.min((W - clueArea - gap * (n + 1)) / n, (H - clueArea - gap * (n + 1)) / n, 50));
-    // if cell is small, shrink clue area slightly to give cells room
-    cell = Math.max(18, Math.min(cell, 50));
-    puzzleWrap.style.setProperty('--x', '0');
+    var maxCell = n <= 5 ? 60 : 50;
+    var cell = Math.floor(Math.min((W - clueArea - gap * n) / n, (H - clueArea - gap * n) / n, maxCell));
+    cell = Math.max(18, cell);
     gridEl.style.setProperty('--clue-w', clueArea + 'px');
     gridEl.style.setProperty('--clue-h', clueArea + 'px');
     gridEl.style.setProperty('--cell', cell + 'px');
     gridEl.style.setProperty('--clue-font', Math.max(9, Math.round(cell * 0.36)) + 'px');
     gridEl.style.setProperty('--x-font', Math.max(9, Math.round(cell * 0.45)) + 'px');
-    gridEl.style.setProperty('--clue-min', Math.max(9, Math.round(cell * 0.34)) + 'px');
-    // adjust clue font when many clues in one line
-    gridEl.style.setProperty('--clue-w', clueArea + 'px');
-    gridEl.style.setProperty('--clue-h', clueArea + 'px');
-    // store computed sizes for particles
-    curCell = cell;
   }
   var curCell = 34;
 
@@ -1332,7 +1342,7 @@ var FP_I18N = {
     var isNew = prev === 0 || elapsed < prev;
     if (isNew) setBest(cur.p.id, elapsed);
     ovArt.innerHTML = '';
-    ovArt.style.gridTemplateColumns = 'repeat(' + n + ', 9px)';
+    ovArt.style.gridTemplateColumns = 'repeat(' + n + ', 6px)';
     ovArt.style.setProperty('--pc', cur.p.color);
     for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
       var i2 = document.createElement('i');

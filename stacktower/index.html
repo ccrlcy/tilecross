@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>StackTower — Free One-Tap Tower Stacking Game | FaithPip Play</title>
+<meta name="description" content="Play StackTower free in your browser: a one-tap precision arcade game. Drop moving slabs onto a tower, slice off overhangs, chain PERFECT snaps for combo chimes and slab expansion, and climb from twilight to outer space.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://faithpip.com/stacktower/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StackTower — Free One-Tap Tower Stacking Game | FaithPip Play">
+<meta property="og:description" content="Tap to drop each slab as precisely as you can. Slice off overhangs, chain PERFECT snaps and climb from twilight to outer space. Free in your browser.">
+<meta property="og:url" content="https://faithpip.com/stacktower/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StackTower — Free One-Tap Tower Stacking Game | FaithPip Play">
+<meta name="twitter:description" content="Tap to drop each slab as precisely as you can. Slice off overhangs, chain PERFECT snaps and climb from twilight to outer space.">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Jua&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "StackTower",
+  "url": "https://faithpip.com/stacktower/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "StackTower is a free one-tap precision arcade game: drop moving slabs onto a growing tower, slice off overhangs, and chain PERFECT snaps for combo chimes and slab expansion while climbing from twilight to outer space.",
+  "genre": "Arcade",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F3F1F8;
+    --surface: #FFFFFF;
+    --surface-alt: #E8E4F3;
+    --ink: #171729;
+    --muted: #6B6B85;
+    --line: rgba(23, 23, 41, 0.09);
+    --accent: #6C5CE7;
+    --accent-2: #FF8A3D;
+    --shadow: 0 12px 32px rgba(40, 30, 90, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0C16;
+      --surface: #161829;
+      --surface-alt: #242744;
+      --ink: #F3F4FA;
+      --muted: #9A9DB8;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #8F84FF;
+      --accent-2: #FF9A56;
+      --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0C16;
+    --surface: #161829;
+    --surface-alt: #242744;
+    --ink: #F3F4FA;
+    --muted: #9A9DB8;
+    --line: rgba(255, 255, 255, 0.09);
+    --accent: #8F84FF;
+    --accent-2: #FF9A56;
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body {
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .app {
+    width: 100%; max-width: 460px;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 8px; min-height: 0; flex-shrink: 0;
+  }
+  .fp-below { width: 100%; max-width: 620px; display: flex; flex-direction: column; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 6px; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand h1 { margin: 0; font-family: Jua, "Bricolage Grotesque", Pretendard, sans-serif; font-size: 23px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit;
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+
+  /* Score strip */
+  .stats { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; flex-shrink: 0; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  }
+  .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stat-val { font-family: "Bricolage Grotesque", "Barlow Condensed", Pretendard, sans-serif; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .combo-pill {
+    min-width: 72px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 10px;
+    transition: transform 0.15s, background 0.15s, color 0.15s;
+  }
+  .combo-pill.hot { background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; border-color: transparent; transform: scale(1.06); }
+  .combo-pill .c-lbl { font-size: 10px; font-weight: 700; opacity: 0.85; line-height: 1; }
+  .combo-pill .c-val { font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 800; line-height: 1.05; }
+
+  /* Game stage */
+  .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .stage {
+    position: relative; border-radius: 24px; overflow: hidden; flex-shrink: 0;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: #1B1F4B; touch-action: none; cursor: pointer;
+  }
+  canvas#game { display: block; width: 100%; height: 100%; }
+
+  /* Overlays */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(8, 10, 24, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; text-align: center; color: #fff; gap: 8px; z-index: 10;
+  }
+  .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 26px; }
+  .overlay p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); max-width: 300px; }
+  .ov-height { font-family: "Bricolage Grotesque", sans-serif; font-size: 56px; font-weight: 800; line-height: 1; color: #FFD166; }
+  .ov-best { font-size: 12.5px; color: rgba(255, 255, 255, 0.8); }
+  .ov-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
+  .ov-newbest { display: none; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ov-newbest.show { display: inline-block; animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .overlay-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; margin-top: 4px; }
+  .primary-btn {
+    border: 0; border-radius: 14px; padding: 13px 26px; min-height: 46px;
+    background: linear-gradient(135deg, #7C5CFF, #FF8A3D); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(124, 92, 255, 0.4);
+  }
+  .primary-btn:active { transform: scale(0.96); }
+  .secondary-btn {
+    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 14px; padding: 11px 22px; min-height: 44px;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .secondary-btn:active { transform: scale(0.96); }
+  .hint-line { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
+
+  /* ---- FaithPip shared chrome ---- */
+  .fp-home { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; }
+  .fp-home:hover { border-color: var(--accent); color: var(--ink); }
+  .lang-switch { display: inline-flex; align-items: center; padding: 3px; border-radius: 10px; gap: 2px; background: var(--surface-alt); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 12px; padding: 5px 9px; border-radius: 7px; cursor: pointer; line-height: 1.2; }
+  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .theme-btn { appearance: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; flex-shrink: 0; }
+  .theme-btn:hover { background: var(--surface-alt); }
+  .ad-buffer { width: 100%; margin: 22px 0 0; padding: 10px; min-height: 110px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; background: var(--surface); }
+  .ad-buffer .ad-label { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .ad-buffer.ad-inactive { display: none; }
+  .site-footer { width: 100%; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: inherit; text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+  .fp-article { width: 100%; margin-top: 22px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 14px; line-height: 1.7; color: var(--muted); text-align: left; user-select: text; -webkit-user-select: text; }
+  .fp-article h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -0.02em; color: var(--ink); }
+  .fp-article h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .fp-article p { margin: 0 0 10px; }
+  .fp-article ol, .fp-article ul { margin: 0 0 10px; padding-left: 20px; }
+  .fp-article li { margin: 0 0 6px; }
+  .fp-article strong { color: var(--ink); }
+  .fp-article *, .site-footer * { user-select: text; -webkit-user-select: text; }
+  .fp-article .faq-item { margin: 0 0 10px; }
+  .fp-article .faq-q { margin: 0; font-weight: 700; color: var(--ink); }
+  .fp-article .faq-a { margin: 2px 0 0; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+
+  @media (max-width: 420px) {
+    .brand h1 { font-size: 20px; }
+    .lang-btn { padding: 5px 7px; font-size: 11.5px; }
+    .icon-btn, .theme-btn { width: 32px; height: 32px; }
+    .stat-val { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">StackTower</h1>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" aria-label="Toggle color theme">🌙</button>
+      <button type="button" class="icon-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play">?</button>
+      <button type="button" class="icon-btn" id="btnMute" data-i18n-title="soundTitle" data-i18n-aria="soundTitle" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="icon-btn" id="btnRestart" data-i18n-title="restartTitle" data-i18n-aria="restartTitle" aria-label="New tower">↻</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-label" data-i18n="heightLabel">Height</span>
+      <span class="stat-val" id="heightVal">0m</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="bestLabel">Best</span>
+      <span class="stat-val" id="bestVal">0m</span>
+    </div>
+    <div class="combo-pill" id="perfectPill">
+      <span class="c-lbl" data-i18n="perfectLabel">PERFECT</span>
+      <span class="c-val" id="perfectVal">×0</span>
+    </div>
+  </section>
+
+  <main class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <canvas id="game" width="360" height="560" aria-label="StackTower game canvas"></canvas>
+
+      <div class="overlay" id="gameOver">
+        <h2 data-i18n="gameOverTitle">The tower toppled!</h2>
+        <div class="ov-height" id="ovHeight">0m</div>
+        <span class="ov-newbest" id="ovNewBest" data-i18n="newBest">New best!</span>
+        <span class="ov-best" id="ovBest">Best 0m</span>
+        <span class="ov-sub" id="ovPerfect">0 PERFECT</span>
+        <p data-i18n="gameOverSub">Drop each slab so it overlaps the one below — if it misses, the tower ends.</p>
+        <div class="overlay-actions">
+          <button type="button" class="primary-btn" id="btnRetry" data-i18n="retry">Play Again</button>
+          <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="helpModal">
+        <h2 data-i18n="helpHeading">How to Play</h2>
+        <p data-i18n-html="helpBody"></p>
+        <button type="button" class="primary-btn" id="btnHelpClose" data-i18n="helpClose">Got it</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="hint-line" data-i18n="hintLine">Tap or press Space to drop the slab — aim for PERFECT!</div>
+</div>
+
+<div class="fp-below">
+  <!-- Safe Ad Placement Slot (keep ad-inactive until AdSense approval) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play StackTower</h2>
+    <p id="guideIntro">StackTower is a free one-tap precision arcade game about building the tallest tower you can, one slab at a time. A colored slab slides back and forth above your tower. Tap, click or press Space at the right moment and it drops straight down onto the top slab. The overlap between the two slabs becomes your new top: any part that hangs over the edge is sliced off and tumbles away, so every slightly-off drop makes the tower narrower and harder to land. Land the slab dead-center and you get a PERFECT snap — a bright chime, a sparkle burst and a perfect streak that keeps climbing. Every third consecutive PERFECT expands the slab back out, giving you breathing room again. The higher you climb, the faster the slab slides, and the sky slowly changes around you — from a starry twilight at the base, through a glowing dawn and bright morning clouds, all the way up to deep outer space. One clean miss and the tower is done; your height in meters is saved as your best so you always have a mark to beat.</p>
+
+    <h3 id="rulesHeading">Rules &amp; Controls</h3>
+    <ol id="rulesList">
+      <li><strong>Drop the slab:</strong> The slab above your tower moves left and right on its own. Tap or click anywhere on the play area, or press Space or Enter, to drop it straight down.</li>
+      <li><strong>Overlap to build:</strong> When the slab lands, only the part that overlaps the slab below stays. The overlapping section becomes the new top of the tower and adds 1 meter to your height.</li>
+      <li><strong>Overhangs get sliced:</strong> Any part of the slab that sticks out past the tower breaks off and falls with physics. A sloppy drop leaves a narrower tower, making the next drop harder.</li>
+      <li><strong>PERFECT snap:</strong> Land the slab with its center almost exactly over the top slab and it snaps perfectly into place. You hear a bright chime, see a sparkle burst, and your PERFECT streak goes up by one.</li>
+      <li><strong>Slab expansion:</strong> Every third consecutive PERFECT expands the slab wider than the one below it (up to a limit), giving you extra margin for the next drops. Any non-perfect drop resets the streak to zero.</li>
+      <li><strong>Speed rises:</strong> The slab swings faster as your tower grows, and the background shifts from twilight to dawn, day and finally space as you climb higher.</li>
+      <li><strong>Game over:</strong> If a slab misses the tower completely, it falls off and the game ends. Your final height, best height and total PERFECT count are shown.</li>
+      <li><strong>Best height:</strong> Your tallest tower is saved on this device. Press Play Again or the restart button to start a fresh tower any time.</li>
+    </ol>
+
+    <h3 id="tipsHeading">Tips &amp; Strategy</h3>
+    <ul id="tipsList">
+      <li><strong>Watch the edge, not the center:</strong> Focus your eyes on where the slab's edge lines up with the slab below so you drop at the moment they match.</li>
+      <li><strong>Tap at the turn:</strong> When the slab reaches the end of its swing it slows down for an instant. A drop right after the bounce is easier to time.</li>
+      <li><strong>Protect your width:</strong> A slightly early or late drop still builds, but it narrows the tower. Losing a sliver is better than losing half the slab.</li>
+      <li><strong>Chase the 3-streak:</strong> Three PERFECTs in a row expand your slab. Once you are on two, slow down and aim carefully — the reward is a wider tower.</li>
+      <li><strong>Breathe with the rhythm:</strong> The slab bounces at a steady tempo. Watch two or three bounces to feel the speed before committing to a drop.</li>
+      <li><strong>Stay calm when it speeds up:</strong> Faster slabs are easier to fling far off course. Make small, patient adjustments instead of rushing to tap.</li>
+    </ul>
+
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is StackTower free to play?</p>
+        <p class="faq-a">Yes. StackTower is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">How do I control the game?</p>
+        <p class="faq-a">Tap or click anywhere on the play area to drop the slab. On a computer you can also press the Space bar or Enter. There are no other controls to learn.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What counts as a PERFECT?</p>
+        <p class="faq-a">If the slab lands with its center within a small tolerance of the slab below, it snaps perfectly into place and counts as a PERFECT. Three consecutive PERFECTs widen the slab for your next drops.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Why is my tower getting narrower?</p>
+        <p class="faq-a">Each non-perfect drop keeps only the overlapping part of the slab. Usually that is a little narrower than the slab below, so off-center drops steadily shrink the tower. Chaining PERFECTs restores width.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does the game get harder?</p>
+        <p class="faq-a">Yes. The sliding slab moves faster as your tower gets taller. The background also changes with height, from twilight through sunrise and daytime clouds up to space.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Is my best height saved?</p>
+        <p class="faq-a">Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 FaithPip Play</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html" data-i18n="footerAbout">About</a>
+      <a href="/privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="/terms.html" data-i18n="footerTerms">Terms of Use</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+var FP_I18N = {
+  en: {
+    pageTitle: "StackTower — Free One-Tap Tower Stacking Game | FaithPip Play",
+    pageDesc: "Play StackTower free in your browser: a one-tap precision arcade game. Drop moving slabs onto a tower, slice off overhangs, chain PERFECT snaps for combo chimes and slab expansion, and climb from twilight to outer space.",
+    ogTitle: "StackTower — Free One-Tap Tower Stacking Game | FaithPip Play",
+    ogDesc: "Tap to drop each slab as precisely as you can. Slice off overhangs, chain PERFECT snaps and climb from twilight to outer space. Free in your browser.",
+    backHub: "← Home",
+    brand: "StackTower",
+    themeTitle: "Toggle color theme",
+    helpTitle: "How to play",
+    soundTitle: "Toggle sound",
+    restartTitle: "New tower",
+    heightLabel: "Height",
+    bestLabel: "Best",
+    perfectLabel: "PERFECT",
+    hintLine: "Tap or press Space to drop the slab — aim for PERFECT!",
+    gameOverTitle: "The tower toppled!",
+    gameOverSub: "Drop each slab so it overlaps the one below — if it misses, the tower ends.",
+    ovHeight: "{n}m",
+    ovBest: "Best {n}m",
+    ovPerfect: "{n} PERFECT",
+    newBest: "New best!",
+    retry: "Play Again",
+    shareBtn: "Share result",
+    shareCopied: "Copied to clipboard!",
+    shareText: "StackTower — {h}m · {p} PERFECT · Best {b}m",
+    perfectText: "PERFECT!",
+    expandText: "EXPAND!",
+    helpHeading: "How to Play",
+    helpBody: "1. The slab above your tower slides left and right. <b>Tap</b> anywhere or press <b>Space</b> to drop it.<br><br>2. Only the part that overlaps the slab below stays — the overhang is sliced off and falls away.<br><br>3. Land it almost dead-center for a <b>PERFECT</b> snap: a bright chime and a sparkle burst.<br><br>4. Chain <b>3 PERFECTs in a row</b> to expand the slab wider for extra margin.<br><br>5. The slab speeds up as you climb and the sky changes from twilight to space. Miss the tower completely and it's game over. Beat your best height!",
+    helpClose: "Got it",
+    guideTitle: "How to Play StackTower",
+    guideIntro: "StackTower is a free one-tap precision arcade game about building the tallest tower you can, one slab at a time. A colored slab slides back and forth above your tower. Tap, click or press Space at the right moment and it drops straight down onto the top slab. The overlap between the two slabs becomes your new top: any part that hangs over the edge is sliced off and tumbles away, so every slightly-off drop makes the tower narrower and harder to land. Land the slab dead-center and you get a PERFECT snap — a bright chime, a sparkle burst and a perfect streak that keeps climbing. Every third consecutive PERFECT expands the slab back out, giving you breathing room again. The higher you climb, the faster the slab slides, and the sky slowly changes around you — from a starry twilight at the base, through a glowing dawn and bright morning clouds, all the way up to deep outer space. One clean miss and the tower is done; your height in meters is saved as your best so you always have a mark to beat.",
+    rulesHeading: "Rules & Controls",
+    rules: [
+      ["Drop the slab:", "The slab above your tower moves left and right on its own. Tap or click anywhere on the play area, or press Space or Enter, to drop it straight down."],
+      ["Overlap to build:", "When the slab lands, only the part that overlaps the slab below stays. The overlapping section becomes the new top of the tower and adds 1 meter to your height."],
+      ["Overhangs get sliced:", "Any part of the slab that sticks out past the tower breaks off and falls with physics. A sloppy drop leaves a narrower tower, making the next drop harder."],
+      ["PERFECT snap:", "Land the slab with its center almost exactly over the top slab and it snaps perfectly into place. You hear a bright chime, see a sparkle burst, and your PERFECT streak goes up by one."],
+      ["Slab expansion:", "Every third consecutive PERFECT expands the slab wider than the one below it (up to a limit), giving you extra margin for the next drops. Any non-perfect drop resets the streak to zero."],
+      ["Speed rises:", "The slab swings faster as your tower grows, and the background shifts from twilight to dawn, day and finally space as you climb higher."],
+      ["Game over:", "If a slab misses the tower completely, it falls off and the game ends. Your final height, best height and total PERFECT count are shown."],
+      ["Best height:", "Your tallest tower is saved on this device. Press Play Again or the restart button to start a fresh tower any time."]
+    ],
+    tipsHeading: "Tips & Strategy",
+    tips: [
+      ["Watch the edge, not the center:", "Focus your eyes on where the slab's edge lines up with the slab below so you drop at the moment they match."],
+      ["Tap at the turn:", "When the slab reaches the end of its swing it slows down for an instant. A drop right after the bounce is easier to time."],
+      ["Protect your width:", "A slightly early or late drop still builds, but it narrows the tower. Losing a sliver is better than losing half the slab."],
+      ["Chase the 3-streak:", "Three PERFECTs in a row expand your slab. Once you are on two, slow down and aim carefully — the reward is a wider tower."],
+      ["Breathe with the rhythm:", "The slab bounces at a steady tempo. Watch two or three bounces to feel the speed before committing to a drop."],
+      ["Stay calm when it speeds up:", "Faster slabs are easier to fling far off course. Make small, patient adjustments instead of rushing to tap."]
+    ],
+    faqHeading: "Frequently Asked Questions",
+    faqs: [
+      ["Is StackTower free to play?", "Yes. StackTower is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers."],
+      ["How do I control the game?", "Tap or click anywhere on the play area to drop the slab. On a computer you can also press the Space bar or Enter. There are no other controls to learn."],
+      ["What counts as a PERFECT?", "If the slab lands with its center within a small tolerance of the slab below, it snaps perfectly into place and counts as a PERFECT. Three consecutive PERFECTs widen the slab for your next drops."],
+      ["Why is my tower getting narrower?", "Each non-perfect drop keeps only the overlapping part of the slab. Usually that is a little narrower than the slab below, so off-center drops steadily shrink the tower. Chaining PERFECTs restores width."],
+      ["Does the game get harder?", "Yes. The sliding slab moves faster as your tower gets taller. The background also changes with height, from twilight through sunrise and daytime clouds up to space."],
+      ["Is my best height saved?", "Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server."]
+    ],
+    adLabel: "Advertisement",
+    footerAbout: "About",
+    footerPrivacy: "Privacy Policy",
+    footerTerms: "Terms of Use"
+  },
+  ko: {
+    pageTitle: "스택타워 (StackTower) — 무료 한 손가락 타워 쌓기 게임 | FaithPip Play",
+    pageDesc: "브라우저에서 무료로 즐기는 스택타워. 움직이는 판을 타이밍에 맞춰 떨어뜨려 타워를 쌓고, 튀어나온 부분은 잘라내며, PERFECT 연속으로 판을 넓히며 황혼에서 우주까지 올라가 보세요.",
+    ogTitle: "스택타워 — 무료 한 손가락 타워 쌓기 게임 | FaithPip Play",
+    ogDesc: "타이밍에 맞춰 판을 떨어뜨려 타워를 쌓으세요. 튀어나온 부분은 잘리고, PERFECT를 연속으로 이어 판을 넓히며 황혼에서 우주까지.",
+    backHub: "← 홈",
+    brand: "스택타워",
+    themeTitle: "색 테마 바꾸기",
+    helpTitle: "게임 방법",
+    soundTitle: "소리 켜기/끄기",
+    restartTitle: "새 타워",
+    heightLabel: "높이",
+    bestLabel: "최고",
+    perfectLabel: "PERFECT",
+    hintLine: "화면을 탭하거나 스페이스로 판을 떨어뜨리세요 — PERFECT를 노려 보세요!",
+    gameOverTitle: "타워가 무너졌어요!",
+    gameOverSub: "아래 판과 겹치도록 떨어뜨려야 해요. 완전히 벗어나면 게임이 끝납니다.",
+    ovHeight: "{n}m",
+    ovBest: "최고 {n}m",
+    ovPerfect: "PERFECT {n}회",
+    newBest: "신기록!",
+    retry: "다시 하기",
+    shareBtn: "결과 공유",
+    shareCopied: "클립보드에 복사했어요!",
+    shareText: "스택타워 — {h}m · PERFECT {p}회 · 최고 {b}m",
+    perfectText: "PERFECT!",
+    expandText: "확장!",
+    helpHeading: "게임 방법",
+    helpBody: "1. 타워 위의 판이 좌우로 움직입니다. 화면을 <b>탭</b>하거나 <b>스페이스</b>를 누르면 판이 떨어집니다.<br><br>2. 아래 판과 겹치는 부분만 남고, 튀어나온 부분은 잘려서 떨어집니다.<br><br>3. 거의 정중앙에 떨어뜨리면 <b>PERFECT</b> 스냅! 맑은 소리와 반짝 효과가 터집니다.<br><br>4. <b>PERFECT를 3번 연속</b> 이으면 판이 더 넓어져 다음에 여유가 생깁니다.<br><br>5. 높이 올라갈수록 판이 빨라지고 하늘은 황혼에서 우주로 변합니다. 판이 타워를 완전히 벗어나면 게임 종료! 최고 높이에 도전하세요.",
+    helpClose: "확인",
+    guideTitle: "스택타워 게임 방법",
+    guideIntro: "스택타워는 판을 하나씩 쌓아 가장 높은 타워를 만드는 무료 한 손가락 타이밍 게임입니다. 타워 위에서 색깔 판이 좌우로 움직입니다. 적절한 순간에 화면을 탭하거나 스페이스를 누르면 판이 아래로 똑바로 떨어집니다. 두 판이 겹치는 부분이 새 꼭대기가 되고, 가장자리 밖으로 튀어나온 부분은 잘려서 물리 법칙에 따라 떨어져 내립니다. 그래서 살짝 어긋나게 떨어뜨리면 타워가 좁아져 다음이 더 어려워집니다. 정중앙에 가깝게 떨어뜨리면 PERFECT 스냅이 터지며 맑은 소리, 반짝 효과, 연속 기록이 올라갑니다. PERFECT를 3번 연속으로 이으면 판이 다시 넓어져 숨 쉴 공간이 생깁니다. 높이 올라갈수록 판이 빨라지고 주변 하늘도 별이 빛나는 황혼에서 새벽, 밝은 낮 구름을 지나 깊은 우주로 변합니다. 한 번 완전히 놓치면 타워는 끝나고, 미터 단위 높이가 최고 기록으로 저장됩니다.",
+    rulesHeading: "규칙과 조작법",
+    rules: [
+      ["판 떨어뜨리기:", "타워 위의 판이 저절로 좌우로 움직입니다. 플레이 영역을 탭하거나 클릭, 또는 스페이스·Enter를 누르면 판이 아래로 떨어집니다."],
+      ["겹쳐서 쌓기:", "판이 착지하면 아래 판과 겹치는 부분만 남습니다. 그 부분이 타워의 새 꼭대기가 되고 높이가 1미터 늘어납니다."],
+      ["튀어나온 부분은 잘림:", "타워 밖으로 튀어나온 판 조각은 부러져 물리 효과와 함께 떨어집니다. 어긋나게 떨어뜨릴수록 타워가 좁아져 다음 판이 어려워집니다."],
+      ["PERFECT 스냅:", "판의 중심이 아래 판과 거의 정확히 겹치면 완벽하게 달라붙으며 PERFECT가 됩니다. 맑은 소리와 반짝 효과가 터지고 연속 기록이 1 올라갑니다."],
+      ["판 확장:", "PERFECT를 3번 연속으로 이으면 판이 아래 판보다 더 넓어집니다(한도 있음). 한 번이라도 PERFECT가 아니면 연속 기록은 0으로 돌아갑니다."],
+      ["속도 상승:", "타워가 높아질수록 판이 더 빨리 움직이고, 배경은 황혼에서 새벽, 낮, 마침내 우주로 바뀝니다."],
+      ["게임 종료:", "판이 타워를 완전히 벗어나면 떨어져 내리며 게임이 끝납니다. 최종 높이와 최고 높이, PERFECT 횟수가 표시됩니다."],
+      ["최고 높이:", "가장 높이 쌓은 기록은 이 기기에 저장됩니다. 다시 하기나 새로 시작 버튼으로 언제든 새 타워를 시작할 수 있습니다."]
+    ],
+    tipsHeading: "공략과 팁",
+    tips: [
+      ["중심보다 가장자리를 보기:", "판의 가장자리가 아래 판의 가장자리와 나란해지는 순간에 시선을 두고, 맞는 순간 떨어뜨리세요."],
+      ["방향이 바뀌는 순간에 탭:", "판이 움직임의 끝에 닿는 순간 잠깐 느려집니다. 튕겨 나온 직후에 떨어뜨리면 타이밍을 잡기 쉽습니다."],
+      ["판 너비를 지키기:", "살짝 이르거나 늦게 떨어뜨려도 쌓이지만 타워는 좁아집니다. 한 조각을 잃는 편이 절반을 잃는 것보다 낫습니다."],
+      ["3연속을 노리기:", "PERFECT 3번 연속이면 판이 확장됩니다. 2번째에 성공했다면 서두르지 말고 신중하게 조준하세요."],
+      ["리듬에 익숙해지기:", "판은 일정한 박자로 왕복합니다. 떨어뜨리기 전에 두세 번 튕기는 걸 보며 속도를 익히세요."],
+      ["빨라질수록 차분하게:", "판이 빨라지면 크게 빗나가기 쉽습니다. 서둘러 탭하기보다 작게 참을성 있게 조절하세요."]
+    ],
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      ["스택타워는 무료인가요?", "네. 스택타워는 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰·태블릿·컴퓨터에서 즐길 수 있습니다."],
+      ["어떻게 조작하나요?", "플레이 영역 아무 곳이나 탭하거나 클릭하면 판이 떨어집니다. 컴퓨터에서는 스페이스바나 Enter를 눌러도 됩니다. 다른 조작은 없습니다."],
+      ["PERFECT는 어떤 경우인가요?", "판의 중심이 아래 판과 작은 오차 범위 안에 들어오면 완벽하게 달라붙으며 PERFECT로 인정됩니다. PERFECT 3번 연속이면 다음 판이 넓어집니다."],
+      ["타워가 점점 좁아지는 이유는?", "PERFECT가 아닌 착지는 겹치는 부분만 남기 때문에 보통 아래 판보다 조금 좁아집니다. 중심에서 벗어날수록 타워가 계속 줄어듭니다. PERFECT를 이어 가면 너비를 되찾습니다."],
+      ["점점 어려워지나요?", "네. 타워가 높아질수록 움직이는 판이 빨라집니다. 배경도 높이에 따라 황혼, 일출, 낮 구름, 우주로 바뀝니다."],
+      ["최고 높이가 저장되나요?", "네. 최고 높이와 소리 설정이 브라우저의 localStorage에 저장되어 이 기기에 남습니다. 서버로 전송되는 내용은 없습니다."]
+    ],
+    adLabel: "광고",
+    footerAbout: "소개",
+    footerPrivacy: "개인정보처리방침",
+    footerTerms: "이용약관"
+  },
+  ja: {
+    pageTitle: "スタックタワー (StackTower) — 無料ワンタップ積み上げゲーム | FaithPip Play",
+    pageDesc: "ブラウザで無料で遊べるスタックタワー。動くスラブをタイミングよく落として塔を積み、はみ出た部分はカット。PERFECT連鎖でスラブを広げ、夕闇から宇宙まで登ろう。",
+    ogTitle: "スタックタワー — 無料ワンタップ積み上げゲーム | FaithPip Play",
+    ogDesc: "タイミングよくスラブを落として塔を積もう。はみ出た部分はカット、PERFECTを連鎖させて夕闇から宇宙まで登る無料ブラウザゲーム。",
+    backHub: "← ホーム",
+    brand: "スタックタワー",
+    themeTitle: "テーマ切替",
+    helpTitle: "遊び方",
+    soundTitle: "サウンド切替",
+    restartTitle: "新しい塔",
+    heightLabel: "高さ",
+    bestLabel: "ベスト",
+    perfectLabel: "PERFECT",
+    hintLine: "画面をタップかスペースでスラブを落とそう — PERFECTを狙って！",
+    gameOverTitle: "塔が崩れた！",
+    gameOverSub: "下のスラブと重なるように落とそう。完全に外れるとゲーム終了です。",
+    ovHeight: "{n}m",
+    ovBest: "ベスト {n}m",
+    ovPerfect: "PERFECT {n}回",
+    newBest: "新記録！",
+    retry: "もう一度",
+    shareBtn: "結果をシェア",
+    shareCopied: "クリップボードにコピーしました！",
+    shareText: "スタックタワー — {h}m · PERFECT {p}回 · ベスト {b}m",
+    perfectText: "PERFECT!",
+    expandText: "拡張！",
+    helpHeading: "遊び方",
+    helpBody: "1. 塔の上のスラブが左右に動いています。<b>タップ</b>するか<b>スペース</b>を押すと落ちます。<br><br>2. 下のスラブと重なった部分だけが残り、はみ出た部分はカットされて落ちていきます。<br><br>3. ほぼど真ん中に落とすと<b>PERFECT</b>スナップ！澄んだ音とキラキラの演出が起きます。<br><br>4. <b>PERFECTを3回連続</b>でつなぐとスラブが広がり、次の余裕が生まれます。<br><br>5. 高くなるほどスラブは速くなり、空は夕闇から宇宙へ変わります。完全に外すとゲーム終了。ベストの高さを目指そう！",
+    helpClose: "わかった",
+    guideTitle: "スタックタワーの遊び方",
+    guideIntro: "スタックタワーはスラブを1枚ずつ積んで最も高い塔を作る無料のワンタップタイミングゲームです。塔の上で色付きのスラブが左右に動きます。良い瞬間に画面をタップするかスペースを押すと、スラブがまっすぐ下に落ちます。2枚が重なった部分が新しい頂上になり、端からはみ出た部分は切り離されて物理演算で落ちていきます。だから少しずれただけでも塔は細くなり、次が難しくなります。ほぼど真ん中に落とせばPERFECTスナップとなり、澄んだ音、キラキラの演出、連続記録が伸びていきます。PERFECTを3回連続でつなぐとスラブが再び広がり、余裕が生まれます。高く登るほどスラブは速くなり、周りの空も星空の夕闇から夜明け、明るい昼の雲を経て深い宇宙へと変わっていきます。一度でも完全に外すと塔は終わり、メートル単位の高さがベスト記録として保存されます。",
+    rulesHeading: "ルールと操作",
+    rules: [
+      ["スラブを落とす:", "塔の上のスラブが自動で左右に動きます。プレイ領域をタップかクリック、またはスペースやEnterを押すと真下に落ちます。"],
+      ["重ねて積む:", "スラブが着地すると、下のスラブと重なった部分だけが残ります。その部分が新しい頂上になり、高さが1メートル増えます。"],
+      ["はみ出しはカット:", "塔からはみ出たスラブの部分は折れて物理演算で落ちていきます。ずれて落とすほど塔は細くなり、次の落下が難しくなります。"],
+      ["PERFECTスナップ:", "スラブの中心が下のスラブとほぼ正確に重なると完璧に吸い付きPERFECTになります。澄んだ音とキラキラの演出が起き、連続記録が1増えます。"],
+      ["スラブ拡張:", "PERFECTを3回連続でつなぐと、スラブが下のスラブより広くなります（上限あり）。1回でもPERFECTでないと連続記録は0に戻ります。"],
+      ["スピード上昇:", "塔が高くなるほどスラブは速く動き、背景は夕闇から夜明け、昼、やがて宇宙へと変わります。"],
+      ["ゲーム終了:", "スラブが塔を完全に外すと落ちてゲーム終了です。最終の高さ、ベストの高さ、PERFECTの回数が表示されます。"],
+      ["ベストの高さ:", "最も高く積んだ記録はこの端末に保存されます。もう一度や再スタートボタンでいつでも新しい塔を始められます。"]
+    ],
+    tipsHeading: "攻略のヒント",
+    tips: [
+      ["中心より端を見る:", "スラブの端が下のスラブの端とそろう瞬間に目を向け、重なった瞬間に落としましょう。"],
+      ["折り返しでタップ:", "スラブが動きの端に来た瞬間は一瞬遅くなります。跳ね返った直後に落とすとタイミングを取りやすいです。"],
+      ["幅を守る:", "少し早くても遅くても積めますが、塔は細くなります。半分失うより、わずかな端を失うほうがまだ良いです。"],
+      ["3連続を狙う:", "PERFECTが3回連続するとスラブが拡張します。2回成功したら落ち着いて慎重に狙いましょう。"],
+      ["リズムに慣れる:", "スラブは一定のテンポで往復します。落とす前に2〜3回の往復を見て速さを覚えましょう。"],
+      ["速くなったら落ち着いて:", "スラブが速いと大きく外れやすくなります。慌ててタップせず、小さく根気よく調整しましょう。"]
+    ],
+    faqHeading: "よくある質問",
+    faqs: [
+      ["スタックタワーは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで遊べます。"],
+      ["操作はどうすればいいですか？", "プレイ領域のどこかをタップかクリックするとスラブが落ちます。パソコンではスペースキーやEnterでも落とせます。覚える操作はそれだけです。"],
+      ["PERFECTはどんなとき？", "スラブの中心が下のスラブと小さな許容範囲に収まると完璧に吸い付きPERFECTになります。PERFECTが3回連続すると次のスラブが広がります。"],
+      ["塔が細くなっていくのはなぜ？", "PERFECTでない着地では重なった部分だけが残るので、ふつうは下のスラブより少し細くなります。中心から外れるほど塔は縮み続けます。PERFECTをつなぐと幅が戻ります。"],
+      ["だんだん難しくなりますか？", "はい。塔が高くなるほど動くスラブが速くなります。背景も高さに応じて夕闇、日の出、昼の雲、宇宙へと変わります。"],
+      ["ベストの高さは保存されますか？", "はい。ベストの高さとサウンド設定はブラウザのlocalStorageに保存され、この端末に残ります。サーバーへ送信されるものはありません。"]
+    ],
+    adLabel: "広告",
+    footerAbout: "このサイトについて",
+    footerPrivacy: "プライバシーポリシー",
+    footerTerms: "利用規約"
+  }
+};
+
+(function () {
+  'use strict';
+  var STORAGE_BEST = 'st_best';
+  var STORAGE_MUTED = 'st_muted';
+  var PALETTE = ['#FF6B81', '#FFB020', '#2AD4B4', '#56A8FF', '#A986FF', '#FF8A3D', '#34D399', '#F472B6'];
+  var currentLang = 'en';
+  function d() { return FP_I18N[currentLang] || FP_I18N.en; }
+
+  /* ---------- Sound ---------- */
+  var Sound = (function () {
+    var ctx = null, muted = false;
+    try { muted = localStorage.getItem(STORAGE_MUTED) === '1'; } catch (e) {}
+    function ensure() {
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function tone(freq, dur, type, vol, delay, slideTo) {
+      if (muted) return;
+      var c = ensure(); if (!c) return;
+      try {
+        if (c.state === 'suspended' && c.resume) c.resume();
+        var t0 = c.currentTime + (delay || 0);
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+      } catch (e) {}
+    }
+    return {
+      isMuted: function () { return muted; },
+      toggle: function () { muted = !muted; try { localStorage.setItem(STORAGE_MUTED, muted ? '1' : '0'); } catch (e) {} return muted; },
+      drop: function () { tone(240, 0.06, 'sine', 0.04, 0, 160); },
+      land: function (p) { tone(150 + Math.min(12, p || 0) * 16, 0.07, 'sine', 0.085, 0, 105); },
+      slice: function () { tone(760, 0.05, 'triangle', 0.05, 0, 420); },
+      perfect: function (streak) {
+        var base = 660 * Math.pow(2, Math.min(8, streak || 1) * 0.055);
+        [0, 4, 7, 12].forEach(function (semi, i) { tone(base * Math.pow(2, semi / 12), 0.15, 'triangle', 0.075, i * 0.045); });
+      },
+      expand: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, 0.2, 'sine', 0.075, 0.1 + i * 0.06); }); },
+      fail: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.26, 'triangle', 0.075, i * 0.13); }); }
+    };
+  })();
+
+  /* ---------- DOM ---------- */
+  var stageWrap = document.getElementById('stageWrap');
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('game');
+  var heightVal = document.getElementById('heightVal');
+  var bestVal = document.getElementById('bestVal');
+  var perfectPill = document.getElementById('perfectPill');
+  var perfectVal = document.getElementById('perfectVal');
+  var gameOverEl = document.getElementById('gameOver');
+  var ovHeight = document.getElementById('ovHeight');
+  var ovBest = document.getElementById('ovBest');
+  var ovPerfect = document.getElementById('ovPerfect');
+  var ovNewBest = document.getElementById('ovNewBest');
+  var helpModal = document.getElementById('helpModal');
+  var btnRetry = document.getElementById('btnRetry');
+  var btnShare = document.getElementById('btnShare');
+  var btnHelp = document.getElementById('btnHelp');
+  var btnHelpClose = document.getElementById('btnHelpClose');
+  var btnMute = document.getElementById('btnMute');
+  var btnRestart = document.getElementById('btnRestart');
+  var themeBtn = document.getElementById('themeBtn');
+
+  var ctx = null;
+  try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+
+  /* ---------- Geometry & state ---------- */
+  var W = 360, H = 560, DPR = 1, blockH = 30;
+  var slabs = [], debris = [], sparks = [], floats = [], flashes = [], rings = [];
+  var phase = 'moving'; // moving | dropping | over
+  var cur = { x: 0, y: 0, w: 0, dir: 1, speed: 0, vy: 0 };
+  var camY = 0, camTarget = 0;
+  var height = 0, perfectStreak = 0, totalPerfect = 0;
+  var best = 0;
+  try { best = parseInt(localStorage.getItem(STORAGE_BEST) || '0', 10) || 0; } catch (e) {}
+  var lastT = 0, rafId = null, overTimer = null, running = true;
+  var stars = [], clouds = [];
+  for (var si = 0; si < 74; si++) stars.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.28 });
+  for (var ci = 0; ci < 7; ci++) clouds.push({ x: Math.random(), y: Math.random(), s: 0.65 + Math.random() * 0.9, sp: 3 + Math.random() * 7 });
+
+  function fitCanvas() {
+    var wrapW = stageWrap.clientWidth || 360;
+    var wrapH = stageWrap.clientHeight || 560;
+    var nw = Math.max(260, Math.min(wrapW, 460));
+    var nh = Math.max(320, wrapH);
+    if (nw === W && nh === H) return;
+    var oldW = W;
+    W = nw; H = nh;
+    stage.style.width = W + 'px';
+    stage.style.height = H + 'px';
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    blockH = Math.max(18, Math.min(40, Math.round(W * 0.085)));
+    var ratio = W / oldW;
+    for (var i = 0; i < slabs.length; i++) { slabs[i].x *= ratio; slabs[i].w *= ratio; }
+    if (cur && cur.w) { cur.x *= ratio; cur.w *= ratio; }
+    camTarget = Math.max(0, slabs.length * blockH - H * 0.36);
+  }
+
+  function fmt(n) { return String(n); }
+  function updateHud() {
+    heightVal.textContent = height + 'm';
+    bestVal.textContent = best + 'm';
+    perfectVal.textContent = '×' + perfectStreak;
+    perfectPill.classList.toggle('hot', perfectStreak >= 1);
+  }
+
+  /* ---------- Game lifecycle ---------- */
+  function resetGame() {
+    clearTimeout(overTimer);
+    fitCanvas();
+    blockH = Math.max(18, Math.min(40, Math.round(W * 0.085)));
+    slabs = []; debris = []; sparks = []; floats = []; flashes = []; rings = [];
+    var baseW = Math.round(W * 0.60);
+    slabs.push({ x: (W - baseW) / 2, w: baseW, ci: 0, perfect: false });
+    height = 0; perfectStreak = 0; totalPerfect = 0;
+    camY = 0; camTarget = 0;
+    phase = 'moving';
+    startNextSlab(baseW, true);
+    gameOverEl.classList.remove('show');
+    helpModal.classList.remove('show');
+    updateHud();
+  }
+  function startNextSlab(w, first) {
+    var speed = W * (first ? 0.5 : (0.55 + Math.min(1.0, slabs.length * 0.028)));
+    var startLeft = Math.random() < 0.5;
+    cur.w = w;
+    cur.x = startLeft ? 0 : (W - w);
+    cur.dir = startLeft ? 1 : -1;
+    cur.speed = speed;
+    cur.y = slabs.length * blockH + blockH * 2.9;
+    cur.vy = 0;
+    phase = 'moving';
+  }
+
+  function dropSlab() {
+    if (phase !== 'moving') return;
+    if (gameOverEl.classList.contains('show') || helpModal.classList.contains('show')) return;
+    phase = 'dropping';
+    cur.vy = 320; // initial downward speed (world units/sec)
+    Sound.drop();
+  }
+
+  function resolveLanding() {
+    var top = slabs[slabs.length - 1];
+    var landY = slabs.length * blockH;
+    var ci = slabs.length % PALETTE.length;
+    var color = PALETTE[ci];
+    var diff = Math.abs(cur.x - top.x);
+    var tol = Math.max(4, Math.min(cur.w, top.w) * 0.055);
+    var perfect = diff <= tol;
+
+    if (!perfect) {
+      var left = Math.max(cur.x, top.x), right = Math.min(cur.x + cur.w, top.x + top.w);
+      var overlap = right - left;
+      if (overlap <= 1.5) {
+        // total miss
+        spawnDebris(cur.x, landY, cur.w, blockH, color, cur.dir);
+        phase = 'over';
+        Sound.fail();
+        overTimer = setTimeout(showGameOver, 460);
+        updateHud();
+        return;
+      }
+      var newX, newW;
+      if (cur.x < top.x) {
+        spawnDebris(cur.x, landY, top.x - cur.x, blockH, color, -1);
+        newX = top.x; newW = right - left;
+      } else {
+        spawnDebris(top.x + top.w, landY, (cur.x + cur.w) - (top.x + top.w), blockH, color, 1);
+        newX = cur.x; newW = right - left;
+      }
+      perfectStreak = 0;
+      slabs.push({ x: newX, w: newW, ci: ci, perfect: false });
+      Sound.land(slabs.length);
+      Sound.slice();
+      height = slabs.length - 1;
+      afterPlace(newW);
+    } else {
+      perfectStreak += 1; totalPerfect += 1;
+      var newWp = top.w, newXp = top.x;
+      if (perfectStreak % 3 === 0) {
+        newWp = Math.min(W * 0.88, top.w * 1.12);
+        newXp = top.x + top.w / 2 - newWp / 2;
+        newXp = Math.max(0, Math.min(W - newWp, newXp));
+        addFloat(newXp + newWp / 2, landY + blockH + 26, d().expandText, '#FFD166', 1.15);
+        addRing(newXp + newWp / 2, landY + blockH / 2, newWp * 0.7);
+        Sound.expand();
+      }
+      slabs.push({ x: newXp, w: newWp, ci: ci, perfect: true });
+      addFlash(newXp + newWp / 2, landY + blockH / 2);
+      addFloat(newXp + newWp / 2, landY + blockH + 20, d().perfectText, '#FFE066', 0.9);
+      sparkBurst(newXp + newWp / 2, landY + blockH / 2, color);
+      Sound.perfect(perfectStreak);
+      height = slabs.length - 1;
+      afterPlace(newWp);
+    }
+  }
+  function afterPlace(newW) {
+    camTarget = Math.max(0, slabs.length * blockH - H * 0.36);
+    if (height > best) { best = height; try { localStorage.setItem(STORAGE_BEST, String(best)); } catch (e) {} }
+    updateHud();
+    startNextSlab(newW, false);
+  }
+
+  function showGameOver() {
+    if (phase !== 'over') return;
+    var isNew = best > 0 && height === best && height > 0;
+    ovHeight.textContent = d().ovHeight.replace('{n}', fmt(height));
+    ovBest.textContent = d().ovBest.replace('{n}', fmt(best));
+    ovPerfect.textContent = d().ovPerfect.replace('{n}', String(totalPerfect));
+    ovNewBest.classList.toggle('show', isNew);
+    gameOverEl.classList.add('show');
+  }
+
+  /* ---------- FX ---------- */
+  function spawnDebris(x, y, w, h, color, dir) {
+    if (w < 2) return;
+    debris.push({ x: x, y: y, w: w, h: h, vx: dir * (60 + Math.random() * 70), vy: 40 + Math.random() * 40, rot: 0, vr: dir * (1.4 + Math.random() * 1.6), color: color });
+  }
+  function sparkBurst(x, y, color) {
+    for (var i = 0; i < 16; i++) {
+      var ang = Math.PI + Math.random() * Math.PI; // upward half
+      var sp = 60 + Math.random() * 170;
+      sparks.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 1.6 + Math.random() * 2.6, life: 0.55 + Math.random() * 0.35, age: 0, color: Math.random() < 0.5 ? '#FFE066' : color });
+    }
+  }
+  function addFloat(x, y, text, color, life) { floats.push({ x: x, y: y, text: text, color: color, age: 0, life: life || 0.9 }); }
+  function addFlash(x, y) { flashes.push({ x: x, y: y, age: 0, life: 0.34 }); }
+  function addRing(x, y, r) { rings.push({ x: x, y: y, r: r, age: 0, life: 0.55 }); }
+
+  /* ---------- Update ---------- */
+  function update(dt) {
+    if (phase === 'moving') {
+      cur.x += cur.dir * cur.speed * dt;
+      if (cur.x < 0) { cur.x = 0; cur.dir = 1; }
+      if (cur.x + cur.w > W) { cur.x = W - cur.w; cur.dir = -1; }
+    } else if (phase === 'dropping') {
+      cur.vy += 3600 * dt;
+      cur.y -= cur.vy * dt;
+      var landY = slabs.length * blockH;
+      if (cur.y <= landY) { cur.y = landY; resolveLanding(); }
+    }
+    // camera
+    camY += (camTarget - camY) * Math.min(1, dt * 9);
+    if (Math.abs(camTarget - camY) < 0.05) camY = camTarget;
+    // debris physics
+    for (var i = debris.length - 1; i >= 0; i--) {
+      var db = debris[i];
+      db.vy += 2200 * dt;
+      db.y -= db.vy * dt;
+      db.x += db.vx * dt;
+      db.rot += db.vr * dt;
+      if (db.y < camY - 160) debris.splice(i, 1);
+    }
+    // sparks
+    for (var s = sparks.length - 1; s >= 0; s--) {
+      var sp = sparks[s];
+      sp.age += dt;
+      sp.vy -= 200 * dt;
+      sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+      if (sp.age >= sp.life) sparks.splice(s, 1);
+    }
+    for (var f = floats.length - 1; f >= 0; f--) {
+      floats[f].age += dt;
+      if (floats[f].age >= floats[f].life) floats.splice(f, 1);
+    }
+    for (var fl = flashes.length - 1; fl >= 0; fl--) {
+      flashes[fl].age += dt;
+      if (flashes[fl].age >= flashes[fl].life) flashes.splice(fl, 1);
+    }
+    for (var rg = rings.length - 1; rg >= 0; rg--) {
+      rings[rg].age += dt;
+      if (rings[rg].age >= rings[rg].life) rings.splice(rg, 1);
+    }
+  }
+
+  /* ---------- Sky palette ---------- */
+  var SKY_STOPS = [
+    { h: 0, top: [24, 28, 70], bot: [96, 58, 128] },
+    { h: 12, top: [54, 70, 150], bot: [255, 142, 110] },
+    { h: 30, top: [74, 160, 255], bot: [196, 232, 255] },
+    { h: 52, top: [42, 92, 212], bot: [140, 205, 255] },
+    { h: 82, top: [9, 14, 36], bot: [44, 26, 92] },
+    { h: 120, top: [4, 6, 20], bot: [22, 14, 55] }
+  ];
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function skyAt(h) {
+    var i = 0;
+    while (i < SKY_STOPS.length - 2 && h > SKY_STOPS[i + 1].h) i++;
+    var a = SKY_STOPS[i], b = SKY_STOPS[i + 1];
+    var t = Math.max(0, Math.min(1, (h - a.h) / (b.h - a.h)));
+    return {
+      top: [Math.round(lerp(a.top[0], b.top[0], t)), Math.round(lerp(a.top[1], b.top[1], t)), Math.round(lerp(a.top[2], b.top[2], t))],
+      bot: [Math.round(lerp(a.bot[0], b.bot[0], t)), Math.round(lerp(a.bot[1], b.bot[1], t)), Math.round(lerp(a.bot[2], b.bot[2], t))]
+    };
+  }
+  function nightAmount(h) {
+    // 1 at h<=2, fades to 0 by h=9; returns at high altitude (space) from h=60 to 80
+    var low = h <= 2 ? 1 : Math.max(0, 1 - (h - 2) / 7);
+    var high = h <= 60 ? 0 : Math.min(1, (h - 60) / 22);
+    return Math.max(low, high);
+  }
+  function dayAmount(h) {
+    if (h < 10) return Math.max(0, (h - 4) / 8);
+    if (h < 48) return 1;
+    return Math.max(0, 1 - (h - 48) / 20);
+  }
+  function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  function shade(hex, amt) {
+    // amt > 0 lighten, < 0 darken
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    if (amt >= 0) { r = Math.round(r + (255 - r) * amt); g = Math.round(g + (255 - g) * amt); b = Math.round(b + (255 - b) * amt); }
+    else { r = Math.round(r * (1 + amt)); g = Math.round(g * (1 + amt)); b = Math.round(b * (1 + amt)); }
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  function rr(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawSlab(x, screenY, w, h, color, isPerfect, isCurrent) {
+    if (w <= 0) return;
+    var g = ctx.createLinearGradient(0, screenY, 0, screenY + h);
+    g.addColorStop(0, shade(color, 0.32));
+    g.addColorStop(0.45, color);
+    g.addColorStop(1, shade(color, -0.24));
+    if (isCurrent) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+    }
+    rr(x, screenY, w, h, Math.min(8, h * 0.3));
+    ctx.fillStyle = g;
+    ctx.fill();
+    if (isCurrent) ctx.restore();
+    // top highlight
+    ctx.save();
+    rr(x, screenY, w, h, Math.min(8, h * 0.3));
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.fillRect(x, screenY, w, Math.max(2, h * 0.14));
+    ctx.fillStyle = 'rgba(0,0,0,0.14)';
+    ctx.fillRect(x, screenY + h - Math.max(2, h * 0.14), w, Math.max(2, h * 0.14));
+    ctx.restore();
+    if (isPerfect) {
+      ctx.save();
+      rr(x + 1.5, screenY + 1.5, w - 3, h - 3, Math.min(7, h * 0.28));
+      ctx.strokeStyle = 'rgba(255,240,150,0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ---------- Draw ---------- */
+  function draw(now) {
+    if (!ctx) return;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var sky = skyAt(height);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, rgb(sky.top));
+    bg.addColorStop(1, rgb(sky.bot));
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // stars
+    var na = nightAmount(height);
+    if (na > 0.01) {
+      ctx.save();
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        var sy = (((st.y * H - camY * 0.12) % H) + H) % H;
+        var tw = 0.55 + 0.45 * Math.sin((now || 0) / 700 + st.ph);
+        ctx.globalAlpha = na * tw * 0.9;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(st.x * W, sy, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    // sun / moon
+    var day = dayAmount(height);
+    if (na > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = na * 0.95;
+      ctx.fillStyle = '#FFF4CC';
+      ctx.beginPath();
+      ctx.arc(W * 0.76, H * 0.16, Math.min(W, H) * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = rgb(sky.top);
+      ctx.globalAlpha = na * 0.92;
+      ctx.beginPath();
+      ctx.arc(W * 0.76 + Math.min(W, H) * 0.022, H * 0.16 - Math.min(W, H) * 0.012, Math.min(W, H) * 0.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (day > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = day * 0.9;
+      var sunGrad = ctx.createRadialGradient(W * 0.22, H * 0.17, 2, W * 0.22, H * 0.17, Math.min(W, H) * 0.14);
+      sunGrad.addColorStop(0, 'rgba(255,246,200,1)');
+      sunGrad.addColorStop(0.35, 'rgba(255,220,120,0.85)');
+      sunGrad.addColorStop(1, 'rgba(255,220,120,0)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(W * 0.22, H * 0.17, Math.min(W, H) * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // clouds (parallax)
+    if (day > 0.02) {
+      ctx.save();
+      for (var c2 = 0; c2 < clouds.length; c2++) {
+        var cl = clouds[c2];
+        var cyc = H + 220;
+        var cy = (((cl.y * cyc - camY * 0.4) % cyc) + cyc) % cyc - 110;
+        var cx = ((cl.x * (W + 200) - camY * 0.12 * cl.sp * 0.05) % (W + 200) + W + 200) % (W + 200) - 100;
+        ctx.globalAlpha = day * 0.28;
+        ctx.fillStyle = '#FFFFFF';
+        var rad = 30 * cl.s;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.arc(cx + rad * 0.9, cy - rad * 0.25, rad * 0.8, 0, Math.PI * 2);
+        ctx.arc(cx + rad * 1.85, cy, rad * 0.95, 0, Math.PI * 2);
+        ctx.arc(cx + rad * 0.95, cy + rad * 0.35, rad * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // height ruler ticks (every 5m)
+    ctx.save();
+    ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'right';
+    var startM = Math.max(5, Math.floor((camY / blockH) / 5) * 5);
+    for (var m = startM; m <= height + 12; m += 5) {
+      var wy = m * blockH;
+      var scre = H - (wy - camY);
+      if (scre > -10 && scre < H + 10) {
+        ctx.globalAlpha = 0.22;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(W - 16, scre); ctx.lineTo(W - 6, scre); ctx.stroke();
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m + 'm', W - 20, scre + 3.5);
+      }
+    }
+    ctx.restore();
+
+    // slabs
+    for (var k = 0; k < slabs.length; k++) {
+      var sl = slabs[k];
+      var screenTop = H - ((k + 1) * blockH - camY);
+      if (screenTop > H + 10 || screenTop + blockH < -10) continue;
+      drawSlab(sl.x, screenTop, sl.w, blockH, PALETTE[sl.ci], sl.perfect, false);
+    }
+    // current slab
+    if (phase === 'moving' || phase === 'dropping') {
+      var curTop = H - (cur.y + blockH - camY);
+      var curColor = PALETTE[slabs.length % PALETTE.length];
+      // glow beneath
+      if (phase === 'moving') {
+        ctx.save();
+        ctx.globalAlpha = 0.18;
+        ctx.fillStyle = '#FFFFFF';
+        rr(cur.x + 4, curTop + blockH + 3, Math.max(0, cur.w - 8), 5, 3);
+        ctx.fill();
+        ctx.restore();
+      }
+      drawSlab(cur.x, curTop, cur.w, blockH, curColor, false, true);
+    }
+    // debris
+    if (debris.length) {
+      ctx.save();
+      for (var dbi = 0; dbi < debris.length; dbi++) {
+        var db = debris[dbi];
+        var dTop = H - (db.y + db.h - camY);
+        ctx.save();
+        ctx.translate(db.x + db.w / 2, dTop + db.h / 2);
+        ctx.rotate(db.rot);
+        var dg = ctx.createLinearGradient(0, -db.h / 2, 0, db.h / 2);
+        dg.addColorStop(0, shade(db.color, 0.3));
+        dg.addColorStop(1, shade(db.color, -0.22));
+        rr(-db.w / 2, -db.h / 2, db.w, db.h, 5);
+        ctx.fillStyle = dg;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    // flashes
+    for (var fi = 0; fi < flashes.length; fi++) {
+      var fla = flashes[fi];
+      var t1 = fla.age / fla.life;
+      var fsy = H - (fla.y - camY);
+      ctx.save();
+      ctx.globalAlpha = (1 - t1) * 0.85;
+      ctx.fillStyle = '#FFF7CC';
+      ctx.beginPath();
+      ctx.arc(fla.x, fsy, 10 + t1 * 46, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // rings
+    for (var ri = 0; ri < rings.length; ri++) {
+      var rg = rings[ri];
+      var t2 = rg.age / rg.life;
+      var rsy = H - (rg.y - camY);
+      ctx.save();
+      ctx.globalAlpha = (1 - t2) * 0.8;
+      ctx.strokeStyle = '#FFE066';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(rg.x, rsy, rg.r + t2 * 90, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // sparks
+    for (var spi = 0; spi < sparks.length; spi++) {
+      var s2 = sparks[spi];
+      var t3 = s2.age / s2.life;
+      var ssy = H - (s2.y - camY);
+      ctx.save();
+      ctx.globalAlpha = 1 - t3;
+      ctx.fillStyle = s2.color;
+      ctx.beginPath();
+      ctx.arc(s2.x, ssy, s2.r * (1 - t3 * 0.5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // float texts
+    if (floats.length) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.font = '800 ' + Math.max(15, Math.round(W * 0.05)) + 'px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+      for (var fti = 0; fti < floats.length; fti++) {
+        var ft = floats[fti];
+        var t4 = ft.age / ft.life;
+        var fy = H - (ft.y - camY) - t4 * 46;
+        ctx.globalAlpha = Math.max(0, 1 - t4 * t4);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(20,18,40,0.55)';
+        ctx.strokeText(ft.text, ft.x, fy);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, fy);
+      }
+      ctx.restore();
+    }
+    // base shadow gradient at bottom for depth
+    var botGrad = ctx.createLinearGradient(0, H - 70, 0, H);
+    botGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    botGrad.addColorStop(1, 'rgba(0,0,0,0.22)');
+    ctx.fillStyle = botGrad;
+    ctx.fillRect(0, H - 70, W, 70);
+  }
+
+  /* ---------- Loop ---------- */
+  function frame(now) {
+    if (!running) return;
+    if (!lastT) lastT = now;
+    var dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
+    lastT = now;
+    update(dt);
+    draw(now);
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  /* ---------- Input ---------- */
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.overlay')) return;
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    dropSlab();
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter' || e.key === 'ArrowDown') {
+      if (helpModal.classList.contains('show')) return;
+      e.preventDefault();
+      if (gameOverEl.classList.contains('show')) {
+        if (e.key === 'Enter' || e.key === ' ') startGame();
+        return;
+      }
+      dropSlab();
+    }
+  });
+
+  /* ---------- Buttons ---------- */
+  function startGame() { resetGame(); }
+  btnRetry.addEventListener('click', startGame);
+  btnRestart.addEventListener('click', startGame);
+  btnHelp.addEventListener('click', function () { helpModal.classList.add('show'); });
+  btnHelpClose.addEventListener('click', function () { helpModal.classList.remove('show'); });
+  helpModal.addEventListener('click', function (e) { if (e.target === helpModal) helpModal.classList.remove('show'); });
+  themeBtn.addEventListener('click', function () { FP.toggleTheme(); });
+  btnMute.addEventListener('click', function () {
+    var m = Sound.toggle();
+    btnMute.textContent = m ? '🔇' : '🔊';
+  });
+
+  function shareResult() {
+    var txt = d().shareText.replace('{h}', String(height)).replace('{p}', String(totalPerfect)).replace('{b}', String(best)) + '\nhttps://faithpip.com/stacktower/';
+    if (navigator.share) { navigator.share({ title: 'StackTower', text: txt }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { }).catch(function () { fallbackCopy(txt); });
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  btnShare.addEventListener('click', shareResult);
+
+  /* ---------- Language ---------- */
+  function applyLang(lang) {
+    currentLang = FP_I18N[lang] ? lang : 'en';
+    FP.applyStatic(FP_I18N, currentLang);
+    if (gameOverEl.classList.contains('show')) {
+      ovHeight.textContent = d().ovHeight.replace('{n}', fmt(height));
+      ovBest.textContent = d().ovBest.replace('{n}', fmt(best));
+      ovPerfect.textContent = d().ovPerfect.replace('{n}', String(totalPerfect));
+    }
+    updateHud();
+  }
+  FP.bindLangSwitch(FP_I18N, applyLang);
+  currentLang = FP.detect(FP_I18N);
+  applyLang(currentLang);
+  FP.syncTheme();
+  btnMute.textContent = Sound.isMuted() ? '🔇' : '🔊';
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () {
+      var oldW = W;
+      fitCanvas();
+      if (W !== oldW) updateHud();
+    });
+    ro.observe(stageWrap);
+  }
+  window.addEventListener('resize', function () { fitCanvas(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitCanvas, 120); });
+  document.addEventListener('visibilitychange', function () { lastT = 0; });
+
+  resetGame();
+  rafId = window.requestAnimationFrame(frame);
+
+  window.__stacktower = {
+    state: function () { return { phase: phase, height: height, perfectStreak: perfectStreak, totalPerfect: totalPerfect, best: best, slabs: slabs.map(function (s) { return { x: s.x, w: s.w, perfect: s.perfect }; }), cur: { x: cur.x, w: cur.w, speed: cur.speed, dir: cur.dir }, W: W, H: H, blockH: blockH }; },
+    reset: resetGame, drop: dropSlab,
+    placeAt: function (x) {
+      // deterministic test hook: place the moving slab at x and resolve immediately
+      phase = 'dropping';
+      cur.x = x;
+      cur.y = slabs.length * blockH;
+      resolveLanding();
+    },
+    curX: function () { return cur.x; }
+  };
+})();
+</script>
+</body>
+</html>

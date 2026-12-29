@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FaithPip Play — Free Daily Browser Games &amp; Puzzles</title>
-<meta name="description" content="Play 9 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Daily challenges, live rankings, no downloads or sign-ups.">
+<meta name="description" content="Play 14 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower. Daily challenges, live rankings, no downloads or sign-ups.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://faithpip.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FaithPip Play — Free Daily Browser Games">
-<meta property="og:description" content="9 free instant browser puzzle games: TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Play free on mobile or desktop.">
+<meta property="og:description" content="14 free instant browser puzzle games: TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower. Play free on mobile or desktop.">
 <meta property="og:url" content="https://faithpip.com/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -57,6 +57,11 @@
   --art-sword: linear-gradient(145deg, #EDE9FE 0%, #DDD6FE 54%, #FDE68A 100%);
   --art-bomb: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 52%, #FEE2E2 100%);
   --art-sand: linear-gradient(135deg, #FFF6E3 0%, #FDE6BE 52%, #F8CFA0 100%);
+  --art-block: linear-gradient(135deg, #EEF0FF 0%, #E3DEFF 52%, #FFE3EC 100%);
+  --art-merge: linear-gradient(145deg, #FFF6E6 0%, #FCE7C6 55%, #F9D1AE 100%);
+  --art-word: linear-gradient(145deg, #E8FAF0 0%, #D2F4E2 55%, #E6F6D6 100%);
+  --art-nono: linear-gradient(145deg, #E9F1FF 0%, #DAE8FF 55%, #E8E3FF 100%);
+  --art-stack: linear-gradient(145deg, #ECE9FF 0%, #E1DCFF 55%, #FFE5D2 100%);
   --mosaic-board: rgba(255, 255, 255, 0.78);
   --mosaic-empty: rgba(255, 255, 255, 0.72);
   --mosaic-empty-border: rgba(37, 99, 235, 0.25);
@@ -96,6 +101,11 @@
     --art-sword: linear-gradient(145deg, #241D3D 0%, #2D214A 56%, #342A1C 100%);
     --art-bomb: linear-gradient(145deg, #1F2633 0%, #262D3B 54%, #351F24 100%);
     --art-sand: linear-gradient(135deg, #2F2417 0%, #3C2B18 54%, #47301C 100%);
+    --art-block: linear-gradient(135deg, #1B1D3A 0%, #23204A 54%, #331E38 100%);
+    --art-merge: linear-gradient(145deg, #32281A 0%, #3D2E1C 56%, #40281F 100%);
+    --art-word: linear-gradient(145deg, #142B22 0%, #173529 56%, #1E3321 100%);
+    --art-nono: linear-gradient(145deg, #17233B 0%, #1B2B48 56%, #232148 100%);
+    --art-stack: linear-gradient(145deg, #1D1B3A 0%, #241F45 56%, #32233A 100%);
     --mosaic-board: rgba(15, 21, 32, 0.65);
     --mosaic-empty: rgba(255, 255, 255, 0.06);
     --mosaic-empty-border: rgba(96, 165, 250, 0.35);
@@ -134,6 +144,11 @@
   --art-sword: linear-gradient(145deg, #241D3D 0%, #2D214A 56%, #342A1C 100%);
   --art-bomb: linear-gradient(145deg, #1F2633 0%, #262D3B 54%, #351F24 100%);
   --art-sand: linear-gradient(135deg, #2F2417 0%, #3C2B18 54%, #47301C 100%);
+  --art-block: linear-gradient(135deg, #1B1D3A 0%, #23204A 54%, #331E38 100%);
+  --art-merge: linear-gradient(145deg, #32281A 0%, #3D2E1C 56%, #40281F 100%);
+  --art-word: linear-gradient(145deg, #142B22 0%, #173529 56%, #1E3321 100%);
+  --art-nono: linear-gradient(145deg, #17233B 0%, #1B2B48 56%, #232148 100%);
+  --art-stack: linear-gradient(145deg, #1D1B3A 0%, #241F45 56%, #32233A 100%);
   --mosaic-board: rgba(15, 21, 32, 0.65);
   --mosaic-empty: rgba(255, 255, 255, 0.06);
   --mosaic-empty-border: rgba(96, 165, 250, 0.35);
@@ -440,6 +455,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .pip-hue { background: #EC4899; }
 .pip-bomb { background: #F59E0B; }
 .pip-sand { background: #F97316; }
+.pip-word { background: #1F9D63; }
 .daily-arrow {
   font-size: 11px;
   color: var(--muted);
@@ -552,6 +568,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .art-sword { background: var(--art-sword); }
 .art-bomb { background: var(--art-bomb); }
 .art-sand { background: var(--art-sand); }
+.art-block { background: var(--art-block); }
+.art-merge { background: var(--art-merge); }
+.art-word { background: var(--art-word); }
+.art-nono { background: var(--art-nono); }
+.art-stack { background: var(--art-stack); }
 
 /* Floating badges on artwork */
 .art-badges {
@@ -820,6 +841,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .bento-grid:not(.is-filtered) .card-hero .card-art svg.sand-art {
   max-width: 300px;
   max-height: 224px;
+}
+.bento-grid:not(.is-filtered) .card-hero .card-art svg.block-art {
+  max-width: 300px;
+  max-height: 224px;
+}
+.bento-grid:not(.is-filtered) .card-block .play-cta {
+  background: #6C5CE7;
+  box-shadow: 0 6px 16px rgba(108, 92, 231, 0.28);
+}
+.bento-grid:not(.is-filtered) .card-block:hover .play-cta {
+  background: #5544D8;
+  color: #FFFFFF;
 }
 
 .hero-perks {
@@ -1155,6 +1188,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <span data-i18n="sandTitle">SandPop</span>
         <span class="daily-arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="daily-pill" href="/wordpop/">
+        <span class="daily-pip pip-word" aria-hidden="true"></span>
+        <span data-i18n="wordTitle">WordPop</span>
+        <span class="daily-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
@@ -1164,7 +1202,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <h1 data-i18n="catalogHeading">Instant Browser Arcade</h1>
         <span class="catalog-sub" data-i18n="catalogSub">No installs, no sign-ups — play right in your browser.</span>
       </div>
-      <span class="catalog-count" id="catalogCount" data-i18n="gamesCount">9 Games Live</span>
+      <span class="catalog-count" id="catalogCount" data-i18n="gamesCount">14 Games Live</span>
     </div>
 
     <section class="bento-grid" id="bentoGrid" aria-label="Game list">
@@ -1360,7 +1398,37 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 6. Omok (1x1) -->
+      <!-- 6. BlockPop (Hero 2x2, indigo clay) -->
+      <a class="bento-card card-hero card-block" href="/blockpop/" data-cats="puzzle casual" data-keywords="blockpop block pop block puzzle 8x8 clay blocks combo rows columns 블록팝 블록 퍼즐 블록 맞추기 ブロックポップ ブロックパズル">
+        <div class="card-art art-block">
+          <div class="art-badges">
+            <div class="badge-group">
+              <span class="pill-badge badge-hot" data-i18n="tagNew">New</span>
+            </div>
+            <span class="pill-badge badge-genre" data-i18n="genreBlock">Block Puzzle</span>
+          </div>
+          <svg class="block-art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bpBoard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#20254A"/><stop offset="100%" stop-color="#141830"/></linearGradient><linearGradient id="bpTilec" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF9AA9"/><stop offset="45%" stop-color="#FF7D92"/><stop offset="100%" stop-color="#E63F5F"/></linearGradient><linearGradient id="bpTilea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD77A"/><stop offset="45%" stop-color="#FFC54A"/><stop offset="100%" stop-color="#EF8A00"/></linearGradient><linearGradient id="bpTilet" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#63E9CD"/><stop offset="45%" stop-color="#34DAB8"/><stop offset="100%" stop-color="#0DA88B"/></linearGradient><linearGradient id="bpTiles" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8CC5FF"/><stop offset="45%" stop-color="#62B0FF"/><stop offset="100%" stop-color="#2B76E8"/></linearGradient><linearGradient id="bpTilev" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C7AEFF"/><stop offset="45%" stop-color="#AF8CFF"/><stop offset="100%" stop-color="#7648F0"/></linearGradient><linearGradient id="bpTilel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BFEF8B"/><stop offset="45%" stop-color="#A6E664"/><stop offset="100%" stop-color="#5FB52C"/></linearGradient></defs><rect x="52" y="16" width="115.4" height="115.4" rx="15" fill="url(#bpBoard)" stroke="#2E3460" stroke-width="2.5"/><rect x="58.0" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="84.4" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="97.6" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="110.8" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="124.0" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="150.4" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="58.0" y="35.2" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="35.2" width="11" height="11" rx="3.2" fill="url(#bpTilec)"/><rect x="72.6" y="36.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="84.4" y="35.2" width="11" height="11" rx="3.2" fill="url(#bpTilec)"/><rect x="85.8" y="36.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="97.6" y="35.2" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="110.8" y="35.2" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="124.0" y="35.2" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="125.4" y="36.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="137.2" y="35.2" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="138.6" y="36.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="35.2" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="151.8" y="36.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="58.0" y="48.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="48.4" width="11" height="11" rx="3.2" fill="url(#bpTilec)"/><rect x="72.6" y="49.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="84.4" y="48.4" width="11" height="11" rx="3.2" fill="url(#bpTilec)"/><rect x="85.8" y="49.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="97.6" y="48.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="110.8" y="48.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="124.0" y="48.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="48.4" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="138.6" y="49.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="48.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="58.0" y="61.6" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="61.6" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="84.4" y="61.6" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="97.6" y="61.6" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="99.0" y="62.8" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="110.8" y="61.6" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="112.2" y="62.8" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="124.0" y="61.6" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="61.6" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="138.6" y="62.8" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="61.6" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="58.0" y="74.8" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="59.4" y="76.0" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="71.2" y="74.8" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="72.6" y="76.0" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="84.4" y="74.8" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="97.6" y="74.8" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="99.0" y="76.0" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="110.8" y="74.8" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="112.2" y="76.0" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="124.0" y="74.8" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="74.8" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="150.4" y="74.8" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="58.0" y="88.0" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="59.4" y="89.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="71.2" y="88.0" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="72.6" y="89.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="84.4" y="88.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="97.6" y="88.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="110.8" y="88.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="124.0" y="88.0" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="88.0" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="138.6" y="89.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="88.0" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="151.8" y="89.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="58.0" y="101.2" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="101.2" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="84.4" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTilel)"/><rect x="85.8" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="97.6" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTilel)"/><rect x="99.0" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="110.8" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTilel)"/><rect x="112.2" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="124.0" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTilel)"/><rect x="125.4" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="137.2" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="138.6" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="101.2" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="151.8" y="102.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="58.0" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="71.2" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="84.4" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="97.6" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="110.8" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="124.0" y="114.4" width="11" height="11" rx="3.2" fill="rgba(255,255,255,0.07)"/><rect x="137.2" y="114.4" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="138.6" y="115.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="150.4" y="114.4" width="11" height="11" rx="3.2" fill="url(#bpTiles)"/><rect x="151.8" y="115.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.38)"/><rect x="84.4" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,125,146,0.32)" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-dasharray="2.6 2"/><rect x="97.6" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,125,146,0.32)" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-dasharray="2.6 2"/><rect x="110.8" y="22.0" width="11" height="11" rx="3.2" fill="rgba(255,125,146,0.32)" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-dasharray="2.6 2"/><g transform="rotate(-8 195 92)"><rect x="177.0" y="74.0" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="178.4" y="75.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="177.0" y="87.2" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="178.4" y="88.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="177.0" y="100.4" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="178.4" y="101.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="190.2" y="100.4" width="11" height="11" rx="3.2" fill="url(#bpTilea)"/><rect x="191.6" y="101.6" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/></g><g transform="rotate(-14 30 120)"><rect x="12.0" y="102.0" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="13.4" y="103.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="25.2" y="102.0" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="26.6" y="103.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="38.4" y="102.0" width="11" height="11" rx="3.2" fill="url(#bpTilet)"/><rect x="39.8" y="103.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/></g><g transform="rotate(10 32 44)"><rect x="14.0" y="26.0" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="15.4" y="27.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="27.2" y="26.0" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="28.6" y="27.2" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="14.0" y="39.2" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="15.4" y="40.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/><rect x="27.2" y="39.2" width="11" height="11" rx="3.2" fill="url(#bpTilev)"/><rect x="28.6" y="40.4" width="8.2" height="2.4" rx="1.2" fill="rgba(255,255,255,0.4)"/></g><circle cx="180" cy="30" r="2.4" fill="#FFD166"/><circle cx="30" cy="70" r="2" fill="#FFD166"/><circle cx="196" cy="128" r="2.2" fill="#FF7D92"/><circle cx="16" cy="136" r="1.8" fill="#8CC5FF"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h2 data-i18n="blockTitle">BlockPop</h2>
+          </div>
+          <p data-i18n="blockDesc">Place three chunky clay blocks on an 8×8 board. Clear full rows and columns for combo multipliers and keep space open as long as you can.</p>
+          <div class="hero-perks">
+            <span data-i18n="blockPerk1">Drag or tap blocks</span>
+            <span data-i18n="blockPerk2">Combo multipliers</span>
+            <span data-i18n="blockPerk3">No timer, pure plan</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tagBlock">8×8 · Combo</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 7. Omok (1x1) -->
       <a class="bento-card" href="/omok/" data-cats="board" data-keywords="omok gomoku five in a row renju board ai 2p 오목 바둑 보드 五目並べ">
         <div class="card-art art-omok">
           <div class="art-badges">
@@ -1397,7 +1465,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 7. Sudoku 50 (1x1) -->
+      <!-- 8. Sudoku 50 (1x1) -->
       <a class="bento-card" href="/sudoku/" data-cats="puzzle board" data-keywords="sudoku 50 logic numbers levels puzzle 스도쿠 논리 数独">
         <div class="card-art art-sudoku">
           <div class="art-badges">
@@ -1429,7 +1497,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 8. Sword Enhance (1x1) -->
+      <!-- 9. Sword Enhance (1x1) -->
       <a class="bento-card" href="/sword/" data-cats="casual" data-keywords="sword enhance forge upgrade rpg blade collection 검 강화하기 대장간 剣強化">
         <div class="card-art art-sword">
           <div class="art-badges">
@@ -1473,7 +1541,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         </div>
       </a>
 
-      <!-- 9. BombCut (1x1) -->
+      <!-- 10. BombCut (1x1) -->
       <a class="bento-card" href="/bombcut/" data-cats="daily puzzle" data-keywords="bombcut minesweeper mines logic zero luck daily 밤컷 지뢰찾기 ボムカット マインスイーパー">
         <div class="card-art art-bomb">
           <div class="art-badges">
@@ -1508,6 +1576,94 @@ a:focus-visible, button:focus-visible, input:focus-visible {
           </div>
         </div>
       </a>
+
+      <!-- 11. Merge 2048 (1x1) -->
+      <a class="bento-card" href="/2048/" data-cats="daily puzzle" data-keywords="merge 2048 number tiles slide merge undo daily seed 2048 머지 숫자 합치기 2048マージ 数字">
+        <div class="card-art art-merge">
+          <div class="art-badges">
+            <div class="badge-group">
+              <span class="pill-badge badge-daily" data-i18n="tagDaily">Daily</span>
+            </div>
+            <span class="pill-badge badge-genre" data-i18n="genreNumbers">Numbers</span>
+          </div>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <defs><linearGradient id="m2048Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD34D"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><rect x="45" y="8" width="90" height="90" rx="12" fill="#BBADA0"/><rect x="50" y="13" width="18" height="18" rx="5" fill="#EEE4DA"/><text x="59.0" y="25.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#726659">2</text><rect x="71" y="13" width="18" height="18" rx="5" fill="#ECE0C8"/><text x="80.0" y="25.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#726659">4</text><rect x="92" y="13" width="18" height="18" rx="5" fill="#F2B179"/><text x="101.0" y="25.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#FFFFFF">8</text><rect x="113" y="13" width="18" height="18" rx="5" fill="#F59563"/><text x="122.0" y="25.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#FFFFFF">16</text><rect x="50" y="34" width="18" height="18" rx="5" fill="#F67C5F"/><text x="59.0" y="46.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#FFFFFF">32</text><rect x="71" y="34" width="18" height="18" rx="5" fill="#F65E3B"/><text x="80.0" y="46.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#FFFFFF">64</text><rect x="92" y="34" width="18" height="18" rx="5" fill="#EDCF72"/><text x="101.0" y="45.7" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="7.4" fill="#FFFFFF">128</text><rect x="113" y="34" width="18" height="18" rx="5" fill="#EDCC61"/><text x="122.0" y="45.7" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="7.4" fill="#FFFFFF">256</text><rect x="50" y="55" width="18" height="18" rx="5" fill="rgba(255,255,255,0.24)"/><rect x="71" y="55" width="18" height="18" rx="5" fill="#EEE4DA"/><text x="80.0" y="67.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#726659">2</text><rect x="92" y="55" width="18" height="18" rx="5" fill="#ECE0C8"/><text x="101.0" y="67.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#726659">4</text><rect x="113" y="55" width="18" height="18" rx="5" fill="#F2B179"/><text x="122.0" y="67.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#FFFFFF">8</text><rect x="50" y="76" width="18" height="18" rx="5" fill="rgba(255,255,255,0.24)"/><rect x="71" y="76" width="18" height="18" rx="5" fill="rgba(255,255,255,0.24)"/><rect x="92" y="76" width="18" height="18" rx="5" fill="#EEE4DA"/><text x="101.0" y="88.3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.2" fill="#726659">2</text><rect x="113" y="76" width="18" height="18" rx="5" fill="url(#m2048Gold)" stroke="#FFF3B0" stroke-width="1"/><text x="122" y="88.1" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="6.4" fill="#FFFFFF">2048</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 data-i18n="mergeTitle">Merge 2048</h2>
+          <p data-i18n="mergeDesc">Slide and merge number tiles on a 4×4 board. Reach 2048, undo one move, and play the date-seeded Daily challenge.</p>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tag2048">2048 Tile</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 12. WordPop (1x1) -->
+      <a class="bento-card" href="/wordpop/" data-cats="daily puzzle" data-keywords="wordpop word pop wordle 5 letter word guess daily unlimited emoji grid 워드팝 워들 단어 퍼즐 ワードポップ 単語当て">
+        <div class="card-art art-word">
+          <div class="art-badges">
+            <div class="badge-group">
+              <span class="pill-badge badge-daily" data-i18n="tagDaily">Daily</span>
+            </div>
+            <span class="pill-badge badge-genre" data-i18n="genreWord">Word</span>
+          </div>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <defs><linearGradient id="wpT0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2FBF71"/><stop offset="100%" stop-color="#1E8E56"/></linearGradient><linearGradient id="wpT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3B63E"/><stop offset="100%" stop-color="#DC9614"/></linearGradient><linearGradient id="wpT2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8C8779"/><stop offset="100%" stop-color="#736E62"/></linearGradient><linearGradient id="wpT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2FBF71"/><stop offset="100%" stop-color="#1E8E56"/></linearGradient><linearGradient id="wpT4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3B63E"/><stop offset="100%" stop-color="#DC9614"/></linearGradient></defs><rect x="22" y="22" width="24" height="28" rx="6.5" fill="url(#wpT0)"/><rect x="25" y="24.5" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/><text x="34" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">W</text><rect x="50" y="22" width="24" height="28" rx="6.5" fill="url(#wpT1)"/><rect x="53" y="24.5" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/><text x="62" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">O</text><rect x="78" y="22" width="24" height="28" rx="6.5" fill="url(#wpT2)"/><rect x="81" y="24.5" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/><text x="90" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">R</text><rect x="106" y="22" width="24" height="28" rx="6.5" fill="url(#wpT3)"/><rect x="109" y="24.5" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/><text x="118" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">D</text><rect x="134" y="22" width="24" height="28" rx="6.5" fill="url(#wpT4)"/><rect x="137" y="24.5" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/><text x="146" y="42.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">P</text><rect x="22.0" y="60" width="13" height="8" rx="2.6" fill="#F3B63E"/><rect x="37.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="52.0" y="60" width="13" height="8" rx="2.6" fill="#2FBF71"/><rect x="67.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="82.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="97.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="112.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="127.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="142.0" y="60" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="23.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="38.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="53.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="68.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="83.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="98.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="113.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="128.5" y="71" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="25.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="40.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="55.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="70.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="85.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="100.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><rect x="115.0" y="82" width="13" height="8" rx="2.6" fill="rgba(27,26,23,0.16)"/><circle cx="160" cy="18" r="2.4" fill="#1F9D63"/><circle cx="168" cy="26" r="1.8" fill="#E29A1A"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 data-i18n="wordTitle">WordPop</h2>
+          <p data-i18n="wordDesc">Guess the 5-letter word in 6 tries. Daily word for everyone, Unlimited mode, meaning hints, streaks, and emoji grid sharing.</p>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tagWord">6 Tries · Daily</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 13. NonoGrid (1x1) -->
+      <a class="bento-card" href="/nonogram/" data-cats="puzzle" data-keywords="nonogram picross nonogrid logic puzzle pixel art clues grid 네모로직 노노그램 피크로스 ノノグラム ピクロス お絵かきロジック">
+        <div class="card-art art-nono">
+          <div class="art-badges">
+            <div class="badge-group"></div>
+            <span class="pill-badge badge-genre" data-i18n="genreLogic">Logic</span>
+          </div>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <rect x="16" y="10" width="52" height="86" rx="10" fill="rgba(47,111,237,0.08)"/><rect x="65.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="71.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="80.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="86.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="92.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="98.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="95.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="101.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="107.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="113.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="110.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="116.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="122.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="128.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="125.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="131.5" y="17" width="4.6" height="7" rx="1.6" fill="#7A8496"/><rect x="40.0" y="34.5" width="5.2" height="4" rx="2" fill="#7A8496"/><rect x="49.0" y="34.5" width="5.2" height="4" rx="2" fill="#7A8496"/><rect x="49.0" y="49.5" width="26.0" height="4" rx="2" fill="#7A8496"/><rect x="49.0" y="64.5" width="26.0" height="4" rx="2" fill="#7A8496"/><rect x="49.0" y="79.5" width="15.6" height="4" rx="2" fill="#7A8496"/><rect x="49.0" y="94.5" width="5.2" height="4" rx="2" fill="#7A8496"/><rect x="64" y="30" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="79" y="30" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="80.6" y="31.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="94" y="30" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="109" y="30" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="110.6" y="31.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="124" y="30" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="64" y="45" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="65.6" y="46.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="79" y="45" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="80.6" y="46.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="94" y="45" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="95.6" y="46.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="109" y="45" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="110.6" y="46.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="124" y="45" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="125.6" y="46.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="64" y="60" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="65.6" y="61.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="79" y="60" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="80.6" y="61.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="94" y="60" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="95.6" y="61.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="109" y="60" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="110.6" y="61.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="124" y="60" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="125.6" y="61.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="64" y="75" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="79" y="75" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="80.6" y="76.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="94" y="75" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="95.6" y="76.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="109" y="75" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="110.6" y="76.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="124" y="75" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="64" y="90" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="79" y="90" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="94" y="90" width="13" height="13" rx="3" fill="#F43F5E"/><rect x="95.6" y="91.4" width="9.8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.32)"/><rect x="109" y="90" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><rect x="124" y="90" width="13" height="13" rx="3" fill="rgba(30,35,44,0.12)"/><text x="134" y="84" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="19" fill="#F43F5E">✓</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 data-i18n="nonoTitle">NonoGrid</h2>
+          <p data-i18n="nonoDesc">Reveal pixel art from number clues. 25 hand-crafted nonogram puzzles from 5×5 to 10×10, each with one unique solution.</p>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tagPicross">25 Puzzles</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 14. StackTower (1x1) -->
+      <a class="bento-card" href="/stacktower/" data-cats="casual" data-keywords="stacktower stack tower tower stack one tap timing arcade perfect combo 스택타워 타워 쌓기 타이밍 スタックタワー 積み上げ">
+        <div class="card-art art-stack">
+          <div class="art-badges">
+            <div class="badge-group"></div>
+            <span class="pill-badge badge-genre" data-i18n="genreArcade">Arcade</span>
+          </div>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <defs><linearGradient id="stB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8CC5FF"/><stop offset="100%" stop-color="#2B76E8"/></linearGradient><linearGradient id="stV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C7AEFF"/><stop offset="100%" stop-color="#7648F0"/></linearGradient><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#63E9CD"/><stop offset="100%" stop-color="#0DA88B"/></linearGradient><linearGradient id="stA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD77A"/><stop offset="100%" stop-color="#EF8A00"/></linearGradient><linearGradient id="stC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF9AA9"/><stop offset="100%" stop-color="#E63F5F"/></linearGradient></defs><circle cx="24" cy="20" r="1.8" fill="#B9B4FF"/><circle cx="42" cy="34" r="1.3" fill="#FFD166"/><circle cx="156" cy="16" r="1.6" fill="#8CC5FF"/><circle cx="164" cy="42" r="1.2" fill="#FFD166"/><rect x="46" y="86" width="84" height="12" rx="4.5" fill="url(#stB)"/><rect x="49" y="87" width="78" height="3" rx="1.5" fill="rgba(255,255,255,0.32)"/><rect x="50" y="73" width="76" height="12" rx="4.5" fill="url(#stV)"/><rect x="53" y="74" width="70" height="3" rx="1.5" fill="rgba(255,255,255,0.32)"/><rect x="46" y="60" width="84" height="12" rx="4.5" fill="url(#stT)"/><rect x="49" y="61" width="78" height="3" rx="1.5" fill="rgba(255,255,255,0.32)"/><rect x="50" y="47" width="76" height="12" rx="4.5" fill="url(#stA)"/><rect x="53" y="48" width="70" height="3" rx="1.5" fill="rgba(255,255,255,0.32)"/><circle cx="88" cy="53" r="19" stroke="#FFD166" stroke-width="2.2" stroke-dasharray="4 4" fill="none" opacity="0.9"/><path d="M88 26 l2.2 5 5.4 0.5 -4 3.5 1.2 5.3 -4.8 -2.8 -4.8 2.8 1.2 -5.3 -4 -3.5 5.4 -0.5z" fill="#FFE066"/><rect x="100" y="22" width="62" height="12" rx="4.5" fill="url(#stC)"/><rect x="103" y="23" width="56" height="3" rx="1.5" fill="rgba(255,255,255,0.32)"/><rect x="78" y="25" width="16" height="2.4" rx="1.2" fill="rgba(255,154,169,0.55)"/><rect x="72" y="29" width="22" height="2.4" rx="1.2" fill="rgba(255,154,169,0.35)"/><line x1="131" y1="34" x2="131" y2="46" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-dasharray="2.5 3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 data-i18n="stackTitle">StackTower</h2>
+          <p data-i18n="stackDesc">Drop moving slabs onto a growing tower. Slice off overhangs, chain PERFECT snaps for combo chimes and slab expansion, and climb to space.</p>
+          <div class="card-foot">
+            <span class="card-meta-tag" data-i18n="tagTiming">One-Tap</span>
+            <span class="play-cta" data-i18n="playNow">Play now →</span>
+          </div>
+        </div>
+      </a>
     </section>
 
     <div class="empty-state" id="emptyState" role="status" aria-live="polite">
@@ -1523,7 +1679,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
     <section class="about-box">
       <h2 data-i18n="aboutTitle">About FaithPip Play</h2>
-      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 9 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.</p>
+      <p data-i18n="aboutBody">FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 14 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.</p>
     </section>
   </main>
 
@@ -1541,7 +1697,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 const I18N = {
   en: {
     pageTitle: "FaithPip Play — Free Daily Browser Games & Puzzles",
-    pageDesc: "Play 9 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, and SandPop. Daily challenges, live rankings, no downloads or sign-ups.",
+    pageDesc: "Play 14 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower. Daily challenges, live rankings, no downloads or sign-ups.",
     catAll: "All",
     catDaily: "Daily",
     catPuzzle: "Puzzle",
@@ -1552,8 +1708,8 @@ const I18N = {
     dailyBarTitle: "Today's Daily",
     catalogHeading: "Instant Browser Arcade",
     catalogSub: "No installs, no sign-ups — play right in your browser.",
-    gamesCount: "9 Games Live",
-    gamesFiltered: "{n} of 9 games",
+    gamesCount: "14 Games Live",
+    gamesFiltered: "{n} of 14 games",
     emptyMsg: "No games match your current filter.",
     resetFilter: "Show all games",
     meta1: "Free forever",
@@ -1580,6 +1736,28 @@ const I18N = {
     sandPerk1: "Endless sandbox",
     sandPerk2: "Combo up to ×8",
     sandPerk3: "Daily same board",
+    blockTitle: "BlockPop",
+    blockDesc: "Place three chunky clay blocks on an 8×8 board. Clear full rows and columns for combo multipliers and keep space open as long as you can.",
+    genreBlock: "Block Puzzle",
+    tagBlock: "8×8 · Combo",
+    tagNew: "New",
+    blockPerk1: "Drag or tap blocks",
+    blockPerk2: "Combo multipliers",
+    blockPerk3: "No timer, pure plan",
+    mergeTitle: "Merge 2048",
+    mergeDesc: "Slide and merge number tiles on a 4×4 board. Reach 2048, undo one move, and play the date-seeded Daily challenge.",
+    tag2048: "2048 Tile",
+    wordTitle: "WordPop",
+    wordDesc: "Guess the 5-letter word in 6 tries. Daily word for everyone, Unlimited mode, meaning hints, streaks, and emoji grid sharing.",
+    genreWord: "Word",
+    tagWord: "6 Tries · Daily",
+    nonoTitle: "NonoGrid",
+    nonoDesc: "Reveal pixel art from number clues. 25 hand-crafted nonogram puzzles from 5×5 to 10×10, each with one unique solution.",
+    tagPicross: "25 Puzzles",
+    stackTitle: "StackTower",
+    stackDesc: "Drop moving slabs onto a growing tower. Slice off overhangs, chain PERFECT snaps for combo chimes and slab expansion, and climb to space.",
+    genreArcade: "Arcade",
+    tagTiming: "One-Tap",
     genrePuzzle: "Puzzle",
     genrePhysics: "Physics",
     genreNumbers: "Numbers",
@@ -1601,14 +1779,14 @@ const I18N = {
     playNow: "Play now →",
     adLabel: "Advertisement",
     aboutTitle: "About FaithPip Play",
-    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 9 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.",
+    aboutBody: "FaithPip Play is an independent arcade hub hosting lightweight, ad-supported HTML5 games. All 14 games open instantly in your web browser and support English, Korean, and Japanese. Your progress, best scores, and preferences are stored locally in your browser without requiring a login.",
     footerAbout: "About",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Use"
   },
   ko: {
     pageTitle: "FaithPip Play — 설치 없이 바로 즐기는 무료 웹게임",
-    pageDesc: "타일크로스, 섬텐, 오목, 스도쿠 50, 검 강화하기, 휴잇, 밤컷, 수박팡, 모래팡까지 9개 무료 HTML5 브라우저 게임을 설치와 로그인 없이 바로 즐기세요.",
+    pageDesc: "타일크로스, 섬텐, 오목, 스도쿠 50, 검 강화하기, 휴잇, 밤컷, 수박팡, 모래팡, 블록팝, 2048 머지, 워드팝, 네모로직, 스택타워까지 14개 무료 HTML5 브라우저 게임을 설치와 로그인 없이 바로 즐기세요.",
     catAll: "전체",
     catDaily: "데일리",
     catPuzzle: "퍼즐",
@@ -1619,8 +1797,8 @@ const I18N = {
     dailyBarTitle: "오늘의 데일리",
     catalogHeading: "바로 즐기는 웹 아케이드",
     catalogSub: "설치도 회원가입도 없이 브라우저에서 즉시 플레이하세요.",
-    gamesCount: "9개 오픈",
-    gamesFiltered: "9개 중 {n}개 표시",
+    gamesCount: "14개 오픈",
+    gamesFiltered: "14개 중 {n}개 표시",
     emptyMsg: "조건에 맞는 게임이 없습니다.",
     resetFilter: "전체 게임 보기",
     meta1: "완전 무료",
@@ -1647,6 +1825,28 @@ const I18N = {
     sandPerk1: "끝없는 모래 상자",
     sandPerk2: "최대 ×8 연쇄",
     sandPerk3: "매일 같은 판",
+    blockTitle: "블록팝",
+    blockDesc: "8×8 보드에 점토 블록 3개씩 놓는 퍼즐. 가로·세로 줄을 가득 채워 터트리며 콤보 배수로 점수를 쌓고 최대한 오래 버티세요.",
+    genreBlock: "블록 퍼즐",
+    tagBlock: "8×8 · 콤보",
+    tagNew: "신규",
+    blockPerk1: "드래그·탭 배치",
+    blockPerk2: "콤보 배수",
+    blockPerk3: "시간 제한 없음",
+    mergeTitle: "2048 머지",
+    mergeDesc: "4×4 보드에서 숫자 타일을 밀어 합치는 퍼즐. 2048을 만들고 한 수 무르기와 매일 같은 데일리 시드에 도전하세요.",
+    tag2048: "2048 타일",
+    wordTitle: "워드팝",
+    wordDesc: "5글자 단어를 6번 안에 맞히는 단어 퍼즐. 매일 같은 데일리 단어, 무한 모드, 뜻 힌트, 연속 기록과 이모지 공유까지.",
+    genreWord: "단어",
+    tagWord: "6번 · 데일리",
+    nonoTitle: "네모로직",
+    nonoDesc: "숫자 단서만으로 픽셀 그림을 완성하는 노노그램. 5×5부터 10×10까지 정답이 하나뿐인 25개 퍼즐.",
+    tagPicross: "25개 퍼즐",
+    stackTitle: "스택타워",
+    stackDesc: "움직이는 판을 타이밍에 맞춰 쌓는 아케이드. 튀어나온 부분은 잘라내고 PERFECT를 연속으로 이어 판을 넓히며 우주까지 올라가세요.",
+    genreArcade: "아케이드",
+    tagTiming: "한 손가락",
     genrePuzzle: "퍼즐",
     genrePhysics: "물리 퍼즐",
     genreNumbers: "숫자 퍼즐",
@@ -1668,14 +1868,14 @@ const I18N = {
     playNow: "지금 플레이 →",
     adLabel: "광고",
     aboutTitle: "FaithPip Play 소개",
-    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 9개 게임 모두 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다. 진행 상황과 최고 기록, 설정은 로그인 없이 브라우저에 저장됩니다.",
+    aboutBody: "FaithPip Play는 가볍고 빠른 무료 HTML5 웹게임을 모아 제공하는 독립 아케이드 허브입니다. 14개 게임 모두 브라우저에서 즉시 실행되며 한국어·영어·일본어를 지원합니다. 진행 상황과 최고 기록, 설정은 로그인 없이 브라우저에 저장됩니다.",
     footerAbout: "소개",
     footerPrivacy: "개인정보처리방침",
     footerTerms: "이용약관"
   },
   ja: {
     pageTitle: "FaithPip Play — 無料で今すぐ遊べるデイリーブラウザゲーム",
-    pageDesc: "TileCross、SumTen、五目並べ、数独 50、剣強化、HueIt、ボムカット、スイカポップ、サンドポップの全9本。インストール・登録不要でスマホやPCからすぐ遊べます。",
+    pageDesc: "TileCross、SumTen、五目並べ、数独 50、剣強化、HueIt、ボムカット、スイカポップ、サンドポップ、ブロックポップ、2048マージ、ワードポップ、ノノグラム、スタックタワーの全14本。インストール・登録不要でスマホやPCからすぐ遊べます。",
     catAll: "すべて",
     catDaily: "デイリー",
     catPuzzle: "パズル",
@@ -1686,8 +1886,8 @@ const I18N = {
     dailyBarTitle: "今日のデイリー",
     catalogHeading: "すぐ遊べるブラウザアーケード",
     catalogSub: "インストールも登録も不要。ブラウザですぐにスタート。",
-    gamesCount: "9本公開中",
-    gamesFiltered: "9本中 {n}本を表示",
+    gamesCount: "14本公開中",
+    gamesFiltered: "14本中 {n}本を表示",
     emptyMsg: "条件に合うゲームが見つかりません。",
     resetFilter: "すべてのゲームを見る",
     meta1: "完全無料",
@@ -1714,6 +1914,28 @@ const I18N = {
     sandPerk1: "無限サンドボックス",
     sandPerk2: "最大×8連鎖",
     sandPerk3: "毎日同じ盤面",
+    blockTitle: "ブロックポップ",
+    blockDesc: "8×8の盤に粘土ブロックを3個ずつ置くパズル。行や列を埋めて消し、コンボ倍率でスコアを伸ばして長く生き残ろう。",
+    genreBlock: "ブロックパズル",
+    tagBlock: "8×8 · コンボ",
+    tagNew: "新作",
+    blockPerk1: "ドラッグ・タップ配置",
+    blockPerk2: "コンボ倍率",
+    blockPerk3: "時間制限なし",
+    mergeTitle: "2048マージ",
+    mergeDesc: "4×4の盤で数字タイルをスライドして合体。2048を目指し、1手戻しと毎日同じデイリーシードに挑戦しよう。",
+    tag2048: "2048タイル",
+    wordTitle: "ワードポップ",
+    wordDesc: "5文字の単語を6回以内に当てる単語パズル。毎日同じデイリー単語、無制限モード、意味ヒント、連続記録、絵文字シェア。",
+    genreWord: "単語",
+    tagWord: "6回 · デイリー",
+    nonoTitle: "ノノグラム",
+    nonoDesc: "数字ヒントだけでピクセルアートを完成させるノノグラム。5×5から10×10まで、解が1つだけの25問。",
+    tagPicross: "25問",
+    stackTitle: "スタックタワー",
+    stackDesc: "動くスラブをタイミングよく積むアーケード。はみ出た部分はカットし、PERFECT連鎖でスラブを広げて宇宙まで登ろう。",
+    genreArcade: "アーケード",
+    tagTiming: "ワンタップ",
     genrePuzzle: "パズル",
     genrePhysics: "物理パズル",
     genreNumbers: "数字パズル",
@@ -1735,7 +1957,7 @@ const I18N = {
     playNow: "今すぐ遊ぶ →",
     adLabel: "広告",
     aboutTitle: "FaithPip Playについて",
-    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。9本のゲームすべてがブラウザ上ですぐに動作し、英語・韓国語・日本語に対応しています。進行状況やベスト記録、設定はログイン不要でブラウザに保存されます。",
+    aboutBody: "FaithPip Playは無料で遊べる軽量HTML5ゲームを集めたインディーゲームハブです。14本のゲームすべてがブラウザ上ですぐに動作し、英語・韓国語・日本語に対応しています。進行状況やベスト記録、設定はログイン不要でブラウザに保存されます。",
     footerAbout: "このサイトについて",
     footerPrivacy: "プライバシーポリシー",
     footerTerms: "利用規約"

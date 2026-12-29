@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play</title>
+<meta name="description" content="Play NonoGrid free in your browser: a hand-crafted nonogram (picross) puzzle with 25 pixel-art grids from 5×5 to 10×10, row and column clues, drag painting, Chill or 3-Lives mode, and best-time tracking.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://faithpip.com/nonogram/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play">
+<meta property="og:description" content="Reveal pixel art from number clues. 25 hand-crafted nonogram puzzles from 5×5 to 10×10, each verified to have a unique solution. Free in your browser.">
+<meta property="og:url" content="https://faithpip.com/nonogram/">
+<meta property="og:image" content="https://faithpip.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play">
+<meta name="twitter:description" content="Reveal pixel art from number clues. 25 hand-crafted nonogram puzzles with unique solutions, Chill or 3-Lives mode.">
+<meta name="twitter:image" content="https://faithpip.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Jua&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('fp_theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "NonoGrid",
+  "url": "https://faithpip.com/nonogram/",
+  "image": "https://faithpip.com/og-image.png",
+  "description": "NonoGrid is a free nonogram (picross) logic puzzle with 25 hand-crafted pixel-art puzzles from 5×5 to 10×10, each verified to have a unique solution, with row/column clue highlighting, drag painting, and Chill or 3-Lives modes.",
+  "genre": "Logic Puzzle",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --surface: #FFFFFF;
+    --surface-alt: #EAE4D8;
+    --ink: #1E232C;
+    --muted: #6F7480;
+    --line: rgba(30, 35, 44, 0.10);
+    --accent: #2F6FED;
+    --cell: #EFEADF;
+    --cell-hl: #E3DCCB;
+    --cell-border: rgba(30, 35, 44, 0.05);
+    --clue-done: #B9B4A6;
+    --clue-bad: #E0546A;
+    --shadow: 0 12px 32px rgba(50, 40, 20, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101218;
+      --surface: #191C25;
+      --surface-alt: #242835;
+      --ink: #F2F3F7;
+      --muted: #969BAC;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #6B9BFF;
+      --cell: #232734;
+      --cell-hl: #2E3446;
+      --cell-border: rgba(255, 255, 255, 0.05);
+      --clue-done: #555C70;
+      --clue-bad: #FF7085;
+      --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101218;
+    --surface: #191C25;
+    --surface-alt: #242835;
+    --ink: #F2F3F7;
+    --muted: #969BAC;
+    --line: rgba(255, 255, 255, 0.09);
+    --accent: #6B9BFF;
+    --cell: #232734;
+    --cell-hl: #2E3446;
+    --cell-border: rgba(255, 255, 255, 0.05);
+    --clue-done: #555C70;
+    --clue-bad: #FF7085;
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body {
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .app {
+    width: 100%; max-width: 480px;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 8px; min-height: 0; flex-shrink: 0;
+  }
+  .fp-below { width: 100%; max-width: 620px; display: flex; flex-direction: column; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 6px; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand h1 { margin: 0; font-family: Jua, "Bricolage Grotesque", Pretendard, sans-serif; font-size: 23px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .mode-tabs { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+  .mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; min-height: 30px; }
+  .mode-btn.active { background: var(--ink); color: var(--surface); }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit;
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+
+  /* Info strip */
+  .stats { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 8px; flex-shrink: 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .stat-label { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.1; white-space: nowrap; }
+  .stat-val { font-family: "Bricolage Grotesque", "Barlow Condensed", Pretendard, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .stat-val small { font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .hearts { display: inline-flex; gap: 2px; font-size: 16px; line-height: 1; }
+  .hearts span { color: #E0546A; }
+  .hearts span.gone { opacity: 0.25; filter: grayscale(1); }
+  .list-btn {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 0 12px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 62px; line-height: 1.15;
+  }
+  .list-btn .l-ico { font-size: 15px; line-height: 1; }
+  .list-btn:active { transform: scale(0.95); }
+
+  /* Puzzle stage */
+  .puzzle-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .puzzle-frame {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow); touch-action: none; overflow: hidden;
+  }
+  .grid {
+    display: grid; gap: 2px;
+    grid-template-columns: var(--clue-w) repeat(var(--n), var(--cell));
+    grid-template-rows: var(--clue-h) repeat(var(--n), var(--cell));
+  }
+  .corner { border-radius: 8px; background: var(--surface-alt); }
+  .clue { display: flex; align-items: center; justify-content: flex-end; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--ink); line-height: 1; }
+  .col-clue { flex-direction: column; justify-content: flex-end; padding-bottom: 3px; gap: 1px; }
+  .row-clue { flex-direction: row; justify-content: flex-end; padding-right: 4px; gap: 4px; }
+  .clue-num { font-size: var(--clue-font); transition: color 0.12s, opacity 0.12s; }
+  .clue-num.done { color: var(--clue-done); }
+  .clue-num.bad { color: var(--clue-bad); }
+  .clue.hl .clue-num:not(.done):not(.bad) { color: var(--accent); }
+  .clue.done-all .clue-num { color: var(--clue-done); }
+  .pcell {
+    position: relative; border-radius: 4px; background: var(--cell); cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--cell-border);
+    transition: background 0.08s, transform 0.08s;
+  }
+  .pcell.hl { background: var(--cell-hl); }
+  .pcell.filled { background: var(--pc, #2F6FED); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .pcell.filled.pop { animation: cellPop 0.14s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .pcell.x::after {
+    content: "✕"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: var(--x-font); font-weight: 800; color: var(--muted); line-height: 1;
+  }
+  .pcell.wrong { background: var(--clue-bad) !important; animation: cellShake 0.24s ease; }
+  .pcell.win { animation: winBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 19px; }
+  .spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--sc, #fff); animation: sparkFly 0.7s cubic-bezier(0.16, 0.84, 0.44, 1) forwards; }
+
+  /* Overlays inside puzzle frame */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(14, 16, 24, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; text-align: center; color: #fff; gap: 8px; z-index: 10;
+  }
+  .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 25px; }
+  .overlay p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); max-width: 300px; }
+  .ov-art { display: grid; gap: 2px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); }
+  .ov-art i { width: 9px; height: 9px; border-radius: 2px; display: block; }
+  .ov-art i.on { background: var(--pc, #fff); }
+  .ov-time { font-family: "Bricolage Grotesque", sans-serif; font-size: 42px; font-weight: 800; line-height: 1; color: #FFD166; }
+  .ov-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.76); }
+  .ov-newbest { display: none; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ov-newbest.show { display: inline-block; animation: cellPop 0.4s ease; }
+  .overlay-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; margin-top: 4px; }
+  .primary-btn {
+    border: 0; border-radius: 14px; padding: 13px 26px; min-height: 46px;
+    background: linear-gradient(135deg, #2F6FED, #1B4FD0); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(47, 111, 237, 0.4);
+  }
+  .primary-btn:active { transform: scale(0.96); }
+  .secondary-btn {
+    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 14px; padding: 11px 22px; min-height: 44px;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .secondary-btn:active { transform: scale(0.96); }
+
+  /* Tool bar */
+  .toolbar { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+  .tool {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 14px; padding: 10px 8px; font-family: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; min-height: 44px; transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .tool.active { border-color: transparent; background: var(--ink); color: var(--surface); }
+  .tool .t-ico { font-size: 14px; line-height: 1; }
+  .tool:active { transform: scale(0.97); }
+  .hint-line { text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+  /* Puzzle list modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(12, 14, 20, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: flex-end; justify-content: center; z-index: 90; padding: 12px;
+  }
+  .modal.show { display: flex; }
+  .sheet {
+    width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: var(--shadow);
+    animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .sheet-head h2 { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 21px; }
+  .sheet-close { border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink); border-radius: 10px; width: 34px; height: 34px; font-size: 16px; cursor: pointer; }
+  .pack-title { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; }
+  .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .pack-item {
+    border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-family: inherit; color: var(--ink);
+    transition: border-color 0.12s, transform 0.12s;
+  }
+  .pack-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .pack-item.current { border-color: var(--accent); background: rgba(47, 111, 237, 0.08); }
+  .thumb { display: grid; gap: 1px; }
+  .thumb i { width: var(--ts, 8px); height: var(--ts, 8px); border-radius: 1.5px; display: block; background: transparent; }
+  .thumb i.on { background: var(--pc, #2F6FED); }
+  .pack-name { font-size: 11.5px; font-weight: 800; line-height: 1.2; text-align: center; }
+  .pack-best { font-size: 10px; font-weight: 700; color: var(--muted); }
+  .pack-best.done { color: #1F9D63; }
+
+  .toast {
+    position: fixed; left: 50%; top: 64px; transform: translate(-50%, -12px) scale(0.92);
+    padding: 8px 16px; border-radius: 999px; background: rgba(22, 24, 22, 0.9); color: #fff;
+    font-size: 13px; font-weight: 700; pointer-events: none; opacity: 0; z-index: 95;
+    transition: opacity 0.18s, transform 0.18s; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+  /* ---- FaithPip shared chrome ---- */
+  .fp-home { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; }
+  .fp-home:hover { border-color: var(--accent); color: var(--ink); }
+  .lang-switch { display: inline-flex; align-items: center; padding: 3px; border-radius: 10px; gap: 2px; background: var(--surface-alt); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 12px; padding: 5px 9px; border-radius: 7px; cursor: pointer; line-height: 1.2; }
+  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .theme-btn { appearance: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; flex-shrink: 0; }
+  .theme-btn:hover { background: var(--surface-alt); }
+  .ad-buffer { width: 100%; margin: 22px 0 0; padding: 10px; min-height: 110px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; background: var(--surface); }
+  .ad-buffer .ad-label { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .ad-buffer.ad-inactive { display: none; }
+  .site-footer { width: 100%; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: inherit; text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+  .fp-article { width: 100%; margin-top: 22px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 14px; line-height: 1.7; color: var(--muted); text-align: left; user-select: text; -webkit-user-select: text; }
+  .fp-article h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -0.02em; color: var(--ink); }
+  .fp-article h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .fp-article p { margin: 0 0 10px; }
+  .fp-article ol, .fp-article ul { margin: 0 0 10px; padding-left: 20px; }
+  .fp-article li { margin: 0 0 6px; }
+  .fp-article strong { color: var(--ink); }
+  .fp-article *, .site-footer * { user-select: text; -webkit-user-select: text; }
+  .fp-article .faq-item { margin: 0 0 10px; }
+  .fp-article .faq-q { margin: 0; font-weight: 700; color: var(--ink); }
+  .fp-article .faq-a { margin: 2px 0 0; }
+
+  @keyframes cellPop { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
+  @keyframes cellShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  @keyframes winBounce { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
+  @keyframes sparkFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  @media (max-width: 420px) {
+    .brand h1 { font-size: 20px; }
+    .lang-btn { padding: 5px 7px; font-size: 11.5px; }
+    .icon-btn, .theme-btn { width: 32px; height: 32px; }
+    .stat-val { font-size: 18px; }
+    .list-btn { min-width: 54px; padding: 0 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" class="fp-home" data-i18n="backHub" title="FaithPip Play">← Home</a>
+      <h1 data-i18n="brand">NonoGrid</h1>
+    </div>
+    <div class="mode-tabs" role="group" aria-label="Game mode">
+      <button type="button" class="mode-btn active" id="btnChill" data-mode="chill" data-i18n="modeChill">Chill</button>
+      <button type="button" class="mode-btn" id="btnLives" data-mode="lives" data-i18n="modeLives">3 Lives</button>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" aria-label="Toggle color theme">🌙</button>
+      <button type="button" class="icon-btn" id="btnHelp" data-i18n-title="helpTitle" data-i18n-aria="helpTitle" aria-label="How to play">?</button>
+      <button type="button" class="icon-btn" id="btnMute" data-i18n-title="soundTitle" data-i18n-aria="soundTitle" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="icon-btn" id="btnRestart" data-i18n-title="restartTitle" data-i18n-aria="restartTitle" aria-label="Reset puzzle">↻</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-label" id="puzzleLabel" data-i18n="puzzleLabel">Puzzle</span>
+      <span class="stat-val" id="puzzleVal">Heart</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="timeLabel">Time</span>
+      <span class="stat-val" id="timeVal">00:00</span>
+    </div>
+    <div class="stat" id="livesStat">
+      <span class="stat-label" data-i18n="livesLabel">Lives</span>
+      <span class="stat-val"><span class="hearts" id="heartsVal"><span>♥</span><span>♥</span><span>♥</span></span></span>
+    </div>
+    <button type="button" class="list-btn" id="btnList">
+      <span class="l-ico" aria-hidden="true">▦</span>
+      <span data-i18n="listTitle">Puzzles</span>
+    </button>
+  </section>
+
+  <main class="puzzle-wrap" id="puzzleWrap">
+    <div class="puzzle-frame" id="puzzleFrame">
+      <div class="grid" id="grid"></div>
+      <div class="fx-layer" id="fxLayer"></div>
+
+      <div class="overlay" id="winOver">
+        <h2 data-i18n="winTitle">Puzzle solved!</h2>
+        <div class="ov-art" id="ovArt"></div>
+        <div class="ov-sub" id="winName">Heart</div>
+        <div class="ov-time" id="winTime">00:00</div>
+        <span class="ov-newbest" id="ovNewBest" data-i18n="newBest">New best!</span>
+        <span class="ov-sub" id="ovBest">Best 00:00</span>
+        <div class="overlay-actions">
+          <button type="button" class="primary-btn" id="btnNext" data-i18n="nextPuzzle">Next Puzzle</button>
+          <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="failOver">
+        <h2 data-i18n="failTitle">Out of lives!</h2>
+        <p data-i18n="failSub">You filled a square that belongs to the background. Switch to Chill mode or try again.</p>
+        <div class="overlay-actions">
+          <button type="button" class="primary-btn" id="btnRetry" data-i18n="failRetry">Try again</button>
+          <button type="button" class="secondary-btn" id="btnFailList" data-i18n="listTitle">Puzzles</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="toolbar" role="group" aria-label="Tools">
+    <button type="button" class="tool active" id="toolFill" data-tool="fill"><span class="t-ico" aria-hidden="true">■</span> <span data-i18n="toolFill">Fill</span></button>
+    <button type="button" class="tool" id="toolX" data-tool="x"><span class="t-ico" aria-hidden="true">✕</span> <span data-i18n="toolX">Mark X</span></button>
+  </section>
+  <div class="hint-line" data-i18n="hintLine">Drag to paint. Right-click or switch tools to mark X.</div>
+</div>
+
+<div class="modal" id="listModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="listHeading">Puzzle Pack</h2>
+      <button type="button" class="sheet-close" id="btnListClose" aria-label="Close">✕</button>
+    </div>
+    <div id="packRoot"></div>
+  </div>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="helpHeading">How to Play</h2>
+      <button type="button" class="sheet-close" id="btnHelpClose" aria-label="Close">✕</button>
+    </div>
+    <p data-i18n-html="helpBody" style="margin:0 0 4px;font-size:14px;line-height:1.7;color:var(--muted);"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="fp-below">
+  <!-- Safe Ad Placement Slot (keep ad-inactive until AdSense approval) -->
+  <aside class="ad-buffer ad-inactive" aria-label="Advertisement">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div id="ad-anchor-slot"></div>
+  </aside>
+
+  <!-- Editorial content directly in HTML for SEO & AdSense review -->
+  <article class="fp-article">
+    <h2 id="guideTitle">How to Play NonoGrid</h2>
+    <p id="guideIntro">NonoGrid is a free nonogram puzzle, also known as Picross or Paint by Numbers. Every puzzle is a hidden pixel-art picture, and the only clues are the numbers on the left of each row and above each column. A number tells you how many squares in a row are filled in and in what order. For example, a clue of "3 1" means there is a run of three filled squares, then at least one empty square, then a single filled square. Squares may only be filled when every clue fits; the rest are left blank or marked with an X. Each of the 25 puzzles in NonoGrid is hand-drawn and verified to have exactly one solution, so you can solve every board with pure logic — no guessing required. The picture is revealed in color as you fill the grid: a heart at 5×5, a cat or a coffee cup at 8×8, a crescent moon or a sailboat at 10×10. Play in Chill mode for unlimited mistakes or switch to 3 Lives mode for a sharper challenge.</p>
+
+    <h3 id="rulesHeading">Rules &amp; Controls</h3>
+    <ol id="rulesList">
+      <li><strong>Read the clues:</strong> Each row's numbers describe the runs of filled squares from left to right; each column's numbers describe the runs from top to bottom. "2 1" means two filled, a gap, then one filled.</li>
+      <li><strong>Fill a square:</strong> Tap or drag across squares with the Fill tool (the square button) to paint them. Drag again on a filled square to erase it. Right-click marks an X on desktop.</li>
+      <li><strong>Mark X:</strong> Switch to Mark X and tap or drag to place an ✕ on squares you have proven empty. X marks never count as filled and do not affect completion.</li>
+      <li><strong>Watch the clue colors:</strong> A clue number dims when it is satisfied and turns red when the line has more or longer runs than the clue allows — a hint that something is wrong.</li>
+      <li><strong>Chill vs 3 Lives:</strong> In Chill mode you can fill and erase freely with no penalty. In 3 Lives mode, filling a square that belongs to the background costs one heart; lose all three hearts and the puzzle fails.</li>
+      <li><strong>Complete the picture:</strong> The puzzle is solved when every filled square matches the unique solution and no extra squares are filled. The finished pixel art gets a short celebration and your time is recorded.</li>
+      <li><strong>Puzzle pack:</strong> Press Puzzles to open the pack: seven 5×5 boards, eight 8×8 boards and ten 10×10 boards. Each shows your best time once you have solved it.</li>
+      <li><strong>Time and best:</strong> The timer starts on your first fill. Your best time for each puzzle is saved on this device, so you can come back and beat it.</li>
+    </ol>
+
+    <h3 id="tipsHeading">Tips &amp; Strategy</h3>
+    <ul id="tipsList">
+      <li><strong>Start with the biggest clue:</strong> If a row of 10 is all filled or a column of 10 is full, mark them first. Large runs have the fewest possible positions.</li>
+      <li><strong>Use the overlap trick:</strong> In a 5-wide line with a clue of 4, the middle three squares must be filled no matter where the gap sits. Apply this to every row and column.</li>
+      <li><strong>Count with X marks:</strong> Once you place an X, use it as a wall. A run of 3 with two squares left of it and an edge on the other side is forced.</li>
+      <li><strong>Finish the edges first:</strong> Border rows and columns have fewer positions, so they are usually the easiest to resolve completely.</li>
+      <li><strong>Use line completion clues:</strong> When a line's clue turns dim it is done — switch your attention to lines crossing the blank squares that remain.</li>
+      <li><strong>Don't guess:</strong> Every puzzle has a unique solution. If you are stuck, re-examine lines where a clue has not dimmed yet; the next move is always there.</li>
+    </ul>
+
+    <h3 id="faqHeading">Frequently Asked Questions</h3>
+    <div id="faqList">
+      <div class="faq-item">
+        <p class="faq-q">Is NonoGrid free to play?</p>
+        <p class="faq-a">Yes. NonoGrid is completely free and runs in your browser with no downloads or sign-ups. It works on phones, tablets and computers in English, Korean and Japanese.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Do I ever have to guess?</p>
+        <p class="faq-a">No. All 25 puzzles in the pack were checked with a solver and verified to have exactly one solution, so every square can be deduced with logic alone.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What is the difference between Chill and 3 Lives?</p>
+        <p class="faq-a">Chill mode has no penalties — fill and erase as much as you like. In 3 Lives mode, filling a square that belongs to the background costs one heart; at zero hearts the puzzle ends and you can retry.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">How do I mark an X on a phone?</p>
+        <p class="faq-a">Tap the Mark X button below the board, then tap or drag on the squares you want to cross out. Tap Fill to switch back to painting filled squares. On a computer you can also right-click a square to toggle an X.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are there more puzzles than 5×5?</p>
+        <p class="faq-a">Yes. The pack has 7 boards at 5×5, 8 at 8×8 and 10 at 10×10, for 25 puzzles in total. Larger boards take longer and need more patient deduction.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are my best times saved?</p>
+        <p class="faq-a">Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 FaithPip Play</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html" data-i18n="footerAbout">About</a>
+      <a href="/privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="/terms.html" data-i18n="footerTerms">Terms of Use</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
+var FP = (function () {
+  function detect(I18N) {
+    try {
+      var s = localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang');
+      if (s && I18N[s]) return s;
+    } catch (e) {}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    return 'en';
+  }
+  function save(lang) {
+    try { localStorage.setItem('fp_lang', lang); localStorage.setItem('tc_lang', lang); } catch (e) {}
+  }
+  function renderGuide(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    var setT = function (id, val) { var el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+    setT('guideTitle', d.guideTitle); setT('guideIntro', d.guideIntro);
+    setT('rulesHeading', d.rulesHeading); setT('tipsHeading', d.tipsHeading); setT('faqHeading', d.faqHeading);
+    var rl = document.getElementById('rulesList');
+    if (rl && d.rules) {
+      rl.innerHTML = '';
+      d.rules.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); rl.appendChild(li);
+      });
+    }
+    var tl = document.getElementById('tipsList');
+    if (tl && d.tips) {
+      tl.innerHTML = '';
+      d.tips.forEach(function (r) {
+        var li = document.createElement('li');
+        var s = document.createElement('strong');
+        s.textContent = r[0] + ' ';
+        li.appendChild(s); li.appendChild(document.createTextNode(r[1])); tl.appendChild(li);
+      });
+    }
+    var fl = document.getElementById('faqList');
+    if (fl && d.faqs) {
+      fl.innerHTML = '';
+      d.faqs.forEach(function (f) {
+        var item = document.createElement('div'); item.className = 'faq-item';
+        var q = document.createElement('p'); q.className = 'faq-q'; q.textContent = f[0];
+        var a = document.createElement('p'); a.className = 'faq-a'; a.textContent = f[1];
+        item.appendChild(q); item.appendChild(a); fl.appendChild(item);
+      });
+    }
+  }
+  function applyStatic(I18N, lang) {
+    var d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+    if (d.pageDesc) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d.pageDesc);
+    }
+    if (d.ogTitle) { var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', d.ogTitle); }
+    if (d.ogDesc) { var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', d.ogDesc); }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (typeof d[k] === 'string') el.innerHTML = d[k]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { var k = el.getAttribute('data-i18n-title'); if (typeof d[k] === 'string') el.setAttribute('title', d[k]); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); if (typeof d[k] === 'string') el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { var k = el.getAttribute('data-i18n-placeholder'); if (typeof d[k] === 'string') el.setAttribute('placeholder', d[k]); });
+    renderGuide(I18N, lang);
+    save(lang);
+  }
+  function bindLangSwitch(I18N, onChange) {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        if (!I18N[l]) return;
+        save(l);
+        onChange(l);
+      });
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncTheme() {
+    var b = document.getElementById('themeBtn');
+    if (!b) return;
+    var dark = isDark();
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-pressed', String(dark));
+  }
+  function toggleTheme() {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('fp_theme', next); } catch (e) {}
+    syncTheme();
+  }
+  return { detect: detect, save: save, renderGuide: renderGuide, applyStatic: applyStatic, bindLangSwitch: bindLangSwitch, isDark: isDark, syncTheme: syncTheme, toggleTheme: toggleTheme };
+})();
+
+var FP_I18N = {
+  en: {
+    pageTitle: "NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play",
+    pageDesc: "Play NonoGrid free in your browser: a hand-crafted nonogram (picross) puzzle with 25 pixel-art grids from 5×5 to 10×10, row and column clues, drag painting, Chill or 3-Lives mode, and best-time tracking.",
+    ogTitle: "NonoGrid — Free Nonogram & Picross Puzzle | FaithPip Play",
+    ogDesc: "Reveal pixel art from number clues. 25 hand-crafted nonogram puzzles from 5×5 to 10×10, each verified to have a unique solution. Free in your browser.",
+    backHub: "← Home",
+    brand: "NonoGrid",
+    themeTitle: "Toggle color theme",
+    helpTitle: "How to play",
+    soundTitle: "Toggle sound",
+    restartTitle: "Reset puzzle",
+    modeChill: "Chill",
+    modeLives: "3 Lives",
+    puzzleLabel: "Puzzle",
+    timeLabel: "Time",
+    livesLabel: "Lives",
+    chillVal: "∞",
+    listTitle: "Puzzles",
+    listHeading: "Puzzle Pack",
+    listBest: "Best {t}",
+    listNew: "Not solved yet",
+    packSmall: "5 × 5 · Starter",
+    packMid: "8 × 8 · Classic",
+    packBig: "10 × 10 · Expert",
+    hintLine: "Drag to paint. Right-click or switch tools to mark X.",
+    toolFill: "Fill",
+    toolX: "Mark X",
+    winTitle: "Puzzle solved!",
+    winSub: "The picture is complete.",
+    newBest: "New best!",
+    bestTime: "Best {t}",
+    nextPuzzle: "Next Puzzle",
+    retry: "Play Again",
+    failTitle: "Out of lives!",
+    failSub: "You filled a square that belongs to the background. Switch to Chill mode or try again.",
+    failRetry: "Try again",
+    shareBtn: "Share result",
+    shareCopied: "Copied to clipboard!",
+    shareText: "NonoGrid — {name} {size}×{size} · {time} · {moves} moves",
+    mistakeToast: "Oops! One life lost",
+    livesLeft: "{n} lives left",
+    helpHeading: "How to Play",
+    helpBody: "Each number on the side of a row or column tells you how many squares are filled in that line, and in what order. For example, <b>3 1</b> means a run of three filled squares, a gap of at least one, then a single filled square.<br><br>1. Use <b>Fill</b> to paint squares. Drag to paint several at once; drag over a filled square to erase it.<br><br>2. Use <b>Mark X</b> (or right-click) to cross out squares you know are empty. X marks do not count as filled.<br><br>3. A clue number dims when it is satisfied and turns red when the line is overfilled.<br><br>4. Solve the whole picture with logic — every puzzle has exactly one solution.<br><br>5. In <b>Chill</b> mode mistakes are free; in <b>3 Lives</b> mode a wrong fill costs a heart.",
+    helpClose: "Got it",
+    guideTitle: "How to Play NonoGrid",
+    guideIntro: "NonoGrid is a free nonogram puzzle, also known as Picross or Paint by Numbers. Every puzzle is a hidden pixel-art picture, and the only clues are the numbers on the left of each row and above each column. A number tells you how many squares in a row are filled in and in what order. For example, a clue of \"3 1\" means there is a run of three filled squares, then at least one empty square, then a single filled square. Squares may only be filled when every clue fits; the rest are left blank or marked with an X. Each of the 25 puzzles in NonoGrid is hand-drawn and verified to have exactly one solution, so you can solve every board with pure logic — no guessing required. The picture is revealed in color as you fill the grid: a heart at 5×5, a cat or a coffee cup at 8×8, a crescent moon or a sailboat at 10×10. Play in Chill mode for unlimited mistakes or switch to 3 Lives mode for a sharper challenge.",
+    rulesHeading: "Rules & Controls",
+    rules: [
+      ["Read the clues:", "Each row's numbers describe the runs of filled squares from left to right; each column's numbers describe the runs from top to bottom. \"2 1\" means two filled, a gap, then one filled."],
+      ["Fill a square:", "Tap or drag across squares with the Fill tool (the square button) to paint them. Drag again on a filled square to erase it. Right-click marks an X on desktop."],
+      ["Mark X:", "Switch to Mark X and tap or drag to place an ✕ on squares you have proven empty. X marks never count as filled and do not affect completion."],
+      ["Watch the clue colors:", "A clue number dims when it is satisfied and turns red when the line has more or longer runs than the clue allows — a hint that something is wrong."],
+      ["Chill vs 3 Lives:", "In Chill mode you can fill and erase freely with no penalty. In 3 Lives mode, filling a square that belongs to the background costs one heart; lose all three hearts and the puzzle fails."],
+      ["Complete the picture:", "The puzzle is solved when every filled square matches the unique solution and no extra squares are filled. The finished pixel art gets a short celebration and your time is recorded."],
+      ["Puzzle pack:", "Press Puzzles to open the pack: seven 5×5 boards, eight 8×8 boards and ten 10×10 boards. Each shows your best time once you have solved it."],
+      ["Time and best:", "The timer starts on your first fill. Your best time for each puzzle is saved on this device, so you can come back and beat it."]
+    ],
+    tipsHeading: "Tips & Strategy",
+    tips: [
+      ["Start with the biggest clue:", "If a row of 10 is all filled or a column of 10 is full, mark them first. Large runs have the fewest possible positions."],
+      ["Use the overlap trick:", "In a 5-wide line with a clue of 4, the middle three squares must be filled no matter where the gap sits. Apply this to every row and column."],
+      ["Count with X marks:", "Once you place an X, use it as a wall. A run of 3 with two squares left of it and an edge on the other side is forced."],
+      ["Finish the edges first:", "Border rows and columns have fewer positions, so they are usually the easiest to resolve completely."],
+      ["Use line completion clues:", "When a line's clue turns dim it is done — switch your attention to lines crossing the blank squares that remain."],
+      ["Don't guess:", "Every puzzle has a unique solution. If you are stuck, re-examine lines where a clue has not dimmed yet; the next move is always there."]
+    ],
+    faqHeading: "Frequently Asked Questions",
+    faqs: [
+      ["Is NonoGrid free to play?", "Yes. NonoGrid is completely free and runs in your browser with no downloads or sign-ups. It works on phones, tablets and computers in English, Korean and Japanese."],
+      ["Do I ever have to guess?", "No. All 25 puzzles in the pack were checked with a solver and verified to have exactly one solution, so every square can be deduced with logic alone."],
+      ["What is the difference between Chill and 3 Lives?", "Chill mode has no penalties — fill and erase as much as you like. In 3 Lives mode, filling a square that belongs to the background costs one heart; at zero hearts the puzzle ends and you can retry."],
+      ["How do I mark an X on a phone?", "Tap the Mark X button below the board, then tap or drag on the squares you want to cross out. Tap Fill to switch back to painting filled squares. On a computer you can also right-click a square to toggle an X."],
+      ["Are there more puzzles than 5×5?", "Yes. The pack has 7 boards at 5×5, 8 at 8×8 and 10 at 10×10, for 25 puzzles in total. Larger boards take longer and need more patient deduction."],
+      ["Are my best times saved?", "Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server."]
+    ],
+    adLabel: "Advertisement",
+    footerAbout: "About",
+    footerPrivacy: "Privacy Policy",
+    footerTerms: "Terms of Use"
+  },
+  ko: {
+    pageTitle: "네모로직 (NonoGrid) — 무료 노노그램·피크로스 퍼즐 | FaithPip Play",
+    pageDesc: "브라우저에서 무료로 즐기는 네모로직(노노그램). 5×5부터 10×10까지 25개의 픽셀 아트 퍼즐, 행·열 숫자 단서, 드래그 칠하기, 편안한 모드와 하트 3개 모드, 최고 기록 저장을 지원합니다.",
+    ogTitle: "네모로직 — 무료 노노그램·피크로스 퍼즐 | FaithPip Play",
+    ogDesc: "숫자 단서만으로 숨겨진 픽셀 그림을 완성하세요. 유일한 정답이 검증된 25개의 손그림 노노그램 퍼즐, 무료 웹게임.",
+    backHub: "← 홈",
+    brand: "네모로직",
+    themeTitle: "색 테마 바꾸기",
+    helpTitle: "게임 방법",
+    soundTitle: "소리 켜기/끄기",
+    restartTitle: "퍼즐 초기화",
+    modeChill: "편안히",
+    modeLives: "하트 3개",
+    puzzleLabel: "퍼즐",
+    timeLabel: "시간",
+    livesLabel: "하트",
+    chillVal: "∞",
+    listTitle: "퍼즐",
+    listHeading: "퍼즐 팩",
+    listBest: "최고 {t}",
+    listNew: "아직 안 풀었어요",
+    packSmall: "5 × 5 · 입문",
+    packMid: "8 × 8 · 클래식",
+    packBig: "10 × 10 · 고급",
+    hintLine: "드래그해서 칠하세요. 우클릭하거나 도구를 바꿔 X를 표시합니다.",
+    toolFill: "칠하기",
+    toolX: "X 표시",
+    winTitle: "퍼즐 완성!",
+    winSub: "그림이 완성됐어요.",
+    newBest: "신기록!",
+    bestTime: "최고 {t}",
+    nextPuzzle: "다음 퍼즐",
+    retry: "다시 하기",
+    failTitle: "하트를 모두 잃었어요!",
+    failSub: "배경이어야 할 칸을 칠했습니다. 편안히 모드로 바꾸거나 다시 도전해 보세요.",
+    failRetry: "다시 도전",
+    shareBtn: "결과 공유",
+    shareCopied: "클립보드에 복사했어요!",
+    shareText: "네모로직 — {name} {size}×{size} · {time} · {moves}번 칠함",
+    mistakeToast: "앗! 하트 하나를 잃었어요",
+    livesLeft: "하트 {n}개 남음",
+    helpHeading: "게임 방법",
+    helpBody: "행 왼쪽과 열 위에 있는 숫자는 그 줄에서 칠해진 칸이 몇 개씩, 어떤 순서로 이어져 있는지 알려줍니다. 예를 들어 <b>3 1</b>은 칠한 칸 3개, 최소 1칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다.<br><br>1. <b>칠하기</b> 도구로 칸을 칠하세요. 드래그하면 여러 칸을 한 번에 칠하고, 칠해진 칸 위를 드래그하면 지워집니다.<br><br>2. <b>X 표시</b>(또는 우클릭)로 비어 있는 칸을 지워 표시하세요. X는 칠한 칸으로 세지 않습니다.<br><br>3. 단서 숫자는 맞게 채워지면 흐려지고, 줄이 넘치면 빨갛게 바뀝니다.<br><br>4. 모든 퍼즐은 정답이 하나뿐이므로 추측 없이 논리만으로 풀 수 있습니다.<br><br>5. <b>편안히</b> 모드는 실수해도 벌점이 없고, <b>하트 3개</b> 모드는 잘못 칠할 때마다 하트가 하나씩 줄어듭니다.",
+    helpClose: "확인",
+    guideTitle: "네모로직 게임 방법",
+    guideIntro: "네모로직은 피크로스, 노노그램으로도 불리는 무료 논리 퍼즐입니다. 모든 퍼즐은 숨겨진 픽셀 아트 그림이고, 단서는 각 행 왼쪽과 각 열 위의 숫자뿐입니다. 숫자는 그 줄에서 칠해진 칸이 몇 개 이어져 있는지 순서대로 알려줍니다. 예를 들어 \"3 1\"이라는 단서는 칠한 칸 3개, 최소 한 칸의 빈칸, 그다음 칠한 칸 1개를 뜻합니다. 모든 단서가 들어맞을 때만 칠할 수 있고, 나머지 칸은 비워 두거나 X로 표시합니다. 네모로직의 25개 퍼즐은 모두 직접 그렸고 정답이 정확히 하나뿐임을 검증했으므로 추측 없이 순수한 논리로 풀 수 있습니다. 칠하는 대로 색이 입혀지며 그림이 드러납니다. 5×5의 하트, 8×8의 고양이나 커피잔, 10×10의 초승달이나 범선이 기다립니다. 실수가 자유로운 편안히 모드와 더 긴장감 있는 하트 3개 모드 중에서 골라 보세요.",
+    rulesHeading: "규칙과 조작법",
+    rules: [
+      ["단서 읽기:", "각 행의 숫자는 왼쪽에서 오른쪽으로, 각 열의 숫자는 위에서 아래로 이어진 칸의 묶음을 뜻합니다. \"2 1\"은 두 칸, 빈칸, 한 칸입니다."],
+      ["칸 칠하기:", "칠하기 도구로 칸을 탭하거나 드래그해 칠하세요. 칠해진 칸 위를 다시 드래그하면 지워집니다. 컴퓨터에서는 우클릭으로 X를 표시합니다."],
+      ["X 표시:", "X 표시 도구를 골라 비어 있다고 밝혀낸 칸에 ✕를 탭하거나 드래그해 놓으세요. X는 칠한 칸으로 세지 않으며 완성 판정에 영향을 주지 않습니다."],
+      ["단서 색 보기:", "단서 숫자는 맞게 채워지면 흐려지고, 줄에 단서보다 많은 묶음이나 더 긴 묶음이 생기면 빨갛게 변해 틀렸다는 힌트를 줍니다."],
+      ["편안히 vs 하트 3개:", "편안히 모드는 벌점 없이 자유롭게 칠하고 지울 수 있습니다. 하트 3개 모드에서는 배경 칸을 칠할 때마다 하트가 하나씩 줄고, 세 개를 잃으면 실패합니다."],
+      ["그림 완성:", "칠해진 칸이 유일한 정답과 정확히 일치하고 여분의 칸이 없으면 퍼즐이 완성됩니다. 완성된 픽셀 아트에 짧은 축하 효과가 나오고 기록이 저장됩니다."],
+      ["퍼즐 팩:", "퍼즐 버튼을 눌러 팩을 여세요. 5×5 7개, 8×8 8개, 10×10 10개가 들어 있고, 푼 퍼즐에는 최고 기록이 표시됩니다."],
+      ["시간과 최고 기록:", "처음 칠하는 순간 타이머가 시작됩니다. 퍼즐별 최고 시간은 이 기기에 저장되어 다음에 다시 도전할 수 있습니다."]
+    ],
+    tipsHeading: "공략과 팁",
+    tips: [
+      ["가장 큰 단서부터:", "10칸 줄이 전부 칠해지거나 10칸 열이 가득 찬 경우 먼저 칠하세요. 긴 묶음은 위치의 가짓수가 가장 적습니다."],
+      ["겹침 법칙 활용:", "5칸 줄에 단서 4가 있으면 빈칸이 어디에 있든 가운데 세 칸은 반드시 칠해집니다. 모든 행과 열에 적용해 보세요."],
+      ["X를 벽으로 쓰기:", "X를 하나 놓으면 벽이 됩니다. 한쪽에 두 칸이 있고 다른 쪽이 가장자리인 3칸 묶음은 저절로 정해집니다."],
+      ["가장자리부터 끝내기:", "가장자리 행과 열은 위치의 가짓수가 적어 완전히 해결하기 쉬운 경우가 많습니다."],
+      ["완료 단서 활용:", "줄의 단서가 흐려지면 그 줄은 끝났다는 뜻입니다. 남은 빈칸과 교차하는 줄로 관심을 옮기세요."],
+      ["추측하지 않기:", "모든 퍼즐의 정답은 하나뿐입니다. 막혔다면 아직 흐려지지 않은 단서가 있는 줄을 다시 살펴보세요. 다음 수는 늘 있습니다."]
+    ],
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      ["네모로직은 무료인가요?", "네. 네모로직은 완전 무료이며 브라우저에서 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰·태블릿·컴퓨터에서 영어·한국어·일본어로 즐길 수 있습니다."],
+      ["추측해야 하는 경우가 있나요?", "없습니다. 팩의 25개 퍼즐은 모두 해답 검증 프로그램으로 확인해 정답이 정확히 하나뿐이므로, 모든 칸을 논리만으로 알아낼 수 있습니다."],
+      ["편안히 모드와 하트 3개 모드는 어떻게 다른가요?", "편안히 모드는 벌점이 없어 얼마든지 칠하고 지울 수 있습니다. 하트 3개 모드에서는 배경 칸을 칠하면 하트가 하나씩 줄고, 하트가 0이 되면 실패하며 다시 도전할 수 있습니다."],
+      ["휴대폰에서 X는 어떻게 표시하나요?", "보드 아래의 X 표시 버튼을 누른 뒤 지우고 싶은 칸을 탭하거나 드래그하세요. 다시 칠하려면 칠하기를 누르면 됩니다. 컴퓨터에서는 칸을 우클릭해도 X가 바뀝니다."],
+      ["5×5 말고 더 큰 퍼즐도 있나요?", "네. 팩에는 5×5 7개, 8×8 8개, 10×10 10개로 모두 25개가 들어 있습니다. 큰 판은 시간이 더 걸리고 더 차분한 추리가 필요합니다."],
+      ["최고 시간이 저장되나요?", "네. 퍼즐별 최고 시간과 모드, 소리 설정이 브라우저의 localStorage에 저장됩니다. 서버로 전송되는 내용은 없습니다."]
+    ],
+    adLabel: "광고",
+    footerAbout: "소개",
+    footerPrivacy: "개인정보처리방침",
+    footerTerms: "이용약관"
+  },
+  ja: {
+    pageTitle: "ノノグラム (NonoGrid) — 無料ノノグラム・ピクロスパズル | FaithPip Play",
+    pageDesc: "ブラウザで無料で遊べるノノグラム（ピクロス）。5×5から10×10まで25問のピクセルアートパズル、行と列の数字ヒント、ドラッグ塗り、チルモードとライフ3モード、ベストタイム記録に対応。",
+    ogTitle: "ノノグラム — 無料ノノグラム・ピクロスパズル | FaithPip Play",
+    ogDesc: "数字ヒントだけで隠れたピクセルアートを完成させよう。唯一の解が検証された手描きノノグラム25問、無料ブラウザゲーム。",
+    backHub: "← ホーム",
+    brand: "ノノグラム",
+    themeTitle: "テーマ切替",
+    helpTitle: "遊び方",
+    soundTitle: "サウンド切替",
+    restartTitle: "パズルをリセット",
+    modeChill: "チル",
+    modeLives: "ライフ3",
+    puzzleLabel: "パズル",
+    timeLabel: "タイム",
+    livesLabel: "ライフ",
+    chillVal: "∞",
+    listTitle: "パズル",
+    listHeading: "パズルパック",
+    listBest: "ベスト {t}",
+    listNew: "まだ未クリア",
+    packSmall: "5 × 5 · 入門",
+    packMid: "8 × 8 · クラシック",
+    packBig: "10 × 10 · 上級",
+    hintLine: "ドラッグで塗ろう。右クリックかツール切替でXを付けられます。",
+    toolFill: "塗る",
+    toolX: "Xを付ける",
+    winTitle: "パズル完成！",
+    winSub: "絵が完成しました。",
+    newBest: "新記録！",
+    bestTime: "ベスト {t}",
+    nextPuzzle: "次のパズル",
+    retry: "もう一度",
+    failTitle: "ライフがなくなりました！",
+    failSub: "背景のマスを塗ってしまいました。チルモードに切り替えるか、もう一度挑戦しましょう。",
+    failRetry: "もう一度挑戦",
+    shareBtn: "結果をシェア",
+    shareCopied: "クリップボードにコピーしました！",
+    shareText: "ノノグラム — {name} {size}×{size} · {time} · {moves}回塗った",
+    mistakeToast: "おっと！ライフを1つ失いました",
+    livesLeft: "残りライフ {n}",
+    helpHeading: "遊び方",
+    helpBody: "行の左と列の上の数字は、その列で塗られたマスがいくつ、どの順番で続いているかを表します。たとえば <b>3 1</b> は、塗られた3マス、1マス以上の空き、そのあと1マスという意味です。<br><br>1. <b>塗る</b>ツールでマスを塗ります。ドラッグで複数まとめて塗れ、塗られたマスの上をドラッグすると消せます。<br><br>2. <b>Xを付ける</b>（または右クリック）で、空だとわかったマスに印を付けます。Xは塗ったマスとして数えません。<br><br>3. ヒントの数字は合うと薄くなり、列がオーバーすると赤くなります。<br><br>4. すべてのパズルの解は1つだけなので、推測なしで論理だけで解けます。<br><br>5. <b>チル</b>モードは失敗してもペナルティなし、<b>ライフ3</b>モードは間違って塗るたびにライフが1つ減ります。",
+    helpClose: "わかった",
+    guideTitle: "ノノグラムの遊び方",
+    guideIntro: "ノノグラムはピクロスとも呼ばれる無料の論理パズルです。各パズルにはピクセルアートの絵が隠されていて、手がかりは各行の左と各列の上にある数字だけです。数字はその列に塗られたマスがいくつ、どの順番で並ぶかを示します。たとえば「3 1」は、塗られた3マス、1マス以上の空き、そして塗られた1マスという意味です。すべてのヒントに合うときだけマスを塗ることができ、残りは空けるかXで印を付けます。ノノグラムの25問はすべて手描きで、答えがちょうど1つしかないことを検証済みなので、当てずっぽうなしで純粋な論理だけで解けます。塗るにつれて色が付き、絵が現れます。5×5のハート、8×8のねこやコーヒーカップ、10×10の三日月やヨットが待っています。失敗が自由なチルモードか、緊張感のあるライフ3モードを選びましょう。",
+    rulesHeading: "ルールと操作",
+    rules: [
+      ["ヒントを読む:", "各行の数字は左から右へ、各列の数字は上から下へ、塗られたマスの連なりを表します。「2 1」は2マス、空き、1マスという意味です。"],
+      ["マスを塗る:", "塗るツールでマスをタップまたはドラッグして塗ります。塗られたマスの上をもう一度ドラッグすると消えます。パソコンでは右クリックでXを付けられます。"],
+      ["Xを付ける:", "Xを付けるツールを選び、空だとわかったマスにタップかドラッグで✕を置きます。Xは塗ったマスとして数えず、完成判定にも影響しません。"],
+      ["ヒントの色を見る:", "ヒントの数字は満たされると薄くなり、列がヒントより多くの連なりや長い連なりになると赤くなって、間違いのヒントになります。"],
+      ["チルとライフ3:", "チルモードではペナルティなく自由に塗ったり消したりできます。ライフ3モードでは背景のマスを塗るたびにライフが1つ減り、3つ失うと失敗です。"],
+      ["絵を完成させる:", "塗られたマスが唯一の解とぴったり一致し、余分なマスがなければクリアです。完成したピクセルアートに短い演出が入り、タイムが記録されます。"],
+      ["パズルパック:", "パズルボタンでパックを開きます。5×5が7問、8×8が8問、10×10が10問。クリアした問題にはベストタイムが表示されます。"],
+      ["タイムとベスト:", "最初に塗った瞬間からタイマーが動きます。問題ごとのベストタイムはこの端末に保存され、次回また挑戦できます。"]
+    ],
+    tipsHeading: "攻略のヒント",
+    tips: [
+      ["一番大きいヒントから:", "10マスの行がすべて塗られる場合や、10マスの列が埋まる場合は先に塗りましょう。長い連なりは置ける位置が最も少ないです。"],
+      ["重なりを利用する:", "幅5の列にヒント4があれば、空きがどこにあっても中央の3マスは必ず塗られます。すべての行と列に応用しましょう。"],
+      ["Xを壁にする:", "Xを1つ置くと壁になります。片側に2マス、反対側が端にある3マスの連なりは自動的に決まります。"],
+      ["端から仕上げる:", "端の行と列は置ける位置が少ないので、完全に決めやすいことが多いです。"],
+      ["完成ヒントを使う:", "列のヒントが薄くなったらその列は完了です。残った空きマスと交わる列へ目を移しましょう。"],
+      ["当てずっぽうはしない:", "すべての問題の解は1つだけです。詰まったら、まだ薄くなっていないヒントの列を見直しましょう。次の一手は必ずあります。"]
+    ],
+    faqHeading: "よくある質問",
+    faqs: [
+      ["ノノグラムは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで英語・韓国語・日本語で遊べます。"],
+      ["当てずっぽうが必要な問題はありますか？", "ありません。パックの25問はすべて解答検証プログラムで解がちょうど1つだけであることを確認済みなので、すべてのマスを論理だけで導けます。"],
+      ["チルモードとライフ3モードの違いは？", "チルモードはペナルティなしで自由に塗ったり消したりできます。ライフ3モードでは背景のマスを塗るごとにライフが1つ減り、0になると失敗して再挑戦できます。"],
+      ["スマホでXはどう付けますか？", "盤の下のXを付けるボタンを押し、印を付けたいマスをタップまたはドラッグします。また塗るときは塗るを押します。パソコンではマスの右クリックでもXを切り替えられます。"],
+      ["5×5より大きなパズルもありますか？", "はい。パックには5×5が7問、8×8が8問、10×10が10問、合計25問が入っています。大きな盤は時間がかかり、じっくりした推理が必要です。"],
+      ["ベストタイムは保存されますか？", "はい。問題ごとのベストタイム、モード、サウンド設定はブラウザのlocalStorageに保存されます。サーバーへ送信されるものはありません。"]
+    ],
+    adLabel: "広告",
+    footerAbout: "このサイトについて",
+    footerPrivacy: "プライバシーポリシー",
+    footerTerms: "利用規約"
+  }
+};
+
+(function () {
+  'use strict';
+  var PUZZLES = [
+    {id:'heart5',n:5,c:'#F43F5E',bg:'#FFE4E6',name:{en:'Heart',ko:'하트',ja:'ハート'},art:['01010','11111','11111','01110','00100']},
+    {id:'star5',n:5,c:'#F59E0B',bg:'#FEF3C7',name:{en:'Star',ko:'별',ja:'星'},art:['00100','00100','11111','01110','01010']},
+    {id:'cross5',n:5,c:'#0EA5E9',bg:'#E0F2FE',name:{en:'Cross',ko:'십자가',ja:'十字'},art:['00100','00100','11111','00100','00100']},
+    {id:'house5',n:5,c:'#10B981',bg:'#D1FAE5',name:{en:'House',ko:'집',ja:'家'},art:['00100','01110','11111','10101','10101']},
+    {id:'fish5',n:5,c:'#6366F1',bg:'#E0E7FF',name:{en:'Fish',ko:'물고기',ja:'魚'},art:['01000','11110','11111','11110','01000']},
+    {id:'tree5',n:5,c:'#22C55E',bg:'#DCFCE7',name:{en:'Tree',ko:'나무',ja:'木'},art:['00100','01110','11111','00100','00100']},
+    {id:'moon5',n:5,c:'#8B5CF6',bg:'#EDE9FE',name:{en:'Moon',ko:'초승달',ja:'月'},art:['01110','11000','11000','11000','01110']},
+    {id:'cat8',n:8,c:'#F97316',bg:'#FFEDD5',name:{en:'Cat',ko:'고양이',ja:'ねこ'},art:['11000011','11100111','11111111','10111101','11111111','01111110','00111100','01000010']},
+    {id:'cup8',n:8,c:'#B45309',bg:'#FEF3C7',name:{en:'Coffee Cup',ko:'커피잔',ja:'コーヒーカップ'},art:['00000000','01111100','01000010','01000011','01000010','01111100','00010000','00111100']},
+    {id:'apple8',n:8,c:'#EF4444',bg:'#FEE2E2',name:{en:'Apple',ko:'사과',ja:'りんご'},art:['00001000','00010100','00111100','01111110','01111110','00111100','00011000','00000000']},
+    {id:'crown8',n:8,c:'#EAB308',bg:'#FEF9C3',name:{en:'Crown',ko:'왕관',ja:'王冠'},art:['00000000','10010010','10010010','10111010','11111110','11111110','00000000','00000000']},
+    {id:'flower8',n:8,c:'#EC4899',bg:'#FCE7F3',name:{en:'Flower',ko:'꽃',ja:'花'},art:['00010000','00111000','01010100','11101110','01010100','00111000','00010000','00000000']},
+    {id:'rocket8',n:8,c:'#3B82F6',bg:'#DBEAFE',name:{en:'Rocket',ko:'로켓',ja:'ロケット'},art:['00011000','00111100','00101100','00111100','01111110','01111110','01011010','00100100']},
+    {id:'boat8',n:8,c:'#06B6D4',bg:'#CFFAFE',name:{en:'Sailboat',ko:'돛단배',ja:'ヨット'},art:['00010000','00111000','01111000','11111100','00010000','00010000','11111110','00000000']},
+    {id:'moon8',n:8,c:'#8B5CF6',bg:'#EDE9FE',name:{en:'Crescent Moon',ko:'초승달',ja:'三日月'},art:['00111100','01100000','11000000','11000000','11000000','01100000','00111100','00000000']},
+    {id:'heart10',n:10,c:'#F43F5E',bg:'#FFE4E6',name:{en:'Big Heart',ko:'큰 하트',ja:'ハート'},art:['0000000000','0011001100','0111111110','0111111110','0111111110','0111111110','0011111100','0001111000','0000110000','0000000000']},
+    {id:'star10',n:10,c:'#F59E0B',bg:'#FEF3C7',name:{en:'Shooting Star',ko:'별',ja:'流れ星'},art:['0000110000','0000110000','0001111000','0001111000','1111111111','0111111110','0011111100','0011101100','0011001100','0010000100']},
+    {id:'tree10',n:10,c:'#22C55E',bg:'#DCFCE7',name:{en:'Pine Tree',ko:'소나무',ja:'松の木'},art:['0000110000','0001111000','0011111100','0001111000','0011111100','0111111110','0001111000','0001111000','0011111100','0011111100']},
+    {id:'house10',n:10,c:'#10B981',bg:'#D1FAE5',name:{en:'Cottage',ko:'시골집',ja:'家'},art:['0000110000','0001111000','0011111100','0111111110','1111111111','0110000110','0110110110','0110110110','0110000110','0110000110']},
+    {id:'boat10',n:10,c:'#06B6D4',bg:'#CFFAFE',name:{en:'Sailboat',ko:'범선',ja:'帆船'},art:['0000100000','0001100000','0011100000','0111100000','1111100000','0000100000','0000100000','1111111110','0111111110','0000000000']},
+    {id:'crown10',n:10,c:'#EAB308',bg:'#FEF9C3',name:{en:'Royal Crown',ko:'왕관',ja:'王冠'},art:['0000000000','1000100010','1000100010','1001010010','1011011010','1110101110','1111111110','1111111110','0000000000','0000000000']},
+    {id:'cat10',n:10,c:'#F97316',bg:'#FFEDD5',name:{en:'Cat Face',ko:'고양이 얼굴',ja:'ねこの顔'},art:['1100000011','1100000011','1110000111','1111111111','1011111101','1111111111','1101111011','0111111110','0011111100','0000000000']},
+    {id:'moon10',n:10,c:'#8B5CF6',bg:'#EDE9FE',name:{en:'Crescent',ko:'초승달',ja:'三日月'},art:['0001111110','0011000000','0110000000','1100000000','1100000000','1100000000','1100000000','0110000000','0011000000','0001111110']},
+    {id:'mushroom10',n:10,c:'#EF4444',bg:'#FEE2E2',name:{en:'Mushroom',ko:'버섯',ja:'キノコ'},art:['0001111000','0011111100','0110110110','1111111111','1111111111','0001111000','0001111000','0001111000','0011111100','0000000000']},
+    {id:'umbrella10',n:10,c:'#3B82F6',bg:'#DBEAFE',name:{en:'Umbrella',ko:'우산',ja:'傘'},art:['0001111000','0011111100','0111111110','1111111111','1111111111','0000110000','0000110000','0000110000','0000110000','0001100000']}
+  ];
+  var STORAGE_MUTED = 'ng_muted';
+  var STORAGE_MODE = 'ng_mode';
+  var currentLang = 'en';
+  function d() { return FP_I18N[currentLang] || FP_I18N.en; }
+
+  /* ---------- Sound ---------- */
+  var Sound = (function () {
+    var ctx = null, muted = false;
+    try { muted = localStorage.getItem(STORAGE_MUTED) === '1'; } catch (e) {}
+    function ensure() {
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function tone(freq, dur, type, vol, delay, slideTo) {
+      if (muted) return;
+      var c = ensure(); if (!c) return;
+      try {
+        if (c.state === 'suspended' && c.resume) c.resume();
+        var t0 = c.currentTime + (delay || 0);
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.06, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+      } catch (e) {}
+    }
+    return {
+      isMuted: function () { return muted; },
+      toggle: function () { muted = !muted; try { localStorage.setItem(STORAGE_MUTED, muted ? '1' : '0'); } catch (e) {} return muted; },
+      fill: function (idx) { tone(360 + (idx % 8) * 32, 0.045, 'triangle', 0.04); },
+      erase: function () { tone(220, 0.045, 'sine', 0.035); },
+      mark: function () { tone(520, 0.035, 'sine', 0.025); },
+      wrong: function () { tone(160, 0.18, 'sawtooth', 0.06, 0, 90); },
+      win: function () { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.085, i * 0.1); }); },
+      fail: function () { [330, 262, 196].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.07, i * 0.14); }); }
+    };
+  })();
+
+  /* ---------- DOM ---------- */
+  var puzzleWrap = document.getElementById('puzzleWrap');
+  var puzzleFrame = document.getElementById('puzzleFrame');
+  var gridEl = document.getElementById('grid');
+  var fxLayer = document.getElementById('fxLayer');
+  var puzzleVal = document.getElementById('puzzleVal');
+  var puzzleLabel = document.getElementById('puzzleLabel');
+  var timeVal = document.getElementById('timeVal');
+  var heartsVal = document.getElementById('heartsVal');
+  var livesStat = document.getElementById('livesStat');
+  var winOver = document.getElementById('winOver');
+  var failOver = document.getElementById('failOver');
+  var ovArt = document.getElementById('ovArt');
+  var winName = document.getElementById('winName');
+  var winTime = document.getElementById('winTime');
+  var ovBest = document.getElementById('ovBest');
+  var ovNewBest = document.getElementById('ovNewBest');
+  var btnNext = document.getElementById('btnNext');
+  var btnShare = document.getElementById('btnShare');
+  var btnRetry = document.getElementById('btnRetry');
+  var btnFailList = document.getElementById('btnFailList');
+  var btnList = document.getElementById('btnList');
+  var btnListClose = document.getElementById('btnListClose');
+  var listModal = document.getElementById('listModal');
+  var packRoot = document.getElementById('packRoot');
+  var helpModal = document.getElementById('helpModal');
+  var btnHelp = document.getElementById('btnHelp');
+  var btnHelpClose = document.getElementById('btnHelpClose');
+  var btnMute = document.getElementById('btnMute');
+  var btnRestart = document.getElementById('btnRestart');
+  var themeBtn = document.getElementById('themeBtn');
+  var btnChill = document.getElementById('btnChill');
+  var btnLives = document.getElementById('btnLives');
+  var toolFill = document.getElementById('toolFill');
+  var toolX = document.getElementById('toolX');
+  var toastEl = document.getElementById('toast');
+
+  /* ---------- Puzzle helpers ---------- */
+  function cluesOf(arr) {
+    var out = [], run = 0;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i]) run++;
+      else { if (run) out.push(run); run = 0; }
+    }
+    if (run) out.push(run);
+    return out.length ? out : [0];
+  }
+  function preparePuzzle(p) {
+    var n = p.n;
+    var sol = [];
+    for (var r = 0; r < n; r++) {
+      sol.push(p.art[r].split('').map(function (ch) { return ch === '1' ? 1 : 0; }));
+    }
+    var rc = [], cc = [], c, r;
+    for (r = 0; r < n; r++) rc.push(cluesOf(sol[r]));
+    for (c = 0; c < n; c++) {
+      var col = [];
+      for (r = 0; r < n; r++) col.push(sol[r][c]);
+      cc.push(cluesOf(col));
+    }
+    return { p: p, n: n, sol: sol, rc: rc, cc: cc };
+  }
+
+  /* ---------- State ---------- */
+  var curIdx = 0;
+  var cur = null; // prepared puzzle
+  var marks = []; // 0 unknown, 1 filled, 2 x
+  var cellEls = []; // [r][c]
+  var rowClueEls = [], colClueEls = [];
+  var rowClueNums = [], colClueNums = [];
+  var lives = 3;
+  var livesMode = false;
+  var tool = 'fill';
+  var moves = 0;
+  var elapsed = 0; // seconds
+  var timerId = null;
+  var running = false;
+  var solved = false;
+  var failed = false;
+  var painting = null; // {mode: 'fill'|'erase'|'x', pointerId}
+  var toastTimer = null;
+
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+  }
+  function showToast(t) {
+    toastEl.textContent = t; toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1200);
+  }
+  function bestKey(id) { return 'ng_best_' + id; }
+  function getBest(id) {
+    try { var v = parseInt(localStorage.getItem(bestKey(id)) || '0', 10); return v > 0 ? v : 0; } catch (e) { return 0; }
+  }
+  function setBest(id, v) { try { localStorage.setItem(bestKey(id), String(v)); } catch (e) {} }
+  function puzzleName(p) { return p.name[currentLang] || p.name.en; }
+
+  function updateModeUi() {
+    btnChill.classList.toggle('active', !livesMode);
+    btnLives.classList.toggle('active', livesMode);
+    btnChill.setAttribute('aria-pressed', String(!livesMode));
+    btnLives.setAttribute('aria-pressed', String(livesMode));
+    if (livesMode) {
+      var html = '';
+      for (var i = 0; i < 3; i++) html += '<span' + (i < lives ? '' : ' class="gone"') + '>♥</span>';
+      heartsVal.innerHTML = html;
+      heartsVal.parentNode.style.fontSize = '16px';
+    } else {
+      heartsVal.innerHTML = '<span style="color:var(--accent);font-family:\'Bricolage Grotesque\',sans-serif;font-size:18px;">∞</span>';
+    }
+  }
+  function updateHud() {
+    if (!cur) return;
+    puzzleVal.textContent = puzzleName(cur.p);
+    timeVal.textContent = fmtTime(elapsed);
+    updateModeUi();
+  }
+
+  /* ---------- Build grid ---------- */
+  function buildGrid() {
+    gridEl.innerHTML = '';
+    cellEls = []; rowClueEls = []; colClueEls = []; rowClueNums = []; colClueNums = [];
+    var n = cur.n;
+    gridEl.style.setProperty('--n', String(n));
+    gridEl.style.setProperty('--pc', cur.p.color);
+    var corner = document.createElement('div');
+    corner.className = 'corner';
+    gridEl.appendChild(corner);
+    // column clues
+    var c, r, i;
+    for (c = 0; c < n; c++) {
+      var cce = document.createElement('div');
+      cce.className = 'clue col-clue';
+      cce.dataset.c = String(c);
+      var nums = [];
+      cur.cc[c].forEach(function (v) {
+        var sp = document.createElement('span');
+        sp.className = 'clue-num';
+        sp.textContent = String(v);
+        cce.appendChild(sp); nums.push(sp);
+      });
+      gridEl.appendChild(cce);
+      colClueEls.push(cce); colClueNums.push(nums);
+    }
+    // rows
+    cellEls = [];
+    for (r = 0; r < n; r++) {
+      var rce = document.createElement('div');
+      rce.className = 'clue row-clue';
+      rce.dataset.r = String(r);
+      var rnums = [];
+      cur.rc[r].forEach(function (v) {
+        var sp = document.createElement('span');
+        sp.className = 'clue-num';
+        sp.textContent = String(v);
+        rce.appendChild(sp); rnums.push(sp);
+      });
+      gridEl.appendChild(rce);
+      rowClueEls.push(rce); rowClueNums.push(rnums);
+      var rowCells = [];
+      for (c = 0; c < n; c++) {
+        var cell = document.createElement('div');
+        cell.className = 'pcell';
+        cell.dataset.r = String(r); cell.dataset.c = String(c);
+        cell.addEventListener('pointerdown', onCellDown);
+        cell.addEventListener('pointerenter', onCellEnter);
+        cell.addEventListener('contextmenu', onCellContext);
+        gridEl.appendChild(cell);
+        rowCells.push(cell);
+      }
+      cellEls.push(rowCells);
+    }
+    layoutGrid();
+  }
+
+  function layoutGrid() {
+    if (!cur) return;
+    var n = cur.n;
+    var W = puzzleWrap.clientWidth || 360;
+    var H = puzzleWrap.clientHeight || 380;
+    var gap = 2;
+    var clueArea = n <= 5 ? 44 : n <= 8 ? 50 : 56;
+    var cell = Math.floor(Math.min((W - clueArea - gap * (n + 1)) / n, (H - clueArea - gap * (n + 1)) / n, 50));
+    // if cell is small, shrink clue area slightly to give cells room
+    cell = Math.max(18, Math.min(cell, 50));
+    puzzleWrap.style.setProperty('--x', '0');
+    gridEl.style.setProperty('--clue-w', clueArea + 'px');
+    gridEl.style.setProperty('--clue-h', clueArea + 'px');
+    gridEl.style.setProperty('--cell', cell + 'px');
+    gridEl.style.setProperty('--clue-font', Math.max(9, Math.round(cell * 0.36)) + 'px');
+    gridEl.style.setProperty('--x-font', Math.max(9, Math.round(cell * 0.45)) + 'px');
+    gridEl.style.setProperty('--clue-min', Math.max(9, Math.round(cell * 0.34)) + 'px');
+    // adjust clue font when many clues in one line
+    gridEl.style.setProperty('--clue-w', clueArea + 'px');
+    gridEl.style.setProperty('--clue-h', clueArea + 'px');
+    // store computed sizes for particles
+    curCell = cell;
+  }
+  var curCell = 34;
+
+  /* ---------- Marking & checks ---------- */
+  function getMark(r, c) { return marks[r][c]; }
+  function setMark(r, c, v, silent) {
+    if (marks[r][c] === v) return false;
+    marks[r][c] = v;
+    var el = cellEls[r][c];
+    el.classList.remove('filled', 'x', 'pop');
+    if (v === 1) { el.classList.add('filled', 'pop'); setTimeout(function () { el.classList.remove('pop'); }, 150); Sound.fill(r + c); }
+    else if (v === 2) { el.classList.add('x'); Sound.mark(); }
+    else if (v === 0) { Sound.erase(); }
+    if (!silent) { /* moves counted separately */ }
+    return true;
+  }
+  function lineRuns(arr) {
+    var runs = [], run = 0;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === 1) run++;
+      else { if (run) runs.push(run); run = 0; }
+    }
+    if (run) runs.push(run);
+    return runs;
+  }
+  function updateClues() {
+    var n = cur.n, r, c, i;
+    // rows
+    for (r = 0; r < n; r++) {
+      var arr = [];
+      for (c = 0; c < n; c++) arr.push(marks[r][c]);
+      var runs = lineRuns(arr);
+      var clues = cur.rc[r];
+      var over = false;
+      if (clues.length === 1 && clues[0] === 0) { over = runs.length > 0; }
+      else {
+        for (i = 0; i < runs.length; i++) {
+          if (i >= clues.length || runs[i] > clues[i]) { over = true; break; }
+        }
+        if (runs.length > clues.length) over = true;
+      }
+      var allDone = !over && runs.length === clues.length && runs.every(function (v, k) { return v === clues[k]; });
+      rowClueEls[r].classList.toggle('done-all', allDone);
+      rowClueEls[r].classList.toggle('bad', over);
+      for (i = 0; i < rowClueNums[r].length; i++) {
+        var sp = rowClueNums[r][i];
+        sp.classList.toggle('done', allDone || (!over && i < runs.length && runs[i] === clues[i]));
+        sp.classList.toggle('bad', over && i === Math.min(runs.length - 1, clues.length - 1));
+      }
+    }
+    // cols
+    for (c = 0; c < n; c++) {
+      var carr = [];
+      for (r = 0; r < n; r++) carr.push(marks[r][c]);
+      var cruns = lineRuns(carr);
+      var cclues = cur.cc[c];
+      var cover = false;
+      if (cclues.length === 1 && cclues[0] === 0) { cover = cruns.length > 0; }
+      else {
+        for (i = 0; i < cruns.length; i++) {
+          if (i >= cclues.length || cruns[i] > cclues[i]) { cover = true; break; }
+        }
+        if (cruns.length > cclues.length) cover = true;
+      }
+      var callDone = !cover && cruns.length === cclues.length && cruns.every(function (v, k) { return v === cclues[k]; });
+      colClueEls[c].classList.toggle('done-all', callDone);
+      colClueEls[c].classList.toggle('bad', cover);
+      for (i = 0; i < colClueNums[c].length; i++) {
+        var csp = colClueNums[c][i];
+        csp.classList.toggle('done', callDone || (!cover && i < cruns.length && cruns[i] === cclues[i]));
+        csp.classList.toggle('bad', cover && i === Math.min(cruns.length - 1, cclues.length - 1));
+      }
+    }
+  }
+  function isSolved() {
+    var n = cur.n, r, c;
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+      var filled = marks[r][c] === 1 ? 1 : 0;
+      if (filled !== cur.sol[r][c]) return false;
+    }
+    return true;
+  }
+
+  /* ---------- Timer ---------- */
+  function startTimer() {
+    if (running || solved || failed) return;
+    running = true;
+    timerId = setInterval(function () {
+      elapsed++;
+      timeVal.textContent = fmtTime(elapsed);
+    }, 1000);
+  }
+  function stopTimer() {
+    running = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  /* ---------- Paint interaction ---------- */
+  function canInteract() { return !solved && !failed; }
+
+  function applyPaint(r, c, mode) {
+    if (!canInteract()) return;
+    var n = cur.n;
+    if (r < 0 || c < 0 || r >= n || c >= n) return;
+    var before = marks[r][c];
+    if (mode === 'fill') {
+      if (before === 1) return;
+      // lives mode check
+      if (livesMode && !cur.sol[r][c]) {
+        var el = cellEls[r][c];
+        el.classList.add('wrong');
+        Sound.wrong();
+        (function (node) { setTimeout(function () { node.classList.remove('wrong'); }, 260); })(el);
+        lives--;
+        startTimer();
+        if (lives <= 0) {
+          failed = true;
+          stopTimer();
+          updateHud();
+          Sound.fail();
+          failOver.classList.add('show');
+        } else {
+          updateHud();
+          showToast(d().mistakeToast + ' · ' + d().livesLeft.replace('{n}', String(lives)));
+        }
+        return;
+      }
+      startTimer();
+      if (setMark(r, c, 1)) moves++;
+    } else if (mode === 'x') {
+      if (before === 2) return;
+      startTimer();
+      if (setMark(r, c, 2)) moves++;
+    } else if (mode === 'erase') {
+      if (before === 0) return;
+      setMark(r, c, 0);
+    }
+    updateClues();
+    if (isSolved()) onSolved();
+  }
+
+  var lastRightDown = 0;
+  function onCellDown(e) {
+    if (!canInteract()) return;
+    e.preventDefault();
+    if (e.pointerType === 'mouse' && e.button === 2) lastRightDown = Date.now();
+    var r = parseInt(e.currentTarget.dataset.r, 10);
+    var c = parseInt(e.currentTarget.dataset.c, 10);
+    try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {}
+    var isRight = (e.pointerType === 'mouse' && e.button === 2);
+    var mode;
+    var before = marks[r][c];
+    if (isRight || tool === 'x') {
+      mode = before === 2 ? 'erase' : 'x';
+    } else {
+      mode = before === 1 ? 'erase' : 'fill';
+    }
+    painting = { mode: mode, pointerId: e.pointerId };
+    applyPaint(r, c, mode);
+  }
+  function onCellEnter(e) {
+    if (!painting) return;
+    if (e.pointerId !== undefined && e.pointerId !== painting.pointerId) return;
+    var r = parseInt(e.currentTarget.dataset.r, 10);
+    var c = parseInt(e.currentTarget.dataset.c, 10);
+    applyPaint(r, c, painting.mode);
+  }
+  function onCellContext(e) {
+    e.preventDefault();
+    if (Date.now() - lastRightDown < 500) return; // already handled by pointerdown (right button)
+    if (!canInteract()) return;
+    var r = parseInt(e.currentTarget.dataset.r, 10);
+    var c = parseInt(e.currentTarget.dataset.c, 10);
+    var mode = marks[r][c] === 2 ? 'erase' : 'x';
+    applyPaint(r, c, mode);
+  }
+  window.addEventListener('pointerup', function () { painting = null; });
+  window.addEventListener('pointercancel', function () { painting = null; });
+
+  // Hover highlight (desktop)
+  gridEl.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var el = e.target;
+    if (!el || !el.classList || !el.classList.contains('pcell')) return;
+    var r = parseInt(el.dataset.r, 10), c = parseInt(el.dataset.c, 10);
+    highlightLine(r, c);
+  });
+  gridEl.addEventListener('pointerleave', function () { highlightLine(-1, -1); });
+  var lastHl = [-1, -1];
+  function highlightLine(r, c) {
+    if (lastHl[0] === r && lastHl[1] === c) return;
+    var n = cur ? cur.n : 0, i, j;
+    if (lastHl[0] >= 0) {
+      rowClueEls[lastHl[0]].classList.remove('hl');
+      colClueEls[lastHl[1]].classList.remove('hl');
+      for (i = 0; i < n; i++) {
+        cellEls[lastHl[0]][i].classList.remove('hl');
+        cellEls[i][lastHl[1]].classList.remove('hl');
+      }
+    }
+    if (r >= 0 && c >= 0 && n) {
+      rowClueEls[r].classList.add('hl');
+      colClueEls[c].classList.add('hl');
+      for (i = 0; i < n; i++) {
+        cellEls[r][i].classList.add('hl');
+        cellEls[i][c].classList.add('hl');
+      }
+      // avoid double hl on cell (r,c) fine
+    }
+    lastHl = [r, c];
+  }
+
+  /* ---------- Win ---------- */
+  function onSolved() {
+    if (solved) return;
+    solved = true;
+    stopTimer();
+    painting = null;
+    Sound.win();
+    var n = cur.n, r, c, idx = 0;
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+      if (cur.sol[r][c]) {
+        (function (el, k) {
+          setTimeout(function () { el.classList.add('win'); }, k * 22);
+        })(cellEls[r][c], idx++);
+      }
+    }
+    celebrate();
+    var prev = getBest(cur.p.id);
+    var isNew = prev === 0 || elapsed < prev;
+    if (isNew) setBest(cur.p.id, elapsed);
+    ovArt.innerHTML = '';
+    ovArt.style.gridTemplateColumns = 'repeat(' + n + ', 9px)';
+    ovArt.style.setProperty('--pc', cur.p.color);
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+      var i2 = document.createElement('i');
+      if (cur.sol[r][c]) i2.className = 'on';
+      ovArt.appendChild(i2);
+    }
+    winName.textContent = puzzleName(cur.p) + ' · ' + n + '×' + n;
+    winTime.textContent = fmtTime(elapsed);
+    ovBest.textContent = d().bestTime.replace('{t}', fmtTime(getBest(cur.p.id)));
+    ovNewBest.classList.toggle('show', isNew && elapsed > 0);
+    btnNext.textContent = d().nextPuzzle;
+    setTimeout(function () { winOver.classList.add('show'); }, 420);
+    updateHud();
+    renderPack();
+  }
+  function celebrate() {
+    var fr = puzzleFrame.getBoundingClientRect();
+    var n = cur.n;
+    var count = 0;
+    for (var r = 0; r < n && count < 48; r += Math.max(1, Math.floor(n / 5))) {
+      for (var c = 0; c < n && count < 48; c += Math.max(1, Math.floor(n / 5))) {
+        if (!cur.sol[r][c]) continue;
+        var cr = cellEls[r][c].getBoundingClientRect();
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.style.left = (cr.left - fr.left + cr.width / 2 - 3.5) + 'px';
+        s.style.top = (cr.top - fr.top + cr.height / 2 - 3.5) + 'px';
+        var ang = Math.random() * Math.PI * 2, dist = 24 + Math.random() * 52;
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist - 18).toFixed(1) + 'px');
+        s.style.setProperty('--sc', cur.p.color);
+        fxLayer.appendChild(s);
+        count++;
+        (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 760); })(s);
+      }
+    }
+  }
+
+  /* ---------- Puzzle loading ---------- */
+  function loadPuzzle(index) {
+    stopTimer();
+    curIdx = ((index % PUZZLES.length) + PUZZLES.length) % PUZZLES.length;
+    cur = preparePuzzle(PUZZLES[curIdx]);
+    marks = [];
+    for (var r = 0; r < cur.n; r++) {
+      var row = [];
+      for (var c = 0; c < cur.n; c++) row.push(0);
+      marks.push(row);
+    }
+    lives = 3; moves = 0; elapsed = 0; solved = false; failed = false; painting = null; lastHl = [-1, -1];
+    winOver.classList.remove('show');
+    failOver.classList.remove('show');
+    buildGrid();
+    updateClues();
+    updateHud();
+    timeVal.textContent = fmtTime(0);
+    renderPack();
+  }
+  function resetPuzzle() { loadPuzzle(curIdx); }
+
+  /* ---------- Puzzle pack list ---------- */
+  function makeThumb(p, size) {
+    var wrap = document.createElement('div');
+    wrap.className = 'thumb';
+    wrap.style.setProperty('--pc', p.color);
+    wrap.style.setProperty('--ts', size + 'px');
+    wrap.style.gridTemplateColumns = 'repeat(' + p.n + ', ' + size + 'px)';
+    for (var r = 0; r < p.n; r++) {
+      for (var c = 0; c < p.n; c++) {
+        var i = document.createElement('i');
+        if (p.art[r].charAt(c) === '1') i.className = 'on';
+        wrap.appendChild(i);
+      }
+    }
+    return wrap;
+  }
+  function renderPack() {
+    packRoot.innerHTML = '';
+    var groups = [
+      { title: d().packSmall, n: 5, ts: 9 },
+      { title: d().packMid, n: 8, ts: 7 },
+      { title: d().packBig, n: 10, ts: 6 }
+    ];
+    groups.forEach(function (g) {
+      var title = document.createElement('div');
+      title.className = 'pack-title';
+      title.textContent = g.title;
+      packRoot.appendChild(title);
+      var grid = document.createElement('div');
+      grid.className = 'pack-grid';
+      PUZZLES.forEach(function (p, idx) {
+        if (p.n !== g.n) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pack-item' + (idx === curIdx ? ' current' : '');
+        btn.appendChild(makeThumb(p, g.ts));
+        var nm = document.createElement('span');
+        nm.className = 'pack-name';
+        nm.textContent = p.name[currentLang] || p.name.en;
+        btn.appendChild(nm);
+        var bt = document.createElement('span');
+        var best = getBest(p.id);
+        bt.className = 'pack-best' + (best ? ' done' : '');
+        bt.textContent = best ? d().listBest.replace('{t}', fmtTime(best)) : d().listNew;
+        btn.appendChild(bt);
+        btn.addEventListener('click', function () {
+          listModal.classList.remove('show');
+          loadPuzzle(idx);
+        });
+        grid.appendChild(btn);
+      });
+      packRoot.appendChild(grid);
+    });
+  }
+
+  /* ---------- Share ---------- */
+  function shareResult() {
+    var txt = d().shareText.replace('{name}', puzzleName(cur.p)).replace(/\{size\}/g, String(cur.n)).replace('{time}', fmtTime(elapsed)).replace('{moves}', String(moves)) + '\nhttps://faithpip.com/nonogram/';
+    if (navigator.share) { navigator.share({ title: 'NonoGrid', text: txt }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast(d().shareCopied); }).catch(function () { fallbackCopy(txt); });
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta); showToast(d().shareCopied);
+    } catch (e) {}
+  }
+
+  /* ---------- Buttons ---------- */
+  function setTool(t) {
+    tool = t;
+    toolFill.classList.toggle('active', t === 'fill');
+    toolX.classList.toggle('active', t === 'x');
+    toolFill.setAttribute('aria-pressed', String(t === 'fill'));
+    toolX.setAttribute('aria-pressed', String(t === 'x'));
+  }
+  toolFill.addEventListener('click', function () { setTool('fill'); });
+  toolX.addEventListener('click', function () { setTool('x'); });
+  btnChill.addEventListener('click', function () { if (livesMode) { livesMode = false; try { localStorage.setItem(STORAGE_MODE, 'chill'); } catch (e) {} lives = 3; failed = false; failOver.classList.remove('show'); updateHud(); } });
+  btnLives.addEventListener('click', function () { if (!livesMode) { livesMode = true; try { localStorage.setItem(STORAGE_MODE, 'lives'); } catch (e) {} lives = 3; failed = false; failOver.classList.remove('show'); updateHud(); } });
+  btnRestart.addEventListener('click', function () { resetPuzzle(); });
+  btnRetry.addEventListener('click', function () { resetPuzzle(); });
+  btnNext.addEventListener('click', function () { loadPuzzle(curIdx + 1); });
+  btnShare.addEventListener('click', shareResult);
+  btnList.addEventListener('click', function () { renderPack(); listModal.classList.add('show'); });
+  btnFailList.addEventListener('click', function () { failOver.classList.remove('show'); renderPack(); listModal.classList.add('show'); });
+  btnListClose.addEventListener('click', function () { listModal.classList.remove('show'); });
+  listModal.addEventListener('click', function (e) { if (e.target === listModal) listModal.classList.remove('show'); });
+  btnHelp.addEventListener('click', function () { helpModal.classList.add('show'); });
+  btnHelpClose.addEventListener('click', function () { helpModal.classList.remove('show'); });
+  helpModal.addEventListener('click', function (e) { if (e.target === helpModal) helpModal.classList.remove('show'); });
+  themeBtn.addEventListener('click', function () { FP.toggleTheme(); });
+  btnMute.addEventListener('click', function () {
+    var m = Sound.toggle();
+    btnMute.textContent = m ? '🔇' : '🔊';
+  });
+
+  /* ---------- Language ---------- */
+  function applyLang(lang) {
+    currentLang = FP_I18N[lang] ? lang : 'en';
+    FP.applyStatic(FP_I18N, currentLang);
+    updateHud();
+    if (cur) { rowClueEls.forEach(function (e) { e.classList.remove('hl'); }); }
+    renderPack();
+  }
+  FP.bindLangSwitch(FP_I18N, applyLang);
+  currentLang = FP.detect(FP_I18N);
+  try { livesMode = localStorage.getItem(STORAGE_MODE) === 'lives'; } catch (e) {}
+  applyLang(currentLang);
+  FP.syncTheme();
+  btnMute.textContent = Sound.isMuted() ? '🔇' : '🔊';
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { layoutGrid(); });
+    ro.observe(puzzleWrap);
+  }
+  window.addEventListener('resize', function () { layoutGrid(); });
+  window.addEventListener('orientationchange', function () { setTimeout(layoutGrid, 120); });
+
+  loadPuzzle(0);
+
+  window.__nonogram = {
+    state: function () { return { idx: curIdx, id: cur && cur.p.id, n: cur && cur.n, solved: solved, failed: failed, lives: lives, livesMode: livesMode, elapsed: elapsed, moves: moves, marks: marks, tool: tool }; },
+    loadPuzzle: loadPuzzle, reset: resetPuzzle, setTool: setTool, setLivesMode: function (v) { livesMode = !!v; updateHud(); },
+    paint: applyPaint, solve: function () {
+      // test hook: fill exactly the solution
+      for (var r = 0; r < cur.n; r++) for (var c = 0; c < cur.n; c++) { if (cur.sol[r][c] && marks[r][c] !== 1) applyPaint(r, c, 'fill'); }
+    },
+    solutionOf: function () { return cur.sol; },
+    puzzleCount: PUZZLES.length
+  };
+})();
+</script>
+</body>
+</html>

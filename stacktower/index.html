@@ -165,6 +165,10 @@
     background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .secondary-btn:active { transform: scale(0.96); }
+  .next-games { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; margin-top: 6px; }
+  .next-games-label { width: 100%; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; }
+  .next-game-link { text-decoration: none; color: #fff; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26); white-space: nowrap; }
+  .next-game-link:hover { background: rgba(255, 255, 255, 0.26); }
   .hint-line { text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
 
   /* ---- FaithPip shared chrome ---- */
@@ -258,6 +262,12 @@
         <div class="overlay-actions">
           <button type="button" class="primary-btn" id="btnRetry" data-i18n="retry">Play Again</button>
           <button type="button" class="secondary-btn" id="btnShare" data-i18n="shareBtn">Share result</button>
+        </div>
+        <div class="next-games" aria-label="More games">
+          <span class="next-games-label" data-i18n="moreGames">More games</span>
+          <a class="next-game-link" href="/subak-pop/" data-i18n="ngSubak">Subak Pop</a>
+          <a class="next-game-link" href="/blockpop/" data-i18n="ngBlock">BlockPop</a>
+          <a class="next-game-link" href="/2048/" data-i18n="ngMerge">Merge 2048</a>
         </div>
       </div>
 
@@ -469,9 +479,12 @@ var FP_I18N = {
     ovBest: "Best {n}m",
     ovPerfect: "{n} PERFECT",
     newBest: "New best!",
+    moreGames: "More games",
+    ngSubak: "Subak Pop",
+    ngBlock: "BlockPop",
+    ngMerge: "Merge 2048",
     retry: "Play Again",
     shareBtn: "Share result",
-    shareCopied: "Copied to clipboard!",
     shareText: "StackTower — {h}m · {p} PERFECT · Best {b}m",
     perfectText: "PERFECT!",
     expandText: "EXPAND!",
@@ -535,9 +548,12 @@ var FP_I18N = {
     ovBest: "최고 {n}m",
     ovPerfect: "PERFECT {n}회",
     newBest: "신기록!",
+    moreGames: "다른 게임 바로 하기",
+    ngSubak: "수박팡",
+    ngBlock: "블록팝",
+    ngMerge: "2048 머지",
     retry: "다시 하기",
     shareBtn: "결과 공유",
-    shareCopied: "클립보드에 복사했어요!",
     shareText: "스택타워 — {h}m · PERFECT {p}회 · 최고 {b}m",
     perfectText: "PERFECT!",
     expandText: "확장!",
@@ -601,9 +617,12 @@ var FP_I18N = {
     ovBest: "ベスト {n}m",
     ovPerfect: "PERFECT {n}回",
     newBest: "新記録！",
+    moreGames: "他のゲームも遊ぶ",
+    ngSubak: "スイカポップ",
+    ngBlock: "ブロックポップ",
+    ngMerge: "2048マージ",
     retry: "もう一度",
     shareBtn: "結果をシェア",
-    shareCopied: "クリップボードにコピーしました！",
     shareText: "スタックタワー — {h}m · PERFECT {p}回 · ベスト {b}m",
     perfectText: "PERFECT!",
     expandText: "拡張！",

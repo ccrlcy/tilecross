@@ -456,6 +456,34 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .pip-bomb { background: #F59E0B; }
 .pip-sand { background: #F97316; }
 .pip-word { background: #1F9D63; }
+
+/* Retention: today's play strip (streak + last played + next up) */
+.play-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap;
+  margin-top: 10px; padding: 8px 12px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.ps-stat { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); min-width: 0; }
+.ps-flame { font-size: 14px; line-height: 1; }
+.ps-streak { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-links { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.ps-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  text-decoration: none; font-size: 12px; font-weight: 800; color: var(--ink);
+  background: var(--surface-alt); border: 1px solid transparent; transition: border-color .12s, transform .12s;
+  white-space: nowrap;
+}
+.ps-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ps-pill[hidden] { display: none; }
+.ps-tag { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ps-next { background: linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(13, 148, 136, 0.10)); }
+.ps-arrow { color: var(--muted); font-weight: 800; }
+@media (max-width: 640px) {
+  .play-strip { padding: 8px 10px; }
+  .ps-links { width: 100%; margin-left: 0; }
+  .ps-pill { flex: 1; justify-content: center; min-width: 0; }
+  .ps-pill .ps-name { overflow: hidden; text-overflow: ellipsis; }
+}
 .daily-arrow {
   font-size: 11px;
   color: var(--muted);
@@ -1196,6 +1224,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     </div>
   </section>
 
+  <section class="play-strip" id="playStrip" aria-label="Your play activity">
+    <div class="ps-stat">
+      <span class="ps-flame" aria-hidden="true">🔥</span>
+      <span class="ps-streak" id="psStreak">Play a game to start your streak</span>
+    </div>
+    <div class="ps-links">
+      <a class="ps-pill ps-continue" id="psContinue" href="/" hidden>
+        <span class="ps-tag" data-i18n="psContinueTag">Last played</span>
+        <span class="ps-name" id="psContinueName"></span>
+        <span class="ps-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="ps-pill ps-next" id="psNext" href="/blockpop/">
+        <span class="ps-tag" data-i18n="psNextTag">Next up</span>
+        <span class="ps-name" id="psNextName">BlockPop</span>
+        <span class="ps-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
   <main>
     <div class="catalog-head">
       <div class="catalog-title-wrap">
@@ -1706,6 +1753,10 @@ const I18N = {
     searchLabel: "Search games",
     searchPlaceholder: "Search...",
     dailyBarTitle: "Today's Daily",
+    psStreak: "Today {n} played · {s}-day streak",
+    psStreakEmpty: "Play a game to start your streak",
+    psContinueTag: "Last played",
+    psNextTag: "Next up",
     catalogHeading: "Instant Browser Arcade",
     catalogSub: "No installs, no sign-ups — play right in your browser.",
     gamesCount: "14 Games Live",
@@ -1795,6 +1846,10 @@ const I18N = {
     searchLabel: "게임 검색",
     searchPlaceholder: "검색...",
     dailyBarTitle: "오늘의 데일리",
+    psStreak: "오늘 {n}판 · 연속 {s}일",
+    psStreakEmpty: "게임을 시작하면 연속 기록이 쌓여요",
+    psContinueTag: "방금 플레이",
+    psNextTag: "추천 다음 게임",
     catalogHeading: "바로 즐기는 웹 아케이드",
     catalogSub: "설치도 회원가입도 없이 브라우저에서 즉시 플레이하세요.",
     gamesCount: "14개 오픈",
@@ -1884,6 +1939,10 @@ const I18N = {
     searchLabel: "ゲームを検索",
     searchPlaceholder: "検索...",
     dailyBarTitle: "今日のデイリー",
+    psStreak: "今日 {n}回 · {s}日連続",
+    psStreakEmpty: "ゲームを遊ぶと連続記録が始まります",
+    psContinueTag: "最近遊んだ",
+    psNextTag: "次におすすめ",
     catalogHeading: "すぐ遊べるブラウザアーケード",
     catalogSub: "インストールも登録も不要。ブラウザですぐにスタート。",
     gamesCount: "14本公開中",
@@ -2038,6 +2097,7 @@ function applyLang(lang) {
   });
   dailyDateEl.textContent = formatDailyDate(safeLang);
   updateCatalogFilter();
+  renderPlayStrip();
 
   try {
     localStorage.setItem('fp_lang', safeLang);
@@ -2077,6 +2137,132 @@ resetFilterBtn.addEventListener('click', () => {
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const slug = (card.getAttribute('href') || '').replace(/\//g, '');
+    recordPlay(slug);
+  });
+});
+
+/* ---------- Retention: play log, streak, last played, next-up ---------- */
+const PLAY_GAMES = {
+  tilecross: { href: '/tilecross/', name: 'TileCross' },
+  sumten: { href: '/sumten/', name: 'SumTen' },
+  omok: { href: '/omok/', nameKey: 'omokTitle' },
+  sudoku: { href: '/sudoku/', nameKey: 'sudokuTitle' },
+  sword: { href: '/sword/', nameKey: 'swordTitle' },
+  hueit: { href: '/hueit/', nameKey: 'hueitTitle' },
+  bombcut: { href: '/bombcut/', nameKey: 'bombcutTitle' },
+  'subak-pop': { href: '/subak-pop/', nameKey: 'subakTitle' },
+  sandpop: { href: '/sandpop/', nameKey: 'sandTitle' },
+  blockpop: { href: '/blockpop/', nameKey: 'blockTitle' },
+  '2048': { href: '/2048/', nameKey: 'mergeTitle' },
+  wordpop: { href: '/wordpop/', nameKey: 'wordTitle' },
+  nonogram: { href: '/nonogram/', nameKey: 'nonoTitle' },
+  stacktower: { href: '/stacktower/', nameKey: 'stackTitle' }
+};
+const PLAY_RELATED = {
+  tilecross: ['sumten', 'blockpop', 'sandpop'],
+  sumten: ['tilecross', '2048', 'blockpop'],
+  omok: ['sudoku', 'sword', 'bombcut'],
+  sudoku: ['nonogram', 'omok', 'wordpop'],
+  sword: ['omok', 'subak-pop', 'tilecross'],
+  hueit: ['wordpop', 'nonogram', 'tilecross'],
+  bombcut: ['sudoku', 'omok', 'nonogram'],
+  'subak-pop': ['stacktower', 'sandpop', 'blockpop'],
+  sandpop: ['blockpop', 'subak-pop', '2048'],
+  blockpop: ['2048', 'nonogram', 'stacktower'],
+  '2048': ['blockpop', 'nonogram', 'wordpop'],
+  wordpop: ['sudoku', 'nonogram', '2048'],
+  nonogram: ['sudoku', 'blockpop', '2048'],
+  stacktower: ['subak-pop', 'blockpop', '2048']
+};
+const PLAY_DEFAULT_NEXT = 'blockpop';
+const PLAY_LOG_KEY = 'fp_play_log';
+const psStreak = document.getElementById('psStreak');
+const psContinue = document.getElementById('psContinue');
+const psContinueName = document.getElementById('psContinueName');
+const psNext = document.getElementById('psNext');
+const psNextName = document.getElementById('psNextName');
+
+function ymdLocal(d) {
+  var m = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+}
+function dayDiffLocal(fromYmd, toYmd) {
+  var a = fromYmd.split('-'), b = toYmd.split('-');
+  var ta = Date.UTC(+a[0], +a[1] - 1, +a[2]), tb = Date.UTC(+b[0], +b[1] - 1, +b[2]);
+  return Math.round((tb - ta) / 86400000);
+}
+function loadPlayLog() {
+  var log = { last: '', lastDay: '', count: 0, streak: 0, recent: [] };
+  try {
+    var raw = JSON.parse(localStorage.getItem(PLAY_LOG_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      log.last = typeof raw.last === 'string' ? raw.last : '';
+      log.lastDay = typeof raw.lastDay === 'string' ? raw.lastDay : '';
+      log.count = raw.count || 0;
+      log.streak = raw.streak || 0;
+      log.recent = Array.isArray(raw.recent) ? raw.recent.filter(function (x) { return typeof x === 'string' && PLAY_GAMES[x]; }) : [];
+    }
+  } catch (e) {}
+  return log;
+}
+function savePlayLog(log) { try { localStorage.setItem(PLAY_LOG_KEY, JSON.stringify(log)); } catch (e) {} }
+function recordPlay(slug) {
+  if (!PLAY_GAMES[slug]) return;
+  var log = loadPlayLog();
+  var today = ymdLocal(new Date());
+  if (log.lastDay !== today) {
+    if (log.lastDay && dayDiffLocal(log.lastDay, today) === 1) log.streak = (log.streak || 0) + 1;
+    else log.streak = 1;
+    log.lastDay = today;
+    log.count = 0;
+  } else if (!log.streak) {
+    log.streak = 1;
+  }
+  log.count = (log.count || 0) + 1;
+  log.last = slug;
+  log.recent = [slug].concat((log.recent || []).filter(function (x) { return x !== slug; })).slice(0, 8);
+  savePlayLog(log);
+}
+function playGameName(slug) {
+  var g = PLAY_GAMES[slug];
+  if (!g) return slug;
+  var dict = I18N[currentLang] || I18N.en;
+  return g.nameKey ? (dict[g.nameKey] || I18N.en[g.nameKey] || slug) : g.name;
+}
+function renderPlayStrip() {
+  var dict = I18N[currentLang] || I18N.en;
+  var log = loadPlayLog();
+  var today = ymdLocal(new Date());
+  var count = log.lastDay === today ? (log.count || 0) : 0;
+  var streak = 0;
+  if (log.lastDay) {
+    var dd = dayDiffLocal(log.lastDay, today);
+    if (dd === 0 || dd === 1) streak = log.streak || 0;
+  }
+  psStreak.textContent = (count === 0 && streak === 0)
+    ? dict.psStreakEmpty
+    : dict.psStreak.replace('{n}', String(count)).replace('{s}', String(streak));
+  if (log.last && PLAY_GAMES[log.last]) {
+    psContinue.hidden = false;
+    psContinue.setAttribute('href', PLAY_GAMES[log.last].href);
+    psContinueName.textContent = playGameName(log.last);
+  } else {
+    psContinue.hidden = true;
+  }
+  var rec = PLAY_DEFAULT_NEXT;
+  if (log.last && PLAY_RELATED[log.last]) {
+    var list = PLAY_RELATED[log.last];
+    var recent = log.recent || [];
+    var pick = list.find(function (x) { return recent.indexOf(x) < 0 && x !== log.last; }) || list[0];
+    if (pick) rec = pick;
+  }
+  psNext.setAttribute('href', PLAY_GAMES[rec].href);
+  psNextName.textContent = playGameName(rec);
+}
 
 const saved = (() => {
   try { return localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang'); } catch { return null; }

@@ -1,6 +1,6 @@
 # FaithPip Play — Daily Browser Puzzle Hub
 
-설치와 회원가입 없이 브라우저에서 바로 즐기는 무료 HTML5 게임 허브 **FaithPip Play** 저장소입니다. 현재 **8개 게임**이 라이브 서비스 중이며, 모든 게임이 한국어·영어·일본어(EN / KO / JA)와 라이트·다크 테마를 지원합니다.
+설치와 회원가입 없이 브라우저에서 바로 즐기는 무료 HTML5 게임 허브 **FaithPip Play** 저장소입니다. 현재 **14개 게임**이 라이브 서비스 중이며, 모든 게임이 한국어·영어·일본어(EN / KO / JA)와 라이트·다크 테마를 지원합니다.
 
 - **메인 허브**: https://faithpip.com/
 - **TileCross** (색깔 타일 매칭 · 120초): https://faithpip.com/tilecross/
@@ -11,6 +11,12 @@
 - **HueIt** (휴잇 · 색 기억·조색 테스트 · CIELAB ΔE): https://faithpip.com/hueit/
 - **BombCut** (밤컷 · 운빨 0% 논리 지뢰찾기 · 데일리 + 4난이도): https://faithpip.com/bombcut/
 - **Subak Pop** (수박팡 · 과일 합치기 물리 퍼즐 · 클래식/90초 어택): https://faithpip.com/subak-pop/
+- **SandPop** (모래팡 · 낙하 모래 벽잇기 퍼즐 · 연습/데일리): https://faithpip.com/sandpop/
+- **BlockPop** (블록팝 · 8×8 점토 블록 퍼즐 · 콤보 배수): https://faithpip.com/blockpop/
+- **Merge 2048** (2048 머지 · 4×4 숫자 슬라이드 · 무르기/데일리 시드): https://faithpip.com/2048/
+- **WordPop** (워드팝 · 5글자 단어 퍼즐 · 데일리/무한 · 뜻 힌트): https://faithpip.com/wordpop/
+- **NonoGrid** (네모로직 · 노노그램 25개 픽셀 아트 · 편안히/하트 3개): https://faithpip.com/nonogram/
+- **StackTower** (스택타워 · 한 손가락 타이밍 타워 쌓기 · PERFECT 확장): https://faithpip.com/stacktower/
 - **이전 주소 (`/v2.html`)**: `/tilecross/`로 자동 리다이렉트
 - **문의 이메일**: `faithpip1212@gmail.com`
 
@@ -20,7 +26,7 @@
 
 ```text
 /
-├── index.html             # FaithPip Play 아케이드 허브 (8 Live · EN/KO/JA · 다크모드)
+├── index.html             # FaithPip Play 아케이드 허브 (14 Live · EN/KO/JA · 다크모드)
 ├── tilecross/index.html   # TileCross 게임 본체 + 실시간 랭킹 UI + SEO 본문
 ├── sumten/index.html      # SumTen 게임 본체 + 드래그 솔버 + 실시간 랭킹 UI
 ├── omok/index.html        # 15×15 오목 (AI 3단계 · 2인 대전 · 렌주 금수 · 전적 로컬 저장)
@@ -31,6 +37,12 @@
 ├── subak-pop/
 │   ├── index.html         # Subak Pop 과일 합치기 퍼즐 (HTML5 캔버스 물리)
 │   └── assets/*.png       # 과일 스프라이트 11종 (체리~수박)
+├── sandpop/index.html     # SandPop 낙하 모래 퍼즐 (120×184 샌드박스 · 연습/데일리)
+├── blockpop/index.html    # BlockPop 8×8 블록 퍼즐 (3블록 웨이브 · 줄 클리어 콤보)
+├── 2048/index.html        # Merge 2048 숫자 슬라이드 (무르기 · 데일리 시드)
+├── wordpop/index.html     # WordPop 5글자 단어 퍼즐 (149 정답 · 데일리/무한 · 뜻 힌트)
+├── nonogram/index.html    # NonoGrid 노노그램 (25개 픽셀 아트 · 유일해 검증 · 하트 3개)
+├── stacktower/index.html  # StackTower 한 손가락 타워 쌓기 (캔버스 · PERFECT 확장)
 ├── api/leaderboard.js     # Upstash Redis REST 기반 실시간 랭킹 API (TileCross · SumTen 6개 모드)
 ├── v2.html                # /tilecross/ 자동 리다이렉트
 ├── favicon.svg            # 공통 4타일 브랜드 파비콘
@@ -41,7 +53,7 @@
 ├── google479513769bae7f54.html  # Google Search Console 소유권 확인 파일
 ├── ads.txt                # Google AdSense 퍼블리셔 ID 등록 파일
 ├── robots.txt             # 검색·광고 크롤러 허용 규칙
-├── sitemap.xml            # 8개 게임 + 안내 페이지 사이트맵
+├── sitemap.xml            # 14개 게임 + 안내 페이지 사이트맵 (18 URL)
 └── README.md              # 프로젝트 문서
 ```
 
@@ -50,7 +62,7 @@
 ## 주요 게임 및 기능
 
 ### 허브 (`/`)
-- **8개 게임 라이브 카드** (TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop) · 데스크톱 4열 / 태블릿 2열 / 모바일 1열 그리드
+- **14개 게임 라이브 카드** (TileCross, Subak Pop, SandPop, SumTen, HueIt, BlockPop, Omok, Sudoku 50, Sword Enhance, BombCut, Merge 2048, WordPop, NonoGrid, StackTower) · 데스크톱 4열 / 태블릿 2열 / 모바일 1열 벤토 모자이크 그리드
 - 한국어·영어·일본어(EN / KO / JA) 즉시 전환 (`fp_lang` 키 전 페이지 동기화)
 - 라이트/다크 테마 전환 (`fp_theme` 키 허브·게임·안내 페이지 전체 동기화, 기본값 `prefers-color-scheme`)
 - `Bricolage Grotesque` + `Plus Jakarta Sans` 타이포그래피, `favicon.svg`, `og-image.png`, canonical·OpenGraph/Twitter 메타태그
@@ -100,11 +112,29 @@
 - 자체 강체 물리 솔버(속도 4회·위치 6회 반복, 마찰·회전·반발 계수 단계별 적용), 콤보 배율, 한 판 1회 **흔들기**, 위험선 2.2초 초과 시 종료
 - **클래식**(무한 · 최고 점수) / **90초 어택** 모드, 최고 점수·최대 과일 로컬 저장 (`sb_*` 키)
 
-### 공통 연동 (6개 신규 게임 포함 전 게임)
+### 9. SandPop (`/sandpop/`)
+- 120×184 낙하 모래 샌드박스: 같은 색 모래로 좌우 벽을 이으면 폭발·최대 ×8 연쇄, 점수에 따라 폭탄·섞기 자동 충전, 연습/데일리 모드
+
+### 10. BlockPop (`/blockpop/`)
+- 8×8 보드에 한 웨이브 3개 점토 블록을 드래그·탭으로 배치, 가로·세로 줄 클리어, 연속 클리어 콤보 배수(×2, ×3…), 멀티라인 보너스, 최고 점수 저장(`bp_best`), 결과 공유
+
+### 11. Merge 2048 (`/2048/`)
+- 4×4 슬라이드·합치기 퍼즐, 스와이프·방향키·WASD, 한 수 무르기, 2048 달성 후 계속하기, 날짜 시드 데일리 모드(`m2048_daily`), 최고 점수 저장(`m2048_best`)
+
+### 12. WordPop (`/wordpop/`)
+- 6번의 기회로 5글자 단어 맞히기, 149개 정답 + 470여 개 유효 단어 사전, 데일리(날짜 시드·연속 기록 `wp_stats`) / 무한 모드, 한국어·일본어 뜻 힌트, 이모지 그리드 공유, 화면 QWERTY 키보드
+
+### 13. NonoGrid (`/nonogram/`)
+- 5×5 7개 · 8×8 8개 · 10×10 10개 총 25개 손그림 노노그램(전 퍼즐 유일해 검증), 행·열 단서 자동 흐림/빨강 표시, 드래그 칠하기·X 표시, 편안히 / 하트 3개 모드, 퍼즐별 최고 시간(`ng_best_*`)
+
+### 14. StackTower (`/stacktower/`)
+- 캔버스 한 손가락 타이밍 아케이드: 좌우로 움직이는 판을 떨어뜨려 겹친 부분만 남기기, PERFECT 스냅(3연속 시 판 확장), 황혼→새벽→낮→우주로 변하는 하늘, 최고 높이 저장(`st_best`)
+
+### 공통 연동 (전 게임)
 - **언어**: `fp_lang`(먼저 읽고 없으면 `tc_lang` → 브라우저 언어 → `en`) · 헤더의 `EN | KO | JA` 스위처 · `<html lang>`, `<title>`, 설명 메타, UI 문구, 모달, 안내 본문(How to Play / Rules / Tips / FAQ) 실시간 번역
 - **테마**: `fp_theme`(`light`/`dark`) · `prefers-color-scheme` 기본값 · 우상단 테마 버튼(🌙/☀️)
 - **광고·SEO**: 모든 게임 페이지에 활성 AdSense 스크립트(`ca-pub-3998086683908658`), 숨김 광고 버퍼(`aside.ad-buffer.ad-inactive`), canonical·OpenGraph·Twitter·JSON-LD(`VideoGame`), 허브 복귀 링크(`/`), 푸터의 `/about.html` · `/privacy.html` · `/terms.html` 링크
-- **신규 6개 게임 기록 저장 방식**: 모두 브라우저 `localStorage`에만 저장(서버 업로드 없음). 실시간 서버 랭킹은 TileCross·SumTen만 사용
+- **기록 저장 방식**: TileCross·SumTen 외 모든 게임은 브라우저 `localStorage`에만 저장(서버 업로드 없음). 실시간 서버 랭킹은 TileCross·SumTen만 사용
 
 ### 실시간 랭킹 API (`/api/leaderboard`)
 - **CPU/GPU 최소화** (PR #2 기준): 10Hz 타이머, `scaleX` HUD 바, `hudCache` dirty-check, `visibilitychange` 자동 일시정지, 유휴 4초 `AudioContext` suspend
@@ -150,5 +180,6 @@ Vercel 프로젝트 환경변수(`KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_RES
 - [x] Google Search Console 인증(`google479513769bae7f54.html`) 및 `sitemap.xml` 제출
 - [x] Google AdSense 사이트 추가(`pub-3998086683908658`, `ads.txt` 반영) 및 검토 요청
 - [x] 6개 신규 게임(**Omok · Sudoku 50 · Sword Enhance · HueIt · BombCut · Subak Pop**) 통합 + EN/KO/JA·테마·SEO 본문·광고 슬롯 적용
+- [x] 추가 게임(**SandPop · BlockPop · Merge 2048 · WordPop · NonoGrid · StackTower**) 통합 + 허브 14카드 · `sitemap.xml` 18 URL
 - [ ] AdSense 승인 후 `.ad-inactive` 제거 및 광고 슬롯 활성화
 - [ ] Google H5 Games Ads(`adBreak()`) 별도 신청 및 실제 송출 시 `data-adbreak-test="on"` 제거

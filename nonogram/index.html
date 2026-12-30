@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Jua&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>
 (function(){
   try {
@@ -49,101 +49,130 @@
 </script>
 <style>
   :root {
-    --bg: #F4F1EA;
+    --bg: #F3F4F8;
+    --bg-grad: linear-gradient(180deg, #F8F9FC 0%, #EFF1F6 55%, #E7EAF1 100%);
     --surface: #FFFFFF;
-    --surface-alt: #EAE4D8;
-    --ink: #1E232C;
-    --muted: #6F7480;
-    --line: rgba(30, 35, 44, 0.10);
-    --accent: #2F6FED;
-    --cell: #EFEADF;
-    --cell-hl: #E3DCCB;
-    --cell-border: rgba(30, 35, 44, 0.05);
-    --clue-done: #B9B4A6;
-    --clue-bad: #E0546A;
-    --shadow: 0 12px 32px rgba(50, 40, 20, 0.10);
+    --surface-alt: #E9ECF3;
+    --ink: #1B2230;
+    --muted: #687080;
+    --line: rgba(27, 34, 48, 0.10);
+    --accent: #2563EB;
+    --cell: #EEF1F6;
+    --cell-hl: #DDE5F5;
+    --cell-border: rgba(27, 34, 48, 0.05);
+    --fill-ink: #1E2739;
+    --clue-bg: #F0F2F7;
+    --clue-ink: #3E4658;
+    --clue-done: #B6BCC9;
+    --clue-bad: #DC4A5E;
+    --grid-strong: #A9B2C4;
+    --shadow: 0 16px 36px rgba(30, 40, 70, 0.12);
+    --diff-on: #2563EB;
+    --diff-ink: #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #101218;
-      --surface: #191C25;
-      --surface-alt: #242835;
-      --ink: #F2F3F7;
-      --muted: #969BAC;
+      --bg: #0E1016;
+      --bg-grad: linear-gradient(180deg, #141824 0%, #0F121A 55%, #0B0D13 100%);
+      --surface: #191D28;
+      --surface-alt: #252A38;
+      --ink: #F1F3F8;
+      --muted: #959CAE;
       --line: rgba(255, 255, 255, 0.09);
       --accent: #6B9BFF;
-      --cell: #232734;
-      --cell-hl: #2E3446;
+      --cell: #232837;
+      --cell-hl: #2D3549;
       --cell-border: rgba(255, 255, 255, 0.05);
-      --clue-done: #555C70;
+      --fill-ink: #E7ECF8;
+      --clue-bg: #202533;
+      --clue-ink: #C3CADA;
+      --clue-done: #545C72;
       --clue-bad: #FF7085;
-      --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+      --grid-strong: #4B546B;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --diff-on: #3B76F0;
+      --diff-ink: #FFFFFF;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #101218;
-    --surface: #191C25;
-    --surface-alt: #242835;
-    --ink: #F2F3F7;
-    --muted: #969BAC;
+    --bg: #0E1016;
+    --bg-grad: linear-gradient(180deg, #141824 0%, #0F121A 55%, #0B0D13 100%);
+    --surface: #191D28;
+    --surface-alt: #252A38;
+    --ink: #F1F3F8;
+    --muted: #959CAE;
     --line: rgba(255, 255, 255, 0.09);
     --accent: #6B9BFF;
-    --cell: #232734;
-    --cell-hl: #2E3446;
+    --cell: #232837;
+    --cell-hl: #2D3549;
     --cell-border: rgba(255, 255, 255, 0.05);
-    --clue-done: #555C70;
+    --fill-ink: #E7ECF8;
+    --clue-bg: #202533;
+    --clue-ink: #C3CADA;
+    --clue-done: #545C72;
     --clue-bad: #FF7085;
-    --shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+    --grid-strong: #4B546B;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    --diff-on: #3B76F0;
+    --diff-ink: #FFFFFF;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; min-height: 100%;
-    background: var(--bg); color: var(--ink);
+    background: var(--bg-grad); background-attachment: fixed; color: var(--ink);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", sans-serif;
     line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   body {
     display: flex; flex-direction: column; align-items: center;
-    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
   }
   .app {
     width: 100%; max-width: 480px;
-    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 8px; min-height: 0; flex-shrink: 0;
+    height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 12px - env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 6px; min-height: 0; flex-shrink: 0;
   }
   .fp-below { width: 100%; max-width: 620px; display: flex; flex-direction: column; }
 
   /* Header */
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 6px; flex-shrink: 0; }
   .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .brand h1 { margin: 0; font-family: Jua, "Bricolage Grotesque", Pretendard, sans-serif; font-size: 23px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-  .top-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .brand h1 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", Pretendard, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+  .top-actions { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
   .mode-tabs { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
-  .mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; min-height: 30px; }
+  .mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; cursor: pointer; min-height: 29px; }
   .mode-btn.active { background: var(--ink); color: var(--surface); }
   .icon-btn {
-    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit;
+    width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 14px; font-family: inherit;
     display: grid; place-items: center; cursor: pointer; flex-shrink: 0; padding: 0;
   }
   .icon-btn:active { transform: scale(0.94); }
 
   /* Info strip */
-  .stats { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 8px; flex-shrink: 0; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .stat-label { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.1; white-space: nowrap; }
-  .stat-val { font-family: "Bricolage Grotesque", "Barlow Condensed", Pretendard, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .stats { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr) auto auto; gap: 6px; flex-shrink: 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 5px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; box-shadow: 0 2px 8px rgba(30, 40, 70, 0.05); }
+  .stat-label { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.1; white-space: nowrap; letter-spacing: 0.02em; }
+  .stat-val { font-family: "Bricolage Grotesque", "Barlow Condensed", Pretendard, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .stat-val small { font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; color: var(--muted); }
-  .hearts { display: inline-flex; gap: 2px; font-size: 16px; line-height: 1; }
-  .hearts span { color: #E0546A; }
+  .hearts { display: inline-flex; gap: 2px; font-size: 14px; line-height: 1; }
+  .hearts span { color: #DC4A5E; }
   .hearts span.gone { opacity: 0.25; filter: grayscale(1); }
   .list-btn {
-    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
-    font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 0 12px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 62px; line-height: 1.15;
+    border: 1px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 10px; font-weight: 800; padding: 0 9px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 46px; line-height: 1.1;
+    box-shadow: 0 2px 8px rgba(30, 40, 70, 0.05);
   }
-  .list-btn .l-ico { font-size: 15px; line-height: 1; }
+  .list-btn .l-ico { font-size: 14px; line-height: 1; }
   .list-btn:active { transform: scale(0.95); }
+
+  /* Difficulty segmented control */
+  .diff-row { display: flex; justify-content: center; flex-shrink: 0; }
+  .diff-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; max-width: 330px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 13px; padding: 3px; }
+  .diff-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; height: 27px; border-radius: 10px; cursor: pointer; line-height: 1; letter-spacing: -0.01em; transition: background 0.15s, color 0.15s, box-shadow 0.15s; white-space: nowrap; }
+  .diff-btn.active { background: var(--diff-on); color: var(--diff-ink); box-shadow: 0 2px 6px rgba(30, 40, 70, 0.24); }
+  .diff-btn:active { transform: scale(0.97); }
 
   /* Puzzle stage */
   .puzzle-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
@@ -153,33 +182,39 @@
     box-shadow: var(--shadow); touch-action: none; overflow: hidden;
   }
   .grid {
-    display: grid; gap: 2px;
+    position: relative; display: grid; gap: 2px;
     grid-template-columns: var(--clue-w) repeat(var(--n), var(--cell));
     grid-template-rows: var(--clue-h) repeat(var(--n), var(--cell));
   }
-  .corner { border-radius: 8px; background: var(--surface-alt); }
-  .clue { display: flex; align-items: center; justify-content: flex-end; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--ink); line-height: 1; }
+  .corner { border-radius: 6px; background: transparent; }
+  .clue { display: flex; align-items: center; justify-content: flex-end; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--clue-ink); line-height: 1; background: var(--clue-bg); border-radius: 5px; }
   .col-clue { flex-direction: column; justify-content: flex-end; padding-bottom: 3px; gap: 1px; }
-  .row-clue { flex-direction: row; justify-content: flex-end; padding-right: 4px; gap: 4px; }
+  .row-clue { flex-direction: row; justify-content: flex-end; padding-right: 5px; gap: 4px; }
   .clue-num { font-size: var(--clue-font); transition: color 0.12s, opacity 0.12s; }
   .clue-num.done { color: var(--clue-done); }
   .clue-num.bad { color: var(--clue-bad); }
+  .clue.hl { background: var(--cell-hl); }
   .clue.hl .clue-num:not(.done):not(.bad) { color: var(--accent); }
   .clue.done-all .clue-num { color: var(--clue-done); }
+  .gsep { position: absolute; background: var(--grid-strong); border-radius: 1px; pointer-events: none; z-index: 3; }
+  .gsep.v { width: 2px; }
+  .gsep.h { height: 2px; }
   .pcell {
     position: relative; border-radius: 4px; background: var(--cell); cursor: pointer;
     box-shadow: inset 0 0 0 1px var(--cell-border);
-    transition: background 0.08s, transform 0.08s;
+    transition: background 0.16s, transform 0.08s;
   }
   .pcell.hl { background: var(--cell-hl); }
-  .pcell.filled { background: var(--pc, #2F6FED); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .pcell.filled { background: var(--fill-ink); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
   .pcell.filled.pop { animation: cellPop 0.14s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .pcell.x::after {
-    content: "✕"; position: absolute; inset: 0; display: grid; place-items: center;
-    font-size: var(--x-font); font-weight: 800; color: var(--muted); line-height: 1;
+  .pcell.x::before, .pcell.x::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--cell) * 0.42); height: 2px; border-radius: 2px;
+    background: var(--muted); opacity: 0.8;
   }
+  .pcell.x::before { transform: translate(-50%, -50%) rotate(45deg); }
+  .pcell.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
   .pcell.wrong { background: var(--clue-bad) !important; animation: cellShake 0.24s ease; }
-  .pcell.win { animation: winBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .pcell.win { background: var(--pc, #2563EB) !important; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28); animation: winBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
   .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 19px; }
   .spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--sc, #fff); animation: sparkFly 0.7s cubic-bezier(0.16, 0.84, 0.44, 1) forwards; }
 
@@ -187,19 +222,19 @@
   .overlay {
     position: absolute; inset: 0; background: rgba(14, 16, 24, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     display: none; flex-direction: column; align-items: center; justify-content: center;
-    padding: 12px; text-align: center; color: #fff; gap: 5px; z-index: 10; overflow-y: auto;
+    padding: 10px; text-align: center; color: #fff; gap: 4px; z-index: 10; overflow-y: auto;
   }
   .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
-  .overlay h2 { margin: 0; font-family: Jua, "Plus Jakarta Sans", Pretendard, sans-serif; font-size: 19px; line-height: 1.15; }
+  .overlay h2 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", Pretendard, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.15; }
   .overlay p { margin: 0; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.86); max-width: 280px; }
-  .ov-art { display: grid; gap: 1px; padding: 5px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); }
-  .ov-art i { width: 6px; height: 6px; border-radius: 1.5px; display: block; }
+  .ov-art { display: grid; gap: 1px; padding: 4px; border-radius: 9px; background: rgba(255, 255, 255, 0.1); }
+  .ov-art i { width: var(--ovc, 4px); height: var(--ovc, 4px); border-radius: 1px; display: block; }
   .ov-art i.on { background: var(--pc, #fff); }
-  .ov-time { font-family: "Bricolage Grotesque", sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: #FFD166; }
+  .ov-time { font-family: "Bricolage Grotesque", sans-serif; font-size: 27px; font-weight: 800; line-height: 1; color: #FFD166; }
   .ov-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.76); }
   .ov-newbest { display: none; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #FFB020, #FF5C7A); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
   .ov-newbest.show { display: inline-block; animation: cellPop 0.4s ease; }
-  .overlay-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 210px; margin-top: 2px; }
+  .overlay-actions { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 210px; margin-top: 0; }
   .primary-btn {
     border: 0; border-radius: 12px; padding: 9px 20px; min-height: 38px;
     background: linear-gradient(135deg, #2F6FED, #1B4FD0); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
@@ -211,23 +246,23 @@
     background: rgba(255, 255, 255, 0.12); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .secondary-btn:active { transform: scale(0.96); }
-  .next-games { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; margin-top: 4px; }
+  .next-games { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin-top: 1px; }
   .next-games-label { width: 100%; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; }
   .next-game-link { text-decoration: none; color: #fff; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26); white-space: nowrap; }
   .next-game-link:hover { background: rgba(255, 255, 255, 0.26); }
 
   /* Tool bar */
-  .toolbar { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+  .toolbar { display: flex; gap: 2px; flex-shrink: 0; align-items: center; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 15px; padding: 3px; }
   .tool {
     flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-    border-radius: 14px; padding: 10px 8px; font-family: inherit; font-size: 13px; font-weight: 800;
-    cursor: pointer; min-height: 44px; transition: border-color 0.12s, background 0.12s, color 0.12s;
+    border: 0; background: transparent; color: var(--muted);
+    border-radius: 11px; padding: 9px 8px; font-family: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; min-height: 40px; transition: background 0.14s, color 0.14s, box-shadow 0.14s;
   }
-  .tool.active { border-color: transparent; background: var(--ink); color: var(--surface); }
-  .tool .t-ico { font-size: 14px; line-height: 1; }
+  .tool.active { background: var(--ink); color: var(--surface); box-shadow: 0 2px 8px rgba(20, 26, 40, 0.25); }
+  .tool .t-ico { width: 15px; height: 15px; display: block; }
   .tool:active { transform: scale(0.97); }
-  .hint-line { text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+  .hint-line { text-align: center; font-size: 10.5px; color: var(--muted); flex-shrink: 0; line-height: 1.4; }
 
   /* Puzzle list modal */
   .modal {
@@ -260,7 +295,7 @@
   .pack-best.done { color: #1F9D63; }
 
   .toast {
-    position: fixed; left: 50%; top: 64px; transform: translate(-50%, -12px) scale(0.92);
+    position: fixed; left: 50%; top: 176px; transform: translate(-50%, -12px) scale(0.92);
     padding: 8px 16px; border-radius: 999px; background: rgba(22, 24, 22, 0.9); color: #fff;
     font-size: 13px; font-weight: 700; pointer-events: none; opacity: 0; z-index: 95;
     transition: opacity 0.18s, transform 0.18s; white-space: nowrap;
@@ -268,12 +303,12 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
   /* ---- FaithPip shared chrome ---- */
-  .fp-home { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; }
+  .fp-home { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 11.5px; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; }
   .fp-home:hover { border-color: var(--accent); color: var(--ink); }
-  .lang-switch { display: inline-flex; align-items: center; padding: 3px; border-radius: 10px; gap: 2px; background: var(--surface-alt); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 12px; padding: 5px 9px; border-radius: 7px; cursor: pointer; line-height: 1.2; }
-  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
-  .theme-btn { appearance: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; font-size: 15px; cursor: pointer; font-family: inherit; line-height: 1; flex-shrink: 0; }
+  .lang-switch { display: inline-flex; align-items: center; padding: 2px; border-radius: 10px; gap: 1px; background: var(--surface-alt); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-weight: 800; font-size: 11px; padding: 5px 7px; border-radius: 8px; cursor: pointer; line-height: 1.2; }
+  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+  .theme-btn { appearance: none; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; font-size: 14px; cursor: pointer; font-family: inherit; line-height: 1; flex-shrink: 0; }
   .theme-btn:hover { background: var(--surface-alt); }
   .ad-buffer { width: 100%; margin: 22px 0 0; padding: 10px; min-height: 110px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; background: var(--surface); }
   .ad-buffer .ad-label { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -303,10 +338,10 @@
 
   @media (max-width: 420px) {
     .brand h1 { font-size: 20px; }
-    .lang-btn { padding: 5px 7px; font-size: 11.5px; }
-    .icon-btn, .theme-btn { width: 32px; height: 32px; }
-    .stat-val { font-size: 18px; }
-    .list-btn { min-width: 54px; padding: 0 9px; }
+    .lang-btn { padding: 5px 6px; font-size: 10.5px; }
+    .icon-btn, .theme-btn { width: 31px; height: 31px; }
+    .stat-val { font-size: 16px; }
+    .list-btn { min-width: 44px; padding: 0 7px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -384,6 +419,12 @@
     </button>
   </section>
 
+  <div class="diff-row"><div class="diff-seg" role="group" aria-label="Difficulty" data-i18n-aria="diffLabel" id="diffSeg">
+    <button type="button" class="diff-btn" data-diff="easy" data-i18n="diffEasy" aria-pressed="false">Easy</button>
+    <button type="button" class="diff-btn active" data-diff="normal" data-i18n="diffNormal" aria-pressed="true">Normal</button>
+    <button type="button" class="diff-btn" data-diff="hard" data-i18n="diffHard" aria-pressed="false">Hard</button>
+  </div></div>
+
   <main class="puzzle-wrap" id="puzzleWrap">
     <div class="puzzle-frame" id="puzzleFrame">
       <div class="grid" id="grid"></div>
@@ -426,8 +467,8 @@
   </main>
 
   <section class="toolbar" role="group" aria-label="Tools">
-    <button type="button" class="tool active" id="toolFill" data-tool="fill"><span class="t-ico" aria-hidden="true">■</span> <span data-i18n="toolFill">Fill</span></button>
-    <button type="button" class="tool" id="toolX" data-tool="x"><span class="t-ico" aria-hidden="true">✕</span> <span data-i18n="toolX">Mark X</span></button>
+    <button type="button" class="tool active" id="toolFill" data-tool="fill"><svg class="t-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg> <span data-i18n="toolFill">Fill</span></button>
+    <button type="button" class="tool" id="toolX" data-tool="x"><svg class="t-ico" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg> <span data-i18n="toolX">Mark X</span></button>
   </section>
   <div class="hint-line" data-i18n="hintLine">Drag to paint. Right-click or switch tools to mark X.</div>
 </div>
@@ -645,6 +686,11 @@ var FP_I18N = {
     restartTitle: "Reset puzzle",
     modeChill: "Chill",
     modeLives: "3 Lives",
+    diffLabel: "Difficulty",
+    diffEasy: "Easy",
+    diffNormal: "Normal",
+    diffHard: "Hard",
+    diffToast: "Difficulty: {d}",
     puzzleLabel: "Puzzle",
     timeLabel: "Time",
     livesLabel: "Lives",
@@ -717,6 +763,11 @@ var FP_I18N = {
     restartTitle: "퍼즐 초기화",
     modeChill: "편안히",
     modeLives: "하트 3개",
+    diffLabel: "난이도",
+    diffEasy: "쉬움",
+    diffNormal: "보통",
+    diffHard: "어려움",
+    diffToast: "난이도: {d}",
     puzzleLabel: "퍼즐",
     timeLabel: "시간",
     livesLabel: "하트",
@@ -789,6 +840,11 @@ var FP_I18N = {
     restartTitle: "パズルをリセット",
     modeChill: "チル",
     modeLives: "ライフ3",
+    diffLabel: "難易度",
+    diffEasy: "かんたん",
+    diffNormal: "ふつう",
+    diffHard: "むずかしい",
+    diffToast: "難易度: {d}",
     puzzleLabel: "パズル",
     timeLabel: "タイム",
     livesLabel: "ライフ",
@@ -878,6 +934,10 @@ var FP_I18N = {
   PUZZLES.forEach(function (p) { if (!p.color) p.color = p.c; });
   var STORAGE_MUTED = 'ng_muted';
   var STORAGE_MODE = 'ng_mode';
+  var STORAGE_DIFF = 'ng_diff';
+  var DIFF_SIZES = { easy: 5, normal: 8, hard: 10 };
+  var diff = 'normal';
+  try { var sDiff = localStorage.getItem(STORAGE_DIFF); if (sDiff && DIFF_SIZES[sDiff]) diff = sDiff; } catch (e) {}
   var currentLang = 'en';
   function d() { return FP_I18N[currentLang] || FP_I18N.en; }
 
@@ -999,6 +1059,7 @@ var FP_I18N = {
   /* ---------- State ---------- */
   var curIdx = 0;
   var cur = null; // prepared puzzle
+  var sepEls = [];
   var marks = []; // 0 unknown, 1 filled, 2 x
   var cellEls = []; // [r][c]
   var rowClueEls = [], colClueEls = [];
@@ -1106,6 +1167,11 @@ var FP_I18N = {
       }
       cellEls.push(rowCells);
     }
+    // 5-cell block separator lines (drawn for boards bigger than 5x5)
+    sepEls = [];
+    function addSep(cls) { var s = document.createElement('div'); s.className = 'gsep ' + cls; gridEl.appendChild(s); sepEls.push(s); return s; }
+    for (var sc = 5; sc < n; sc += 5) { var sv = addSep('v'); sv.dataset.col = String(sc); }
+    for (var sr = 5; sr < n; sr += 5) { var sh = addSep('h'); sh.dataset.row = String(sr); }
     layoutGrid();
   }
 
@@ -1115,15 +1181,32 @@ var FP_I18N = {
     var W = (puzzleWrap.clientWidth || 384) - 24; // subtract frame padding + border
     var H = (puzzleWrap.clientHeight || 404) - 24;
     var gap = 2;
-    var clueArea = n <= 5 ? 44 : n <= 8 ? 50 : 56;
-    var maxCell = n <= 5 ? 60 : 50;
+    var clueArea = n <= 5 ? 46 : n <= 8 ? 52 : 58;
+    var maxCell = n <= 5 ? 62 : 54;
     var cell = Math.floor(Math.min((W - clueArea - gap * n) / n, (H - clueArea - gap * n) / n, maxCell));
-    cell = Math.max(18, cell);
+    cell = Math.max(16, cell);
     gridEl.style.setProperty('--clue-w', clueArea + 'px');
     gridEl.style.setProperty('--clue-h', clueArea + 'px');
     gridEl.style.setProperty('--cell', cell + 'px');
-    gridEl.style.setProperty('--clue-font', Math.max(9, Math.round(cell * 0.36)) + 'px');
+    gridEl.style.setProperty('--clue-font', Math.max(9, Math.round(cell * 0.34)) + 'px');
     gridEl.style.setProperty('--x-font', Math.max(9, Math.round(cell * 0.45)) + 'px');
+    // position separator lines in the middle of the 2px gap before col/row 5
+    var boardW = n * cell + (n - 1) * gap;
+    var boardH = boardW;
+    var x0 = clueArea + gap, y0 = clueArea + gap;
+    sepEls.forEach(function (el) {
+      if (el.dataset.col) {
+        var c = parseInt(el.dataset.col, 10);
+        el.style.left = (x0 + c * (cell + gap) - gap / 2 - 1) + 'px';
+        el.style.top = y0 + 'px';
+        el.style.height = boardH + 'px';
+      } else if (el.dataset.row) {
+        var r = parseInt(el.dataset.row, 10);
+        el.style.top = (y0 + r * (cell + gap) - gap / 2 - 1) + 'px';
+        el.style.left = x0 + 'px';
+        el.style.width = boardW + 'px';
+      }
+    });
   }
   var curCell = 34;
 
@@ -1151,6 +1234,7 @@ var FP_I18N = {
   }
   function updateClues() {
     var n = cur.n, r, c, i;
+    var rowDoneAll = [], colDoneAll = [];
     // rows
     for (r = 0; r < n; r++) {
       var arr = [];
@@ -1165,7 +1249,8 @@ var FP_I18N = {
         }
         if (runs.length > clues.length) over = true;
       }
-      var allDone = !over && runs.length === clues.length && runs.every(function (v, k) { return v === clues[k]; });
+      var allDone = !over && ((clues.length === 1 && clues[0] === 0) || (runs.length === clues.length && runs.every(function (v, k) { return v === clues[k]; })));
+      rowDoneAll[r] = allDone;
       rowClueEls[r].classList.toggle('done-all', allDone);
       rowClueEls[r].classList.toggle('bad', over);
       for (i = 0; i < rowClueNums[r].length; i++) {
@@ -1188,13 +1273,25 @@ var FP_I18N = {
         }
         if (cruns.length > cclues.length) cover = true;
       }
-      var callDone = !cover && cruns.length === cclues.length && cruns.every(function (v, k) { return v === cclues[k]; });
+      var callDone = !cover && ((cclues.length === 1 && cclues[0] === 0) || (cruns.length === cclues.length && cruns.every(function (v, k) { return v === cclues[k]; })));
+      colDoneAll[c] = callDone;
       colClueEls[c].classList.toggle('done-all', callDone);
       colClueEls[c].classList.toggle('bad', cover);
       for (i = 0; i < colClueNums[c].length; i++) {
         var csp = colClueNums[c][i];
         csp.classList.toggle('done', callDone || (!cover && i < cruns.length && cruns[i] === cclues[i]));
         csp.classList.toggle('bad', cover && i === Math.min(cruns.length - 1, cclues.length - 1));
+      }
+    }
+    // Auto-X: once a row/column's clues are satisfied, its remaining blank cells are empty -> mark X
+    if (!solved) {
+      for (r = 0; r < n; r++) {
+        if (!rowDoneAll[r]) continue;
+        for (c = 0; c < n; c++) if (marks[r][c] === 0) { marks[r][c] = 2; cellEls[r][c].classList.add('x'); }
+      }
+      for (c = 0; c < n; c++) {
+        if (!colDoneAll[c]) continue;
+        for (r = 0; r < n; r++) if (marks[r][c] === 0) { marks[r][c] = 2; cellEls[r][c].classList.add('x'); }
       }
     }
   }
@@ -1347,7 +1444,7 @@ var FP_I18N = {
     for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
       if (cur.sol[r][c]) {
         (function (el, k) {
-          setTimeout(function () { el.classList.add('win'); }, k * 22);
+          setTimeout(function () { el.classList.add('win'); }, 60 + k * 24);
         })(cellEls[r][c], idx++);
       }
     }
@@ -1356,7 +1453,9 @@ var FP_I18N = {
     var isNew = prev === 0 || elapsed < prev;
     if (isNew) setBest(cur.p.id, elapsed);
     ovArt.innerHTML = '';
-    ovArt.style.gridTemplateColumns = 'repeat(' + n + ', 6px)';
+    var cellPx = n <= 5 ? 6 : n <= 8 ? 5 : 4;
+    ovArt.style.setProperty('--ovc', cellPx + 'px');
+    ovArt.style.gridTemplateColumns = 'repeat(' + n + ', ' + cellPx + 'px)';
     ovArt.style.setProperty('--pc', cur.p.color);
     for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
       var i2 = document.createElement('i');
@@ -1369,7 +1468,7 @@ var FP_I18N = {
     ovNewBest.classList.toggle('show', isNew && elapsed > 0);
     btnNext.textContent = d().nextPuzzle;
     if (rankCtl) rankCtl.showResult(winOver, { board: 'nonogram_' + cur.p.id, value: Math.max(1, elapsed), tone: 'dark' });
-    setTimeout(function () { winOver.classList.add('show'); }, 420);
+    setTimeout(function () { winOver.classList.add('show'); }, 1000);
     updateHud();
     renderPack();
   }
@@ -1528,6 +1627,33 @@ var FP_I18N = {
     if (cur) { rowClueEls.forEach(function (e) { e.classList.remove('hl'); }); }
     renderPack();
   }
+
+  /* ---------- Difficulty (grid size) ---------- */
+  var diffBtns = Array.prototype.slice.call(document.querySelectorAll('.diff-btn'));
+  function diffLabelOf(k) { return k === 'easy' ? d().diffEasy : k === 'hard' ? d().diffHard : d().diffNormal; }
+  function firstIndexOfSize(size) {
+    for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].n === size) return i;
+    return 0;
+  }
+  function syncDiffUi() {
+    diffBtns.forEach(function (b) {
+      var on = b.getAttribute('data-diff') === diff;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function setDifficulty(k, silent) {
+    if (!DIFF_SIZES[k] || k === diff) return;
+    diff = k;
+    try { localStorage.setItem(STORAGE_DIFF, diff); } catch (e) {}
+    syncDiffUi();
+    var size = DIFF_SIZES[diff];
+    if (!cur || cur.n !== size) loadPuzzle(firstIndexOfSize(size));
+    if (!silent) showToast(d().diffToast.replace('{d}', diffLabelOf(diff)) + ' · ' + size + '×' + size);
+  }
+  diffBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setDifficulty(b.getAttribute('data-diff')); });
+  });
   FP.bindLangSwitch(FP_I18N, applyLang);
   currentLang = FP.detect(FP_I18N);
   try { livesMode = localStorage.getItem(STORAGE_MODE) === 'lives'; } catch (e) {}
@@ -1542,11 +1668,12 @@ var FP_I18N = {
   window.addEventListener('resize', function () { layoutGrid(); });
   window.addEventListener('orientationchange', function () { setTimeout(layoutGrid, 120); });
 
-  loadPuzzle(0);
+  syncDiffUi();
+  loadPuzzle(firstIndexOfSize(DIFF_SIZES[diff]));
 
   window.__nonogram = {
-    state: function () { return { idx: curIdx, id: cur && cur.p.id, n: cur && cur.n, solved: solved, failed: failed, lives: lives, livesMode: livesMode, elapsed: elapsed, moves: moves, marks: marks, tool: tool }; },
-    loadPuzzle: loadPuzzle, reset: resetPuzzle, setTool: setTool, setLivesMode: function (v) { livesMode = !!v; updateHud(); },
+    state: function () { return { idx: curIdx, id: cur && cur.p.id, n: cur && cur.n, solved: solved, failed: failed, lives: lives, livesMode: livesMode, elapsed: elapsed, moves: moves, marks: marks, tool: tool, diff: diff }; },
+    loadPuzzle: loadPuzzle, reset: resetPuzzle, setTool: setTool, setDifficulty: setDifficulty, setLivesMode: function (v) { livesMode = !!v; updateHud(); },
     paint: applyPaint, solve: function () {
       // test hook: fill exactly the solution
       for (var r = 0; r < cur.n; r++) for (var c = 0; c < cur.n; c++) { if (cur.sol[r][c] && marks[r][c] !== 1) applyPaint(r, c, 'fill'); }

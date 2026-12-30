@@ -1151,6 +1151,7 @@
 <div class="toast" id="toast"></div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -1808,6 +1809,7 @@ const FP_I18N = {
   const roundPips = Array.from($('roundPips').children);
 
   const viewStart = $('viewStart'), viewPlay = $('viewPlay'), viewResult = $('viewResult');
+  const rankCtl = window.FPRank ? FPRank.init('hueit', { boardFn: function () { return 'hueit_daily'; } }) : null;
   const startTitle = $('startTitle'), startDesc = $('startDesc'), startBtn = $('startBtn'), startFootnote = $('startFootnote');
   const diffRow = $('diffRow'), diffBtns = Array.from(document.querySelectorAll('.diff-btn'));
   const seedBar = $('seedBar'), seedInput = $('seedInput'), seedStartBtn = $('seedStartBtn');
@@ -2076,6 +2078,7 @@ const FP_I18N = {
 
   function showStartScreen() {
     stopMemorize();
+    if (rankCtl) rankCtl.hideResult();
     viewStart.classList.remove('hidden');
     viewPlay.classList.add('hidden');
     viewResult.classList.add('hidden');
@@ -2129,6 +2132,7 @@ const FP_I18N = {
       currentSeed = (forcedSeed && /^[A-Z0-9]{4,8}$/.test(forcedSeed)) ? forcedSeed : randomCode();
       targets = generateTargets(currentSeed, diff, tool);
     }
+    if (rankCtl) rankCtl.hideResult();
     results = [];
     roundIdx = 0;
     viewStart.classList.add('hidden');
@@ -2325,6 +2329,9 @@ const FP_I18N = {
 
     $('replaySeedBtn').classList.toggle('hidden', mode === 'daily');
     updatePips(ROUNDS, true);
+    if (rankCtl && !fromSaved && mode === 'daily') {
+      rankCtl.showResult(viewResult, { board: 'hueit_daily', value: total, tone: 'auto' });
+    }
   }
 
   // Event bindings

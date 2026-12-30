@@ -420,7 +420,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Is my progress saved?</p>
-        <p class="faq-a">Today's Daily progress, your streak, best streak and sound setting are stored in your browser with localStorage. Nothing is uploaded to a server, and clearing your browser data resets them.</p>
+        <p class="faq-a">Today's Daily progress, your streak, best streak and sound setting are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only), and clearing your browser data resets them.</p>
       </div>
     </div>
   </article>
@@ -450,6 +450,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
@@ -607,7 +608,7 @@ var FP_I18N = {
       ["Why was my word not accepted?", "WordPop only accepts real five-letter English words from its built-in dictionary, which includes the 100+ answers plus hundreds of common valid words. Slang, proper nouns and made-up words are rejected without using a try."],
       ["What does the Hint button show?", "Hint reveals the meaning of the hidden word — its Korean and Japanese translation, or its category and first letter when you play in English. You can use one hint per round."],
       ["What happens to my streak if I miss a day?", "Your Daily streak resets to zero if you fail a Daily puzzle or skip a day. Your best streak is saved separately so you always have a record to beat."],
-      ["Is my progress saved?", "Today's Daily progress, your streak, best streak and sound setting are stored in your browser with localStorage. Nothing is uploaded to a server, and clearing your browser data resets them."]
+      ["Is my progress saved?", "Today's Daily progress, your streak, best streak and sound setting are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only), and clearing your browser data resets them."]
     ],
     adLabel: "Advertisement",
     footerAbout: "About",
@@ -678,7 +679,7 @@ var FP_I18N = {
       ["단어가 거절되는 이유는?", "워드팝은 100개 이상의 정답 목록과 수백 개의 흔한 단어가 들어 있는 내장 사전의 실제 5글자 영어 단어만 받습니다. 속어나 고유명사, 만들어 낸 단어는 기회를 쓰지 않고 거절됩니다."],
       ["힌트 버튼에는 무엇이 나오나요?", "힌트를 누르면 숨겨진 단어의 뜻이 나옵니다. 한국어로는 한국어·영어 뜻과 분류, 일본어로는 일본어 번역, 영어로는 분류와 첫 글자가 표시됩니다. 한 라운드에 한 번 쓸 수 있습니다."],
       ["하루를 건너뛰면 연속 기록은?", "데일리를 틀리거나 하루를 건너뛰면 연속 기록이 0으로 초기화됩니다. 최고 연속 기록은 따로 저장되므로 늘 넘어볼 기록이 있습니다."],
-      ["진행 상황이 저장되나요?", "오늘의 데일리 진행, 연속 기록, 최고 기록, 소리 설정이 브라우저의 localStorage에 저장됩니다. 서버로 전송되는 내용은 없으며, 브라우저 데이터를 지우면 함께 초기화됩니다."]
+      ["진행 상황이 저장되나요?", "오늘의 데일리 진행, 연속 기록, 최고 기록, 소리 설정이 브라우저의 localStorage에 저장됩니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송되며, 브라우저 데이터를 지우면 함께 초기화됩니다."]
     ],
     adLabel: "광고",
     footerAbout: "소개",
@@ -749,7 +750,7 @@ var FP_I18N = {
       ["単語が拒否されるのはなぜ？", "ワードポップは100語以上の正解リストと数百語のよく使う単語を含む内蔵辞書の、実際の5文字英単語だけを受け付けます。俗語・固有名詞・造語は回数を使わずに拒否されます。"],
       ["ヒントボタンには何が出ますか？", "ヒントを押すと隠された単語の意味が出ます。韓国語では韓国語・英語の意味と分類、日本語では日本語訳、英語では分類と最初の文字が表示されます。1ラウンドに1回使えます。"],
       ["1日休むと連続記録はどうなりますか？", "デイリーに失敗するか1日休むと連続記録は0に戻ります。最高連続記録は別に保存されるので、いつでも超えるべき記録があります。"],
-      ["進行状況は保存されますか？", "今日のデイリーの進行、連続記録、最高記録、サウンド設定はブラウザのlocalStorageに保存されます。サーバーへ送信されるものはなく、ブラウザのデータを消すと一緒に初期化されます。"]
+      ["進行状況は保存されますか？", "今日のデイリーの進行、連続記録、最高記録、サウンド設定はブラウザのlocalStorageに保存されます。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。ブラウザのデータを消すと一緒に初期化されます。"]
     ],
     adLabel: "広告",
     footerAbout: "このサイトについて",
@@ -974,6 +975,7 @@ var FP_I18N = {
   var boardWrap = document.getElementById('boardWrap');
   var boardArea = document.getElementById('boardArea');
   var resultCard = document.getElementById('resultCard');
+  var rankCtl = window.FPRank ? FPRank.init('wordpop', { boardFn: function () { return mode === 'daily' ? 'wordpop_daily' : 'wordpop_free'; } }) : null;
   var rcWord = document.getElementById('rcWord');
   var rcMeaning = document.getElementById('rcMeaning');
   var rcStats = document.getElementById('rcStats');
@@ -1165,6 +1167,7 @@ var FP_I18N = {
     answerObj = dailyWordFor(dk);
     guesses = []; cur = []; finished = false; won = false; locked = false; hintUsed = false; keyStates = {};
     Object.keys(keyEls).forEach(function (k) { if (keyEls[k]) keyEls[k].classList.remove('correct', 'present', 'absent'); });
+    if (rankCtl) rankCtl.hideResult();
     resultCard.classList.remove('show');
     btnHint.disabled = false;
     setMsg(d().hintLine, '');
@@ -1190,6 +1193,7 @@ var FP_I18N = {
     answerObj = ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
     guesses = []; cur = []; finished = false; won = false; locked = false; hintUsed = false; keyStates = {};
     Object.keys(keyEls).forEach(function (k) { if (keyEls[k]) keyEls[k].classList.remove('correct', 'present', 'absent'); });
+    if (rankCtl) rankCtl.hideResult();
     resultCard.classList.remove('show');
     btnHint.disabled = false;
     setMsg(d().hintLine, '');
@@ -1300,6 +1304,10 @@ var FP_I18N = {
     rcStats.textContent = won ? d().winStat.replace('{n}', String(guesses.length)) : d().loseStat.replace('{w}', answerObj[0].toUpperCase());
     btnAgain.textContent = mode === 'daily' ? d().playUnlimited : d().newWord;
     resultCard.classList.add('show');
+    if (rankCtl) {
+      if (won) rankCtl.showResult(resultCard, { board: mode === 'daily' ? 'wordpop_daily' : 'wordpop_free', value: guesses.length, tone: 'auto' });
+      else rankCtl.hideResult();
+    }
     setMsg(won ? d().msgWin : d().msgLose, won ? 'good' : 'error');
     btnHint.disabled = true;
   }

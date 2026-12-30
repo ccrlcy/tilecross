@@ -455,7 +455,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Does the game save my progress?</p>
-        <p class="faq-a">Your best score, today's Daily best and sound preference are stored locally in your browser with localStorage. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Your best score, today's Daily best and sound preference are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Can I play Merge 2048 on a phone?</p>
@@ -489,6 +489,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
@@ -641,7 +642,7 @@ var FP_I18N = {
       ["What is the difference between Classic and Daily?", "Classic uses random tiles each game and tracks your all-time best score on this device. Daily uses the same date-seeded start and spawn sequence for every player on the same day, so scores can be compared fairly."],
       ["How do I undo a move?", "Press the Undo button above the board, or Undo last move on the game-over screen. It rewinds one move including its spawned tile; only one undo step is stored at a time."],
       ["How is the score calculated?", "Each merge adds the value of the newly created tile to your score. Merging two 8s into a 16 earns 16 points; merging two 1024s into 2048 earns 2048 points."],
-      ["Does the game save my progress?", "Your best score, today's Daily best and sound preference are stored locally in your browser with localStorage. Nothing is uploaded to a server."],
+      ["Does the game save my progress?", "Your best score, today's Daily best and sound preference are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."],
       ["Can I play Merge 2048 on a phone?", "Yes. Swipe directly on the board to slide tiles, and the board scales to fit your screen. Arrow keys and WASD work on laptops and desktops."]
     ],
     adLabel: "Advertisement",
@@ -708,7 +709,7 @@ var FP_I18N = {
       ["클래식과 데일리는 어떻게 다른가요?", "클래식은 매번 무작위 타일로 진행하며 이 기기의 최고 점수를 기록합니다. 데일리는 같은 날짜에 모든 플레이어가 같은 시작 타일과 생성 순서를 사용하므로 점수를 공정하게 비교할 수 있습니다."],
       ["한 수를 되돌리려면?", "보드 위의 무르기 버튼을 누르거나 게임 오버 화면에서 한 수 무르기를 누르세요. 새로 생긴 타일까지 포함해 한 수만 되돌리며, 한 번에 한 단계만 저장됩니다."],
       ["점수는 어떻게 계산되나요?", "합쳐질 때마다 새로 생긴 타일의 값을 점수에 더합니다. 8 두 개를 합쳐 16이 되면 16점, 1024 두 개를 합쳐 2048이 되면 2048점입니다."],
-      ["진행 상황이 저장되나요?", "최고 점수와 오늘의 데일리 최고 점수, 소리 설정이 브라우저의 localStorage에 저장됩니다. 서버로 전송되는 내용은 없습니다."],
+      ["진행 상황이 저장되나요?", "최고 점수와 오늘의 데일리 최고 점수, 소리 설정이 브라우저의 localStorage에 저장됩니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다."],
       ["휴대폰에서도 할 수 있나요?", "네. 보드를 직접 스와이프하면 타일이 밀리며, 화면 크기에 맞춰 보드가 조절됩니다. 노트북과 데스크톱에서는 방향키와 WASD를 쓸 수 있습니다."]
     ],
     adLabel: "광고",
@@ -775,7 +776,7 @@ var FP_I18N = {
       ["クラシックとデイリーの違いは？", "クラシックは毎回ランダムなタイルで進み、この端末のベストスコアを記録します。デイリーは同じ日付なら全員が同じ開始タイルと出現順を使うので、スコアを公平に比べられます。"],
       ["1手を戻すには？", "盤の上の戻すボタン、またはゲームオーバー画面の1手戻すを押します。現れたタイルも含めて1手分だけ戻り、保存されるのは1段階だけです。"],
       ["スコアはどう計算されますか？", "合体するたびに新しく生まれたタイルの値がスコアに加わります。8を2つ合体して16になれば16点、1024を2つ合体して2048になれば2048点です。"],
-      ["進行状況は保存されますか？", "ベストスコア、今日のデイリーベスト、サウンド設定はブラウザのlocalStorageに保存されます。サーバーへ送信されるものはありません。"],
+      ["進行状況は保存されますか？", "ベストスコア、今日のデイリーベスト、サウンド設定はブラウザのlocalStorageに保存されます。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。"],
       ["スマホでも遊べますか？", "はい。盤を直接スワイプするとタイルが動き、画面サイズに合わせて盤が調整されます。ノートPCやデスクトップでは矢印キーとWASDが使えます。"]
     ],
     adLabel: "広告",
@@ -849,6 +850,7 @@ var FP_I18N = {
   var toastEl = document.getElementById('toast');
   var gameOverEl = document.getElementById('gameOver');
   var winOverEl = document.getElementById('winOver');
+  var rankCtl = window.FPRank ? FPRank.init('2048', { boardFn: function () { return mode === 'daily' ? '2048_daily' : '2048_classic'; } }) : null;
   var ovScore = document.getElementById('ovScore');
   var ovBest = document.getElementById('ovBest');
   var ovSub = document.getElementById('ovSub');
@@ -1157,6 +1159,7 @@ var FP_I18N = {
           winScore.textContent = fmt(score);
           winSub.textContent = d().ovSub.replace('{moves}', fmt(moves)).replace('{tile}', fmt(maxTile));
           winOverEl.classList.add('show');
+          if (rankCtl) rankCtl.showResult(winOverEl, { board: mode === 'daily' ? '2048_daily' : '2048_classic', value: score, tone: 'dark' });
           animating = false;
           updateHud();
           return;
@@ -1188,6 +1191,7 @@ var FP_I18N = {
     ovNewBest.classList.toggle('show', score > 0 && score === currentBest());
     btnOvUndo.disabled = !undoSave;
     gameOverEl.classList.add('show');
+    if (rankCtl) rankCtl.showResult(gameOverEl, { board: mode === 'daily' ? '2048_daily' : '2048_classic', value: score, tone: 'dark' });
     updateHud();
   }
 
@@ -1210,6 +1214,7 @@ var FP_I18N = {
     over = false; won = false; animating = false; undoSave = null;
     score = 0; moves = 0; maxTile = 0;
     board = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+    if (rankCtl) rankCtl.hideResult();
     gameOverEl.classList.remove('show');
     winOverEl.classList.remove('show');
     helpModal.classList.remove('show');
@@ -1248,6 +1253,7 @@ var FP_I18N = {
 
   var ptr = null;
   boardFrame.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.overlay')) return;
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
     ptr = { x: e.clientX, y: e.clientY, id: e.pointerId };
     try { boardFrame.setPointerCapture(e.pointerId); } catch (err) {}

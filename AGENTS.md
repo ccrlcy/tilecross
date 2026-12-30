@@ -8,8 +8,9 @@ Instructions for coding agents (Google Antigravity, etc.) working on **https://f
 - **Do NOT touch protected files unless explicitly asked**:
   - `ads.txt` (`google.com, pub-3998086683908658, DIRECT, f08c47fec0942fa0`)
   - `google479513769bae7f54.html` (Search Console verification)
-  - `api/leaderboard.js` (Upstash Redis backend used by `tilecross` and `sumten` only)
-- **Live games (8)**: `tilecross`, `sumten`, `omok`, `sudoku`, `sword`, `hueit`, `bombcut`, `subak-pop`.
+  - `api/leaderboard.js` (Upstash Redis backend for all 14 games: legacy `tc:lb:*` modes for TileCross/SumTen + `?board=` boards in `fp:lb:*`)
+- **Shared ranking widget**: `/fp-rank.js` (`FPRank.init(game)` → header 🏆 Top-10 modal, `showResult(host, {board, value, tone})` submit/brag strip). Do not inline a second copy into game pages.
+- **Live games (14)**: `tilecross`, `sumten`, `omok`, `sudoku`, `sword`, `hueit`, `bombcut`, `subak-pop`, `sandpop`, `blockpop`, `2048`, `wordpop`, `nonogram`, `stacktower`.
 - **Do NOT merge stale/duplicate branches**: `feat/color-tiles-viral` (duplicates TileCross), `feat/code-design-polish` (stale).
 - **Never commit** personal info (real name, phone, email, handles), `pickle://` links, `*.vercel.app` preview URLs, or internal reports (`SUMMARY.md`).
 

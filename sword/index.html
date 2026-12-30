@@ -531,6 +531,7 @@
         <span id="sell-price" class="sub">+0 G</span>
       </button>
     </div>
+    <div id="fpRankHost"></div>
 
     <div class="log-bar">
       <span id="last-log" class="log-text">Even if your sword breaks, collect shards and exchange them at the Craft Shop!</span>
@@ -634,6 +635,7 @@
   </div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -1141,6 +1143,8 @@ const FP_I18N = {
     function playBreak() { tone(220, 0.14, 'sawtooth', 0.1, 0); tone(140, 0.2, 'sawtooth', 0.1, 0.08); tone(85, 0.28, 'square', 0.08, 0.16); }
     function playCoin() { tone(987.77, 0.08, 'sine', 0.08, 0); tone(1318.5, 0.16, 'sine', 0.08, 0.07); }
 
+    const rankHost = document.getElementById('fpRankHost');
+    const rankCtl = window.FPRank ? FPRank.init('sword') : null;
     const SAVE_KEY = 'fp_sword_enhance_v1';
     let state = {
       level: 0, gold: 1000, best: 0, shields: 1, useShield: false,
@@ -1246,10 +1250,14 @@ const FP_I18N = {
           const brokenLv = state.level, shardKey = getDropShard(brokenLv), amt = 1 + (Math.random() < 0.35 ? 1 : 0);
           state.shards[shardKey] = (state.shards[shardKey] || 0) + amt;
           state.level = 0; state.breaks++; playBreak();
+          if (rankCtl) rankCtl.hideResult();
           showResultBanner(t('bannerBreak')(SHARDS[shardKey].icon, amt), '#dc2626');
           setLog('logBreak', brokenLv, shardKey, amt);
         }
         busy = false; saveState(); render();
+        if (state.level > 0 && state.level === state.best && rankCtl) {
+          rankCtl.showResult(rankHost, { board: 'sword', value: state.best, tone: 'auto' });
+        }
       }, 260);
     }
 
@@ -1257,6 +1265,7 @@ const FP_I18N = {
       if (busy || state.level === 0) return;
       const st = getStats(state.level), soldLv = state.level;
       state.gold += st.sell; state.level = 0; playCoin();
+      if (rankCtl) rankCtl.hideResult();
       showResultBanner(t('bannerSell')(st.sell.toLocaleString()), '#d97706');
       setLog('logSell', soldLv, st.sell.toLocaleString());
       saveState(); render();

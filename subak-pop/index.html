@@ -591,7 +591,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Are my scores saved?</p>
-        <p class="faq-a">Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">What happens when the box overflows?</p>
@@ -621,6 +621,7 @@
 <div class="toast" id="toast"></div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -763,7 +764,7 @@ const FP_I18N = {
       faqHeading: 'Frequently Asked Questions',
       faqs: [
         ['Is Subak Pop free to play?', 'Yes. Subak Pop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Classic and 90s Attack modes are free.'],
-        ['Are my scores saved?', 'Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server.'],
+        ['Are my scores saved?', 'Your best score for each mode and your largest fruit reached are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).'],
         ['What happens when the box overflows?', 'If a resting fruit stays above the dashed danger line for about two seconds, the round ends and you see your score, best record, and largest fruit.'],
         ['What does the Shake button do?', 'It shakes the whole box once per game, giving every fruit a strong push so stuck pieces can move and possibly merge.'],
         ['Does Subak Pop work on phones?', 'Yes. Touch and drag to aim, release to drop. The layout adapts to mobile screens and desktop browsers, and the fruits are drawn on an HTML5 canvas for smooth physics.'],
@@ -817,7 +818,7 @@ const FP_I18N = {
       faqHeading: '자주 묻는 질문',
       faqs: [
         ['수박팡은 무료인가요?', '네. 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있고, 클래식과 90초 어택 모드 모두 무료입니다.'],
-        ['점수는 저장되나요?', '모드별 최고 점수와 도달한 최대 과일 단계가 브라우저 localStorage에 저장됩니다. 서버로는 전송되지 않습니다.'],
+        ['점수는 저장되나요?', '모드별 최고 점수와 도달한 최대 과일 단계가 브라우저 localStorage에 저장됩니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다.'],
         ['상자가 넘치면 어떻게 되나요?', '멈춰 있는 과일이 점선 위험선 위에 약 2초간 머물면 라운드가 끝나며 점수, 최고 기록, 최대 과일이 표시됩니다.'],
         ['흔들기 버튼은 어떤 역할인가요?', '한 판에 한 번 상자 전체를 흔들어 모든 과일에 강한 힘을 줍니다. 끼인 과일이 움직이고 합쳐질 수 있습니다.'],
         ['스마트폰에서도 할 수 있나요?', '네. 손가락으로 끌어 조준하고 떼면 과일이 떨어집니다. 모바일과 데스크톱 화면에 맞게 배치되며, 과일은 HTML5 캔버스에 그려져 부드럽게 움직입니다.'],
@@ -871,7 +872,7 @@ const FP_I18N = {
       faqHeading: 'よくある質問',
       faqs: [
         ['スイカポップは無料ですか？', 'はい。ダウンロードや登録なしでブラウザから無料で遊べ、クラシックと90秒アタックの両モードが無料です。'],
-        ['スコアは保存されますか？', 'モードごとのベストスコアと到達した最大フルーツがブラウザのlocalStorageに保存されます。サーバーには送信されません。'],
+        ['スコアは保存されますか？', 'モードごとのベストスコアと到達した最大フルーツがブラウザのlocalStorageに保存されます。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。'],
         ['箱があふれるとどうなりますか？', '止まっているフルーツが点線の危険ラインより上に約2秒とどまるとラウンドが終了し、スコア・ベスト記録・最大フルーツが表示されます。'],
         ['シェイクボタンは何をしますか？', '1プレイに1回だけ箱全体を揺らし、すべてのフルーツに強い力を加えます。詰まったフルーツが動いて合体するかもしれません。'],
         ['スマホでも遊べますか？', 'はい。指でドラッグして狙い、離して落とします。スマホとPCの画面に合わせてレイアウトされ、フルーツはHTML5キャンバスに描かれて滑らかに動きます。'],
@@ -1066,6 +1067,7 @@ const FP_I18N = {
   const restartBtn = document.getElementById('restartBtn');
   const restartOverlayBtn = document.getElementById('restartOverlayBtn');
   const resultOverlay = document.getElementById('resultOverlay');
+  const rankCtl = window.FPRank ? FPRank.init('subak-pop', { boardFn: function () { return mode === 'classic' ? 'subak_classic' : 'subak_time'; } }) : null;
   const toastEl = document.getElementById('toast');
 
   let toastTimer = null;
@@ -1143,6 +1145,7 @@ const FP_I18N = {
     combo = 0;
     comboTimer = 0;
     ended = false;
+    if (rankCtl) rankCtl.hideResult();
     resultOverlay.classList.remove('show');
     updateEvoUI();
     updateNextCanvas();
@@ -1191,6 +1194,7 @@ const FP_I18N = {
     document.getElementById('resScore').textContent = score;
     renderResultTexts();
     resultOverlay.classList.add('show');
+    if (rankCtl) rankCtl.showResult(resultOverlay, { board: mode === 'classic' ? 'subak_classic' : 'subak_time', value: score, tone: 'dark' });
     updateHUD();
   }
 

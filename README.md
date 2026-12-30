@@ -43,7 +43,8 @@
 ├── wordpop/index.html     # WordPop 5글자 단어 퍼즐 (149 정답 · 데일리/무한 · 뜻 힌트)
 ├── nonogram/index.html    # NonoGrid 노노그램 (25개 픽셀 아트 · 유일해 검증 · 하트 3개)
 ├── stacktower/index.html  # StackTower 한 손가락 타워 쌓기 (캔버스 · PERFECT 확장)
-├── api/leaderboard.js     # Upstash Redis REST 기반 실시간 랭킹 API (TileCross · SumTen 6개 모드)
+├── api/leaderboard.js     # Upstash Redis REST 기반 실시간 랭킹 API (TileCross·SumTen 레거시 6모드 + 게임별 board 21종)
+├── fp-rank.js             # 공용 랭킹 위젯 (🏆 TOP 10 보기 · 랭킹 등록 · 자랑하기/카드 저장 · EN/KO/JA)
 ├── v2.html                # /tilecross/ 자동 리다이렉트
 ├── favicon.svg            # 공통 4타일 브랜드 파비콘
 ├── og-image.png           # OpenGraph / Twitter 공유 이미지 (1200×630)
@@ -136,13 +137,17 @@
 - **언어**: `fp_lang`(먼저 읽고 없으면 `tc_lang` → 브라우저 언어 → `en`) · 헤더의 `EN | KO | JA` 스위처 · `<html lang>`, `<title>`, 설명 메타, UI 문구, 모달, 안내 본문(How to Play / Rules / Tips / FAQ) 실시간 번역
 - **테마**: `fp_theme`(`light`/`dark`) · `prefers-color-scheme` 기본값 · 우상단 테마 버튼(🌙/☀️)
 - **광고·SEO**: 모든 게임 페이지에 활성 AdSense 스크립트(`ca-pub-3998086683908658`), 숨김 광고 버퍼(`aside.ad-buffer.ad-inactive`), canonical·OpenGraph·Twitter·JSON-LD(`VideoGame`), 허브 복귀 링크(`/`), 푸터의 `/about.html` · `/privacy.html` · `/terms.html` 링크
-- **기록 저장 방식**: TileCross·SumTen 외 모든 게임은 브라우저 `localStorage`에만 저장(서버 업로드 없음). 실시간 서버 랭킹은 TileCross·SumTen만 사용
+- **기록 저장 방식**: 모든 게임의 진행·최고 기록은 브라우저 `localStorage`에 저장되고, 랭킹에는 등록 버튼을 누를 때만 닉네임과 결과값이 전송됩니다(TileCross·SumTen은 라운드 종료 시 자동 전송). 공용 위젯 `fp-rank.js`가 14개 게임 모두에 🏆 랭킹 모달 · 랭킹 등록 · 자랑하기(텍스트 공유/결과 카드 PNG)를 제공합니다
 
 ### 실시간 랭킹 API (`/api/leaderboard`)
 - **CPU/GPU 최소화** (PR #2 기준): 10Hz 타이머, `scaleX` HUD 바, `hudCache` dirty-check, `visibilitychange` 자동 일시정지, 유휴 4초 `AudioContext` suspend
-- **지원 모드 (총 6개)**:
+- **레거시 모드 (TileCross·SumTen, Redis 키 `tc:lb:*`, 기존 그대로)**:
   - TileCross: `daily` (`80`, `ZADD NX`), `quick` (`80`, 주간 `ZADD GT CH`), `classic` (`120`, 주간 `ZADD GT CH`)
   - SumTen: `sumten_daily` (`100`, `ZADD NX`), `sumten_quick` (`100`, 주간 `ZADD GT CH`), `sumten_classic` (`170`, 주간 `ZADD GT CH`)
+- **게임별 board API (`?board=<id>`, Redis 키 `fp:lb:*`)**: `GET /api/leaderboard?board=blockpop&me=<uid>`, `POST { board, value, nick, clientId }`
+  - `blockpop`, `2048_classic`·`2048_daily`, `wordpop_daily`·`wordpop_free`(적은 시도가 상위), `stacktower`(높이), `hueit_daily`(0~50, 소수 2자리), `bombcut_daily`·`bombcut_easy/medium/hard/hell`(최단 시간), `sandpop_daily`·`sandpop_practice`, `subak_classic`·`subak_time`, `omok_easy/medium/hard`(최소 승리 수), `sword`(최고 강화 단계), `sudoku_L1~L50`·`nonogram_<puzzleId>`(퍼즐별 최단 시간)
+  - 일간 board는 `ZADD NX`(UTC 하루 첫 판만), 주간 board는 `ZADD GT CH`(최고 기록만), `order:'low'`(시간·시도·수)는 점수를 음수로 저장
+  - 같은 `clientId`의 연속 등록은 `fp:rl:<uid>:<board>` 락으로 2초에 1회 제한(`429 rate_limited`), 값 범위 검증(`400 invalid_value`)
 - **보안·자동 만료**: 외부 `npm` 패키지 없는 Upstash Redis REST `/pipeline`, JSON 바디 4KB 제한(`400 invalid_json`), 올클리어 `8초`·`hints * 5` 미만 차단, 일간 14일 / 주간 35일 키 TTL
 
 ---
@@ -168,7 +173,7 @@ Vercel 프로젝트 환경변수(`KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_RES
 3. 테마·언어 동기화를 위해 `fp_theme`, `fp_lang` 키를 재사용합니다(없으면 `tc_lang` 폴백).
 4. `<head>`에 canonical·OpenGraph·Twitter·JSON-LD와 활성 AdSense 스크립트(`ca-pub-3998086683908658`)를 넣고, 숨김 광고 슬롯 `<aside class="ad-buffer ad-inactive">`과 How to Play / Rules / Tips / FAQ 본문(EN/KO/JA)을 둡니다.
 5. 루트 `index.html`의 `.game-grid`에 라이브 카드를 추가하고 `sitemap.xml`에 URL을 넣은 뒤 PR로 배포합니다.
-6. 서버 랭킹이 필요한 경우에만 `api/leaderboard.js`의 `MODE_LIMITS`에 새 모드를 추가합니다.
+6. 서버 랭킹은 페이지에 `<script src="/fp-rank.js?v=1"></script>`를 넣고 `FPRank.init('<game>', { boardFn })`을 호출한 뒤, 종료 화면에서 `rankCtl.showResult(hostEl, { board, value, tone })`을 부르면 됩니다(새 board는 `api/leaderboard.js`의 `BOARDS`와 `fp-rank.js`의 `GAMES`에 함께 추가).
 
 ---
 

@@ -1974,6 +1974,7 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
       if (!res.ok) return;
       const data = await res.json();
       if (!data || !data.ok) return;
+      if (window.FPTrack) window.FPTrack.track('rank_submit', 'tilecross');
       lastGlobalData = data;
       if (lbView === 'global') renderGlobalBoard(data);
       if (ended && data.myRank) {
@@ -2987,5 +2988,6 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
   newGame();
 })();
 </script>
+<script src="/fp-track.js"></script>
 </body>
 </html>

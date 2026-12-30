@@ -2218,6 +2218,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       if (!res.ok) return;
       const data = await res.json();
       if (!data || !data.ok) return;
+      if (window.FPTrack) window.FPTrack.track('rank_submit', 'sumten');
       if (lbView === 'global') renderGlobalBoard(data);
       if (ended && data.myRank) {
         const tierInfo = computeTier(score, totalTiles, lastClearSec, cleared);
@@ -2622,5 +2623,6 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   newGame();
 })();
 </script>
+<script src="/fp-track.js"></script>
 </body>
 </html>

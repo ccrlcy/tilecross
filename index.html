@@ -1145,6 +1145,163 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .fruit-cherry { width: 34px; height: 34px; }
 }
 
+/* Mobile (<=680px): compact horizontal cards — thumbnail left, info right.
+   Desktop bento mosaic (>680px) is untouched. */
+@media (max-width: 680px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 10px;
+  }
+  .bento-grid .bento-card,
+  .bento-grid:not(.is-filtered) .card-hero,
+  .bento-grid:not(.is-filtered) .card-wide {
+    grid-column: span 1;
+    grid-row: span 1;
+    flex-direction: row;
+    align-items: center;
+    min-height: 108px;
+    border-radius: 18px;
+  }
+
+  /* Left thumbnail */
+  .bento-grid .card-art,
+  .bento-grid:not(.is-filtered) .card-hero .card-art,
+  .bento-grid:not(.is-filtered) .card-wide .card-art {
+    position: static; /* let .art-badges anchor to the card, not the thumb */
+    order: 0;
+    width: 96px;
+    height: 96px;
+    min-height: 96px;
+    flex: 0 0 96px;
+    margin: 6px 0 6px 8px;
+    padding: 7px;
+    border-radius: 14px;
+  }
+  .bento-grid .card-art svg,
+  .bento-grid:not(.is-filtered) .card-hero .card-art svg.sand-art,
+  .bento-grid:not(.is-filtered) .card-hero .card-art svg.block-art {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  /* TileCross mosaic scaled into the thumb */
+  .bento-grid .tc-mosaic,
+  .bento-grid.is-filtered .tc-mosaic,
+  .bento-grid:not(.is-filtered) .card-hero .tc-mosaic {
+    width: 100%;
+    max-width: none;
+    padding: 5px;
+    gap: 3px;
+    border-radius: 9px;
+    box-shadow: none;
+  }
+  .bento-grid .m-tile,
+  .bento-grid.is-filtered .m-tile {
+    border-radius: 3px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+  .bento-grid .m-focus::before,
+  .bento-grid.is-filtered .m-focus::before { width: 6px; height: 1.6px; }
+  .bento-grid .m-focus::after,
+  .bento-grid.is-filtered .m-focus::after { width: 1.6px; height: 6px; }
+
+  /* Subak Pop fruit scaled into the thumb */
+  .bento-grid .subak-stage { min-height: 0; width: 100%; height: 100%; }
+  .bento-grid .fruit-main { width: 46px; height: 46px; }
+  .bento-grid .fruit-peach { width: 30px; height: 30px; }
+  .bento-grid .fruit-berry { width: 22px; height: 22px; }
+  .bento-grid .fruit-cherry { width: 20px; height: 20px; }
+
+  /* Badges: tiny inline chip on the title row (top-right of card), never over the thumb */
+  .bento-grid .art-badges {
+    top: 10px;
+    left: auto;
+    right: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+  }
+  .bento-grid .art-badges .pill-badge {
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: 2px 7px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .bento-grid .art-badges .badge-genre { display: none; }
+  .bento-grid .art-badges .badge-group .pill-badge ~ .pill-badge { display: none; }
+  .bento-grid .art-badges .badge-group:not(:has(.pill-badge)) + .badge-genre { display: inline-block; }
+
+  /* Right info column */
+  .bento-grid .card-body,
+  .bento-grid:not(.is-filtered) .card-hero .card-body,
+  .bento-grid:not(.is-filtered) .card-wide .card-body {
+    order: 0;
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 12px 8px 11px;
+    gap: 2px;
+    justify-content: center;
+  }
+  .bento-grid:not(.is-filtered) .card-wide .card-body > div:not(.card-foot) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .bento-grid .card-body h2,
+  .bento-grid:not(.is-filtered) .card-hero .card-body h2,
+  .bento-grid:not(.is-filtered) .card-wide .card-body h2 {
+    font-size: 16px;
+    line-height: 1.2;
+    padding-right: 62px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bento-grid .card-body p,
+  .bento-grid:not(.is-filtered) .card-hero .card-body p,
+  .bento-grid:not(.is-filtered) .card-wide .card-body p {
+    font-size: 12px;
+    line-height: 1.38;
+    max-width: none;
+    -webkit-line-clamp: 2;
+  }
+  .bento-grid:not(.is-filtered) .card-hero .hero-perks { display: none; }
+
+  .bento-grid .card-foot {
+    margin-top: 0;
+    padding-top: 2px;
+    gap: 6px;
+    min-width: 0;
+  }
+  .bento-grid .card-meta-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bento-grid .play-cta {
+    font-size: 12.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .bento-grid:not(.is-filtered) .card-hero .play-cta {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

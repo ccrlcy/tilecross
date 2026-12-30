@@ -862,6 +862,7 @@
     apiPost(s.payload.board, s.payload.value, nick || 'Player').then(function (data) {
       s.data = data;
       s.state = 'done';
+      if (window.FPTrack) window.FPTrack.track('rank_submit', s.ctl.game);
       if (data.accepted) {
         s.note = '';
       } else if (periodOf(s.ctl.game, s.payload.board) === 'daily') {

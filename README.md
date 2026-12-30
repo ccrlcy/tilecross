@@ -44,17 +44,22 @@
 ├── nonogram/index.html    # NonoGrid 노노그램 (25개 픽셀 아트 · 유일해 검증 · 하트 3개)
 ├── stacktower/index.html  # StackTower 한 손가락 타워 쌓기 (캔버스 · PERFECT 확장)
 ├── api/leaderboard.js     # Upstash Redis REST 기반 실시간 랭킹 API (TileCross·SumTen 레거시 6모드 + 게임별 board 21종)
+├── api/event.js           # 무쿠키 익명 일일 이벤트 카운터 (POST 204 · GET 최근 7일 합산, fp:stat:* 30일 TTL)
 ├── fp-rank.js             # 공용 랭킹 위젯 (🏆 TOP 10 보기 · 랭킹 등록 · 자랑하기/카드 저장 · EN/KO/JA)
+├── fp-track.js            # 허브·게임 공용 이벤트 전송 (sendBeacon → fetch keepalive, 쿠키·식별자 없음)
 ├── v2.html                # /tilecross/ 자동 리다이렉트
 ├── favicon.svg            # 공통 4타일 브랜드 파비콘
+├── manifest.json          # PWA 매니페스트 (홈 화면 추가 · standalone · 테마/배경색)
+├── icons/                 # PWA 아이콘 (icon-192 / icon-512 / apple-touch-icon 180 PNG)
 ├── og-image.png           # OpenGraph / Twitter 공유 이미지 (1200×630)
 ├── about.html             # 사이트 소개 및 문의처 (faithpip1212@gmail.com)
-├── privacy.html           # 개인정보처리방침 (AdSense · 익명 Redis 랭킹 · 로컬 기록 안내)
+├── privacy.html           # 개인정보처리방침 (AdSense · 익명 Redis 랭킹 · 익명 일일 집계 · 로컬 기록 안내)
 ├── terms.html             # 이용약관
 ├── google479513769bae7f54.html  # Google Search Console 소유권 확인 파일
 ├── ads.txt                # Google AdSense 퍼블리셔 ID 등록 파일
 ├── robots.txt             # 검색·광고 크롤러 허용 규칙
 ├── sitemap.xml            # 14개 게임 + 안내 페이지 사이트맵 (18 URL)
+├── docs/cloudflare-migration-plan.md  # AdSense 승인 후 Cloudflare Pages/Workers 이전 체크리스트
 └── README.md              # 프로젝트 문서
 ```
 
@@ -149,6 +154,16 @@
   - 일간 board는 `ZADD NX`(UTC 하루 첫 판만), 주간 board는 `ZADD GT CH`(최고 기록만), `order:'low'`(시간·시도·수)는 점수를 음수로 저장
   - 같은 `clientId`의 연속 등록은 `fp:rl:<uid>:<board>` 락으로 2초에 1회 제한(`429 rate_limited`), 값 범위 검증(`400 invalid_value`)
 - **보안·자동 만료**: 외부 `npm` 패키지 없는 Upstash Redis REST `/pipeline`, JSON 바디 4KB 제한(`400 invalid_json`), 올클리어 `8초`·`hints * 5` 미만 차단, 일간 14일 / 주간 35일 키 TTL
+
+### 익명 일일 이벤트 계측 (`/api/event` · `fp-track.js`)
+- `POST /api/event` `{ event, game }` → 동일 Origin 확인 · 바디 256B 제한 · 화이트리스트(`hub_visit`·`game_open`·`rank_submit`·`share_click` × 14게임 + `hub`)만 허용 → `fp:stat:<YYYY-MM-DD KST>:<event>:<game>` `INCR` + 30일 TTL → `204`
+- `GET /api/event` → 최근 7일(KST) 익명 합산 `{ ok, timezone, days, totals, games }` (`s-maxage=300`)
+- IP·쿠키·식별자 **저장 없음**. `fp-track.js`가 허브 방문·게임 링크 클릭·게임 진입·공유 버튼을, `fp-rank.js`·TileCross·SumTen이 랭킹 등록을 전송(`navigator.sendBeacon` → `fetch keepalive`, 실패 시 무시)
+
+### PWA 홈 화면 추가
+- `manifest.json` (`name: FaithPip Play`, `short_name: FaithPip`, `start_url: /`, `display: standalone`, `theme_color #0077FF`, `background_color #F6F2EA`, 아이콘 `favicon.svg` + `icons/icon-192.png` · `icons/icon-512.png`)
+- 허브 `<head>`에 `manifest`·`theme-color`·`apple-mobile-web-app-title`·`apple-mobile-web-app-capable`·`apple-touch-icon` 연결. 서비스워커 캐시는 넣지 않음(캐시 꼬임 방지)
+- AdSense 승인 후 호스팅 이전은 `docs/cloudflare-migration-plan.md` 체크리스트 참고
 
 ---
 

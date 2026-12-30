@@ -96,6 +96,7 @@ h1, h2 { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em
 h1 { margin: 0 0 8px; font-size: 26px; }
 h2 { font-size: 18px; margin: 22px 0 8px; }
 p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+p.lang-note { font-size: 13px; margin-bottom: 6px; opacity: 0.9; }
 code {
   background: var(--surface-alt);
   color: var(--ink);
@@ -132,7 +133,7 @@ a:hover { text-decoration: underline; }
 
   <main class="card">
     <h1>Privacy Policy</h1>
-    <p>Last updated: December 27, 2026</p>
+    <p>Last updated: December 30, 2026</p>
     <p>FaithPip Play (<code>faithpip.com</code>) respects your privacy. This Privacy Policy explains how information is handled when you visit our site and play games such as TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower.</p>
 
     <h2>1. Information Stored in Your Browser</h2>
@@ -142,11 +143,16 @@ a:hover { text-decoration: underline; }
     <p>When you finish a round in TileCross or SumTen, that round is submitted to the leaderboard automatically. In the other twelve games, nothing is sent until you press the leaderboard <strong>Submit</strong> button on the result screen — and then only that result is submitted. In either case the data sent to our leaderboard API (<code>/api/leaderboard</code>) is: your chosen display nickname (defaulting to <code>Player</code>), a randomly generated anonymous browser identifier stored in <code>localStorage</code>, the game and board (mode, difficulty, level or puzzle), and your result (score, clear time, guess count, height, or enhancement level, depending on the game). No personally identifiable information (such as name, email, or account ID) is collected. Daily leaderboard entries expire automatically after 14 days, and weekly leaderboard entries expire automatically after 35 days.</p>
     <p>If you never press Submit, the other twelve games — Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower — keep everything on your device in <code>localStorage</code> (and BombCut's nickname, if you enter one, is kept only in your browser's session storage). Your nickname is remembered in <code>localStorage</code> (<code>fp_nickname</code>) so the next submission is pre-filled.</p>
 
-    <h2>3. Advertising &amp; Cookies (Google AdSense)</h2>
+    <h2>3. Anonymous Daily Play Counts</h2>
+    <p>To see which games are played each day, the hub and the game pages send one small anonymous event (hub visit, game opened, leaderboard submit, or share pressed) to <code>/api/event</code>. Only a daily counter is incremented in aggregate — no IP address, cookie, or other identifier is read or stored — and each daily counter expires automatically after 30 days. These counts are never linked to your leaderboard nickname or browser identifier.</p>
+    <p class="lang-note" lang="ko">한국어: 쿠키·IP·개인식별자를 저장하지 않는 익명 일일 플레이 집계만 하루 단위로 합산하며, 30일 뒤 자동 만료됩니다.</p>
+    <p class="lang-note" lang="ja">日本語: クッキー・IPアドレス・個人識別子を保存せず、匿名の日次プレイ集計のみを日単位で合算し、30日後に自動的に期限切れになります。</p>
+
+    <h2>4. Advertising &amp; Cookies (Google AdSense)</h2>
     <p>Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</p>
     <p>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a>.</p>
 
-    <h2>4. Contact</h2>
+    <h2>5. Contact</h2>
     <p>If you have any questions about this Privacy Policy, please contact us at <strong><a href="mailto:faithpip1212@gmail.com">faithpip1212@gmail.com</a></strong>.</p>
 
     <nav class="footer-links" aria-label="Legal">

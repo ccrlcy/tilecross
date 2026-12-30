@@ -471,7 +471,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Is my best score saved?</p>
-        <p class="faq-a">Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Can I share my result?</p>
@@ -505,6 +505,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
@@ -651,7 +652,7 @@ var FP_I18N = {
       ["Does BlockPop work offline?", "Once the page has loaded in your browser, the game runs locally, so a stable connection is only needed for the initial load. Your best score is stored on this device, not on a server."],
       ["How are points calculated?", "Every square you place earns 1 point. Clearing one line earns 100 points × your combo multiplier; clearing two lines at once earns 300 × the multiplier, and three lines at once earns 600 × the multiplier. Consecutive placements with a clear raise the multiplier."],
       ["Why did I get a block that does not fit?", "Each new wave of three is chosen so that at least one block fits the current board. The other two may not fit, which is part of the challenge: you decide where to place the usable piece to make room for the rest."],
-      ["Is my best score saved?", "Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server."],
+      ["Is my best score saved?", "Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."],
       ["Can I share my result?", "Yes. When the game ends, press Share result to send your score and lines cleared with your phone's share sheet, or copy the summary to your clipboard with one tap."]
     ],
     adLabel: "Advertisement",
@@ -712,7 +713,7 @@ var FP_I18N = {
       ["오프라인에서도 되나요?", "페이지가 한 번 로드된 뒤에는 게임이 기기에서 실행되므로 처음 불러올 때만 연결이 필요합니다. 최고 점수는 서버가 아닌 이 기기의 브라우저에 저장됩니다."],
       ["점수는 어떻게 계산되나요?", "놓은 칸 하나당 1점을 받습니다. 1줄 클리어는 100점 × 콤보 배수, 2줄 동시 클리어는 300 × 배수, 3줄 동시 클리어는 600 × 배수입니다. 줄을 터트린 배치가 이어지면 배수가 올라갑니다."],
       ["놓을 수 없는 블록이 나오는 이유는?", "새 웨이브의 3개 중 최소 1개는 현재 보드에 놓을 수 있도록 뽑습니다. 나머지 2개는 안 맞을 수 있고, 놓을 수 있는 블록으로 자리를 만들어 나가는 것이 게임의 묘미입니다."],
-      ["최고 점수가 저장되나요?", "네. 최고 점수는 브라우저의 localStorage에 저장되어 다음 방문에도 이 기기에 남아 있습니다. 서버로 전송되는 내용은 없습니다."],
+      ["최고 점수가 저장되나요?", "네. 최고 점수는 브라우저의 localStorage에 저장되어 다음 방문에도 이 기기에 남아 있습니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다."],
       ["결과를 공유할 수 있나요?", "네. 게임이 끝나면 결과 공유 버튼을 눌러 점수와 클리어한 줄 수를 휴대폰 공유 시트로 보내거나 클립보드에 복사할 수 있습니다."]
     ],
     adLabel: "광고",
@@ -773,7 +774,7 @@ var FP_I18N = {
       ["オフラインでも遊べますか？", "ページを一度読み込めばゲームは端末内で動くため、通信が必要なのは最初の読み込みだけです。ベストスコアはサーバーではなくこの端末に保存されます。"],
       ["スコアはどう計算されますか？", "置いたマス1つにつき1点。1ライン消去で100点 × コンボ倍率、2ライン同時消去で300 × 倍率、3ライン同時で600 × 倍率です。ライン消去が続くと倍率が上がります。"],
       ["置けないブロックが出るのはなぜ？", "新しい3個のうち少なくとも1個は現在の盤に置けるように選ばれています。残り2個は入らないこともあり、置けるブロックで場所を作るのがゲームの面白さです。"],
-      ["ベストスコアは保存されますか？", "はい。最高スコアはブラウザのlocalStorageに保存され、次に訪れてもこの端末に残ります。サーバーへ送信されるものはありません。"],
+      ["ベストスコアは保存されますか？", "はい。最高スコアはブラウザのlocalStorageに保存され、次に訪れてもこの端末に残ります。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。"],
       ["結果をシェアできますか？", "はい。ゲーム終了後に結果をシェアを押すと、スコアと消したライン数をスマホの共有シートで送信したり、クリップボードにコピーしたりできます。"]
     ],
     adLabel: "広告",
@@ -916,6 +917,7 @@ var FP_I18N = {
   var comboVal = document.getElementById('comboVal');
   var toastEl = document.getElementById('toast');
   var gameOverEl = document.getElementById('gameOver');
+  var rankCtl = window.FPRank ? FPRank.init('blockpop') : null;
   var ovScore = document.getElementById('ovScore');
   var ovBest = document.getElementById('ovBest');
   var ovLines = document.getElementById('ovLines');
@@ -1287,6 +1289,7 @@ var FP_I18N = {
     ovLines.textContent = d().linesLabel.replace('{n}', String(totalLines));
     ovNewBest.classList.toggle('show', isNew && score > 0);
     gameOverEl.classList.add('show');
+    if (rankCtl) rankCtl.showResult(gameOverEl, { board: 'blockpop', value: score, tone: 'dark' });
   }
 
   function shakeCell(el) {
@@ -1439,6 +1442,7 @@ var FP_I18N = {
     cells.forEach(function (el) { el.className = 'cell'; });
     fxLayer.innerHTML = '';
     score = 0; combo = 0; totalLines = 0; over = false; busy = false; selectedIdx = -1;
+    if (rankCtl) rankCtl.hideResult();
     gameOverEl.classList.remove('show');
     helpModal.classList.remove('show');
     clearGhost();

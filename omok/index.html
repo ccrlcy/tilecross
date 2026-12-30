@@ -416,7 +416,7 @@
         </div>
         <div class="faq-item">
           <p class="faq-q">Are my wins and losses saved?</p>
-          <p class="faq-a">Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server.</p>
+          <p class="faq-a">Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server unless you press Submit on the leaderboard panel (nickname and move count only).</p>
         </div>
         <div class="faq-item">
           <p class="faq-q">Does Omok support dark mode and other languages?</p>
@@ -436,6 +436,7 @@
   </div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -594,7 +595,7 @@ const FP_I18N = {
         ['Is Omok free to play?', 'Yes. Omok runs entirely in your browser with no downloads, no sign-up, and no account required.'],
         ['Can I play against a friend on the same device?', 'Yes. Select 2-Player mode from the mode menu and two players can share the same board, taking turns on the screen.'],
         ['What is the Renju forbidden-move rule?', 'Renju adds restrictions to Black, who moves first, to balance the game: Black cannot create a double-three, double-four, or a line of six or more stones (overline). If you try a forbidden move, the game shows a message and rejects it.'],
-        ['Are my wins and losses saved?', 'Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server.'],
+        ['Are my wins and losses saved?', 'Your win/loss record is stored locally in your browser with localStorage. It stays on your device and is never uploaded to a server unless you press Submit on the leaderboard panel (nickname and move count only).'],
         ['Does Omok support dark mode and other languages?', 'Yes. Use the theme button to switch between light and dark mode, and the EN / KO / JA switch to change the interface language. Your choices are remembered across all FaithPip Play games.'],
       ],
   },
@@ -662,7 +663,7 @@ const FP_I18N = {
         ['오목은 무료인가요?', '네. 오목은 다운로드나 회원가입 없이 브라우저에서 바로 즐길 수 있습니다.'],
         ['같은 기기에서 친구와 둘 수 있나요?', '네. 모드 메뉴에서 2인 대전을 선택하면 두 사람이 한 화면에서 번갈아 돌을 놓을 수 있습니다.'],
         ['렌주 금수 규칙이 무엇인가요?', '렌주는 선공인 흑에게 3-3, 4-4, 장목(6목 이상)을 금지해 공정성을 맞추는 규칙입니다. 금수 자리에 두려고 하면 안내 메시지가 뜨고 착수가 취소됩니다.'],
-        ['승패 기록은 어디에 저장되나요?', '승패 전적은 브라우저의 localStorage에 저장되어 내 기기에만 남으며 서버로 전송되지 않습니다.'],
+        ['승패 기록은 어디에 저장되나요?', '승패 전적은 브라우저의 localStorage에 저장되어 내 기기에만 남으며 랭킹 패널에서 등록을 누를 때만 닉네임과 승리 수가 서버로 전송됩니다.'],
         ['다크 모드와 다른 언어도 지원하나요?', '네. 테마 버튼으로 라이트·다크 모드를, EN / KO / JA 버튼으로 언어를 바꿀 수 있습니다. 선택한 설정은 FaithPip Play의 모든 게임에서 유지됩니다.'],
       ],
   },
@@ -730,7 +731,7 @@ const FP_I18N = {
         ['五目並べは無料ですか？', 'はい。ダウンロードや登録なしで、ブラウザ上ですぐに遊べます。'],
         ['同じ端末で友達と対戦できますか？', 'はい。モードメニューで2人対戦を選ぶと、1つの画面で交代しながら対戦できます。'],
         ['連珠の禁じ手ルールとは何ですか？', '先手の黒に三三・四四・長連（6連以上）を禁じて公平さを保つルールです。禁じ手に打とうとするとメッセージが表示され、その手は無効になります。'],
-        ['勝敗記録はどこに保存されますか？', '勝敗の記録はブラウザのlocalStorageに保存され、端末内にのみ残ります。サーバーには送信されません。'],
+        ['勝敗記録はどこに保存されますか？', '勝敗の記録はブラウザのlocalStorageに保存され、端末内にのみ残ります。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。'],
         ['ダークモードや他の言語に対応していますか？', 'はい。テーマボタンでライト・ダークを切り替え、EN / KO / JAボタンで言語を切り替えられます。設定はFaithPip Playのすべてのゲームで引き継がれます。'],
       ],
   }
@@ -794,6 +795,7 @@ const FP_I18N = {
     let mode = 'ai-medium';
     let lang = FP.detect(FP_I18N);
     let lastResult = null;
+    const rankCtl = window.FPRank ? FPRank.init('omok', { boardFn: function () { return mode.indexOf('ai-') === 0 ? 'omok_' + mode.slice(3) : 'omok_medium'; } }) : null;
     function t(k) { return FP_I18N[lang][k]; }
     let humanColor = BLACK;
     let renjuRule = true;
@@ -1067,6 +1069,10 @@ const FP_I18N = {
       playWinSound(isHumanWin);
       renderWinOverlay();
       document.getElementById('win-overlay').classList.remove('hidden');
+      if (rankCtl) {
+        if (isHumanWin && mode !== 'pvp') rankCtl.showResult(document.getElementById('win-overlay'), { board: 'omok_' + mode.replace('ai-', ''), value: moves.length, tone: 'dark' });
+        else rankCtl.hideResult();
+      }
     }
 
     function handleDraw() {
@@ -1110,6 +1116,7 @@ const FP_I18N = {
       aiThinking = false;
       lastResult = null;
       document.getElementById('win-overlay').classList.add('hidden');
+      if (rankCtl) rankCtl.hideResult();
       updateUI();
       draw();
       if (mode !== 'pvp' && humanColor === WHITE) triggerAITurn();

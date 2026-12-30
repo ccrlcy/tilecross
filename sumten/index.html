@@ -2592,10 +2592,13 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   shareBtn.addEventListener('click', async () => {
     const label = MODES[modeKey].isDaily ? `Daily ${todayStr(0)}` : modeKey.replace('sumten_', '').toUpperCase();
     const hTag = hintsUsed > 0 ? ` · ${hintsUsed}H` : ' · No-Hint';
-    const body = lastReason === 'clear'
-      ? `SumTen ${label}\n${score}/${totalTiles} cleared in ${lastClearSec.toFixed(1)}s${hTag}`
-      : `SumTen ${label}\nScore: ${score}/${totalTiles} (${remainingTiles} left)${hTag}`;
-    const text = `${body}\n${buildChallengeUrl()}`;
+    const stat = lastReason === 'clear'
+      ? `${score}/${totalTiles} · ${lastClearSec.toFixed(1)}s${hTag}`
+      : `${score}/${totalTiles}${hTag}`;
+    const rk = lastGlobalData && lastGlobalData.myRank ? lastGlobalData.myRank : null;
+    const rkTag = rk ? (lang === 'ko' ? ` #${rk}위!` : lang === 'ja' ? ` #${rk}位!` : ` #${rk}!`) : '';
+    const punch = lang === 'ko' ? '내 기록 깨 볼래?' : lang === 'ja' ? '私の記録を破れる？' : 'Can you beat my record?';
+    const text = `🏆 SumTen ${label}${rkTag} ${stat} — ${punch}\n${buildChallengeUrl()}`;
     try {
       if (navigator.share) { await navigator.share({ text }); return; }
       if (navigator.clipboard) { await navigator.clipboard.writeText(text); }

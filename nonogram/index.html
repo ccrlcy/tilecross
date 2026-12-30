@@ -503,7 +503,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Are my best times saved?</p>
-        <p class="faq-a">Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
     </div>
   </article>
@@ -533,6 +533,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
@@ -691,7 +692,7 @@ var FP_I18N = {
       ["What is the difference between Chill and 3 Lives?", "Chill mode has no penalties — fill and erase as much as you like. In 3 Lives mode, filling a square that belongs to the background costs one heart; at zero hearts the puzzle ends and you can retry."],
       ["How do I mark an X on a phone?", "Tap the Mark X button below the board, then tap or drag on the squares you want to cross out. Tap Fill to switch back to painting filled squares. On a computer you can also right-click a square to toggle an X."],
       ["Are there more puzzles than 5×5?", "Yes. The pack has 7 boards at 5×5, 8 at 8×8 and 10 at 10×10, for 25 puzzles in total. Larger boards take longer and need more patient deduction."],
-      ["Are my best times saved?", "Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server."]
+      ["Are my best times saved?", "Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."]
     ],
     adLabel: "Advertisement",
     footerAbout: "About",
@@ -763,7 +764,7 @@ var FP_I18N = {
       ["편안히 모드와 하트 3개 모드는 어떻게 다른가요?", "편안히 모드는 벌점이 없어 얼마든지 칠하고 지울 수 있습니다. 하트 3개 모드에서는 배경 칸을 칠하면 하트가 하나씩 줄고, 하트가 0이 되면 실패하며 다시 도전할 수 있습니다."],
       ["휴대폰에서 X는 어떻게 표시하나요?", "보드 아래의 X 표시 버튼을 누른 뒤 지우고 싶은 칸을 탭하거나 드래그하세요. 다시 칠하려면 칠하기를 누르면 됩니다. 컴퓨터에서는 칸을 우클릭해도 X가 바뀝니다."],
       ["5×5 말고 더 큰 퍼즐도 있나요?", "네. 팩에는 5×5 7개, 8×8 8개, 10×10 10개로 모두 25개가 들어 있습니다. 큰 판은 시간이 더 걸리고 더 차분한 추리가 필요합니다."],
-      ["최고 시간이 저장되나요?", "네. 퍼즐별 최고 시간과 모드, 소리 설정이 브라우저의 localStorage에 저장됩니다. 서버로 전송되는 내용은 없습니다."]
+      ["최고 시간이 저장되나요?", "네. 퍼즐별 최고 시간과 모드, 소리 설정이 브라우저의 localStorage에 저장됩니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다."]
     ],
     adLabel: "광고",
     footerAbout: "소개",
@@ -835,7 +836,7 @@ var FP_I18N = {
       ["チルモードとライフ3モードの違いは？", "チルモードはペナルティなしで自由に塗ったり消したりできます。ライフ3モードでは背景のマスを塗るごとにライフが1つ減り、0になると失敗して再挑戦できます。"],
       ["スマホでXはどう付けますか？", "盤の下のXを付けるボタンを押し、印を付けたいマスをタップまたはドラッグします。また塗るときは塗るを押します。パソコンではマスの右クリックでもXを切り替えられます。"],
       ["5×5より大きなパズルもありますか？", "はい。パックには5×5が7問、8×8が8問、10×10が10問、合計25問が入っています。大きな盤は時間がかかり、じっくりした推理が必要です。"],
-      ["ベストタイムは保存されますか？", "はい。問題ごとのベストタイム、モード、サウンド設定はブラウザのlocalStorageに保存されます。サーバーへ送信されるものはありません。"]
+      ["ベストタイムは保存されますか？", "はい。問題ごとのベストタイム、モード、サウンド設定はブラウザのlocalStorageに保存されます。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。"]
     ],
     adLabel: "広告",
     footerAbout: "このサイトについて",
@@ -930,6 +931,19 @@ var FP_I18N = {
   var livesStat = document.getElementById('livesStat');
   var winOver = document.getElementById('winOver');
   var failOver = document.getElementById('failOver');
+  var rankCtl = window.FPRank ? FPRank.init('nonogram', {
+    boardFn: function () { return cur && cur.p ? 'nonogram_' + cur.p.id : ''; },
+    boardLabel: function (id) {
+      var pid = String(id || '').replace(/^nonogram_/, '');
+      for (var i = 0; i < PUZZLES.length; i++) {
+        if (PUZZLES[i].id === pid) {
+          var sz = PUZZLES[i].n + '×' + PUZZLES[i].n;
+          return { en: PUZZLES[i].name.en + ' · ' + sz, ko: PUZZLES[i].name.ko + ' · ' + sz, ja: PUZZLES[i].name.ja + ' · ' + sz };
+        }
+      }
+      return null;
+    }
+  }) : null;
   var ovArt = document.getElementById('ovArt');
   var winName = document.getElementById('winName');
   var winTime = document.getElementById('winTime');
@@ -1353,6 +1367,7 @@ var FP_I18N = {
     ovBest.textContent = d().bestTime.replace('{t}', fmtTime(getBest(cur.p.id)));
     ovNewBest.classList.toggle('show', isNew && elapsed > 0);
     btnNext.textContent = d().nextPuzzle;
+    if (rankCtl) rankCtl.showResult(winOver, { board: 'nonogram_' + cur.p.id, value: Math.max(1, elapsed), tone: 'dark' });
     setTimeout(function () { winOver.classList.add('show'); }, 420);
     updateHud();
     renderPack();
@@ -1392,6 +1407,7 @@ var FP_I18N = {
       marks.push(row);
     }
     lives = 3; moves = 0; elapsed = 0; solved = false; failed = false; painting = null; lastHl = [-1, -1];
+    if (rankCtl) rankCtl.hideResult();
     winOver.classList.remove('show');
     failOver.classList.remove('show');
     buildGrid();

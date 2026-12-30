@@ -358,7 +358,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Is my best height saved?</p>
-        <p class="faq-a">Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
     </div>
   </article>
@@ -388,6 +388,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
 var FP = (function () {
@@ -536,7 +537,7 @@ var FP_I18N = {
       ["What counts as a PERFECT?", "If the slab lands with its center within a small tolerance of the slab below, it snaps perfectly into place and counts as a PERFECT. Three consecutive PERFECTs widen the slab for your next drops."],
       ["Why is my tower getting narrower?", "Each non-perfect drop keeps only the overlapping part of the slab. Usually that is a little narrower than the slab below, so off-center drops steadily shrink the tower. Chaining PERFECTs restores width."],
       ["Does the game get harder?", "Yes. The sliding slab moves faster as your tower gets taller. The background also changes with height, from twilight through sunrise and daytime clouds up to space."],
-      ["Is my best height saved?", "Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server."]
+      ["Is my best height saved?", "Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."]
     ],
     adLabel: "Advertisement",
     footerAbout: "About",
@@ -598,7 +599,7 @@ var FP_I18N = {
       ["PERFECT는 어떤 경우인가요?", "판의 중심이 아래 판과 작은 오차 범위 안에 들어오면 완벽하게 달라붙으며 PERFECT로 인정됩니다. PERFECT 3번 연속이면 다음 판이 넓어집니다."],
       ["타워가 점점 좁아지는 이유는?", "PERFECT가 아닌 착지는 겹치는 부분만 남기 때문에 보통 아래 판보다 조금 좁아집니다. 중심에서 벗어날수록 타워가 계속 줄어듭니다. PERFECT를 이어 가면 너비를 되찾습니다."],
       ["점점 어려워지나요?", "네. 타워가 높아질수록 움직이는 판이 빨라집니다. 배경도 높이에 따라 황혼, 일출, 낮 구름, 우주로 바뀝니다."],
-      ["최고 높이가 저장되나요?", "네. 최고 높이와 소리 설정이 브라우저의 localStorage에 저장되어 이 기기에 남습니다. 서버로 전송되는 내용은 없습니다."]
+      ["최고 높이가 저장되나요?", "네. 최고 높이와 소리 설정이 브라우저의 localStorage에 저장되어 이 기기에 남습니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다."]
     ],
     adLabel: "광고",
     footerAbout: "소개",
@@ -660,7 +661,7 @@ var FP_I18N = {
       ["PERFECTはどんなとき？", "スラブの中心が下のスラブと小さな許容範囲に収まると完璧に吸い付きPERFECTになります。PERFECTが3回連続すると次のスラブが広がります。"],
       ["塔が細くなっていくのはなぜ？", "PERFECTでない着地では重なった部分だけが残るので、ふつうは下のスラブより少し細くなります。中心から外れるほど塔は縮み続けます。PERFECTをつなぐと幅が戻ります。"],
       ["だんだん難しくなりますか？", "はい。塔が高くなるほど動くスラブが速くなります。背景も高さに応じて夕闇、日の出、昼の雲、宇宙へと変わります。"],
-      ["ベストの高さは保存されますか？", "はい。ベストの高さとサウンド設定はブラウザのlocalStorageに保存され、この端末に残ります。サーバーへ送信されるものはありません。"]
+      ["ベストの高さは保存されますか？", "はい。ベストの高さとサウンド設定はブラウザのlocalStorageに保存され、この端末に残ります。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。"]
     ],
     adLabel: "広告",
     footerAbout: "このサイトについて",
@@ -729,6 +730,7 @@ var FP_I18N = {
   var perfectVal = document.getElementById('perfectVal');
   var gameOverEl = document.getElementById('gameOver');
   var ovHeight = document.getElementById('ovHeight');
+  var rankCtl = window.FPRank ? FPRank.init('stacktower') : null;
   var ovBest = document.getElementById('ovBest');
   var ovPerfect = document.getElementById('ovPerfect');
   var ovNewBest = document.getElementById('ovNewBest');
@@ -798,6 +800,7 @@ var FP_I18N = {
     camY = 0; camTarget = 0;
     phase = 'moving';
     startNextSlab(baseW, true);
+    if (rankCtl) rankCtl.hideResult();
     gameOverEl.classList.remove('show');
     helpModal.classList.remove('show');
     updateHud();
@@ -892,6 +895,7 @@ var FP_I18N = {
     ovPerfect.textContent = d().ovPerfect.replace('{n}', String(totalPerfect));
     ovNewBest.classList.toggle('show', isNew);
     gameOverEl.classList.add('show');
+    if (rankCtl) rankCtl.showResult(gameOverEl, { board: 'stacktower', value: height, tone: 'dark' });
   }
 
   /* ---------- FX ---------- */

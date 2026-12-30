@@ -1145,6 +1145,22 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+  /* ---- Hub live rankings modal ---- */
+  .rank-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 10, 24, .66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .rank-modal.show { display: flex; }
+  .rank-sheet { width: 100%; max-width: 430px; max-height: 86vh; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 20px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .34); }
+  .rank-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rank-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .rank-sub, .rank-note { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  .rank-note { opacity: .85; }
+  .rank-list { list-style: none; margin: 2px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; min-height: 60px; }
+  .rank-row a { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-alt, var(--surface)); color: inherit; text-decoration: none; }
+  .rank-row a:hover { border-color: var(--accent); }
+  .rank-game { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-board { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(127, 127, 127, .16); color: var(--muted); }
+  .rank-top { flex: 0 0 auto; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank-top.none { font-weight: 600; color: var(--muted); opacity: .8; }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -1182,6 +1198,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <button type="button" class="lang-btn" data-lang="ja">JA</button>
       </div>
 
+      <button type="button" class="theme-btn" id="rankBtn" aria-label="Rankings" title="Rankings" style="font-size:15px">🏆</button>
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">🌙</button>
     </div>
   </header>
@@ -1742,12 +1759,36 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   </footer>
 </div>
 
+<div class="rank-modal" id="rankModal" role="dialog" aria-modal="true" aria-labelledby="rankModalTitle">
+  <div class="rank-sheet">
+    <div class="rank-head">
+      <h2 id="rankModalTitle" data-i18n="rankTitle">🏆 Live Rankings</h2>
+      <button type="button" class="theme-btn" id="rankClose" aria-label="Close" data-i18n-aria="rankClose">✕</button>
+    </div>
+    <p class="rank-sub" data-i18n="rankSub">Top 1 on each game board right now — tap a game to open its Top 10.</p>
+    <ul class="rank-list" id="rankList"></ul>
+    <p class="rank-note" data-i18n="rankNote">Open any game and press 🏆 to view the Top 10, submit your score and share your rank.</p>
+  </div>
+</div>
+
 <script>
 const I18N = {
   en: {
     pageTitle: "FaithPip Play — Free Daily Browser Games & Puzzles",
     pageDesc: "Play 14 free instant browser puzzle games — TileCross, SumTen, Omok, Sudoku 50, Sword Enhance, HueIt, BombCut, Subak Pop, SandPop, BlockPop, Merge 2048, WordPop, NonoGrid, and StackTower. Daily challenges, live rankings, no downloads or sign-ups.",
     catAll: "All",
+    rankTitle: "🏆 Live Rankings",
+    rankSub: "Top 1 on each game board right now — tap a game to open its Top 10.",
+    rankNote: "Open any game and press 🏆 to view the Top 10, submit your score and share your rank.",
+    rankBtnLabel: "Rankings",
+    rankNoRecord: "No record yet",
+    rankOffline: "No record yet",
+    rankToday: "Today",
+    rankWeek: "This week",
+    rankPts: "{v} pts",
+    rankMoves: "{n} moves",
+    rankLoading: "Loading…",
+    rankClose: "Close",
     catDaily: "Daily",
     catPuzzle: "Puzzle",
     catBoard: "Board",
@@ -1841,6 +1882,18 @@ const I18N = {
     pageTitle: "FaithPip Play — 설치 없이 바로 즐기는 무료 웹게임",
     pageDesc: "타일크로스, 섬텐, 오목, 스도쿠 50, 검 강화하기, 휴잇, 밤컷, 수박팡, 모래팡, 블록팝, 2048 머지, 워드팝, 네모로직, 스택타워까지 14개 무료 HTML5 브라우저 게임을 설치와 로그인 없이 바로 즐기세요.",
     catAll: "전체",
+    rankTitle: "🏆 실시간 랭킹",
+    rankSub: "지금 각 게임 1위가 누구인지 한눈에 — 게임을 누르면 TOP 10으로 이동해요.",
+    rankNote: "게임 화면의 🏆 버튼으로 TOP 10 보기 · 내 점수 등록 · 자랑하기를 할 수 있어요.",
+    rankBtnLabel: "랭킹",
+    rankNoRecord: "아직 기록 없음",
+    rankOffline: "아직 기록 없음",
+    rankToday: "오늘",
+    rankWeek: "이번 주",
+    rankPts: "{v}점",
+    rankMoves: "{n}수",
+    rankLoading: "불러오는 중…",
+    rankClose: "닫기",
     catDaily: "데일리",
     catPuzzle: "퍼즐",
     catBoard: "보드",
@@ -1934,6 +1987,18 @@ const I18N = {
     pageTitle: "FaithPip Play — 無料で今すぐ遊べるデイリーブラウザゲーム",
     pageDesc: "TileCross、SumTen、五目並べ、数独 50、剣強化、HueIt、ボムカット、スイカポップ、サンドポップ、ブロックポップ、2048マージ、ワードポップ、ノノグラム、スタックタワーの全14本。インストール・登録不要でスマホやPCからすぐ遊べます。",
     catAll: "すべて",
+    rankTitle: "🏆 リアルタイムランキング",
+    rankSub: "今の各ゲームの1位をひと目で — ゲームを押すとTOP 10へ。",
+    rankNote: "ゲーム画面の🏆ボタンからTOP 10の閲覧・スコア登録・自慢ができます。",
+    rankBtnLabel: "ランキング",
+    rankNoRecord: "まだ記録なし",
+    rankOffline: "まだ記録なし",
+    rankToday: "今日",
+    rankWeek: "今週",
+    rankPts: "{v}点",
+    rankMoves: "{n}手",
+    rankLoading: "読み込み中…",
+    rankClose: "閉じる",
     catDaily: "デイリー",
     catPuzzle: "パズル",
     catBoard: "ボード",
@@ -2276,6 +2341,132 @@ function renderPlayStrip() {
   psNext.setAttribute('href', PLAY_GAMES[rec].href);
   psNextName.textContent = playGameName(rec);
 }
+
+/* ---------- Hub live rankings (🏆 button → top 1 of every game board) ---------- */
+const RANK_MODAL = document.getElementById('rankModal');
+const RANK_LIST = document.getElementById('rankList');
+const RANK_BTN = document.getElementById('rankBtn');
+const RANK_ITEMS = [
+  { key: 'tilecross', href: '/tilecross/', name: 'TileCross', url: '/api/leaderboard?mode=daily&period=daily', kind: 'tc', period: 'daily' },
+  { key: 'sumten', href: '/sumten/', name: 'SumTen', url: '/api/leaderboard?mode=sumten_daily&period=daily', kind: 'st', period: 'daily' },
+  { key: 'hueit', href: '/hueit/', nameKey: 'hueitTitle', board: 'hueit_daily', kind: 'hue', period: 'daily' },
+  { key: 'bombcut', href: '/bombcut/', nameKey: 'bombcutTitle', board: 'bombcut_daily', kind: 'time', period: 'daily' },
+  { key: 'sandpop', href: '/sandpop/', nameKey: 'sandTitle', board: 'sandpop_daily', kind: 'score', period: 'daily' },
+  { key: 'wordpop', href: '/wordpop/', nameKey: 'wordTitle', board: 'wordpop_daily', kind: 'guesses', period: 'daily' },
+  { key: '2048', href: '/2048/', nameKey: 'mergeTitle', board: '2048_daily', kind: 'score', period: 'daily' },
+  { key: 'blockpop', href: '/blockpop/', nameKey: 'blockTitle', board: 'blockpop', kind: 'score', period: 'weekly' },
+  { key: 'subak-pop', href: '/subak-pop/', nameKey: 'subakTitle', board: 'subak_classic', kind: 'score', period: 'weekly' },
+  { key: 'stacktower', href: '/stacktower/', nameKey: 'stackTitle', board: 'stacktower', kind: 'height', period: 'weekly' },
+  { key: 'omok', href: '/omok/', nameKey: 'omokTitle', board: 'omok_medium', kind: 'moves', period: 'weekly' },
+  { key: 'sword', href: '/sword/', nameKey: 'swordTitle', board: 'sword', kind: 'level', period: 'weekly' },
+  { key: 'sudoku', href: '/sudoku/', nameKey: 'sudokuTitle', board: 'sudoku_L1', kind: 'time', period: 'weekly' },
+  { key: 'nonogram', href: '/nonogram/', nameKey: 'nonoTitle', board: 'nonogram_heart5', kind: 'time', period: 'weekly' }
+];
+let rankOpen = false;
+let rankSeq = 0;
+const rankCache = {};
+
+function rankUid() {
+  let id = '';
+  try { id = localStorage.getItem('fp_uid') || localStorage.getItem('tc_uid') || ''; } catch (e) {}
+  if (!id || id.length < 8) {
+    id = 'u_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6);
+    try { localStorage.setItem('fp_uid', id); } catch (e) {}
+  }
+  return id;
+}
+function rankDict() { return I18N[currentLang] || I18N.en; }
+function rankFmt(kind, v) {
+  const d = rankDict();
+  const num = Number(v) || 0;
+  const nf = n => n.toLocaleString('en-US');
+  const clock = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), ss = s % 60; return m + ':' + (ss < 10 ? '0' : '') + ss; };
+  if (kind === 'tc' || kind === 'st') return v;
+  if (kind === 'time') return clock(num);
+  if (kind === 'guesses') return num + '/6';
+  if (kind === 'height') return num + 'm';
+  if (kind === 'level') return '+' + num;
+  if (kind === 'hue') return num.toFixed(1) + ' / 50';
+  if (kind === 'moves') return String(d.rankMoves).replace('{n}', nf(num));
+  return String(d.rankPts).replace('{v}', nf(num));
+}
+function rankItemValue(item, data) {
+  if (!data || !data.entries || !data.entries.length) return null;
+  const e = data.entries[0];
+  if (item.kind === 'tc') return (e.nick || 'Player') + ' · ' + e.score + '/80' + (e.time ? ' · ' + Number(e.time).toFixed(1) + 's' : '');
+  if (item.kind === 'st') return (e.nick || 'Player') + ' · ' + e.score + '/100' + (e.time ? ' · ' + Number(e.time).toFixed(1) + 's' : '');
+  return (e.nick || 'Player') + ' · ' + rankFmt(item.kind, e.value);
+}
+function rankApiUrl(item) {
+  if (item.url) return item.url;
+  return '/api/leaderboard?board=' + encodeURIComponent(item.board) + '&me=' + encodeURIComponent(rankUid());
+}
+function renderRankList() {
+  if (!RANK_LIST) return;
+  const d = rankDict();
+  RANK_LIST.innerHTML = '';
+  RANK_ITEMS.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'rank-row';
+    const a = document.createElement('a');
+    a.href = item.href;
+    const g = document.createElement('span'); g.className = 'rank-game'; g.textContent = item.name || d[item.nameKey] || item.key;
+    const b = document.createElement('span'); b.className = 'rank-board'; b.textContent = item.period === 'daily' ? d.rankToday : d.rankWeek;
+    const t = document.createElement('span'); t.className = 'rank-top' + (rankCache[item.key] ? '' : ' none'); t.id = 'rankTop-' + item.key;
+    const v = rankCache[item.key];
+    t.textContent = v === undefined ? d.rankLoading : (v === null ? d.rankNoRecord : v);
+    a.appendChild(g); a.appendChild(b); a.appendChild(t);
+    li.appendChild(a);
+    RANK_LIST.appendChild(li);
+  });
+}
+function loadRankList() {
+  const seq = ++rankSeq;
+  const d = rankDict();
+  RANK_ITEMS.forEach(item => { delete rankCache[item.key]; });
+  renderRankList();
+  RANK_ITEMS.forEach(item => {
+    fetch(rankApiUrl(item), { headers: { Accept: 'application/json' } })
+      .then(r => r.json())
+      .then(data => {
+        rankCache[item.key] = (data && data.ok) ? rankItemValue(item, data) : null;
+        if (seq !== rankSeq) return;
+        const el = document.getElementById('rankTop-' + item.key);
+        if (el) {
+          const v = rankCache[item.key];
+          el.textContent = v === null ? rankDict().rankNoRecord : v;
+          el.className = 'rank-top' + (v ? '' : ' none');
+        }
+      })
+      .catch(() => {
+        rankCache[item.key] = null;
+        if (seq !== rankSeq) return;
+        const el = document.getElementById('rankTop-' + item.key);
+        if (el) { el.textContent = rankDict().rankOffline; el.className = 'rank-top none'; }
+      });
+  });
+}
+function openRankModal() {
+  rankOpen = true;
+  RANK_MODAL.classList.add('show');
+  loadRankList();
+}
+function closeRankModal() {
+  rankOpen = false;
+  RANK_MODAL.classList.remove('show');
+}
+if (RANK_BTN) {
+  RANK_BTN.addEventListener('click', openRankModal);
+  const syncRankLabel = () => { const d = rankDict(); RANK_BTN.setAttribute('aria-label', d.rankBtnLabel); RANK_BTN.setAttribute('title', d.rankBtnLabel); };
+  RANK_BTN.addEventListener('mouseenter', syncRankLabel);
+  RANK_BTN.addEventListener('focus', syncRankLabel);
+  syncRankLabel();
+  const _apply = applyLang;
+  applyLang = function (lang) { _apply(lang); syncRankLabel(); if (rankOpen) renderRankList(); };
+}
+document.getElementById('rankClose').addEventListener('click', closeRankModal);
+RANK_MODAL.addEventListener('click', (e) => { if (e.target === RANK_MODAL) closeRankModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rankOpen) closeRankModal(); });
 
 const saved = (() => {
   try { return localStorage.getItem('fp_lang') || localStorage.getItem('tc_lang'); } catch { return null; }

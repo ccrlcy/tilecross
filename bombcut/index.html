@@ -847,6 +847,7 @@
 <div class="toast" id="toast"></div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -1325,6 +1326,7 @@ const FP_I18N = {
   const flagBtn = document.getElementById('flagBtn');
   const hintBtn = document.getElementById('hintBtn');
   const modalBg = document.getElementById('modalBg');
+  const rankCtl = window.FPRank ? FPRank.init('bombcut', { boardFn: function () { return 'bombcut_' + curMode; } }) : null;
   const toastEl = document.getElementById('toast');
 
   function todayKey() {
@@ -1553,6 +1555,7 @@ const FP_I18N = {
     document.getElementById('shareBox').classList.remove('show');
     document.getElementById('shareBox').textContent = '';
     modalBg.classList.remove('show');
+    if (rankCtl) rankCtl.hideResult();
 
     board = new Array(rows * cols).fill(null).map(() => ({
       mine: false, num: 0, open: false, flag: false, hit: false
@@ -1837,6 +1840,7 @@ const FP_I18N = {
       const best = getBest(curMode);
       winInfo = { isNew, best, usedHint, elapsed };
       renderWinModalTexts();
+      if (rankCtl) rankCtl.showResult(document.querySelector('#modalBg .modal'), { board: 'bombcut_' + curMode, value: elapsed, tone: 'auto' });
       setTimeout(() => modalBg.classList.add('show'), 280);
     }
   }

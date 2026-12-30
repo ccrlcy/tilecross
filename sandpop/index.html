@@ -447,7 +447,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Are my scores saved?</p>
-        <p class="faq-a">Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server.</p>
+        <p class="faq-a">Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only).</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Does SandPop work on phones?</p>
@@ -485,6 +485,7 @@
   fillVrc(document);
 })();
 </script>
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -639,7 +640,7 @@ var FP_I18N = {
       ["Is SandPop free to play?", "Yes. SandPop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Practice and Daily modes are free."],
       ["How do I make sand explode?", "Build one connected group of the same color that touches both the left wall and the right wall. Diagonally touching grains also count, so a bridge can slope gently across the well."],
       ["What is the difference between Practice and Daily?", "Practice uses a fresh random sequence of blocks every game and keeps your best score on this device. Daily uses the same deterministic block sequence for every player on the same date, so scores can be compared fairly."],
-      ["Are my scores saved?", "Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server."],
+      ["Are my scores saved?", "Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."],
       ["Does SandPop work on phones?", "Yes. Tap or drag to aim and release to drop. The sandbox scales to fit your screen, and the sand is drawn on an HTML5 canvas at a fine 120×184 resolution."],
       ["Can I share my score?", "Yes. When the game ends, press Share result to send your score with the native share sheet, or copy it to the clipboard."]
     ]
@@ -704,7 +705,7 @@ var FP_I18N = {
       ["모래팡은 무료인가요?", "네. 모래팡은 브라우저에서 바로 실행되며 다운로드, 회원가입, 계정이 필요 없습니다. 연습과 경쟁 모드 모두 무료입니다."],
       ["모래는 어떻게 터뜨리나요?", "같은 색 모래가 왼쪽 벽과 오른쪽 벽을 모두 건드리는 하나의 연결 덩어리를 만들면 터집니다. 대각선으로 맞닿은 알갱이도 연결로 치므로 완만한 비탈 다리도 인정됩니다."],
       ["연습과 경쟁은 무엇이 다른가요?", "연습은 게임마다 블록이 새로 무작위로 나오고 최고 점수는 이 기기에 저장됩니다. 경쟁은 같은 날짜에 모든 플레이어에게 같은 블록 순서가 주어져 공정하게 점수를 비교할 수 있습니다."],
-      ["점수는 어디에 저장되나요?", "연습 최고 점수와 오늘의 경쟁 최고 점수는 브라우저의 localStorage에만 저장됩니다. 서버로 전송되는 것은 없습니다."],
+      ["점수는 어디에 저장되나요?", "연습 최고 점수와 오늘의 경쟁 최고 점수는 브라우저의 localStorage에만 저장됩니다. 랭킹 패널에서 등록을 누를 때만 닉네임과 점수가 서버로 전송됩니다."],
       ["휴대폰에서도 할 수 있나요?", "네. 화면을 탭하거나 드래그해 조준하고 손을 떼면 떨어집니다. 모래 상자는 화면 크기에 맞춰 조절되며 120×184 해상도의 HTML5 캔버스에 그려집니다."],
       ["점수를 공유할 수 있나요?", "네. 게임이 끝나면 결과 공유 버튼으로 기기의 공유 시트를 열어 보내거나 클립보드에 복사할 수 있습니다."]
     ]
@@ -769,7 +770,7 @@ var FP_I18N = {
       ["サンドポップは無料ですか？", "はい。サンドポップはブラウザですぐに動き、ダウンロード・登録・アカウントは不要です。練習とデイリーのどちらも無料で遊べます。"],
       ["砂はどうすれば爆発しますか？", "同じ色の砂が左の壁と右の壁の両方に触れる1つのつながった塊になると爆発します。斜めに接した粒もつながりとして数えるので、緩やかな坂の橋も成立します。"],
       ["練習とデイリーの違いは？", "練習は毎回ランダムに新しいブロック順で始まり、ベストスコアはこの端末に保存されます。デイリーは同じ日の全プレイヤーに同じブロック順が配られ、公平にスコアを比べられます。"],
-      ["スコアはどこに保存されますか？", "練習のベストスコアと今日のデイリーベストは、ブラウザの localStorage にだけ保存されます。サーバーには送信されません。"],
+      ["スコアはどこに保存されますか？", "練習のベストスコアと今日のデイリーベストは、ブラウザの localStorage にだけ保存されます。ランキングパネルで登録を押したときだけ、ニックネームとスコアがサーバーに送信されます。"],
       ["スマホでも遊べますか？", "はい。画面をタップまたはドラッグして狙い、指を離すと落ちます。サンドボックスは画面サイズに合わせて調整され、120×184 の HTML5 キャンバスに描画されます。"],
       ["スコアをシェアできますか？", "はい。ゲーム終了後に結果シェアボタンを押すと、端末の共有シートから送信したりクリップボードにコピーしたりできます。"]
     ]
@@ -832,6 +833,7 @@ function T(key) {
   const comboVal = document.getElementById('comboVal');
   const toastEl = document.getElementById('toast');
   const gameOverEl = document.getElementById('gameOver');
+  const rankCtl = window.FPRank ? FPRank.init('sandpop', { boardFn: function () { return mode === 'daily' ? 'sandpop_daily' : 'sandpop_practice'; } }) : null;
   const ovScoreEl = document.getElementById('ovScore');
   const ovBestEl = document.getElementById('ovBest');
   const helpModal = document.getElementById('helpModal');
@@ -1098,6 +1100,7 @@ function T(key) {
     dangerFrames = 0;
     gameOver = false;
     settledCheckDelay = 0;
+    if (rankCtl) rankCtl.hideResult();
     gameOverEl.classList.remove('show');
 
     rng = mode === 'daily'
@@ -1399,6 +1402,7 @@ function T(key) {
         ovScoreEl.textContent = score.toLocaleString();
         ovBestEl.textContent = T('bestRecord').replace('{n}', bestScore.toLocaleString());
         gameOverEl.classList.add('show');
+        if (rankCtl) rankCtl.showResult(gameOverEl, { board: mode === 'daily' ? 'sandpop_daily' : 'sandpop_practice', value: score, tone: 'dark' });
         updateHUD();
       }
     } else {

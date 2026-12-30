@@ -600,6 +600,7 @@
   </div>
 
 
+<script src="/fp-rank.js?v=1"></script>
 <script>
 
 /* ---- FaithPip shared chrome helpers (language + theme + editorial renderer) ---- */
@@ -1136,6 +1137,7 @@ const FP_I18N = {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
     }
 
+    const rankCtl = window.FPRank ? FPRank.init('sudoku', { boardFn: function () { return 'sudoku_L' + state.level; }, boardLabel: function (id) { return null; } }) : null;
     let state = {
       level: progress.lastLevel,
       variant: 0,
@@ -1185,6 +1187,7 @@ const FP_I18N = {
       progress.lastLevel = level;
       saveProgress();
       document.getElementById('win-overlay').classList.add('hidden');
+      if (rankCtl) rankCtl.hideResult();
       startTimer();
       renderAll();
     }
@@ -1297,6 +1300,7 @@ const FP_I18N = {
       saveProgress();
       renderWinTexts();
       document.getElementById('win-overlay').classList.remove('hidden');
+      if (rankCtl) rankCtl.showResult(document.getElementById('win-overlay'), { board: 'sudoku_L' + state.level, value: state.seconds, tone: 'dark' });
     }
 
     function renderWinTexts() {

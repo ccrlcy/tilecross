@@ -13,6 +13,8 @@
 <meta property="og:url" content="https://faithpip.com/sword/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sword Enhance — +0 to +30 Forge Game | FaithPip Play">
+<meta name="twitter:description" content="Enhance your sword from +0 to +30! Collect shards on break, craft high-tier blades, use warp tickets, and complete the 31-sword collection.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,63 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/sword/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Sword Enhance free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The game is completely free to play in your browser with no downloads or sign-up. Progress is saved locally in localStorage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when my sword breaks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You drop back to +0, but you receive shards based on the tier you broke. Shards can be exchanged for shields and high-level swords in the Craft Shop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lose a sword that is in the vault?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Swords stored in the vault are safe. You can take one out later to replace your current sword."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many swords are in the collection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are 31 swords, from +0 Rusty Iron Sword to +30 God Blade of Genesis, across seven grades: Common, Uncommon, Rare, Heroic, Legendary, Mythic, and Genesis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the game work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs on both desktop and mobile browsers. Your gold, shields, shards, vault, and collection are stored on your device and remain when you come back."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -456,6 +514,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -581,6 +652,32 @@
         </div>
       </div>
     </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/bombcut/">
+          <span class="fp-more-name" data-i18n="moreNameBombcut">BombCut</span>
+          <span class="fp-more-desc" data-i18n="moreDescBombcut">No-guess logic minesweeper</span>
+        </a>
+        <a class="fp-more-card" href="/omok/">
+          <span class="fp-more-name" data-i18n="moreNameOmok">Omok</span>
+          <span class="fp-more-desc" data-i18n="moreDescOmok">15×15 Gomoku vs AI or a friend</span>
+        </a>
+        <a class="fp-more-card" href="/stacktower/">
+          <span class="fp-more-name" data-i18n="moreNameStacktower">StackTower</span>
+          <span class="fp-more-desc" data-i18n="moreDescStacktower">One-tap precision tower stacking</span>
+        </a>
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+      </div>
+    </section>
+
 
     <footer class="site-footer">
       <span>&copy; 2026 FaithPip Play</span>
@@ -815,6 +912,16 @@ const FP_I18N = {
         ['Farm part-time work:', 'The part-time job button gives +250 G every click with no risk. Use it to rebuild after a break or to save for the next shield.'],
       ],
       faqHeading: 'Frequently Asked Questions',
+      moreTitle: "More Free Puzzle Games",
+      moreHub: "All 14 free games →",
+      moreNameBombcut: "BombCut",
+      moreDescBombcut: "No-guess logic minesweeper",
+      moreNameOmok: "Omok",
+      moreDescOmok: "15×15 Gomoku vs AI or a friend",
+      moreNameStacktower: "StackTower",
+      moreDescStacktower: "One-tap precision tower stacking",
+      moreNameMerge2048: "Merge 2048",
+      moreDescMerge2048: "Slide and merge tiles to 2048",
       faqs: [
         ['Is Sword Enhance free?', 'Yes. The game is completely free to play in your browser with no downloads or sign-up. Progress is saved locally in localStorage.'],
         ['What happens when my sword breaks?', 'You drop back to +0, but you receive shards based on the tier you broke. Shards can be exchanged for shields and high-level swords in the Craft Shop.'],
@@ -907,6 +1014,16 @@ const FP_I18N = {
         ['알바로 골드를 회복하세요:', '알바 버튼은 위험 없이 클릭마다 250 G를 줍니다. 파괴된 뒤 다시 시작하거나 다음 방지권을 살 때 활용하세요.'],
       ],
       faqHeading: '자주 묻는 질문',
+      moreTitle: "다른 무료 퍼즐 게임",
+      moreHub: "무료 게임 14개 전체 보기 →",
+      moreNameBombcut: "밤컷",
+      moreDescBombcut: "추측 없는 논리 지뢰찾기",
+      moreNameOmok: "오목",
+      moreDescOmok: "15×15 오목, AI·2인 대전",
+      moreNameStacktower: "스택타워",
+      moreDescStacktower: "원탭으로 쌓는 정밀 타워 게임",
+      moreNameMerge2048: "2048 머지",
+      moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
       faqs: [
         ['검 강화하기는 무료인가요?', '네. 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있으며, 진행 상황은 localStorage에 저장됩니다.'],
         ['검이 파괴되면 어떻게 되나요?', '+0으로 돌아가지만 파괴된 검의 등급에 맞는 파편을 받습니다. 파편은 조합소에서 방지권이나 고강화 검으로 교환할 수 있습니다.'],
@@ -999,6 +1116,16 @@ const FP_I18N = {
         ['アルバイトで立て直す:', 'アルバイトボタンはリスクなしで1回250 Gを稼げます。破壊された後の立て直しや次の防止券の購入に使いましょう。'],
       ],
       faqHeading: 'よくある質問',
+      moreTitle: "他の無料パズルゲーム",
+      moreHub: "無料ゲーム全14本を見る →",
+      moreNameBombcut: "ボムカット",
+      moreDescBombcut: "勘に頼らない論理マインスイーパー",
+      moreNameOmok: "五目並べ",
+      moreDescOmok: "15×15 五目並べ、AI・2人対戦",
+      moreNameStacktower: "スタックタワー",
+      moreDescStacktower: "ワンタップの精密タワー積みゲーム",
+      moreNameMerge2048: "2048マージ",
+      moreDescMerge2048: "タイルをスライドして2048を目指す",
       faqs: [
         ['剣強化は無料ですか？', 'はい。ダウンロードや登録なしでブラウザから無料で遊べます。進行状況はlocalStorageに保存されます。'],
         ['剣が壊れるとどうなりますか？', '+0に戻りますが、壊した剣のグレードに応じた破片がもらえます。破片は工房で防止券や高レベルの剣と交換できます。'],

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play</title>
+<title>WordPop — Free 5-Letter Wordle-Style Word Puzzle | FaithPip Play</title>
 <meta name="description" content="Play WordPop free in your browser: a Wordle-style 5-letter word puzzle with a Daily word, Unlimited mode, hint meanings in Korean and Japanese, streak tracking, on-screen keyboard, and emoji grid sharing.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://faithpip.com/wordpop/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play">
+<meta property="og:title" content="WordPop — Free 5-Letter Wordle-Style Word Puzzle | FaithPip Play">
 <meta property="og:description" content="Guess the 5-letter word in 6 tries. A fresh Daily word for everyone, Unlimited mode, helpful hint meanings, streaks, and shareable emoji grids. Free in your browser.">
 <meta property="og:url" content="https://faithpip.com/wordpop/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play">
+<meta name="twitter:title" content="WordPop — Free 5-Letter Wordle-Style Word Puzzle | FaithPip Play">
 <meta name="twitter:description" content="Guess the 5-letter word in 6 tries. Daily word, Unlimited mode, hint meanings, and shareable emoji grids.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/wordpop/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is WordPop free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. WordPop is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers in English, Korean and Japanese."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the Daily word chosen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Daily word is picked from a curated list of 100+ common everyday English words using the date as a seed, so every player gets the same word on the same day. Daily mode allows one attempt per day per device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why was my word not accepted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WordPop only accepts real five-letter English words from its built-in dictionary, which includes the 100+ answers plus hundreds of common valid words. Slang, proper nouns and made-up words are rejected without using a try."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Hint button show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hint reveals the meaning of the hidden word — its Korean and Japanese translation, or its category and first letter when you play in English. You can use one hint per round."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my streak if I miss a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your Daily streak resets to zero if you fail a Daily puzzle or skip a day. Your best streak is saved separately so you always have a record to beat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my progress saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Today's Daily progress, your streak, best streak and sound setting are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only), and clearing your browser data resets them."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -318,6 +382,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -456,6 +533,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+        <a class="fp-more-card" href="/sudoku/">
+          <span class="fp-more-name" data-i18n="moreNameSudoku">Sudoku 50</span>
+          <span class="fp-more-desc" data-i18n="moreDescSudoku">50 levels of Sudoku with notes and hints</span>
+        </a>
+        <a class="fp-more-card" href="/tilecross/">
+          <span class="fp-more-name" data-i18n="moreNameTilecross">TileCross</span>
+          <span class="fp-more-desc" data-i18n="moreDescTilecross">120-second color tile matching puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -582,9 +685,9 @@ var FP_I18N = {
     vRule2: "Green exact · Yellow elsewhere",
     vRule3: "6 tries · Hint shows meaning",
 
-    pageTitle: "WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play",
+    pageTitle: "WordPop — Free 5-Letter Wordle-Style Word Puzzle | FaithPip Play",
     pageDesc: "Play WordPop free in your browser: a Wordle-style 5-letter word puzzle with a Daily word, Unlimited mode, hint meanings in Korean and Japanese, streak tracking, on-screen keyboard, and emoji grid sharing.",
-    ogTitle: "WordPop — Free 5-Letter Daily Word Puzzle | FaithPip Play",
+    ogTitle: "WordPop — Free 5-Letter Wordle-Style Word Puzzle | FaithPip Play",
     ogDesc: "Guess the 5-letter word in 6 tries. A fresh Daily word for everyone, Unlimited mode, helpful hint meanings, streaks, and shareable emoji grids. Free in your browser.",
     backHub: "← Home",
     brand: "WordPop",
@@ -642,6 +745,16 @@ var FP_I18N = {
       ["Save the daily before midnight:", "The Daily word changes at local midnight. Finish it first, then warm up in Unlimited mode."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameNonogram: "NonoGrid",
+    moreDescNonogram: "Nonogram (picross) picture logic puzzles",
+    moreNameSudoku: "Sudoku 50",
+    moreDescSudoku: "50 levels of Sudoku with notes and hints",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120-second color tile matching puzzle",
+    moreNameBlockpop: "BlockPop",
+    moreDescBlockpop: "8×8 block puzzle with combo clears",
     faqs: [
       ["Is WordPop free to play?", "Yes. WordPop is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers in English, Korean and Japanese."],
       ["How is the Daily word chosen?", "The Daily word is picked from a curated list of 100+ common everyday English words using the date as a seed, so every player gets the same word on the same day. Daily mode allows one attempt per day per device."],
@@ -720,6 +833,16 @@ var FP_I18N = {
       ["자정 전에 데일리 먼저:", "데일리 단어는 자정에 바뀝니다. 데일리를 먼저 끝낸 뒤 무한 모드로 몸을 풀어 보세요."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameNonogram: "네모로직",
+    moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
+    moreNameSudoku: "스도쿠 50",
+    moreDescSudoku: "메모·힌트가 있는 50단계 스도쿠",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120초 컬러 타일 매칭 퍼즐",
+    moreNameBlockpop: "블록팝",
+    moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
     faqs: [
       ["워드팝은 무료인가요?", "네. 워드팝은 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰·태블릿·컴퓨터에서 영어·한국어·일본어로 즐길 수 있습니다."],
       ["데일리 단어는 어떻게 정해지나요?", "날짜를 시드로 하여 자주 쓰는 5글자 영어 단어 100개 이상의 목록에서 고릅니다. 그래서 같은 날에는 모든 플레이어가 같은 단어를 받습니다. 데일리는 기기당 하루 한 번만 도전할 수 있습니다."],
@@ -798,6 +921,16 @@ var FP_I18N = {
       ["日付が変わる前にデイリー:", "デイリー単語は深夜0時に変わります。まずデイリーを終わらせ、それから無制限でウォームアップしましょう。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameNonogram: "ノノグラム",
+    moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
+    moreNameSudoku: "数独 50",
+    moreDescSudoku: "メモとヒント付きの全50問数独",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120秒のカラータイルマッチパズル",
+    moreNameBlockpop: "ブロックポップ",
+    moreDescBlockpop: "コンボで消す8×8ブロックパズル",
     faqs: [
       ["ワードポップは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで英語・韓国語・日本語で遊べます。"],
       ["デイリー単語はどう決まりますか？", "日付をシードにして、よく使う5文字英単語100語以上のリストから選びます。同じ日は全員が同じ単語になります。デイリーは端末ごとに1日1回だけ挑戦できます。"],

@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/sandpop/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is SandPop free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SandPop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Practice and Daily modes are free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make sand explode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build one connected group of the same color that touches both the left wall and the right wall. Diagonally touching grains also count, so a bridge can slope gently across the well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Practice and Daily?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Practice uses a fresh random sequence of blocks every game and keeps your best score on this device. Daily uses the same deterministic block sequence for every player on the same date, so scores can be compared fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my scores saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best Practice score and today's Daily best are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SandPop work on phones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tap or drag to aim and release to drop. The sandbox scales to fit your screen, and the sand is drawn on an HTML5 canvas at a fine 120×184 resolution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When the game ends, press Share result to send your score with the native share sheet, or copy it to the clipboard."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -327,6 +391,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -459,6 +536,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/subak-pop/">
+          <span class="fp-more-name" data-i18n="moreNameSubakpop">Subak Pop</span>
+          <span class="fp-more-desc" data-i18n="moreDescSubakpop">Suika-style fruit merge physics puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/hueit/">
+          <span class="fp-more-name" data-i18n="moreNameHueit">HueIt</span>
+          <span class="fp-more-desc" data-i18n="moreDescHueit">Daily color memory and matching test</span>
+        </a>
+        <a class="fp-more-card" href="/tilecross/">
+          <span class="fp-more-name" data-i18n="moreNameTilecross">TileCross</span>
+          <span class="fp-more-desc" data-i18n="moreDescTilecross">120-second color tile matching puzzle</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -637,6 +740,16 @@ var FP_I18N = {
       ["Never let a color pile up high:", "The danger line is unforgiving. If a single color climbs past the middle, focus on clearing it before adding more sand."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameSubakpop: "Subak Pop",
+    moreDescSubakpop: "Suika-style fruit merge physics puzzle",
+    moreNameBlockpop: "BlockPop",
+    moreDescBlockpop: "8×8 block puzzle with combo clears",
+    moreNameHueit: "HueIt",
+    moreDescHueit: "Daily color memory and matching test",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120-second color tile matching puzzle",
     faqs: [
       ["Is SandPop free to play?", "Yes. SandPop runs entirely in your browser with no downloads, sign-ups, or accounts, and both Practice and Daily modes are free."],
       ["How do I make sand explode?", "Build one connected group of the same color that touches both the left wall and the right wall. Diagonally touching grains also count, so a bridge can slope gently across the well."],
@@ -702,6 +815,16 @@ var FP_I18N = {
       ["한 색을 높이 쌓지 마세요:", "위험선은 봐주지 않습니다. 한 색이 중턱을 넘어가면 더 쌓기 전에 먼저 터뜨리는 데 집중하세요."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameSubakpop: "수박팡",
+    moreDescSubakpop: "수박을 키우는 과일 합치기 물리 퍼즐",
+    moreNameBlockpop: "블록팝",
+    moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+    moreNameHueit: "휴잇",
+    moreDescHueit: "매일 하는 색 기억·조색 테스트",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120초 컬러 타일 매칭 퍼즐",
     faqs: [
       ["모래팡은 무료인가요?", "네. 모래팡은 브라우저에서 바로 실행되며 다운로드, 회원가입, 계정이 필요 없습니다. 연습과 경쟁 모드 모두 무료입니다."],
       ["모래는 어떻게 터뜨리나요?", "같은 색 모래가 왼쪽 벽과 오른쪽 벽을 모두 건드리는 하나의 연결 덩어리를 만들면 터집니다. 대각선으로 맞닿은 알갱이도 연결로 치므로 완만한 비탈 다리도 인정됩니다."],
@@ -767,6 +890,16 @@ var FP_I18N = {
       ["1色を高く積まない：", "危険ラインは容赦ありません。1つの色が中段を超えたら、さらに積む前にまず消すことに集中しましょう。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameSubakpop: "スイカポップ",
+    moreDescSubakpop: "スイカを目指すフルーツ合体パズル",
+    moreNameBlockpop: "ブロックポップ",
+    moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+    moreNameHueit: "HueIt",
+    moreDescHueit: "毎日遊べる色記憶・カラーマッチ",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120秒のカラータイルマッチパズル",
     faqs: [
       ["サンドポップは無料ですか？", "はい。サンドポップはブラウザですぐに動き、ダウンロード・登録・アカウントは不要です。練習とデイリーのどちらも無料で遊べます。"],
       ["砂はどうすれば爆発しますか？", "同じ色の砂が左の壁と右の壁の両方に触れる1つのつながった塊になると爆発します。斜めに接した粒もつながりとして数えるので、緩やかな坂の橋も成立します。"],

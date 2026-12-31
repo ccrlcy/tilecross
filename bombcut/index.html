@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>BombCut — Zero-Luck Logic Minesweeper Puzzle | FaithPip Play</title>
+<title>BombCut — Free Zero-Luck Logic Minesweeper Puzzle | FaithPip Play</title>
 <meta name="description" content="Play BombCut, a zero-luck minesweeper puzzle. Every board is verified solvable by pure logic without guessing. Daily challenge plus 4 difficulties, hints, local records, and share cards.">
 <link rel="canonical" href="https://faithpip.com/bombcut/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:title" content="BombCut — Zero-Luck Logic Minesweeper | FaithPip Play">
+<meta property="og:title" content="BombCut — Free Zero-Luck Logic Minesweeper | FaithPip Play">
 <meta property="og:description" content="Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faithpip.com/bombcut/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BombCut — Free Zero-Luck Logic Minesweeper | FaithPip Play">
+<meta name="twitter:description" content="Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,63 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/bombcut/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is BombCut really never a guessing game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the goal: while a board is generated, a logic solver checks that it can be solved by constraint propagation alone. If a random board cannot be solved this way, a new one is generated. The top badge says \"Zero Luck verified\" when the check succeeds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the same for everyone in Daily mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily boards are seeded from the UTC date, so the mine layout is the same for every player on the same day. Your first tap is always safe: if a mine is in the tapped cell or its neighbors, it is swapped to a free cell before play begins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my records stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Times, best scores, daily streaks, and records are saved only in your browser with localStorage. The My Records screen shows local records on this device — there is no server leaderboard upload."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do Easy, Medium, Hard, and Hell change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They change the board size and mine count: Easy is 9×9 with 10 mines, Medium is 12×16 with 32, Hard is 16×20 with 56, and Hell is 18×24 with 90."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After clearing a board you can open the share sheet to copy a text summary or save a result card image from the browser. Sharing is optional and is never done automatically."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -682,6 +740,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -784,6 +855,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/sudoku/">
+          <span class="fp-more-name" data-i18n="moreNameSudoku">Sudoku 50</span>
+          <span class="fp-more-desc" data-i18n="moreDescSudoku">50 levels of Sudoku with notes and hints</span>
+        </a>
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+        <a class="fp-more-card" href="/omok/">
+          <span class="fp-more-name" data-i18n="moreNameOmok">Omok</span>
+          <span class="fp-more-desc" data-i18n="moreDescOmok">15×15 Gomoku vs AI or a friend</span>
+        </a>
+        <a class="fp-more-card" href="/sword/">
+          <span class="fp-more-name" data-i18n="moreNameSword">Sword Enhance</span>
+          <span class="fp-more-desc" data-i18n="moreDescSword">Forge a blade from +0 to +30</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
       <span>&copy; 2026 FaithPip Play</span>
@@ -1021,9 +1118,9 @@ const FP_I18N = {
     posterHook: 'Zero luck. Can you beat this record?',
     posterClearTime: 'CLEAR TIME',
     posterBestRecord: 'BEST RECORD',
-      pageTitle: 'BombCut — Zero-Luck Logic Minesweeper Puzzle | FaithPip Play',
+      pageTitle: 'BombCut — Free Zero-Luck Logic Minesweeper Puzzle | FaithPip Play',
       pageDesc: 'Play BombCut, a zero-luck minesweeper puzzle. Every board is verified solvable by pure logic without guessing. Daily challenge plus 4 difficulties, hints, local records, and share cards.',
-      ogTitle: 'BombCut — Zero-Luck Logic Minesweeper | FaithPip Play',
+      ogTitle: 'BombCut — Free Zero-Luck Logic Minesweeper | FaithPip Play',
       ogDesc: 'Minesweeper without guessing: every board is verified solvable by logic. Daily board plus Easy, Medium, Hard and Hell modes.',
       guideTitle: 'How to Play BombCut',
       guideIntro: 'BombCut is a "zero-luck" minesweeper puzzle. Every board is generated and verified by a logic solver so that it can be cleared completely by pure deduction — with no 50/50 guesses. Choose a difficulty, open your first cell to start the timer, and use the numbers to mark mines with flags and uncover every safe cell. Daily mode gives everyone the same board each UTC day.',
@@ -1035,6 +1132,16 @@ const FP_I18N = {
         ['Compare two adjacent numbers:', 'If two neighboring numbers differ by one, the extra covered cell next to the larger number must be a mine. This simple subtraction solves most boards.'],
       ],
       faqHeading: 'Frequently Asked Questions',
+      moreTitle: "More Free Puzzle Games",
+      moreHub: "All 14 free games →",
+      moreNameSudoku: "Sudoku 50",
+      moreDescSudoku: "50 levels of Sudoku with notes and hints",
+      moreNameNonogram: "NonoGrid",
+      moreDescNonogram: "Nonogram (picross) picture logic puzzles",
+      moreNameOmok: "Omok",
+      moreDescOmok: "15×15 Gomoku vs AI or a friend",
+      moreNameSword: "Sword Enhance",
+      moreDescSword: "Forge a blade from +0 to +30",
       faqs: [
         ['Is BombCut really never a guessing game?', 'That is the goal: while a board is generated, a logic solver checks that it can be solved by constraint propagation alone. If a random board cannot be solved this way, a new one is generated. The top badge says "Zero Luck verified" when the check succeeds.'],
         ['What is the same for everyone in Daily mode?', 'Daily boards are seeded from the UTC date, so the mine layout is the same for every player on the same day. Your first tap is always safe: if a mine is in the tapped cell or its neighbors, it is swapped to a free cell before play begins.'],
@@ -1135,6 +1242,16 @@ const FP_I18N = {
         ['이웃한 두 숫자를 비교하세요:', '이웃한 두 숫자의 차이가 1이라면 더 큰 숫자 옆의 추가 가려진 칸은 반드시 지뢰입니다. 이 간단한 뺄셈으로 대부분의 보드를 풀 수 있습니다.'],
       ],
       faqHeading: '자주 묻는 질문',
+      moreTitle: "다른 무료 퍼즐 게임",
+      moreHub: "무료 게임 14개 전체 보기 →",
+      moreNameSudoku: "스도쿠 50",
+      moreDescSudoku: "메모·힌트가 있는 50단계 스도쿠",
+      moreNameNonogram: "네모로직",
+      moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
+      moreNameOmok: "오목",
+      moreDescOmok: "15×15 오목, AI·2인 대전",
+      moreNameSword: "검 강화하기",
+      moreDescSword: "+0부터 +30까지 검 강화하기",
       faqs: [
         ['밤컷은 정말 찍기 없이 풀 수 있나요?', '그것이 목표입니다. 보드를 만들 때 논리 솔버가 제약 전파만으로 풀리는지 검사하고, 풀리지 않는 무작위 보드는 새로 생성합니다. 검증에 성공하면 상단 배지가 "운빨 0% 검증됨"으로 표시됩니다.'],
         ['데일리 모드에서 무엇이 모두에게 같나요?', '데일리 보드는 UTC 날짜로 시드가 정해져 같은 날 모든 플레이어의 지뢰 배치가 같습니다. 첫 칸은 항상 안전하며, 누른 칸이나 주변에 지뢰가 있으면 시작 전에 빈 칸으로 옮겨집니다.'],
@@ -1235,6 +1352,16 @@ const FP_I18N = {
         ['隣り合う2つの数字を比べる:', '隣り合う数字の差が1なら、大きい数字の横にある追加の覆われたマスは必ず地雷です。この単純な引き算でほとんどのボードを解けます。'],
       ],
       faqHeading: 'よくある質問',
+      moreTitle: "他の無料パズルゲーム",
+      moreHub: "無料ゲーム全14本を見る →",
+      moreNameSudoku: "数独 50",
+      moreDescSudoku: "メモとヒント付きの全50問数独",
+      moreNameNonogram: "ノノグラム",
+      moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
+      moreNameOmok: "五目並べ",
+      moreDescOmok: "15×15 五目並べ、AI・2人対戦",
+      moreNameSword: "剣強化",
+      moreDescSword: "+0から+30まで剣を鍛える強化ゲーム",
       faqs: [
         ['ボムカットは本当に当てずっぽうなしで解けますか？', 'それが目標です。ボード生成時に論理ソルバーが制約伝播だけで解けるかを検査し、解けないランダムボードは作り直します。検証に成功すると上部のバッジが「運頼みゼロ 検証済み」になります。'],
         ['デイリーモードでみんな同じなのは何ですか？', 'デイリーボードはUTCの日付からシードが決まり、同じ日に全プレイヤーの地雷配置が同じになります。最初のタップは必ず安全で、押したマスやその周囲に地雷があれば開始前に空きマスへ移されます。'],

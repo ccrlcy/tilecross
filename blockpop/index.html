@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BlockPop — Free 8×8 Block Puzzle Game | FaithPip Play</title>
+<title>BlockPop — Free 8×8 Block Puzzle Game, No Download | FaithPip Play</title>
 <meta name="description" content="Play BlockPop free in your browser: an 8×8 block puzzle with 3 clay blocks per wave, drag or tap to place, full-row and full-column clears, combo multipliers, and a saved best score. No download or sign-up.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://faithpip.com/blockpop/">
@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/blockpop/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is BlockPop free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. BlockPop is completely free and runs entirely in your browser. There are no downloads, no accounts and no sign-ups, and it works on both phones and desktop computers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BlockPop work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once the page has loaded in your browser, the game runs locally, so a stable connection is only needed for the initial load. Your best score is stored on this device, not on a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are points calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every square you place earns 1 point. Clearing one line earns 100 points × your combo multiplier; clearing two lines at once earns 300 × the multiplier, and three lines at once earns 600 × the multiplier. Consecutive placements with a clear raise the multiplier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did I get a block that does not fit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each new wave of three is chosen so that at least one block fits the current board. The other two may not fit, which is part of the challenge: you decide where to place the usable piece to make room for the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my best score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your highest score is saved in your browser with localStorage, so it stays on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When the game ends, press Share result to send your score and lines cleared with your phone's share sheet, or copy the summary to your clipboard with one tap."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -373,6 +437,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -514,6 +591,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+        <a class="fp-more-card" href="/tilecross/">
+          <span class="fp-more-name" data-i18n="moreNameTilecross">TileCross</span>
+          <span class="fp-more-desc" data-i18n="moreDescTilecross">120-second color tile matching puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/stacktower/">
+          <span class="fp-more-name" data-i18n="moreNameStacktower">StackTower</span>
+          <span class="fp-more-desc" data-i18n="moreDescStacktower">One-tap precision tower stacking</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -641,7 +744,7 @@ var FP_I18N = {
     vRule3: "Clear → combo ×2 ×3",
     vRule3b: "No space = game over",
 
-    pageTitle: "BlockPop — Free 8×8 Block Puzzle Game | FaithPip Play",
+    pageTitle: "BlockPop — Free 8×8 Block Puzzle Game, No Download | FaithPip Play",
     pageDesc: "Play BlockPop free in your browser: an 8×8 block puzzle with 3 clay blocks per wave, drag or tap to place, full-row and full-column clears, combo multipliers, and a saved best score. No download or sign-up.",
     ogTitle: "BlockPop — Free 8×8 Block Puzzle | FaithPip Play",
     ogDesc: "Place 3 clay blocks per wave on an 8×8 board. Clear full rows and columns for combo multipliers. Free in your browser on mobile and desktop.",
@@ -689,6 +792,16 @@ var FP_I18N = {
       ["Use color as a memory aid:", "Colors are decorative and each block is a different hue, but shapes are what matter for placement. Look at the silhouette before you drag."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameMerge2048: "Merge 2048",
+    moreDescMerge2048: "Slide and merge tiles to 2048",
+    moreNameNonogram: "NonoGrid",
+    moreDescNonogram: "Nonogram (picross) picture logic puzzles",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120-second color tile matching puzzle",
+    moreNameStacktower: "StackTower",
+    moreDescStacktower: "One-tap precision tower stacking",
     faqs: [
       ["Is BlockPop free to play?", "Yes. BlockPop is completely free and runs entirely in your browser. There are no downloads, no accounts and no sign-ups, and it works on both phones and desktop computers."],
       ["Does BlockPop work offline?", "Once the page has loaded in your browser, the game runs locally, so a stable connection is only needed for the initial load. Your best score is stored on this device, not on a server."],
@@ -756,6 +869,16 @@ var FP_I18N = {
       ["모양을 먼저 보기:", "색은 구분을 돕는 장식이고 배치에는 모양이 중요합니다. 드래그하기 전에 실루엣을 먼저 확인하세요."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameMerge2048: "2048 머지",
+    moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
+    moreNameNonogram: "네모로직",
+    moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120초 컬러 타일 매칭 퍼즐",
+    moreNameStacktower: "스택타워",
+    moreDescStacktower: "원탭으로 쌓는 정밀 타워 게임",
     faqs: [
       ["블록팝은 무료인가요?", "네. 블록팝은 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 계정, 회원가입이 필요 없고 휴대폰과 컴퓨터 모두에서 즐길 수 있습니다."],
       ["오프라인에서도 되나요?", "페이지가 한 번 로드된 뒤에는 게임이 기기에서 실행되므로 처음 불러올 때만 연결이 필요합니다. 최고 점수는 서버가 아닌 이 기기의 브라우저에 저장됩니다."],
@@ -823,6 +946,16 @@ var FP_I18N = {
       ["形を先に見る:", "色は見分けのための装飾で、配置に大事なのは形です。ドラッグする前にシルエットを確認しましょう。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameMerge2048: "2048マージ",
+    moreDescMerge2048: "タイルをスライドして2048を目指す",
+    moreNameNonogram: "ノノグラム",
+    moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120秒のカラータイルマッチパズル",
+    moreNameStacktower: "スタックタワー",
+    moreDescStacktower: "ワンタップの精密タワー積みゲーム",
     faqs: [
       ["ブロックポップは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードやアカウント、登録は不要で、スマホでもパソコンでも遊べます。"],
       ["オフラインでも遊べますか？", "ページを一度読み込めばゲームは端末内で動くため、通信が必要なのは最初の読み込みだけです。ベストスコアはサーバーではなくこの端末に保存されます。"],

@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/stacktower/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is StackTower free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. StackTower is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I control the game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap or click anywhere on the play area to drop the slab. On a computer you can also press the Space bar or Enter. There are no other controls to learn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a PERFECT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the slab lands with its center within a small tolerance of the slab below, it snaps perfectly into place and counts as a PERFECT. Three consecutive PERFECTs widen the slab for your next drops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my tower getting narrower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each non-perfect drop keeps only the overlapping part of the slab. Usually that is a little narrower than the slab below, so off-center drops steadily shrink the tower. Chaining PERFECTs restores width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the game get harder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The sliding slab moves faster as your tower gets taller. The background also changes with height, from twilight through sunrise and daytime clouds up to space."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my best height saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your best height and sound preference are stored locally in your browser with localStorage, so they stay on this device between visits. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -263,6 +327,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -397,6 +474,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+        <a class="fp-more-card" href="/sandpop/">
+          <span class="fp-more-name" data-i18n="moreNameSandpop">SandPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescSandpop">Falling-sand wall-to-wall chain puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/subak-pop/">
+          <span class="fp-more-name" data-i18n="moreNameSubakpop">Subak Pop</span>
+          <span class="fp-more-desc" data-i18n="moreDescSubakpop">Suika-style fruit merge physics puzzle</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -573,6 +676,16 @@ var FP_I18N = {
       ["Stay calm when it speeds up:", "Faster slabs are easier to fling far off course. Make small, patient adjustments instead of rushing to tap."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameBlockpop: "BlockPop",
+    moreDescBlockpop: "8×8 block puzzle with combo clears",
+    moreNameMerge2048: "Merge 2048",
+    moreDescMerge2048: "Slide and merge tiles to 2048",
+    moreNameSandpop: "SandPop",
+    moreDescSandpop: "Falling-sand wall-to-wall chain puzzle",
+    moreNameSubakpop: "Subak Pop",
+    moreDescSubakpop: "Suika-style fruit merge physics puzzle",
     faqs: [
       ["Is StackTower free to play?", "Yes. StackTower is completely free, runs right in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers."],
       ["How do I control the game?", "Tap or click anywhere on the play area to drop the slab. On a computer you can also press the Space bar or Enter. There are no other controls to learn."],
@@ -641,6 +754,16 @@ var FP_I18N = {
       ["빨라질수록 차분하게:", "판이 빨라지면 크게 빗나가기 쉽습니다. 서둘러 탭하기보다 작게 참을성 있게 조절하세요."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameBlockpop: "블록팝",
+    moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+    moreNameMerge2048: "2048 머지",
+    moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
+    moreNameSandpop: "모래팡",
+    moreDescSandpop: "모래를 이어 터뜨리는 샌드 퍼즐",
+    moreNameSubakpop: "수박팡",
+    moreDescSubakpop: "수박을 키우는 과일 합치기 물리 퍼즐",
     faqs: [
       ["스택타워는 무료인가요?", "네. 스택타워는 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰·태블릿·컴퓨터에서 즐길 수 있습니다."],
       ["어떻게 조작하나요?", "플레이 영역 아무 곳이나 탭하거나 클릭하면 판이 떨어집니다. 컴퓨터에서는 스페이스바나 Enter를 눌러도 됩니다. 다른 조작은 없습니다."],
@@ -709,6 +832,16 @@ var FP_I18N = {
       ["速くなったら落ち着いて:", "スラブが速いと大きく外れやすくなります。慌ててタップせず、小さく根気よく調整しましょう。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameBlockpop: "ブロックポップ",
+    moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+    moreNameMerge2048: "2048マージ",
+    moreDescMerge2048: "タイルをスライドして2048を目指す",
+    moreNameSandpop: "サンドポップ",
+    moreDescSandpop: "砂をつなげて爆発させるサンドパズル",
+    moreNameSubakpop: "スイカポップ",
+    moreDescSubakpop: "スイカを目指すフルーツ合体パズル",
     faqs: [
       ["スタックタワーは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで遊べます。"],
       ["操作はどうすればいいですか？", "プレイ領域のどこかをタップかクリックするとスラブが落ちます。パソコンではスペースキーやEnterでも落とせます。覚える操作はそれだけです。"],

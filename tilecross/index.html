@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TileCross — Free Daily Color Matching Puzzle Game | FaithPip Play</title>
-<meta name="description" content="Play TileCross, a fast and relaxing daily color matching puzzle game. Tap any empty cell to match the nearest tiles in four directions. Free, no download required.">
+<title>TileCross — Free Daily Color Tile Matching Puzzle Game | FaithPip Play</title>
+<meta name="description" content="Play TileCross free in your browser — a fast, relaxing daily color tile matching puzzle. Tap any empty cell to clear matching tiles in four directions, beat the 120-second clock, and climb the live Top 10. No download or sign-up.">
 <link rel="canonical" href="https://faithpip.com/tilecross/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:title" content="TileCross — Daily Color Matching Puzzle">
-<meta property="og:description" content="Tap an empty square to clear matching ceramic tiles up, down, left, and right. Play today's Daily Challenge and climb the live Top 10!">
+<meta property="og:title" content="TileCross — Free Daily Color Tile Matching Puzzle">
+<meta property="og:description" content="Tap an empty square to clear matching ceramic tiles up, down, left, and right. Play today's Daily Challenge and climb the live Top 10 — free in your browser with no download.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faithpip.com/tilecross/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TileCross — Free Daily Color Tile Matching Puzzle">
+<meta name="twitter:description" content="Tap an empty square to clear matching ceramic tiles up, down, left, and right. Play today's Daily Challenge and climb the live Top 10 — free in your browser with no download.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,55 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/tilecross/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is TileCross free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. TileCross runs directly in your browser at no cost, with no account registration or app download required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my scores and streaks saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best scores, clear times, Daily Challenge streak, and preferences are stored locally in your browser, and finished rounds are submitted anonymously to the live global leaderboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play if I have color vision deficiency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Toggle the Shapes button below the board to display a unique geometric symbol on every tile color."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Daily, Quick, and Classic modes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily gives every player the same UTC-seeded 10×14 board once per day to track streaks and first-try official ranks. Quick generates random 10×14 boards ideal for phones, and Classic offers a wider 16×12 board with 10 colors."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -1166,6 +1216,19 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -1316,6 +1379,32 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
         </div>
       </div>
     </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/sumten/">
+          <span class="fp-more-name" data-i18n="moreNameSumten">SumTen</span>
+          <span class="fp-more-desc" data-i18n="moreDescSumten">Sum of 10 number puzzle with a 120-second sprint</span>
+        </a>
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/sandpop/">
+          <span class="fp-more-name" data-i18n="moreNameSandpop">SandPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescSandpop">Falling-sand wall-to-wall chain puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -1502,6 +1591,16 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
         ['Build a Daily Streak:', 'Every UTC day generates one shared Daily Challenge board. Compare your score and clear time with friends using the Share button.']
       ],
       faqHeading: 'Frequently Asked Questions',
+      moreTitle: "More Free Puzzle Games",
+      moreHub: "All 14 free games →",
+      moreNameSumten: "SumTen",
+      moreDescSumten: "Sum of 10 number puzzle with a 120-second sprint",
+      moreNameBlockpop: "BlockPop",
+      moreDescBlockpop: "8×8 block puzzle with combo clears",
+      moreNameSandpop: "SandPop",
+      moreDescSandpop: "Falling-sand wall-to-wall chain puzzle",
+      moreNameNonogram: "NonoGrid",
+      moreDescNonogram: "Nonogram (picross) picture logic puzzles",
       faqs: [
         ['Is TileCross free to play?', 'Yes. TileCross runs directly in your browser at no cost, with no account registration or app download required.'],
         ['Are my scores and streaks saved?', 'Your best scores, clear times, Daily Challenge streak, and preferences are stored locally in your browser, and finished rounds are submitted anonymously to the live global leaderboard.'],
@@ -1576,6 +1675,16 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
         ['매일 연승 쌓기:', '매일 UTC 기준으로 전 세계가 같은 오늘의 도전 보드를 풀며 첫 판 기록이 공식 랭킹에 반영됩니다.']
       ],
       faqHeading: '자주 묻는 질문',
+      moreTitle: "다른 무료 퍼즐 게임",
+      moreHub: "무료 게임 14개 전체 보기 →",
+      moreNameSumten: "SumTen",
+      moreDescSumten: "합이 10이 되는 숫자 퍼즐, 120초 스프린트",
+      moreNameBlockpop: "블록팝",
+      moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+      moreNameSandpop: "모래팡",
+      moreDescSandpop: "모래를 이어 터뜨리는 샌드 퍼즐",
+      moreNameNonogram: "네모로직",
+      moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
       faqs: [
         ['TileCross는 무료인가요?', '네. 회원가입이나 앱 설치 없이 브라우저에서 완전 무료로 즐길 수 있습니다.'],
         ['점수와 연승 기록은 어디에 저장되나요?', '최고 기록·연승·설정은 브라우저 localStorage에 저장되며, 라운드 종료 시 닉네임과 기록이 익명으로 실시간 글로벌 랭킹에 반영됩니다.'],
@@ -1650,6 +1759,16 @@ body.show-shapes .tile[data-c="9"]::after { background-image: url("data:image/sv
         ['デイリー連続記録:', '毎日UTC基準で全プレイヤー共通のデイリー盤面が更新され、初回プレイが公式ランキングに載ります。']
       ],
       faqHeading: 'よくある質問',
+      moreTitle: "他の無料パズルゲーム",
+      moreHub: "無料ゲーム全14本を見る →",
+      moreNameSumten: "SumTen",
+      moreDescSumten: "合計10を狙う120秒の数字パズル",
+      moreNameBlockpop: "ブロックポップ",
+      moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+      moreNameSandpop: "サンドポップ",
+      moreDescSandpop: "砂をつなげて爆発させるサンドパズル",
+      moreNameNonogram: "ノノグラム",
+      moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
       faqs: [
         ['TileCrossは無料ですか？', 'はい。アカウント登録やアプリ不要で、ブラウザから完全無料で遊べます。'],
         ['スコアや連続記録は保存されますか？', '最高スコアや設定はお使いのブラウザ（localStorage）に保存され、完走記録は匿名でリアルタイムランキングに反映されます。'],

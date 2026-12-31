@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/nonogram/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is NonoGrid free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. NonoGrid is completely free and runs in your browser with no downloads or sign-ups. It works on phones, tablets and computers in English, Korean and Japanese."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I ever have to guess?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 25 puzzles in the pack were checked with a solver and verified to have exactly one solution, so every square can be deduced with logic alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Chill and 3 Lives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chill mode has no penalties — fill and erase as much as you like. In 3 Lives mode, filling a square that belongs to the background costs one heart; at zero hearts the puzzle ends and you can retry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I mark an X on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap the Mark X button below the board, then tap or drag on the squares you want to cross out. Tap Fill to switch back to painting filled squares. On a computer you can also right-click a square to toggle an X."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there more puzzles than 5×5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The pack has 7 boards at 5×5, 8 at 8×8 and 10 at 10×10, for 25 puzzles in total. Larger boards take longer and need more patient deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my best times saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your best time for each puzzle, your mode choice and sound preference are stored in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -373,6 +437,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -548,6 +625,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/sudoku/">
+          <span class="fp-more-name" data-i18n="moreNameSudoku">Sudoku 50</span>
+          <span class="fp-more-desc" data-i18n="moreDescSudoku">50 levels of Sudoku with notes and hints</span>
+        </a>
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+        <a class="fp-more-card" href="/tilecross/">
+          <span class="fp-more-name" data-i18n="moreNameTilecross">TileCross</span>
+          <span class="fp-more-desc" data-i18n="moreDescTilecross">120-second color tile matching puzzle</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -733,6 +836,16 @@ var FP_I18N = {
       ["Don't guess:", "Every puzzle has a unique solution. If you are stuck, re-examine lines where a clue has not dimmed yet; the next move is always there."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameSudoku: "Sudoku 50",
+    moreDescSudoku: "50 levels of Sudoku with notes and hints",
+    moreNameBlockpop: "BlockPop",
+    moreDescBlockpop: "8×8 block puzzle with combo clears",
+    moreNameMerge2048: "Merge 2048",
+    moreDescMerge2048: "Slide and merge tiles to 2048",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120-second color tile matching puzzle",
     faqs: [
       ["Is NonoGrid free to play?", "Yes. NonoGrid is completely free and runs in your browser with no downloads or sign-ups. It works on phones, tablets and computers in English, Korean and Japanese."],
       ["Do I ever have to guess?", "No. All 25 puzzles in the pack were checked with a solver and verified to have exactly one solution, so every square can be deduced with logic alone."],
@@ -810,6 +923,16 @@ var FP_I18N = {
       ["추측하지 않기:", "모든 퍼즐의 정답은 하나뿐입니다. 막혔다면 아직 흐려지지 않은 단서가 있는 줄을 다시 살펴보세요. 다음 수는 늘 있습니다."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameSudoku: "스도쿠 50",
+    moreDescSudoku: "메모·힌트가 있는 50단계 스도쿠",
+    moreNameBlockpop: "블록팝",
+    moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+    moreNameMerge2048: "2048 머지",
+    moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120초 컬러 타일 매칭 퍼즐",
     faqs: [
       ["네모로직은 무료인가요?", "네. 네모로직은 완전 무료이며 브라우저에서 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰·태블릿·컴퓨터에서 영어·한국어·일본어로 즐길 수 있습니다."],
       ["추측해야 하는 경우가 있나요?", "없습니다. 팩의 25개 퍼즐은 모두 해답 검증 프로그램으로 확인해 정답이 정확히 하나뿐이므로, 모든 칸을 논리만으로 알아낼 수 있습니다."],
@@ -887,6 +1010,16 @@ var FP_I18N = {
       ["当てずっぽうはしない:", "すべての問題の解は1つだけです。詰まったら、まだ薄くなっていないヒントの列を見直しましょう。次の一手は必ずあります。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameSudoku: "数独 50",
+    moreDescSudoku: "メモとヒント付きの全50問数独",
+    moreNameBlockpop: "ブロックポップ",
+    moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+    moreNameMerge2048: "2048マージ",
+    moreDescMerge2048: "タイルをスライドして2048を目指す",
+    moreNameTilecross: "TileCross",
+    moreDescTilecross: "120秒のカラータイルマッチパズル",
     faqs: [
       ["ノノグラムは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで英語・韓国語・日本語で遊べます。"],
       ["当てずっぽうが必要な問題はありますか？", "ありません。パックの25問はすべて解答検証プログラムで解がちょうど1つだけであることを確認済みなので、すべてのマスを論理だけで導けます。"],

@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SumTen — Free Daily Make-10 Number Puzzle Game | FaithPip Play</title>
-<meta name="description" content="Play SumTen, a fast and addictive daily Make-10 number puzzle game. Drag a rectangle over numbers that add up to 10 to clear the board in 120 seconds. Free, no download required.">
+<title>SumTen — Free Sum of 10 Number Puzzle Game (Make 10) | FaithPip Play</title>
+<meta name="description" content="Play SumTen free — a fast sum of 10 number puzzle in the style of the classic fruit box / apple game. Drag a box around numbers that add up to 10 to clear the board in 120 seconds. No download, no sign-up.">
 <link rel="canonical" href="https://faithpip.com/sumten/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:title" content="SumTen — Daily Make-10 Number Puzzle">
-<meta property="og:description" content="Drag a rectangle around numbers totaling 10 to clear tiles before the 120s timer runs out. Play today's Daily Challenge and climb the live Top 10!">
+<meta property="og:title" content="SumTen — Free Sum of 10 Number Puzzle (Make 10)">
+<meta property="og:description" content="Drag a box around numbers that add up to exactly 10 to clear the board in 120 seconds. Play today's Daily 10×10 challenge free in your browser and climb the live Top 10 — no download!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faithpip.com/sumten/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SumTen — Free Sum of 10 Number Puzzle (Make 10)">
+<meta name="twitter:description" content="Drag a box around numbers that add up to exactly 10 to clear the board in 120 seconds. Play today's Daily 10×10 challenge free in your browser and climb the live Top 10 — no download!">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,63 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/sumten/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is SumTen free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SumTen runs directly in your browser on mobile and desktop with no download or account required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Classic mode different on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Classic has 170 tiles (17×10 on desktop). On narrow mobile screens it automatically rotates to 10×17 so every tile stays large and easy to drag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does releasing a wrong box subtract time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Releasing a selection whose sum is not 10 simply cancels cleanly with zero time penalty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Daily leaderboard work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every player gets the exact same UTC-seeded 10×10 board each day. Only your first completed run is recorded as your official daily score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SumTen like the apple game or fruit box puzzle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It uses the same sum-of-10 rule: drag a box around neighboring numbers that add up to exactly 10 to clear them. SumTen adds a 120-second timer, a shared Daily 10×10 board, hints and a live Top 10 leaderboard, and runs right in your browser with no download."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -949,6 +1007,19 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -1067,7 +1138,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
     <article class="content-section">
       <h2 id="guideTitle">How to Play SumTen</h2>
       <p id="guideIntro">
-        SumTen is a fast, crisp Make-10 number puzzle inspired by classic sum-to-ten box games. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.
+        SumTen is a fast, crisp sum of 10 number puzzle in the style of the classic fruit box / apple game. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.
       </p>
 
       <h3 id="rulesHeading">Rules &amp; Scoring</h3>
@@ -1079,6 +1150,32 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       <h3 id="faqHeading">Frequently Asked Questions</h3>
       <div id="faqList"></div>
     </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+        <a class="fp-more-card" href="/tilecross/">
+          <span class="fp-more-name" data-i18n="moreNameTilecross">TileCross</span>
+          <span class="fp-more-desc" data-i18n="moreDescTilecross">120-second color tile matching puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -1256,7 +1353,7 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
       challengeLose: (d) => `So close! (${d}) — try again?`,
       bonusAdded: '+15s added!',
       guideTitle: 'How to Play SumTen',
-      guideIntro: 'SumTen is a fast, crisp Make-10 number puzzle inspired by classic sum-to-ten box games. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.',
+      guideIntro: 'SumTen is a fast, crisp sum of 10 number puzzle in the style of the classic fruit box / apple game. Drag a rectangle across two or more tiles whose numbers add up to exactly 10 to clear them and score points before the 120-second clock runs out.',
       rulesHeading: 'Rules & Scoring',      tipsHeading: 'Strategy Tips for Higher Scores',
       tips: [
         ['Hunt 1s, 2s, and 9s early:', '9 can only pair with 1, and 8 pairs best with 2 or 1+1. Clearing high digits early prevents late-game deadlocks.'],
@@ -1265,11 +1362,22 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
         ['Compete in Daily 10×10:', 'Every UTC day generates one shared 10×10 board whose sum is divisible by 10. Your first run counts on today\'s global leaderboard!']
       ],
       faqHeading: 'Frequently Asked Questions',
+      moreTitle: "More Free Puzzle Games",
+      moreHub: "All 14 free games →",
+      moreNameMerge2048: "Merge 2048",
+      moreDescMerge2048: "Slide and merge tiles to 2048",
+      moreNameTilecross: "TileCross",
+      moreDescTilecross: "120-second color tile matching puzzle",
+      moreNameBlockpop: "BlockPop",
+      moreDescBlockpop: "8×8 block puzzle with combo clears",
+      moreNameNonogram: "NonoGrid",
+      moreDescNonogram: "Nonogram (picross) picture logic puzzles",
       faqs: [
         ['Is SumTen free to play?', 'Yes. SumTen runs directly in your browser on mobile and desktop with no download or account required.'],
         ['How is Classic mode different on mobile?', 'Classic has 170 tiles (17×10 on desktop). On narrow mobile screens it automatically rotates to 10×17 so every tile stays large and easy to drag.'],
         ['Does releasing a wrong box subtract time?', 'No. Releasing a selection whose sum is not 10 simply cancels cleanly with zero time penalty.'],
-        ['How does the Daily leaderboard work?', 'Every player gets the exact same UTC-seeded 10×10 board each day. Only your first completed run is recorded as your official daily score.']
+        ['How does the Daily leaderboard work?', 'Every player gets the exact same UTC-seeded 10×10 board each day. Only your first completed run is recorded as your official daily score.'],
+        ['Is SumTen like the apple game or fruit box puzzle?', 'Yes. It uses the same sum-of-10 rule: drag a box around neighboring numbers that add up to exactly 10 to clear them. SumTen adds a 120-second timer, a shared Daily 10×10 board, hints and a live Top 10 leaderboard, and runs right in your browser with no download.']
       ]
     },
     ko: {
@@ -1337,11 +1445,22 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
         ['오늘의 도전 첫 판 집중:', '매일 UTC 기준으로 전 세계가 같은 10×10 보드를 풀며, 하루 첫 판 기록이 공식 랭킹에 올라갑니다.']
       ],
       faqHeading: '자주 묻는 질문',
+      moreTitle: "다른 무료 퍼즐 게임",
+      moreHub: "무료 게임 14개 전체 보기 →",
+      moreNameMerge2048: "2048 머지",
+      moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
+      moreNameTilecross: "TileCross",
+      moreDescTilecross: "120초 컬러 타일 매칭 퍼즐",
+      moreNameBlockpop: "블록팝",
+      moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+      moreNameNonogram: "네모로직",
+      moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
       faqs: [
         ['SumTen은 무료인가요?', '네. 설치나 회원가입 없이 모바일·PC 브라우저에서 완전 무료로 즐길 수 있습니다.'],
         ['모바일에서 클래식 모드는 어떻게 보이나요?', '클래식 170타일 보드는 PC에서는 가로형 17×10, 모바일에서는 세로형 10×17로 자동 전환되어 드래그하기 편합니다.'],
         ['합이 10이 아닐 때 손을 떼면 감점되나요?', '아니요. 시간 패널티 없이 선택만 취소되므로 편하게 탐색하며 플레이할 수 있습니다.'],
-        ['실시간 랭킹은 어떻게 집계되나요?', '오늘의 도전은 매일 UTC 첫 판 공식 기록, 빠름·클래식은 주간 최고 기록 기준으로 집계됩니다.']
+        ['실시간 랭킹은 어떻게 집계되나요?', '오늘의 도전은 매일 UTC 첫 판 공식 기록, 빠름·클래식은 주간 최고 기록 기준으로 집계됩니다.'],
+        ['섬텐은 사과게임(프룻박스)과 같은 게임인가요?', '네. 이웃한 숫자를 사각형으로 묶어 합이 정확히 10이 되면 지우는 같은 규칙입니다. 섬텐에는 120초 타이머, 매일 같은 데일리 10×10 판, 힌트, 실시간 Top 10 랭킹이 더해지며 설치 없이 브라우저에서 바로 실행됩니다.']
       ]
     },
     ja: {
@@ -1409,11 +1528,22 @@ body.color-nums .tile[data-v="9"] { background: var(--n9-bg); color: var(--n9-fg
         ['デイリー初回公式記録:', '毎日UTC基準で全プレイヤー共通の10×10盤面が更新されます。']
       ],
       faqHeading: 'よくある質問',
+      moreTitle: "他の無料パズルゲーム",
+      moreHub: "無料ゲーム全14本を見る →",
+      moreNameMerge2048: "2048マージ",
+      moreDescMerge2048: "タイルをスライドして2048を目指す",
+      moreNameTilecross: "TileCross",
+      moreDescTilecross: "120秒のカラータイルマッチパズル",
+      moreNameBlockpop: "ブロックポップ",
+      moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+      moreNameNonogram: "ノノグラム",
+      moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
       faqs: [
         ['SumTenは無料ですか？', 'はい。登録・インストール不要でスマホでもPCでも無料で遊べます。'],
         ['スマホのクラシック盤面は？', 'クラシック170枚はPCでは横長17×10、スマホでは縦長10×17に自動調整されます。'],
         ['10以外で指を離すと時間が減りますか？', 'いいえ。選択が解除されるだけで時間ペナルティはありません。'],
-        ['ランキングの仕組みは？', 'デイリーは本日初回公式記録、クイック・クラシックは週間ベストで集計されます。']
+        ['ランキングの仕組みは？', 'デイリーは本日初回公式記録、クイック・クラシックは週間ベストで集計されます。'],
+        ['SumTenはリンゴゲーム（フルーツボックス）と同じですか？', 'はい。隣り合う数字を四角で囲み、合計が10になれば消せる同じルールです。SumTenには120秒タイマー、毎日同じデイリー10×10盤、ヒント、リアルタイムTop 10ランキングがあり、インストール不要でブラウザですぐ遊べます。']
       ]
     }
   };

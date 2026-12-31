@@ -13,6 +13,8 @@
 <meta property="og:url" content="https://faithpip.com/sudoku/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sudoku 50 — 50-Level Sudoku Puzzle | FaithPip Play">
+<meta name="twitter:description" content="Challenge yourself across 50 progressive Sudoku levels from Beginner to Master with notes mode, hints, and personal best tracking.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +44,63 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/sudoku/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Sudoku 50 free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 50 levels are free to play in your browser with no download, sign-up, or account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a puzzle have more than one solution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every level is generated and checked so that exactly one solution exists. The game verifies uniqueness during generation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my progress saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your cleared levels, best times, and last played level are stored locally in your browser with localStorage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter a wrong number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wrong digits turn red and add one to your mistake counter. The game does not end — you can erase the digit, undo, or finish the puzzle to see your final time and mistakes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I replay a level with a fresh board?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The New Board button generates a different puzzle at the same difficulty, and Replay on the win screen does the same for the current level."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -456,6 +514,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -566,6 +637,32 @@
         </div>
       </div>
     </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+        <a class="fp-more-card" href="/omok/">
+          <span class="fp-more-name" data-i18n="moreNameOmok">Omok</span>
+          <span class="fp-more-desc" data-i18n="moreDescOmok">15×15 Gomoku vs AI or a friend</span>
+        </a>
+        <a class="fp-more-card" href="/wordpop/">
+          <span class="fp-more-name" data-i18n="moreNameWordpop">WordPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescWordpop">5-letter daily word guess puzzle</span>
+        </a>
+        <a class="fp-more-card" href="/2048/">
+          <span class="fp-more-name" data-i18n="moreNameMerge2048">Merge 2048</span>
+          <span class="fp-more-desc" data-i18n="moreDescMerge2048">Slide and merge tiles to 2048</span>
+        </a>
+      </div>
+    </section>
+
 
     <footer class="site-footer">
       <span>&copy; 2026 FaithPip Play</span>
@@ -750,6 +847,16 @@ const FP_I18N = {
         ['Use Hint sparingly:', 'The Hint button fills the correct digit in the selected cell (or the first wrong cell). Try to find the deduction first — it builds real Sudoku skill.'],
       ],
       faqHeading: 'Frequently Asked Questions',
+      moreTitle: "More Free Puzzle Games",
+      moreHub: "All 14 free games →",
+      moreNameNonogram: "NonoGrid",
+      moreDescNonogram: "Nonogram (picross) picture logic puzzles",
+      moreNameOmok: "Omok",
+      moreDescOmok: "15×15 Gomoku vs AI or a friend",
+      moreNameWordpop: "WordPop",
+      moreDescWordpop: "5-letter daily word guess puzzle",
+      moreNameMerge2048: "Merge 2048",
+      moreDescMerge2048: "Slide and merge tiles to 2048",
       faqs: [
         ['Is Sudoku 50 free?', 'Yes. All 50 levels are free to play in your browser with no download, sign-up, or account.'],
         ['Can a puzzle have more than one solution?', 'No. Every level is generated and checked so that exactly one solution exists. The game verifies uniqueness during generation.'],
@@ -812,6 +919,16 @@ const FP_I18N = {
         ['힌트는 아껴 쓰세요:', '힌트 버튼은 선택한 칸(또는 첫 번째 오답 칸)의 정답을 채워 줍니다. 직접 추리해 보면 스도쿠 실력이 쌓입니다.'],
       ],
       faqHeading: '자주 묻는 질문',
+      moreTitle: "다른 무료 퍼즐 게임",
+      moreHub: "무료 게임 14개 전체 보기 →",
+      moreNameNonogram: "네모로직",
+      moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
+      moreNameOmok: "오목",
+      moreDescOmok: "15×15 오목, AI·2인 대전",
+      moreNameWordpop: "워드팝",
+      moreDescWordpop: "5글자 데일리 단어 추리 퍼즐",
+      moreNameMerge2048: "2048 머지",
+      moreDescMerge2048: "타일을 밀어 합치는 2048 퍼즐",
       faqs: [
         ['스도쿠 50은 무료인가요?', '네. 50개 단계 모두 다운로드나 회원가입 없이 브라우저에서 무료로 즐길 수 있습니다.'],
         ['정답이 여러 개인 퍼즐도 있나요?', '아니요. 모든 단계는 정답이 단 하나만 존재하도록 생성 과정에서 검증됩니다.'],
@@ -874,6 +991,16 @@ const FP_I18N = {
         ['ヒントは控えめに:', 'ヒントボタンは選択中のマス（または最初の誤り）に正しい数字を入れます。まずは自分で推論してみましょう。'],
       ],
       faqHeading: 'よくある質問',
+      moreTitle: "他の無料パズルゲーム",
+      moreHub: "無料ゲーム全14本を見る →",
+      moreNameNonogram: "ノノグラム",
+      moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
+      moreNameOmok: "五目並べ",
+      moreDescOmok: "15×15 五目並べ、AI・2人対戦",
+      moreNameWordpop: "ワードポップ",
+      moreDescWordpop: "5文字のデイリーワード当てパズル",
+      moreNameMerge2048: "2048マージ",
+      moreDescMerge2048: "タイルをスライドして2048を目指す",
       faqs: [
         ['数独 50 は無料ですか？', 'はい。50レベルすべてをダウンロードや登録なしで、ブラウザから無料で遊べます。'],
         ['答えが複数あるパズルはありますか？', 'いいえ。すべてのレベルは答えが1つだけになるように生成時に検証されています。'],

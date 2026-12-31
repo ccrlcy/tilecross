@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Merge 2048 — Free Sliding Number Puzzle | FaithPip Play</title>
+<title>Merge 2048 — Free Online 2048 Number Merge Puzzle | FaithPip Play</title>
 <meta name="description" content="Play Merge 2048 free in your browser. Slide and merge number tiles on a 4×4 board, chain merges for combos, undo one move, and take on the date-seeded Daily challenge. Works offline on mobile and desktop.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://faithpip.com/2048/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Merge 2048 — Free Sliding Number Puzzle | FaithPip Play">
+<meta property="og:title" content="Merge 2048 — Free Online 2048 Number Merge Puzzle | FaithPip Play">
 <meta property="og:description" content="Slide and merge number tiles on a 4×4 board. Reach 2048, beat your best score, and try the same Daily seed as everyone else. Free in your browser.">
 <meta property="og:url" content="https://faithpip.com/2048/">
 <meta property="og:image" content="https://faithpip.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Merge 2048 — Free Sliding Number Puzzle | FaithPip Play">
+<meta name="twitter:title" content="Merge 2048 — Free Online 2048 Number Merge Puzzle | FaithPip Play">
 <meta name="twitter:description" content="Slide and merge number tiles on a 4×4 board. Reach 2048 and try the date-seeded Daily challenge.">
 <meta name="twitter:image" content="https://faithpip.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,71 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FaithPip Play",
+    "url": "https://faithpip.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://faithpip.com/2048/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Merge 2048 free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Merge 2048 is completely free, runs in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Classic and Daily?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Classic uses random tiles each game and tracks your all-time best score on this device. Daily uses the same date-seeded start and spawn sequence for every player on the same day, so scores can be compared fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I undo a move?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press the Undo button above the board, or Undo last move on the game-over screen. It rewinds one move including its spawned tile; only one undo step is stored at a time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each merge adds the value of the newly created tile to your score. Merging two 8s into a 16 earns 16 points; merging two 1024s into 2048 earns 2048 points."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the game save my progress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best score, today's Daily best and sound preference are stored locally in your browser with localStorage. Nothing is uploaded to a server unless you press Submit on the leaderboard panel (nickname and score only)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play Merge 2048 on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Swipe directly on the board to slide tiles, and the board scales to fit your screen. Arrow keys and WASD work on laptops and desktops."
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -349,6 +413,19 @@
   .vrc-ok { border: 0; border-radius: 12px; min-height: 42px; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; background: var(--accent, var(--primary, #5B8DEF)); }
   .vrc-ok:active { transform: scale(0.97); }
   @media (max-width: 340px) { .vrc-step { padding: 6px 4px 6px; } .vrc-cap { font-size: 10px; } }
+
+  /* More free games — internal links (SEO) */
+  .fp-more { margin-top: 20px; width: 100%; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line, var(--border, rgba(127,127,127,.22))); color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .fp-more h2 { margin: 0; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-hub { font-size: 12.5px; font-weight: 800; color: var(--accent, var(--primary, #2563eb)); text-decoration: none; white-space: nowrap; }
+  .fp-more-hub:hover { text-decoration: underline; }
+  .fp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fp-more-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-alt, var(--surface-2, var(--bg, rgba(127,127,127,.07)))); border: 1px solid transparent; text-decoration: none; color: inherit; transition: border-color .12s ease, transform .12s ease; }
+  .fp-more-card:hover { border-color: var(--accent, var(--primary, #2563eb)); transform: translateY(-1px); }
+  .fp-more-name { font-size: 13.5px; font-weight: 800; color: var(--ink, var(--text, #1a1e26)); }
+  .fp-more-desc { font-size: 11.5px; line-height: 1.4; color: var(--muted, var(--ink-muted, var(--ink-2, #5c6472))); }
+  @media (max-width: 480px) { .fp-more { padding: 16px 14px; } .fp-more-grid { gap: 6px; } .fp-more-card { padding: 9px 10px; } .fp-more-name { font-size: 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998086683908658" crossorigin="anonymous"></script>
 </head>
@@ -511,6 +588,32 @@
       </div>
     </div>
   </article>
+    <!-- SEO: internal links to related free games -->
+    <section class="fp-more" aria-labelledby="moreGamesHeading">
+      <div class="fp-more-head">
+        <h2 id="moreGamesHeading" data-i18n="moreTitle">More Free Puzzle Games</h2>
+        <a class="fp-more-hub" href="/" data-i18n="moreHub">All 14 free games →</a>
+      </div>
+      <div class="fp-more-grid">
+        <a class="fp-more-card" href="/blockpop/">
+          <span class="fp-more-name" data-i18n="moreNameBlockpop">BlockPop</span>
+          <span class="fp-more-desc" data-i18n="moreDescBlockpop">8×8 block puzzle with combo clears</span>
+        </a>
+        <a class="fp-more-card" href="/sumten/">
+          <span class="fp-more-name" data-i18n="moreNameSumten">SumTen</span>
+          <span class="fp-more-desc" data-i18n="moreDescSumten">Sum of 10 number puzzle with a 120-second sprint</span>
+        </a>
+        <a class="fp-more-card" href="/nonogram/">
+          <span class="fp-more-name" data-i18n="moreNameNonogram">NonoGrid</span>
+          <span class="fp-more-desc" data-i18n="moreDescNonogram">Nonogram (picross) picture logic puzzles</span>
+        </a>
+        <a class="fp-more-card" href="/stacktower/">
+          <span class="fp-more-name" data-i18n="moreNameStacktower">StackTower</span>
+          <span class="fp-more-desc" data-i18n="moreDescStacktower">One-tap precision tower stacking</span>
+        </a>
+      </div>
+    </section>
+
 
   <footer class="site-footer">
     <span>© 2026 FaithPip Play</span>
@@ -638,9 +741,9 @@ var FP_I18N = {
     vRule3: "Reach 2048!",
     vRule3b: "No moves = game over",
 
-    pageTitle: "Merge 2048 — Free Sliding Number Puzzle | FaithPip Play",
+    pageTitle: "Merge 2048 — Free Online 2048 Number Merge Puzzle | FaithPip Play",
     pageDesc: "Play Merge 2048 free in your browser. Slide and merge number tiles on a 4×4 board, chain merges for combos, undo one move, and take on the date-seeded Daily challenge. Works offline on mobile and desktop.",
-    ogTitle: "Merge 2048 — Free Sliding Number Puzzle | FaithPip Play",
+    ogTitle: "Merge 2048 — Free Online 2048 Number Merge Puzzle | FaithPip Play",
     ogDesc: "Slide and merge number tiles on a 4×4 board. Reach 2048, beat your best score, and try the same Daily seed as everyone else. Free in your browser.",
     backHub: "← Home",
     brand: "Merge 2048",
@@ -693,6 +796,16 @@ var FP_I18N = {
       ["Think about the next spawn:", "Before swiping, ask where the new 2 or 4 might appear and whether that corner can absorb it."]
     ],
     faqHeading: "Frequently Asked Questions",
+    moreTitle: "More Free Puzzle Games",
+    moreHub: "All 14 free games →",
+    moreNameBlockpop: "BlockPop",
+    moreDescBlockpop: "8×8 block puzzle with combo clears",
+    moreNameSumten: "SumTen",
+    moreDescSumten: "Sum of 10 number puzzle with a 120-second sprint",
+    moreNameNonogram: "NonoGrid",
+    moreDescNonogram: "Nonogram (picross) picture logic puzzles",
+    moreNameStacktower: "StackTower",
+    moreDescStacktower: "One-tap precision tower stacking",
     faqs: [
       ["Is Merge 2048 free?", "Yes. Merge 2048 is completely free, runs in your browser with no downloads or sign-ups, and works on phones, tablets and desktop computers."],
       ["What is the difference between Classic and Daily?", "Classic uses random tiles each game and tracks your all-time best score on this device. Daily uses the same date-seeded start and spawn sequence for every player on the same day, so scores can be compared fairly."],
@@ -767,6 +880,16 @@ var FP_I18N = {
       ["다음 타일 위치 예상하기:", "밀기 전에 새 2 또는 4가 어느 칸에 생길지, 그 칸을 감당할 수 있는지 생각해 보세요."]
     ],
     faqHeading: "자주 묻는 질문",
+    moreTitle: "다른 무료 퍼즐 게임",
+    moreHub: "무료 게임 14개 전체 보기 →",
+    moreNameBlockpop: "블록팝",
+    moreDescBlockpop: "콤보로 줄을 지우는 8×8 블록 퍼즐",
+    moreNameSumten: "SumTen",
+    moreDescSumten: "합이 10이 되는 숫자 퍼즐, 120초 스프린트",
+    moreNameNonogram: "네모로직",
+    moreDescNonogram: "노노그램(피크로스) 그림 논리 퍼즐",
+    moreNameStacktower: "스택타워",
+    moreDescStacktower: "원탭으로 쌓는 정밀 타워 게임",
     faqs: [
       ["2048 머지는 무료인가요?", "네. 2048 머지는 완전 무료이며 브라우저에서 바로 실행됩니다. 다운로드나 회원가입이 필요 없고 휴대폰, 태블릿, 컴퓨터 모두에서 즐길 수 있습니다."],
       ["클래식과 데일리는 어떻게 다른가요?", "클래식은 매번 무작위 타일로 진행하며 이 기기의 최고 점수를 기록합니다. 데일리는 같은 날짜에 모든 플레이어가 같은 시작 타일과 생성 순서를 사용하므로 점수를 공정하게 비교할 수 있습니다."],
@@ -841,6 +964,16 @@ var FP_I18N = {
       ["次の出現を考える:", "スライドする前に、新しい2か4がどこに出そうか、そのマスを受け止められるか考えましょう。"]
     ],
     faqHeading: "よくある質問",
+    moreTitle: "他の無料パズルゲーム",
+    moreHub: "無料ゲーム全14本を見る →",
+    moreNameBlockpop: "ブロックポップ",
+    moreDescBlockpop: "コンボで消す8×8ブロックパズル",
+    moreNameSumten: "SumTen",
+    moreDescSumten: "合計10を狙う120秒の数字パズル",
+    moreNameNonogram: "ノノグラム",
+    moreDescNonogram: "ノノグラム（ピクロス）の絵ロジックパズル",
+    moreNameStacktower: "スタックタワー",
+    moreDescStacktower: "ワンタップの精密タワー積みゲーム",
     faqs: [
       ["2048マージは無料ですか？", "はい。完全無料でブラウザ上ですぐ動きます。ダウンロードや登録は不要で、スマホ・タブレット・パソコンで遊べます。"],
       ["クラシックとデイリーの違いは？", "クラシックは毎回ランダムなタイルで進み、この端末のベストスコアを記録します。デイリーは同じ日付なら全員が同じ開始タイルと出現順を使うので、スコアを公平に比べられます。"],
